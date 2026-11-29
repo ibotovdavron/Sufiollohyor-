@@ -110,3 +110,9 @@ body.ms-on .bottom-nav { display: none !important; }
 .ms-fail-ic { font-size: 48px; } .ms-fail > b { display: block; font-size: 24px; color: #f87171; margin: 6px 0; }
 @media (max-width: 560px) { .ms-cert { padding: 22px 16px; } .ms-cert-t { font-size: 15px; } .ms-cert-wm { font-size: 70px; } }
 @media print { .ms-cert { box-shadow: none; } }
+/* emblema */
+.ms-hero { position: relative; padding-right: 150px; }
+.ms-emb { position: absolute; right: 22px; top: 50%; width: 118px; height: 118px; transform: translateY(-50%); filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .4)); }
+.ms-top-emb { width: 34px; height: 34px; }
+.ms-cert-emb { position: relative; display: block; width: 86px; height: 86px; margin: 0 auto 10px; }
+@media (max-width: 600px) { .ms-hero { padding-right: 24px; padding-top: 120px; } .ms-emb { top: 18px; right: 50%; transform: translateX(50%); width: 92px; height: 92px; } }
