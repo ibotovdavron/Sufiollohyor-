@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- So‘fi Ollohyor · Sertifikat matematika simulyatori emblemasi (markazning o‘z belgisi, davlat ramzi emas) -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#d4a73a"/><stop offset="1" stop-color="#a87b1e"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0b1f4d"/></linearGradient>
+    <path id="arc" d="M 30 100 A 70 70 0 0 1 170 100"/>
+    <path id="arc2" d="M 38 108 A 62 62 0 0 0 162 108"/>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#g)"/>
+  <circle cx="100" cy="100" r="88" fill="url(#b)"/>
+  <circle cx="100" cy="100" r="84" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-dasharray="2 4"/>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" fill="#fde68a" letter-spacing="2.5"><textPath href="#arc" startOffset="50%" text-anchor="middle">SERTIFIKAT · MATEMATIKA</textPath></text>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="700" fill="#fde68a" letter-spacing="2"><textPath href="#arc2" startOffset="50%" text-anchor="middle">SO‘FI OLLOHYOR</textPath></text>
+  <polygon points="100,52 141,76 141,124 100,148 59,124 59,76" fill="none" stroke="url(#g)" stroke-width="3"/>
+  <text x="100" y="114" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="url(#g)">Σ</text>
+  <text x="100" y="138" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#fde68a" letter-spacing="1">A+</text>
+  <g fill="#fde68a"><circle cx="40" cy="100" r="2.5"/><circle cx="160" cy="100" r="2.5"/></g>
+</svg>

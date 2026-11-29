@@ -68,31 +68,33 @@
     () => { const x = ri(3, 12), y = ri(1, x - 1); if (Math.sqrt(x) % 1 === 0 && Math.sqrt(y) % 1 === 0) return CLOSED[5]();
       return { q: `Hisoblang: <span class="ex">√(${x + y} + 2√${x * y}) − √(${x + y} − 2√${x * y})</span>`, ...mc(`2√${y}`, [`2√${x}`, `√${x + y}`, `${2 * y}`]),
         sol: `${x + y} ± 2√${x * y} = (√${x} ± √${y})² → (√${x} + √${y}) − (√${x} − √${y}) = 2√${y}.` }; },
-    // 7. Ildizlar yig'indisi
-    () => { const p = ri(2, 6), q = ri(2, p * p - 1); if (Math.sqrt(q) % 1 === 0) return CLOSED[6]();
-      return { q: `Hisoblang: <span class="ex">√(${p * p + q} + ${2 * p}√${q}) + √(${p * p + q} − ${2 * p}√${q})</span>`, ...mc(num(2 * p), [`${2 * p}√${q}`, num(2 * p + 1), `2√${q}`]),
-        sol: `${p * p + q} ± ${2 * p}√${q} = (${p} ± √${q})², ${p} &gt; √${q} → ${p} + √${q} + ${p} − √${q} = ${2 * p}.` }; },
-    // 8. Bo'luvchilar soni
-    () => { const a = ri(1, 5), b = ri(1, 3), c = ri(0, 2), N = 2 ** a * 3 ** b * 5 ** c, k = (a + 1) * (b + 1) * (c + 1);
-      return { q: `${N} sonining natural bo‘luvchilari nechta?`, ...mc(num(k), [num(k + 2), num(a + b + c + 1), num(k * 2)]),
-        sol: `${N} = 2<sup>${a}</sup>·3<sup>${b}</sup>${c ? `·5<sup>${c}</sup>` : ""} → (${a} + 1)(${b} + 1)${c ? `(${c} + 1)` : ""} = ${k}.` }; },
+    // 7. Ichma-ich kub ildizlar: ∛(A + B√c) + ∛(A − B√c)
+    () => { let p, c; do { p = ri(1, 3); c = pick([2, 3, 5, 6, 7]); } while (p * p === c); const A = p ** 3 + 3 * p * c, B = 3 * p * p + c;
+      return { q: `Hisoblang: <span class="ex">∛(${A} + ${B}√${c}) + ∛(${A} − ${B}√${c})</span>`, ...mc(num(2 * p), [`${2 * p}√${c}`, `∛${2 * A}`, num(2 * p + 1)]),
+        sol: `${A} ± ${B}√${c} = (${p} ± √${c})³ → (${p} + √${c}) + (${p} − √${c}) = ${2 * p}.` }; },
+    // 8. Katta darajaning bo'luvchilari soni
+    () => { const [b, p1, e1, p2, e2] = pick([[12, 2, 2, 3, 1], [18, 2, 1, 3, 2], [20, 2, 2, 5, 1], [45, 3, 2, 5, 1], [50, 2, 1, 5, 2], [28, 2, 2, 7, 1], [75, 3, 1, 5, 2], [98, 2, 1, 7, 2]]), n = ri(5, 60), k = (e1 * n + 1) * (e2 * n + 1);
+      return { q: `<span class="ex">${b}<sup>${n}</sup></span> sonining natural bo‘luvchilari sonini toping.`, ...mc(num(k), [num((n + 1) * (n + 1)), num(k - 1), num((e1 * n + 1) * e2 * n)]),
+        sol: `${b}<sup>${n}</sup> = ${p1}<sup>${e1 * n}</sup>·${p2}<sup>${e2 * n}</sup> → (${e1 * n} + 1)(${e2 * n} + 1) = ${k}.` }; },
     // 9. Cheksiz kamayuvchi geometrik progressiya
     () => { const [qn, qd] = pick([[1, 2], [1, 3], [-1, 2], [2, 3], [-1, 3]]), b1 = ri(2, 9) * qd;
       const [Sn, Sd] = fr(b1 * qd, qd - qn), [S2n, S2d] = fr(b1 * b1 * qd * qd, qd * qd - qn * qn);
       return { q: `Cheksiz kamayuvchi geometrik progressiya hadlarining yig‘indisi ${F(Sn, Sd)} ga, hadlari kvadratlarining yig‘indisi ${F(S2n, S2d)} ga teng. Progressiyaning birinchi hadini toping.`,
         ...mc(num(b1), [num(b1 * 2), F(b1, 2), num(b1 + qd)]), sol: `S = b₁/(1 − q), S₂ = b₁²/(1 − q²) → S₂/S = b₁/(1 + q). Yechib: q = ${F(qn, qd)}, b₁ = ${b1}.` }; },
-    // 10. x + 1/x
-    () => { const k = ri(3, 7), t = pick([0, 1]); const v = t ? k ** 3 - 3 * k : (k * k - 2) ** 2 - 2;
-      return { q: `<span class="ex">x + ${F(1, 1).replace("1", "")}1/x = ${k}</span> bo‘lsa, <span class="ex">${t ? "x³ + 1/x³" : "x⁴ + 1/x⁴"}</span> ni hisoblang.`, ...mc(num(v), [num(t ? k ** 3 : k ** 4), num(v + 2), num(t ? k ** 3 - k : (k * k - 2) ** 2)]),
-        sol: t ? `x³ + 1/x³ = (x + 1/x)³ − 3(x + 1/x) = ${k ** 3} − ${3 * k} = ${v}.` : `x² + 1/x² = ${k * k} − 2 = ${k * k - 2}; x⁴ + 1/x⁴ = ${k * k - 2}² − 2 = ${v}.` }; },
-    // 11. Viyet: x/y + y/x
-    () => { const x = ri(1, 8), y = ri(1, 8) * pick([1, -1]); if (x === y) return CLOSED[10](); const s = x + y, p = x * y, [n, d] = fr(s * s - 2 * p, p);
-      return { q: `<span class="ex">x + y = ${s}, xy = ${p}</span> bo‘lsa, <span class="ex">x/y + y/x</span> ni toping.`, ...mc(F(n, d), [F(s * s, p), F(n + d, d), F(-n, d)]),
-        sol: `x/y + y/x = (x² + y²)/(xy) = (s² − 2p)/p = ${F(n, d)}.` }; },
-    // 12. tgα berilgan
-    () => { const a = ri(2, 7), b = pick([1, 2, 3]); if (a === b) return CLOSED[11](); const [n, d] = fr(a + b, a - b);
-      return { q: `<span class="ex">tgα = ${F(a, b)}</span> bo‘lsa, <span class="ex">(sinα + cosα)/(sinα − cosα)</span> ni hisoblang.`, ...mc(F(n, d), [F(d, n), F(a - b, a + b), F(-n, d)]),
-        sol: `Surat va maxrajni cosα ga bo‘lamiz: (tgα + 1)/(tgα − 1) = ${F(n, d)}.` }; },
+    // 10. x² = x + 1 → darajalarni kamaytirish (Fibonachchi)
+    () => { const n = ri(5, 9), Fb = [0, 1]; for (let i = 2; i <= n; i++) Fb.push(Fb[i - 1] + Fb[i - 2]); const a = Fb[n], b = Fb[n - 1];
+      return { q: `<span class="ex">x² − x = 1</span> bo‘lsa, <span class="ex">x<sup>${n}</sup> − ${a}x</span> ifodaning qiymatini toping.`, ...mc(num(b), [num(b + 1), num(a), num(b - 1)]),
+        sol: `x² = x + 1 dan ketma-ket: x³ = 2x + 1, x⁴ = 3x + 2, …, x<sup>${n}</sup> = ${a}x + ${b} → javob ${b}.` }; },
+    // 11. Giperbola asimptotalari
+    () => { const b = ri(-5, 5), c = ri(1, 6) * pick([1, -1]), x0 = -b + pick([-3, -2, -1, 1, 2, 3]), a = -c * (x0 + b);
+      return { q: `<span class="ex">y = a/(x + b) + c</span> funksiya grafigining asimptotalari <span class="ex">x = ${-b}</span> va <span class="ex">y = ${c}</span> to‘g‘ri chiziqlar, grafik esa (${x0}; 0) nuqtadan o‘tadi. a + b + c ni toping.`,
+        ...mc(num(a + b + c), [num(-a + b + c), num(a - b + c), num(a + b - c)]), sol: `b = ${b}, c = ${c}; 0 = a/(${x0} ${b >= 0 ? "+" : "−"} ${Math.abs(b)}) + ${c} → a = ${a}; a + b + c = ${a + b + c}.` }; },
+    // 12. Chegaralangan trigonometrik tenglama: sin kx + cos mx = −2
+    () => { for (;;) { const k = ri(2, 7), m = ri(2, 6), L = -ri(3, 8), Rr = ri(4, 10); let cnt = 0;
+        for (let n = -200; n <= 200; n++) { const x = (-Math.PI / 2 + 2 * Math.PI * n) / k; if (x < L - 1e-12 || x > Rr + 1e-12) continue; if (Math.abs(Math.cos(m * x) + 1) < 1e-9) cnt++; }
+        if (cnt < 1 || cnt > 6) continue;
+        return { q: `<span class="ex">sin${k}x + cos${m}x = −2</span> tenglamaning <span class="ex">[${L}; ${Rr}]</span> oraliqdagi yechimlari nechta?`, ...mc(`${cnt} ta`, [`${cnt + 1} ta`, `${cnt + 2} ta`, "Cheksiz ko‘p"].concat(cnt > 1 ? [`${cnt - 1} ta`] : []).slice(0, 3)),
+          sol: `Faqat sin${k}x = −1 va cos${m}x = −1 bir vaqtda bo‘lganda. Oraliqda bunday nuqtalar ${cnt} ta.` }; } },
     // 13. Trigonometrik ayniyatlar (qiymat)
     () => { const T = pick([["sin10°·sin50°·sin70°", F(1, 8), [F(1, 4), F(1, 16), F(3, 8)]], ["cos20°·cos40°·cos80°", F(1, 8), [F(1, 4), F(3, 8), F(1, 16)]], ["tg20°·tg40°·tg80°", "√3", ["1", `${F(1, 1).replace("1", "")}√3/3`, "3"]],
         ["cos²15° − sin²15°", "√3/2", ["1/2", "√2/2", "1"]], ["sin15°·cos15°", F(1, 4), [F(1, 2), "√3/4", F(1, 8)]], ["cos(π/7)·cos(2π/7)·cos(4π/7)", "−" + F(1, 8), [F(1, 8), "−" + F(1, 4), F(1, 4)]], ["sin18°·cos36°", F(1, 4), [F(1, 2), F(1, 8), "√5/4"]]]);
@@ -113,18 +115,20 @@
     () => { const s = ri(3, 15), d = ri(1, s - 1); if ((s + d) % 2) return CLOSED[16](); const q = (s * s - d * d) / 4;
       return { q: `<span class="ex">x² − ${s}x + q = 0</span> tenglama ildizlari ayirmasi ${d} ga teng. q ni toping.`, ...mc(num(q), [num(q + d), num((s * s + d * d) / 4), num(s * d)]),
         sol: `(x₁ − x₂)² = (x₁ + x₂)² − 4x₁x₂ → ${d * d} = ${s * s} − 4q → q = ${q}.` }; },
-    // 18. Ketma-ket foiz
-    () => { const p = pick([10, 20, 25, 30, 50]), tot = Math.round(((1 + p / 100) ** 2 - 1) * 10000) / 100;
-      return { q: `Mahsulot narxi ikki marta bir xil foizga oshirildi va natijada jami ${num(tot)} % ga oshdi. Har safar narx necha foizga oshirilgan?`, ...mc(`${p} %`, [`${num(tot / 2)} %`, `${p + 5} %`, `${p - 5} %`]),
-        sol: `(1 + x)² = ${num(1 + tot / 100)} → 1 + x = ${num(1 + p / 100)} → x = ${p} %.` }; },
-    // 19. Nochiziqli sistema
-    () => { const x = ri(1, 9), y = ri(1, 9), A = x * x + y * y, B = x * y;
-      return { q: `x &gt; 0, y &gt; 0 va <span class="ex">x² + y² = ${A}, xy = ${B}</span> bo‘lsa, x + y ni toping.`, ...mc(num(x + y), [num(Math.abs(x - y)), num(A - B), num(x + y + 1)]),
-        sol: `(x + y)² = x² + y² + 2xy = ${A + 2 * B} → x + y = ${x + y}.` }; },
-    // 20. Sₙ formulasi
-    () => { const a = ri(1, 5), b = ri(-5, 6), k = ri(5, 15), ak = a * (2 * k - 1) + b;
-      return { q: `Arifmetik progressiyaning dastlabki n ta hadi yig‘indisi <span class="ex">Sₙ = ${P([a, "n²"], [b, "n"])}</span> formula bilan berilgan. a<sub>${k}</sub> ni toping.`, ...mc(num(ak), [num(a * k * k + b * k), num(ak + 2 * a), num(a * 2 * k + b)]),
-        sol: `aₙ = Sₙ − Sₙ₋₁ = ${a}(2n − 1) ${b >= 0 ? "+" : "−"} ${Math.abs(b)} → a<sub>${k}</sub> = ${ak}.` }; },
+    // 18. To'plamlar: (U \ A′) ∩ (U \ B′) ning qism to'plamlari
+    () => { const U = Array.from({ length: 10 }, (_, i) => i + 1), A = shuffle(U).slice(0, ri(4, 7)).sort((a, b) => a - b), B = shuffle(U).slice(0, ri(4, 7)).sort((a, b) => a - b), I = A.filter((x) => B.includes(x)), k = 2 ** I.length;
+      return { q: `A = {${A.join(", ")}}, B = {${B.join(", ")}} va U = {1, 2, …, 10} universal to‘plam. <span class="ex">(U \\ A′) ∩ (U \\ B′)</span> to‘plamning qism to‘plamlari sonini toping.`, ...mc(num(k), [num(k * 2), num(k / 2 || 3), num(I.length)]),
+        sol: `U \\ A′ = A, U \\ B′ = B → A ∩ B = {${I.join(", ") || "∅"}} (${I.length} ta element) → 2<sup>${I.length}</sup> = ${k}.` }; },
+    // 19. Ildizlar yig'indisi = chiziqli (Koshi tengsizligi)
+    () => { const x0 = ri(1, 4), n = ri(3, 4), ks = Array.from({ length: n }, (_, i) => i + 1), cs = ks.map((k) => k * x0 - 1), K = ks.reduce((a, b) => a + b, 0), Cs = cs.reduce((a, b) => a + b, 0);
+      if ((K) % 2 || (Cs - n) % 2) return CLOSED[18]();
+      const lhs = ks.map((k, i) => `√(${P([k, "x"], [-cs[i], ""])})`).join(" + "), rhs = P([K / 2, "x"], [-(Cs - n) / 2, ""]);
+      return { q: `<span class="ex">${lhs} = ${rhs}</span> tenglamaning haqiqiy ildizini toping.`, ...mc(num(x0), [num(x0 + 1), num(x0 * 2 + 1), "Ildizi yo‘q"]),
+        sol: `√t ≤ (t + 1)/2 (Koshi): chap tomon ≤ o‘ng tomon; tenglik faqat har bir ildiz osti 1 ga teng bo‘lganda → x = ${x0}.` }; },
+    // 20. Geometrik progressiya: S_k, S_2k → S_m
+    () => { const b1 = ri(1, 4), q = pick([2, 3]), k = pick([3, 4]), m = k + pick([1, 2]), S = (n) => (b1 * (q ** n - 1)) / (q - 1);
+      return { q: `Geometrik progressiyada <span class="ex">S<sub>${k}</sub> = ${S(k)}</span> va <span class="ex">S<sub>${2 * k}</sub> = ${S(2 * k)}</span> bo‘lsa, <span class="ex">S<sub>${m}</sub></span> ni toping.`, ...mc(num(S(m)), [num(S(m) - b1), num(S(m) + b1 * q), num(S(m - 1) * q)]),
+        sol: `(S<sub>${2 * k}</sub> − S<sub>${k}</sub>)/S<sub>${k}</sub> = q<sup>${k}</sup> = ${q ** k} → q = ${q}, b₁ = ${b1}; S<sub>${m}</sub> = ${S(m)}.` }; },
     // 21. Teskari funksiya
     () => { const a = ri(1, 5), b = ri(-6, 6), c = ri(1, 3), d = ri(1, 7), x0 = ri(-4, 6); if (a * d - b * c === 0 || c * x0 + d === 0) return CLOSED[20](); const [n, dd] = fr(a * x0 + b, c * x0 + d);
       return { q: `<span class="ex">f(x) = (${P([a, "x"], [b, ""])})/(${P([c, "x"], [d, ""])})</span> bo‘lsa, <span class="ex">f⁻¹(${F(n, dd)})</span> ni toping.`, ...mc(num(x0), [num(-x0 || 1), num(x0 + 1), F(dd, n || 1)]),
@@ -133,10 +137,10 @@
     () => { const a = ri(1, 3), b = ri(1, 6), x0 = ri(-3, 3) || 2; const f = (x) => a * x ** 3 - 3 * b * x, df = 3 * a * x0 * x0 - 3 * b, c = f(x0) - df * x0;
       return { q: `<span class="ex">y = ${P([a, "x³"], [-3 * b, "x"])}</span> funksiya grafigiga abssissasi x₀ = ${x0} nuqtada o‘tkazilgan urinma Oy o‘qini qaysi nuqtada kesadi (ordinatasini toping)?`, ...mc(num(c), [num(f(x0)), num(df), num(-c)]),
         sol: `y = f(x₀) + f′(x₀)(x − x₀); f(${x0}) = ${f(x0)}, f′(${x0}) = ${df}; x = 0 da y = ${c}.` }; },
-    // 23. Egri chiziqlar orasidagi yuza
-    () => { const k = pick([1, 2, 3, 4, 6]), [n, d] = fr(k ** 3, 6);
-      return { q: `<span class="ex">y = x²</span> va <span class="ex">y = ${k === 1 ? "" : k}x</span> chiziqlar bilan chegaralangan figuraning yuzini toping.`, ...mc(F(n, d), [F(k ** 3, 3), F(k ** 3, 2), F(k * k, 2)]),
-        sol: `∫₀<sup>${k}</sup> (${k === 1 ? "" : k}x − x²) dx = ${k}³/2 − ${k}³/3 = ${F(n, d)}.` }; },
+    // 23. Kubik parabola va urinma bilan chegaralangan yuza
+    () => { const x0 = ri(1, 3), p = ri(2, 12), [n, d] = fr(27 * x0 ** 4, 4);
+      return { q: `<span class="ex">y = ${P([1, "x³"], [-p, "x"])}</span> funksiya grafigi va unga x₀ = ${x0} nuqtada o‘tkazilgan urinma bilan chegaralangan soha yuzini toping.`, ...mc(num(n / d), [num((n / d) * 3), num((n / d) / 3), num((n / d) * 2)]),
+        sol: `Urinma grafikni yana x = −2x₀ = ${-2 * x0} da kesadi; S = ∫ (x − x₀)²(x + 2x₀) dx = 27x₀⁴/4 = ${num(n / d)}.` }; },
     // 24. Ichki chizilgan aylana (Geron)
     () => { const [a, b, c, S] = pick([[13, 14, 15, 84], [5, 5, 6, 12], [10, 10, 12, 48], [7, 15, 20, 42], [9, 10, 17, 36], [6, 25, 29, 60]]), k = ri(1, 2), r = (2 * S * k * k) / ((a + b + c) * k);
       return { q: `Tomonlari ${a * k}, ${b * k} va ${c * k} ga teng uchburchakka ichki chizilgan aylana radiusini toping.`, ...mc(num(r), [num(r * 2), num(r + 1), num((S * k * k) / (a * k))]),
@@ -166,12 +170,13 @@
     () => { let p, q, r, m; for (;;) { p = ri(1, 6); q = ri(1, 6); r = ri(-6, 8); if ((p * r) % (p + q) === 0) { m = (p * r) / (p + q); break; } }
       return { q: `<span class="ex">a⃗(m; ${p})</span> va <span class="ex">b⃗(${q}; ${XM(r, "m")})</span> vektorlar perpendikulyar bo‘lsa, m ni toping.`, ...mc(num(m), [num(-m || 1), num(m + 1), num(r)]),
         sol: `a⃗·b⃗ = ${q}m + ${p}(m ${r >= 0 ? "−" : "+"} ${Math.abs(r)}) = 0 → ${p + q}m = ${p * r} → m = ${m}.` }; },
-    // 31. Kombinatorika (sanash)
-    () => { const t = pick([0, 1, 2]); let cnt = 0, txt;
-      if (t === 0) { const d = pick([5, 4, 3]); for (let n = 1000; n <= 9999; n++) { const s = String(n); if (new Set(s).size === 4 && n % d === 0) cnt++; } txt = `Raqamlari turli bo‘lgan ${d} ga karrali to‘rt xonali sonlar nechta?`; }
-      else if (t === 1) { for (let n = 100; n <= 999; n++) { const s = String(n); if (new Set(s).size === 3 && n % 2 === 0) cnt++; } txt = "Raqamlari turli bo‘lgan uch xonali juft sonlar nechta?"; }
-      else { const k = ri(3, 4); for (let n = 10 ** (k - 1); n < 10 ** k; n++) { const s = String(n); if ([...s].every((c) => "13579".includes(c)) && new Set(s).size === k) cnt++; } txt = `Faqat toq raqamlardan tuzilgan, raqamlari turli ${k} xonali sonlar nechta?`; }
-      return { q: txt, ...mc(num(cnt), [num(cnt + 24), num(cnt - 16), num(Math.round(cnt * 1.25))]), sol: `Sanash (o‘rinlashtirishlar): ${cnt} ta.` }; },
+    // 31. Kod / raqamlar kombinatorikasi
+    () => { const t = pick([0, 1]);
+      if (t === 0) { const k = pick([3, 4]), e = ri(1, k - 1), cnt = C(k, e) * 5 ** k;
+        return { q: `Seyf kodi ${k} ta raqamdan iborat (raqamlar takrorlanishi mumkin). Raqamlarning ${e} tasi juft, qolgani toq bo‘lsa, seyfni necha xil usulda kodlash mumkin?`, ...mc(num(cnt), [num(5 ** k), num(cnt * 2), num(C(k, e) * 5 ** (k - 1) * 4)]),
+          sol: `Juft raqamlar o‘rni C(${k}, ${e}) = ${C(k, e)} usulda; har bir o‘ringa 5 tadan raqam → ${C(k, e)}·5<sup>${k}</sup> = ${cnt}.` }; }
+      let cnt = 0; const d = pick([3, 4, 6]); for (let n = 1000; n <= 9999; n++) { const s = String(n); if (new Set(s).size === 4 && n % d === 0) cnt++; }
+      return { q: `Raqamlari turli bo‘lgan ${d} ga karrali to‘rt xonali sonlar nechta?`, ...mc(num(cnt), [num(cnt + 24), num(cnt - 18), num(Math.round(cnt * 1.2))]), sol: `Sanash: ${cnt} ta.` }; },
     // 32. Ehtimollik (qaytarmasdan)
     () => { const r = ri(3, 8), w = ri(3, 8), n = r + w, [a, b] = fr(r * (r - 1), n * (n - 1)), [c, d] = fr(2 * r * w, n * (n - 1)), t = pick([0, 1]);
       return { q: `Qutida ${r} ta qizil va ${w} ta oq shar bor. Tavakkaliga ketma-ket 2 ta shar olinadi (qaytarilmaydi). ${t ? "Sharlar har xil rangda" : "Ikkalasi ham qizil"} bo‘lish ehtimolini toping.`,
@@ -207,10 +212,11 @@
   // 36–45: OCHIQ TOPSHIRIQLAR (a, b)
   // ===================================================================
   const OPEN = [
-    // 36. Modulli tenglama, parametr
-    () => { const p = ri(1, 4), V = p * p, a = ri(1, V - 1);
-      return { q: `<span class="ex">|x² − ${2 * p}x| = a</span> tenglama berilgan.`, parts: [{ q: `a = ${a} bo‘lganda tenglama nechta ildizga ega?`, a: 4 }, { q: "Tenglama roppa-rosa 3 ta ildizga ega bo‘ladigan a ning qiymatini toping.", a: V }],
-        sol: `y = |x² − ${2 * p}x| grafigining “do‘ngi” balandligi ${V} (x = ${p} da). 0 &lt; a &lt; ${V} da 4 ta, a = ${V} da 3 ta ildiz.` }; },
+    // 36. Parametrli kasr tenglama
+    () => { const r = ri(2, 4), m = ri(1, 3), N = 10; const roots = (a) => { const D = (a + 1) ** 2 - 4 * m; if (D < 0) return []; const s = Math.sqrt(D); return [...new Set([((a + 1) - s) / 2, ((a + 1) + s) / 2].map((v) => Math.round(v * 1e9) / 1e9))].filter((x) => Math.abs(x - r) > 1e-9); };
+      let one = 0, two = 0; for (let a = 1; a <= 200; a++) { const k = roots(a).length; if (k === 1) one += a; if (k === 2 && a < N) two++; }
+      return { q: `<span class="ex">(${P([1, "x²"])} − (a + 1)x + ${m})/(x − ${r}) = 0</span> parametrli tenglama berilgan.`, parts: [{ q: "Tenglama bitta haqiqiy yechimga ega bo‘ladigan a ning natural qiymatlari yig‘indisini (yagona bo‘lsa, o‘zini) toping.", a: one }, { q: `Tenglama turli ikkita haqiqiy yechimga ega bo‘ladigan a ning ${N} dan kichik natural qiymatlari sonini toping.`, a: two }],
+        sol: `x ≠ ${r}. Surat: x² − (a + 1)x + ${m} = 0. Bitta yechim: D = 0 yoki ildizlardan biri ${r} ga teng; natural a lar bo‘yicha tekshirib: a) ${one}, b) ${two}.` }; },
     // 37. Logarifmik kvadrat tenglama
     () => { const t1 = ri(-2, 3), t2 = ri(t1 + 1, 5), s = t1 + t2, pr = t1 * t2;
       return { q: `<span class="ex">log₂²x ${s >= 0 ? "−" : "+"} ${Math.abs(s) === 1 ? "" : Math.abs(s)}log₂x ${pr >= 0 ? "+" : "−"} ${Math.abs(pr)} = 0</span> tenglama berilgan.`.replace(" − 0log₂x", "").replace(" + 0 =", " ="),
