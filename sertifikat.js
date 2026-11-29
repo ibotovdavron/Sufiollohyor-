@@ -22,7 +22,7 @@
     const saved = LS.get(KEY, null), hist = LS.get(HIST, []);
     app.innerHTML = `
       <section class="ms-hero">
-        <img class="ms-emb" src="assets/ms-emblem.svg?v=2" alt="Matematika milliy sertifikat emblemasi">
+        <img class="ms-emb" src="assets/ms-emblem.svg?v=3" alt="Matematika milliy sertifikat emblemasi">
         <div class="ms-badge">📜 MATEMATIKA MILLIY SERTIFIKAT</div>
         <h1>Imtihon simulyatori</h1>
         <p>Haqiqiy milliy sertifikat imtihoni tartibida: 45 ta topshiriq, 150 daqiqa, javoblar varaqasi va 75 ballik natija. Har bir variant raqami — yangi savollar to‘plami.</p>
@@ -68,7 +68,7 @@
     ex = state; ex.qs = G.variant(ex.seed); document.body.classList.add("ms-on"); LS.set(KEY, { seed: ex.seed, start: ex.start, ans: ex.ans, done: false });
     const Q = ex.qs;
     app.innerHTML = `
-      <div class="ms-top"><img class="ms-top-emb" src="assets/ms-emblem.svg?v=2" alt=""><span class="ms-tt">MATEMATIKA MILLIY SERTIFIKAT · <b>${ex.seed}-variant</b></span><span class="ms-timer" id="msTimer">2:30:00</span><span class="ms-prog" id="msProg"></span><button class="ms-btn" id="msEnd">✅ Yakunlash</button></div>
+      <div class="ms-top"><img class="ms-top-emb" src="assets/ms-emblem.svg?v=3" alt=""><span class="ms-tt">MATEMATIKA MILLIY SERTIFIKAT · <b>${ex.seed}-variant</b></span><span class="ms-timer" id="msTimer">2:30:00</span><span class="ms-prog" id="msProg"></span><button class="ms-btn" id="msEnd">✅ Yakunlash</button></div>
       <div class="ms-exam">
         <div class="ms-book">${Q.map(qHTML).join("")}</div>
         <aside class="ms-sheet" id="msSheet"><button class="ms-sheet-tg" id="msSheetTg">📋 Javoblar varaqasi</button><div class="ms-sheet-in">${sheetHTML(Q)}</div></aside>
@@ -127,7 +127,7 @@
     const cert = ok46 ? `
         <div class="ms-cert" id="msCert">
           <div class="ms-cert-wm">MASHQ</div>
-          <img class="ms-cert-emb" src="assets/ms-emblem.svg?v=2" alt="">
+          <img class="ms-cert-emb" src="assets/ms-emblem.svg?v=3" alt="">
           <div class="ms-cert-org">SO‘FI OLLOHYOR O‘QUV MARKAZI · MILLIY SERTIFIKAT SIMULYATORI</div>
           <div class="ms-cert-title">MASHQ IMTIHONI NATIJASI<br><small>(Milliy sertifikat · Matematika formati bo‘yicha)</small></div>
           <table class="ms-cert-t">
