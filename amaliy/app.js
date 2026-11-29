@@ -226,11 +226,16 @@
       </section>
 
       <section class="am-ms rv" id="milliy">
-        <h2 class="am-ms-h"><img src="assets/ms-emblem.svg" alt=""> Milliy sertifikat <small>imtihon simulyatorlari</small></h2>
+        <span class="am-ms-aur a1" aria-hidden="true"></span><span class="am-ms-aur a2" aria-hidden="true"></span><span class="am-ms-aur a3" aria-hidden="true"></span>
+        <header class="am-ms-head">
+          <img class="am-ms-logo" src="assets/ms-emblem.svg?v=2" alt="Milliy sertifikat logotipi">
+          <div class="am-ms-ttl"><span class="am-ms-kick">✦ IMTIHON SIMULYATORI</span><h2>Milliy sertifikat</h2><p>Haqiqiy imtihon tartibida mashq qiling: vaqt, javoblar varaqasi, ball va daraja.</p></div>
+          <div class="am-ms-count"><span><b>1</b><small>tayyor</small></span><span><b>8</b><small>tez kunda</small></span></div>
+        </header>
         <div class="am-ms-grid">
-          <a class="am-ms-card ready" href="sertifikat.html" style="--c:#fbbf24"><span class="am-ms-ic">📐</span><b>Matematika milliy sertifikat</b><em>✅ Tayyor · Boshlash →</em></a>
+          <a class="am-ms-card ready" href="sertifikat.html" style="--c:#fbbf24"><span class="am-ms-ic">📐</span><b>Matematika</b><small>milliy sertifikat</small><em class="am-ms-pill">✅ Tayyor<span class="am-ms-go"> · Boshlash</span> →</em></a>
           ${[["📝", "Ona tili va adabiyot", "#f472b6"], ["🧬", "Biologiya", "#22c55e"], ["⚛️", "Fizika", "#38bdf8"], ["⚗️", "Kimyo", "#a78bfa"], ["🏛️", "Tarix", "#f59e0b"], ["🌍", "Geografiya", "#14b8a6"], ["🇬🇧", "Ingliz tili", "#60a5fa"], ["🇷🇺", "Rus tili", "#f87171"]]
-            .map(([ic, n, c]) => `<div class="am-ms-card" style="--c:${c}" aria-disabled="true"><span class="am-ms-ic">${ic}</span><b>${n} milliy sertifikat</b><em>⏳ Tez kunda</em></div>`).join("")}
+            .map(([ic, n, c]) => `<div class="am-ms-card" style="--c:${c}" aria-disabled="true"><span class="am-ms-ic">${ic}</span><b>${n}</b><small>milliy sertifikat</small><em class="am-ms-pill">⏳ Tez kunda</em></div>`).join("")}
         </div>
       </section>
 
