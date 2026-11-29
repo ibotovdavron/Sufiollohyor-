@@ -31,7 +31,24 @@
   </div>
 </header>
 
-<main class="wrap" id="amaliyApp"></main>
+<main class="wrap" id="amaliyApp">
+  <div id="amLoad" style="min-height:60vh;display:grid;place-items:center;text-align:center;padding:40px 16px">
+    <div style="width:min(340px,90%)">
+      <div style="font-size:42px;margin-bottom:10px">🔬</div>
+      <b style="font-size:18px">Amaliy darslar yuklanmoqda…</b>
+      <div style="margin:14px 0 8px;height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden"><i id="amLoadBar" style="display:block;height:100%;width:4%;border-radius:8px;background:linear-gradient(90deg,#00f59b,#22d3ee);transition:width .25s"></i></div>
+      <small id="amLoadTx" style="opacity:.75">0%</small>
+      <p id="amLoadSlow" style="display:none;margin-top:14px;font-size:14px;opacity:.85">Internet sekin ishlayapti — sahifa baribir ochiladi, biroz kuting. Keyingi safar tezroq ochiladi.<br><button type="button" onclick="location.reload()" style="margin-top:10px;padding:8px 16px;border-radius:10px;border:0;background:#00f59b;color:#02130d;font-weight:800">Qayta urinish</button></p>
+    </div>
+  </div>
+  <script>(function () {
+    var total = 0, done = 0, bar, tx;
+    function upd() { if (!total) total = document.querySelectorAll("script[defer]").length || 1; bar = bar || document.getElementById("amLoadBar"); tx = tx || document.getElementById("amLoadTx"); if (!bar) return; var p = Math.min(99, Math.round(done / total * 100)); bar.style.width = Math.max(4, p) + "%"; tx.textContent = p + "%"; }
+    document.addEventListener("load", function (e) { if (e.target && e.target.tagName === "SCRIPT") { done++; upd(); } }, true);
+    document.addEventListener("error", function (e) { if (e.target && e.target.tagName === "SCRIPT") { done++; upd(); } }, true);
+    setTimeout(function () { var el = document.getElementById("amLoadSlow"); if (el && document.getElementById("amLoad")) el.style.display = "block"; }, 12000);
+  })();</script>
+</main>
 
 <footer class="footer wrap">
   <div class="footer-brand">SO‘FI OLLOHYOR<span>O‘QUV MARKAZI</span></div>
@@ -40,112 +57,112 @@
 
 <nav class="bottom-nav" id="bottomNav" aria-label="Asosiy menyu"></nav>
 
-<script src="lib/supabase.js"></script>
-<script src="config.js"></script>
-<script src="lobby.js?v=1"></script>
-<script src="data.js?v=16"></script>
-<script src="app.js?v=12"></script>
-<script src="build-anim.js?v=1"></script>
-<script src="amaliy/kit.js"></script>
-<script src="amaliy/w-numbers.js?v=2"></script>
-<script src="amaliy/w-fractions.js"></script>
-<script src="amaliy/w-algebra.js?v=2"></script>
-<script src="amaliy/w-geometry.js"></script>
-<script src="amaliy/w-geo.js"></script>
-<script src="amaliy/w-oq.js?v=3"></script>
-<script src="amaliy/w-info.js?v=1"></script>
-<script src="amaliy/w-math2.js?v=2"></script>
-<script src="amaliy/data.js?v=4"></script>
-<script src="amaliy/lessons-5.js"></script>
-<script src="amaliy/lessons-6.js"></script>
-<script src="amaliy/lessons-8.js"></script>
-<script src="amaliy/lessons-10.js"></script>
-<script src="amaliy/year-5.js?v=1"></script>
-<script src="amaliy/year-6.js?v=1"></script>
-<script src="amaliy/year-8a.js?v=1"></script>
-<script src="amaliy/year-8g.js?v=1"></script>
-<script src="amaliy/year-7.js?v=1"></script>
-<script src="amaliy/year-9a.js?v=1"></script>
-<script src="amaliy/year-10a.js?v=1"></script>
-<script src="amaliy/year-11a.js?v=1"></script>
-<script src="amaliy/year-10g.js?v=1"></script>
-<script src="amaliy/year-11g.js?v=1"></script>
-<script src="amaliy/info-5.js?v=1"></script>
-<script src="amaliy/info-6.js?v=1"></script>
-<script src="amaliy/info-7.js?v=1"></script>
-<script src="amaliy/info-8.js?v=1"></script>
-<script src="amaliy/info-9.js?v=1"></script>
-<script src="amaliy/info-10.js?v=1"></script>
-<script src="amaliy/info-11.js?v=1"></script>
-<script src="amaliy/kimyo-7.js?v=2"></script>
-<script src="amaliy/kimyo-8.js?v=1"></script>
-<script src="amaliy/kimyo-9.js?v=1"></script>
-<script src="amaliy/kimyo-10.js?v=1"></script>
-<script src="amaliy/kimyo-11.js?v=1"></script>
-<script src="amaliy/w-kimyo.js?v=2"></script>
-<script src="amaliy/w-kimyo2.js?v=1"></script>
-<script src="amaliy/w-kimyo3.js?v=2"></script>
-<script src="amaliy/kimyo-lab.js?v=2"></script>
-<script src="amaliy/qurol-foto.js?v=2"></script>
-<script src="amaliy/w-qurol.js?v=2"></script>
-<script src="amaliy/qurollar.js?v=1"></script>
-<script src="amaliy/w-fizika.js?v=1"></script>
-<script src="amaliy/w-fizika2.js?v=1"></script>
-<script src="amaliy/w-fizika3.js?v=1"></script>
-<script src="amaliy/w-sling.js?v=8"></script>
-<script src="amaliy/kino.js?v=2"></script>
-<script src="amaliy/w-kino-mex.js?v=2"></script>
-<script src="amaliy/w-kino-elek.js?v=1"></script>
-<script src="amaliy/w-kino-term.js?v=1"></script>
-<script src="amaliy/fizika-7.js?v=1"></script>
-<script src="amaliy/fizika-8.js?v=1"></script>
-<script src="amaliy/fizika-9.js?v=1"></script>
-<script src="amaliy/fizika-10.js?v=1"></script>
-<script src="amaliy/fizika-11.js?v=1"></script>
-<script src="amaliy/astronomiya-11.js?v=1"></script>
-<script src="amaliy/w-tarix.js?v=1"></script>
-<script src="amaliy/tarix-5.js?v=1"></script>
-<script src="amaliy/tarix-6.js?v=1"></script>
-<script src="amaliy/tarix-7.js?v=1"></script>
-<script src="amaliy/tarix-8.js?v=1"></script>
-<script src="amaliy/tarix-9.js?v=1"></script>
-<script src="amaliy/tarix-10.js?v=1"></script>
-<script src="amaliy/tarix-11.js?v=1"></script>
-<script src="amaliy/tarix-5b.js?v=1"></script>
-<script src="amaliy/tarix-6b.js?v=1"></script>
-<script src="amaliy/tarix-7b.js?v=1"></script>
-<script src="amaliy/tarix-8b.js?v=1"></script>
-<script src="amaliy/tarix-9b.js?v=1"></script>
-<script src="amaliy/tarix-9c.js?v=1"></script>
-<script src="amaliy/tarix-10b.js?v=1"></script>
-<script src="amaliy/tarix-11b.js?v=1"></script>
-<script src="amaliy/w-bio.js?v=2"></script>
-<script src="amaliy/w-bio2.js?v=1"></script>
-<script src="amaliy/bio-7.js?v=2"></script>
-<script src="amaliy/bio-8.js?v=1"></script>
-<script src="amaliy/bio-9.js?v=1"></script>
-<script src="amaliy/bio-10.js?v=1"></script>
-<script src="amaliy/bio-11.js?v=1"></script>
-<script src="amaliy/w-bio3.js?v=1"></script>
-<script src="amaliy/bio-7b.js?v=1"></script>
-<script src="amaliy/bio-8b.js?v=1"></script>
-<script src="amaliy/bio-9b.js?v=1"></script>
-<script src="amaliy/bio-10b.js?v=1"></script>
-<script src="amaliy/bio-11b.js?v=1"></script>
-<script src="amaliy/oq/skeleton.js?v=1"></script>
-<script src="amaliy/oq/c-algebra-1.js?v=1"></script>
-<script src="amaliy/oq/c-algebra-2.js?v=1"></script>
-<script src="amaliy/oq/c-trig.js?v=1"></script>
-<script src="amaliy/oq/c-geom.js?v=1"></script>
-<script src="amaliy/oq/build.js?v=1"></script>
-<script src="amaliy/master/m-1.js?v=1"></script>
-<script src="amaliy/master/m-2.js?v=1"></script>
-<script src="amaliy/master/build.js?v=1"></script>
-<script src="amaliy/ctest.js?v=1"></script>
-<script src="amaliy/ctest-ui.js?v=1"></script>
-<script src="amaliy/sling-add.js?v=1"></script>
-<script src="amaliy/sirli.js?v=5"></script>
-<script src="amaliy/app.js?v=20"></script>
-<script>window.SofiLobby && SofiLobby.banner();</script>
+<script defer src="lib/supabase.js"></script>
+<script defer src="config.js"></script>
+<script defer src="lobby.js?v=1"></script>
+<script defer src="data.js?v=16"></script>
+<script defer src="app.js?v=12"></script>
+<script defer src="build-anim.js?v=1"></script>
+<script defer src="amaliy/kit.js"></script>
+<script defer src="amaliy/w-numbers.js?v=2"></script>
+<script defer src="amaliy/w-fractions.js"></script>
+<script defer src="amaliy/w-algebra.js?v=2"></script>
+<script defer src="amaliy/w-geometry.js"></script>
+<script defer src="amaliy/w-geo.js"></script>
+<script defer src="amaliy/w-oq.js?v=3"></script>
+<script defer src="amaliy/w-info.js?v=1"></script>
+<script defer src="amaliy/w-math2.js?v=2"></script>
+<script defer src="amaliy/data.js?v=4"></script>
+<script defer src="amaliy/lessons-5.js"></script>
+<script defer src="amaliy/lessons-6.js"></script>
+<script defer src="amaliy/lessons-8.js"></script>
+<script defer src="amaliy/lessons-10.js"></script>
+<script defer src="amaliy/year-5.js?v=1"></script>
+<script defer src="amaliy/year-6.js?v=1"></script>
+<script defer src="amaliy/year-8a.js?v=1"></script>
+<script defer src="amaliy/year-8g.js?v=1"></script>
+<script defer src="amaliy/year-7.js?v=1"></script>
+<script defer src="amaliy/year-9a.js?v=1"></script>
+<script defer src="amaliy/year-10a.js?v=1"></script>
+<script defer src="amaliy/year-11a.js?v=1"></script>
+<script defer src="amaliy/year-10g.js?v=1"></script>
+<script defer src="amaliy/year-11g.js?v=1"></script>
+<script defer src="amaliy/info-5.js?v=1"></script>
+<script defer src="amaliy/info-6.js?v=1"></script>
+<script defer src="amaliy/info-7.js?v=1"></script>
+<script defer src="amaliy/info-8.js?v=1"></script>
+<script defer src="amaliy/info-9.js?v=1"></script>
+<script defer src="amaliy/info-10.js?v=1"></script>
+<script defer src="amaliy/info-11.js?v=1"></script>
+<script defer src="amaliy/kimyo-7.js?v=2"></script>
+<script defer src="amaliy/kimyo-8.js?v=1"></script>
+<script defer src="amaliy/kimyo-9.js?v=1"></script>
+<script defer src="amaliy/kimyo-10.js?v=1"></script>
+<script defer src="amaliy/kimyo-11.js?v=1"></script>
+<script defer src="amaliy/w-kimyo.js?v=2"></script>
+<script defer src="amaliy/w-kimyo2.js?v=1"></script>
+<script defer src="amaliy/w-kimyo3.js?v=2"></script>
+<script defer src="amaliy/kimyo-lab.js?v=2"></script>
+<script defer src="amaliy/qurol-foto.js?v=2"></script>
+<script defer src="amaliy/w-qurol.js?v=2"></script>
+<script defer src="amaliy/qurollar.js?v=1"></script>
+<script defer src="amaliy/w-fizika.js?v=1"></script>
+<script defer src="amaliy/w-fizika2.js?v=1"></script>
+<script defer src="amaliy/w-fizika3.js?v=1"></script>
+<script defer src="amaliy/w-sling.js?v=8"></script>
+<script defer src="amaliy/kino.js?v=2"></script>
+<script defer src="amaliy/w-kino-mex.js?v=2"></script>
+<script defer src="amaliy/w-kino-elek.js?v=1"></script>
+<script defer src="amaliy/w-kino-term.js?v=1"></script>
+<script defer src="amaliy/fizika-7.js?v=1"></script>
+<script defer src="amaliy/fizika-8.js?v=1"></script>
+<script defer src="amaliy/fizika-9.js?v=1"></script>
+<script defer src="amaliy/fizika-10.js?v=1"></script>
+<script defer src="amaliy/fizika-11.js?v=1"></script>
+<script defer src="amaliy/astronomiya-11.js?v=1"></script>
+<script defer src="amaliy/w-tarix.js?v=1"></script>
+<script defer src="amaliy/tarix-5.js?v=1"></script>
+<script defer src="amaliy/tarix-6.js?v=1"></script>
+<script defer src="amaliy/tarix-7.js?v=1"></script>
+<script defer src="amaliy/tarix-8.js?v=1"></script>
+<script defer src="amaliy/tarix-9.js?v=1"></script>
+<script defer src="amaliy/tarix-10.js?v=1"></script>
+<script defer src="amaliy/tarix-11.js?v=1"></script>
+<script defer src="amaliy/tarix-5b.js?v=1"></script>
+<script defer src="amaliy/tarix-6b.js?v=1"></script>
+<script defer src="amaliy/tarix-7b.js?v=1"></script>
+<script defer src="amaliy/tarix-8b.js?v=1"></script>
+<script defer src="amaliy/tarix-9b.js?v=1"></script>
+<script defer src="amaliy/tarix-9c.js?v=1"></script>
+<script defer src="amaliy/tarix-10b.js?v=1"></script>
+<script defer src="amaliy/tarix-11b.js?v=1"></script>
+<script defer src="amaliy/w-bio.js?v=2"></script>
+<script defer src="amaliy/w-bio2.js?v=1"></script>
+<script defer src="amaliy/bio-7.js?v=2"></script>
+<script defer src="amaliy/bio-8.js?v=1"></script>
+<script defer src="amaliy/bio-9.js?v=1"></script>
+<script defer src="amaliy/bio-10.js?v=1"></script>
+<script defer src="amaliy/bio-11.js?v=1"></script>
+<script defer src="amaliy/w-bio3.js?v=1"></script>
+<script defer src="amaliy/bio-7b.js?v=1"></script>
+<script defer src="amaliy/bio-8b.js?v=1"></script>
+<script defer src="amaliy/bio-9b.js?v=1"></script>
+<script defer src="amaliy/bio-10b.js?v=1"></script>
+<script defer src="amaliy/bio-11b.js?v=1"></script>
+<script defer src="amaliy/oq/skeleton.js?v=1"></script>
+<script defer src="amaliy/oq/c-algebra-1.js?v=1"></script>
+<script defer src="amaliy/oq/c-algebra-2.js?v=1"></script>
+<script defer src="amaliy/oq/c-trig.js?v=1"></script>
+<script defer src="amaliy/oq/c-geom.js?v=1"></script>
+<script defer src="amaliy/oq/build.js?v=1"></script>
+<script defer src="amaliy/master/m-1.js?v=1"></script>
+<script defer src="amaliy/master/m-2.js?v=1"></script>
+<script defer src="amaliy/master/build.js?v=1"></script>
+<script defer src="amaliy/ctest.js?v=1"></script>
+<script defer src="amaliy/ctest-ui.js?v=1"></script>
+<script defer src="amaliy/sling-add.js?v=1"></script>
+<script defer src="amaliy/sirli.js?v=5"></script>
+<script defer src="amaliy/app.js?v=20"></script>
+<script>document.addEventListener("DOMContentLoaded", function () { window.SofiLobby && SofiLobby.banner(); });</script>
 </body>
 </html>
