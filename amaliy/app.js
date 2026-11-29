@@ -195,6 +195,20 @@
     return pool[(seed * 2654435761 >>> 0) % pool.length];
   }
 
+  const MS_IC = (() => {
+    const W = (b) => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+    const bub = (t) => W(`<g class="i-bob"><path d="M5 7a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H13l-6 5v-5H8a3 3 0 0 1-3-3z" fill="currentColor" fill-opacity=".14"/><text x="16" y="15.8" text-anchor="middle" font-size="8.5" font-weight="900" font-family="Inter,Arial,sans-serif" fill="currentColor" stroke="none">${t}</text></g><g fill="currentColor" stroke="none"><circle class="i-dot" cx="21" cy="25" r="1.3"/><circle class="i-dot" cx="25" cy="25" r="1.3" style="animation-delay:.2s"/><circle class="i-dot" cx="29" cy="25" r="1.3" style="animation-delay:.4s"/></g>`);
+    return {
+      mat: W(`<path d="M5 4v23h23" opacity=".45"/><path d="M9 9h4M11 7v4" opacity=".7"/><path id="msw" class="i-draw" pathLength="1" d="M6 21c3-11 7-11 10-3s7 8 11-8"/><circle r="2.2" fill="currentColor" stroke="none"><animateMotion dur="3s" repeatCount="indefinite" path="M6 21c3-11 7-11 10-3s7 8 11-8"/></circle>`),
+      ona: W(`<path d="M16 9c-4-3-9-3-12-2v18c3-1 8-1 12 2 4-3 9-3 12-2V7c-3-1-8-1-12 2z" fill="currentColor" fill-opacity=".12"/><path d="M16 9v18" opacity=".6"/><path class="i-ln" pathLength="1" d="M19 13h6"/><path class="i-ln" pathLength="1" d="M19 17h6" style="animation-delay:.5s"/><path class="i-ln" pathLength="1" d="M19 21h4" style="animation-delay:1s"/><path d="M7 13h5M7 17h5" opacity=".45"/>`),
+      bio: W(`<g class="i-helix"><path d="M8 3c0 7 16 7 16 13S8 22 8 29"/><path d="M24 3c0 7-16 7-16 13s16 6 16 13" opacity=".55"/><path class="i-rung" d="M11 7h10"/><path class="i-rung" d="M14 12h4" style="animation-delay:.3s"/><path class="i-rung" d="M14 20h4" style="animation-delay:.6s"/><path class="i-rung" d="M11 25h10" style="animation-delay:.9s"/></g>`),
+      fiz: W(`<g class="i-spin"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)" opacity=".7"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)" opacity=".7"/></g><circle cx="16" cy="16" r="2.6" fill="currentColor" stroke="none"/><circle r="1.9" fill="#fff" stroke="none"><animateMotion dur="2.2s" repeatCount="indefinite" path="M3 16a13 5 0 1 0 26 0a13 5 0 1 0-26 0"/></circle>`),
+      kim: W(`<path d="M12 4h8M14 4v8L7 25a2 2 0 0 0 1.8 3h14.4a2 2 0 0 0 1.8-3L18 12V4"/><path class="i-liq" d="M10.2 19.5h11.6L25 25a2 2 0 0 1-1.8 3H8.8A2 2 0 0 1 7 25z" fill="currentColor" fill-opacity=".38" stroke="none"/><g fill="currentColor" stroke="none"><circle class="i-bub" cx="13" cy="24" r="1.4"/><circle class="i-bub" cx="17" cy="25" r="1" style="animation-delay:.7s"/><circle class="i-bub" cx="19.5" cy="23.5" r="1.2" style="animation-delay:1.3s"/></g>`),
+      tar: W(`<g class="i-flip"><path d="M8 4h16M8 28h16"/><path d="M10 4c0 8 5 9 5 12s-5 4-5 12M22 4c0 8-5 9-5 12s5 4 5 12"/><path class="i-top" d="M11.5 8h9c-.8 3-3.5 5-4.5 6.5C15 13 12.3 11 11.5 8z" fill="currentColor" fill-opacity=".55" stroke="none"/><path class="i-bot" d="M11 27c.5-3 3.5-5 5-6 1.5 1 4.5 3 5 6z" fill="currentColor" fill-opacity=".55" stroke="none"/><path class="i-sand" d="M16 15v11" stroke-dasharray="1.5 2.5" stroke-width="1.4"/></g>`),
+      geo: W(`<circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity=".1"/><path d="M4 16h24M6.5 10h19M6.5 22h19" opacity=".5"/><ellipse cx="16" cy="16" ry="12" rx="6"><animate attributeName="rx" values="12;0;12" dur="5s" repeatCount="indefinite"/></ellipse><ellipse cx="16" cy="16" ry="12" rx="6" opacity=".6"><animate attributeName="rx" values="0;12;0" dur="5s" repeatCount="indefinite"/></ellipse>`),
+      en: bub("EN"), ru: bub("RU"),
+    };
+  })();
   function viewClasses() {
     let topics = 0, demos = 0, qs = 0;
     DB.classes.forEach((c) => c.subjects.forEach((s_) => s_.topics.forEach((t) => { topics++; demos += (t.demos || []).length; qs += (t.quiz || []).length; })));
@@ -233,9 +247,9 @@
           <div class="am-ms-count"><span><b>1</b><small>tayyor</small></span><span><b>8</b><small>tez kunda</small></span></div>
         </header>
         <div class="am-ms-grid">
-          <a class="am-ms-card ready" href="sertifikat.html" style="--c:#fbbf24"><span class="am-ms-ic">📐</span><b>Matematika</b><small>milliy sertifikat</small><em class="am-ms-pill">✅ Tayyor<span class="am-ms-go"> · Boshlash</span> →</em></a>
-          ${[["📝", "Ona tili va adabiyot", "#f472b6"], ["🧬", "Biologiya", "#22c55e"], ["⚛️", "Fizika", "#38bdf8"], ["⚗️", "Kimyo", "#a78bfa"], ["🏛️", "Tarix", "#f59e0b"], ["🌍", "Geografiya", "#14b8a6"], ["🇬🇧", "Ingliz tili", "#60a5fa"], ["🇷🇺", "Rus tili", "#f87171"]]
-            .map(([ic, n, c]) => `<div class="am-ms-card" style="--c:${c}" aria-disabled="true"><span class="am-ms-ic">${ic}</span><b>${n}</b><small>milliy sertifikat</small><em class="am-ms-pill">⏳ Tez kunda</em></div>`).join("")}
+          <a class="am-ms-card ready" href="sertifikat.html" style="--c:#fbbf24"><span class="am-ms-ic">${MS_IC.mat}</span><b>Matematika</b><small>milliy sertifikat</small><em class="am-ms-pill">✅ Tayyor<span class="am-ms-go"> · Boshlash</span> →</em></a>
+          ${[["ona", "Ona tili va adabiyot", "#f472b6"], ["bio", "Biologiya", "#22c55e"], ["fiz", "Fizika", "#38bdf8"], ["kim", "Kimyo", "#a78bfa"], ["tar", "Tarix", "#f59e0b"], ["geo", "Geografiya", "#14b8a6"], ["en", "Ingliz tili", "#60a5fa"], ["ru", "Rus tili", "#f87171"]]
+            .map(([ic, n, c]) => `<div class="am-ms-card" style="--c:${c}" aria-disabled="true"><span class="am-ms-ic">${MS_IC[ic]}</span><b>${n}</b><small>milliy sertifikat</small><em class="am-ms-pill">⏳ Tez kunda</em></div>`).join("")}
         </div>
       </section>
 

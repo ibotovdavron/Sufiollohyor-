@@ -460,3 +460,37 @@ b.v { color: #fde047; }
   .am-ms-ic { width: 38px; height: 38px; font-size: 20px; border-radius: 12px; } .am-ms-card b { font-size: 14px; } .am-ms-pill { font-size: 11px; }
 }
 @media (max-width: 700px) { .am-ms-go { display: none; } .am-ms-pill { white-space: nowrap; } }
+/* Milliy sertifikat — fan belgilari (animatsiyali SVG) */
+.am-ms-ic { width: 52px; height: 52px; color: color-mix(in srgb, var(--c) 80%, #fff);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .22), transparent 60%), color-mix(in srgb, var(--c) 18%, rgba(255, 255, 255, .06));
+  transition: transform .3s; }
+.am-ms-ic svg { width: 34px; height: 34px; overflow: visible; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 70%, transparent)); }
+.am-ms-card:hover .am-ms-ic { transform: scale(1.08) rotate(-4deg); }
+.am-ms-ic :is(.i-helix, .i-spin, .i-bub, .i-liq, .i-top, .i-bot, .i-bob, .i-flip) { transform-box: fill-box; transform-origin: center; }
+.am-ms-ic .i-spin { transform-box: view-box; transform-origin: 16px 16px; }
+.am-ms-ic .i-draw { stroke-dasharray: 1; animation: iDraw 3s ease-in-out infinite; }
+.am-ms-ic .i-ln { stroke-dasharray: 1; stroke-dashoffset: 1; animation: iLn 3s ease-in-out infinite; }
+.am-ms-ic .i-helix { animation: iHelix 4s ease-in-out infinite; }
+.am-ms-ic .i-rung { animation: iRung 1.6s ease-in-out infinite; }
+.am-ms-ic .i-spin { animation: iSpin 14s linear infinite; }
+.am-ms-ic .i-bub { animation: iBub 2s ease-in infinite; }
+.am-ms-ic .i-liq { animation: iLiq 2.4s ease-in-out infinite; }
+.am-ms-ic .i-top { transform-origin: 50% 100%; animation: iTop 4s linear infinite; }
+.am-ms-ic .i-bot { transform-origin: 50% 100%; animation: iBot 4s linear infinite; }
+.am-ms-ic .i-sand { animation: iSand .6s linear infinite; }
+.am-ms-ic .i-bob { animation: iBob 2.6s ease-in-out infinite; }
+.am-ms-ic .i-dot { animation: iDot 1.2s ease-in-out infinite; }
+@keyframes iDraw { 0% { stroke-dashoffset: 1; } 50%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+@keyframes iLn { 0% { stroke-dashoffset: 1; } 35%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes iHelix { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(-.85); } }
+@keyframes iRung { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes iSpin { to { transform: rotate(360deg); } }
+@keyframes iBub { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-13px); opacity: 0; } }
+@keyframes iLiq { 0%, 100% { transform: skewX(0); } 50% { transform: skewX(-4deg); } }
+@keyframes iTop { from { transform: scaleY(1); } to { transform: scaleY(.1); } }
+@keyframes iBot { from { transform: scaleY(.15); } to { transform: scaleY(1); } }
+@keyframes iSand { to { stroke-dashoffset: -4; } }
+@keyframes iBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes iDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .am-ms-ic svg * { animation: none !important; } }
+@media (max-width: 700px) { .am-ms-ic { width: 42px; height: 42px; } .am-ms-ic svg { width: 26px; height: 26px; } }
