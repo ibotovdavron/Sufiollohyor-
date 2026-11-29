@@ -247,9 +247,9 @@
           <div class="am-ms-count"><span><b>1</b><small>tayyor</small></span><span><b>8</b><small>tez kunda</small></span></div>
         </header>
         <div class="am-ms-grid">
-          <a class="am-ms-card ready" href="sertifikat.html" style="--c:#fbbf24"><span class="am-ms-ic">${MS_IC.mat}</span><b>Matematika</b><small>milliy sertifikat</small><em class="am-ms-pill">✅ Tayyor<span class="am-ms-go"> · Boshlash</span> →</em></a>
+          <a class="am-ms-card ready" href="sertifikat.html" style="--c:#fbbf24"><i class="am-ms-hud" aria-hidden="true"></i><span class="am-ms-ic">${MS_IC.mat}</span><b>Matematika</b><small>milliy sertifikat</small><em class="am-ms-pill">✅ Tayyor<span class="am-ms-go"> · Boshlash</span> →</em></a>
           ${[["ona", "Ona tili va adabiyot", "#f472b6"], ["bio", "Biologiya", "#22c55e"], ["fiz", "Fizika", "#38bdf8"], ["kim", "Kimyo", "#a78bfa"], ["tar", "Tarix", "#f59e0b"], ["geo", "Geografiya", "#14b8a6"], ["en", "Ingliz tili", "#60a5fa"], ["ru", "Rus tili", "#f87171"]]
-            .map(([ic, n, c]) => `<div class="am-ms-card" style="--c:${c}" aria-disabled="true"><span class="am-ms-ic">${MS_IC[ic]}</span><b>${n}</b><small>milliy sertifikat</small><em class="am-ms-pill">⏳ Tez kunda</em></div>`).join("")}
+            .map(([ic, n, c]) => `<div class="am-ms-card" style="--c:${c}" aria-disabled="true"><i class="am-ms-hud" aria-hidden="true"></i><span class="am-ms-ic">${MS_IC[ic]}</span><b>${n}</b><small>milliy sertifikat</small><em class="am-ms-pill">⏳ Tez kunda</em></div>`).join("")}
         </div>
       </section>
 
@@ -288,6 +288,10 @@
     typeWords(root.querySelector(".am-type"), ["ko‘rib", "ushlab", "o‘ynab", "tajriba qilib", "his qilib"]);
     root.querySelector('a[href="#start"]').addEventListener("click", (e) => { e.preventDefault(); root.querySelector("#start").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); });
     tilt(root); reveal(root);
+    root.querySelectorAll(".am-ms-card").forEach((c) => {
+      c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`); });
+      c.addEventListener("pointerdown", (e) => { const r = c.getBoundingClientRect(), w = document.createElement("i"); w.className = "am-ms-tap"; w.style.left = `${e.clientX - r.left}px`; w.style.top = `${e.clientY - r.top}px`; c.appendChild(w); setTimeout(() => w.remove(), 700); });
+    });
     if (window.AMALIY_CT) window.AMALIY_CT.homeBanner(root);
   }
 

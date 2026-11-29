@@ -494,3 +494,44 @@ b.v { color: #fde047; }
 @keyframes iDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .am-ms-ic svg * { animation: none !important; } }
 @media (max-width: 700px) { .am-ms-ic { width: 42px; height: 42px; } .am-ms-ic svg { width: 26px; height: 26px; } }
+/* Milliy sertifikat — gologramma / sensorli shisha uslubi */
+.am-ms { background: linear-gradient(160deg, rgba(4, 9, 22, .82), rgba(6, 12, 28, .9));
+  background-image: linear-gradient(rgba(56, 189, 248, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, .06) 1px, transparent 1px), linear-gradient(160deg, rgba(4, 9, 22, .85), rgba(6, 12, 28, .92));
+  background-size: 28px 28px, 28px 28px, auto; }
+.am-ms-aur { opacity: .28; } .am-ms-aur.a3 { opacity: .18; }
+.am-ms-grid { gap: 14px; }
+.am-ms-card { --g: color-mix(in srgb, var(--c) 60%, transparent);
+  background: radial-gradient(160px 120px at var(--mx, 70%) var(--my, 0%), color-mix(in srgb, var(--c) 26%, transparent), transparent 70%),
+    linear-gradient(165deg, color-mix(in srgb, var(--c) 22%, rgba(8, 14, 32, .78)), rgba(6, 10, 24, .82) 70%);
+  border: 1px solid var(--g); filter: none !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 18%, transparent), 0 0 22px color-mix(in srgb, var(--c) 28%, transparent), inset 0 0 26px color-mix(in srgb, var(--c) 16%, transparent), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.am-ms-card::before { opacity: .4; }
+.am-ms-card:hover { transform: translateY(-4px); border-color: var(--c);
+  box-shadow: 0 0 0 1px var(--g), 0 0 34px color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 34px color-mix(in srgb, var(--c) 24%, transparent), inset 0 1px 0 rgba(255, 255, 255, .3); }
+.am-ms-card b { text-shadow: 0 0 12px color-mix(in srgb, var(--c) 55%, transparent); }
+.am-ms-card small { color: color-mix(in srgb, var(--c) 45%, #fff); opacity: .8; letter-spacing: .04em; }
+/* HUD burchaklar + skan chiziqlari */
+.am-ms-hud { position: absolute; inset: 6px; border-radius: 14px; pointer-events: none; z-index: 0;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 16px 2px no-repeat, linear-gradient(var(--c), var(--c)) top left / 2px 16px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 16px 2px no-repeat, linear-gradient(var(--c), var(--c)) top right / 2px 16px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 16px 2px no-repeat, linear-gradient(var(--c), var(--c)) bottom left / 2px 16px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 16px 2px no-repeat, linear-gradient(var(--c), var(--c)) bottom right / 2px 16px no-repeat;
+  opacity: .75; }
+.am-ms-hud::before { content: ""; position: absolute; inset: -6px; border-radius: 20px;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 4px); mix-blend-mode: screen; }
+.am-ms-hud::after { content: ""; position: absolute; left: -6px; right: -6px; height: 38%; top: -40%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c) 16%, transparent) 88%, color-mix(in srgb, var(--c) 45%, transparent) 100%);
+  opacity: .55; animation: amMsScan 4.5s linear infinite; }
+.am-ms-card:nth-child(2n) .am-ms-hud::after { animation-delay: -1.5s; } .am-ms-card:nth-child(3n) .am-ms-hud::after { animation-delay: -3s; }
+.am-ms-card > :not(.am-ms-hud):not(.am-ms-tap) { position: relative; z-index: 1; }
+.am-ms-ic { border-color: var(--g); box-shadow: 0 0 16px color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 12px color-mix(in srgb, var(--c) 30%, transparent); animation: amMsHolo 5s steps(1) infinite; }
+.am-ms-pill { box-shadow: 0 0 12px color-mix(in srgb, var(--c) 30%, transparent); }
+/* Teginish to'lqini */
+.am-ms-tap { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--c); pointer-events: none; z-index: 2;
+  box-shadow: 0 0 14px var(--c); animation: amMsTap .7s ease-out forwards; }
+.am-ms-card.ready { box-shadow: 0 0 0 1px rgba(251, 191, 36, .45), 0 0 34px rgba(251, 191, 36, .4), inset 0 0 30px rgba(251, 191, 36, .2), inset 0 1px 0 rgba(255, 255, 255, .35); }
+@keyframes amMsScan { to { top: 105%; } }
+@keyframes amMsTap { to { transform: scale(14); opacity: 0; } }
+@keyframes amMsHolo { 0%, 92%, 96%, 100% { opacity: 1; } 94% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .am-ms-hud::after, .am-ms-ic, .am-ms-tap { animation: none; } }
