@@ -434,3 +434,6 @@ b.v { color: #fde047; }
 @keyframes amMsLoad { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
 @media (prefers-reduced-motion: reduce) { .am-ms-spin, .am-ms-bar i { animation: none; } }
 @media (max-width: 560px) { .am-ms-grid { grid-template-columns: 1fr 1fr; gap: 9px; } .am-ms-card { padding: 12px; gap: 4px; } .am-ms-ic { font-size: 24px; } .am-ms-card b { font-size: 13px; } .am-ms-card em { font-size: 12px; } }
+.am-ms-card.ready { text-decoration: none; cursor: pointer; opacity: 1; border-width: 2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent), 0 10px 26px color-mix(in srgb, var(--c) 22%, transparent); transition: transform .2s; }
+.am-ms-card.ready:hover { transform: translateY(-3px); }
+.am-ms-card:not(.ready) em { opacity: .8; }
