@@ -202,10 +202,10 @@
       mat: W(`<g stroke-width="2.8"><path class="i-op" d="M9.5 4.5v9M5 9h9"/><path class="i-op" d="M18.5 9h9" style="animation-delay:.35s"/><path class="i-op" d="M6 19.5l7 7M13 19.5l-7 7" style="animation-delay:.7s"/><path class="i-op" d="M18.5 20.5h9M18.5 25.5h9" style="animation-delay:1.05s"/></g>`),
       ona: W(`<path d="M16 9c-4-3-9-3-12-2v18c3-1 8-1 12 2 4-3 9-3 12-2V7c-3-1-8-1-12 2z" fill="currentColor" fill-opacity=".12"/><path d="M16 9v18" opacity=".6"/><path class="i-ln" pathLength="1" d="M19 13h6"/><path class="i-ln" pathLength="1" d="M19 17h6" style="animation-delay:.5s"/><path class="i-ln" pathLength="1" d="M19 21h4" style="animation-delay:1s"/><path d="M7 13h5M7 17h5" opacity=".45"/>`),
       bio: W(`<g class="i-helix"><path d="M8 3c0 7 16 7 16 13S8 22 8 29"/><path d="M24 3c0 7-16 7-16 13s16 6 16 13" opacity=".55"/><path class="i-rung" d="M11 7h10"/><path class="i-rung" d="M14 12h4" style="animation-delay:.3s"/><path class="i-rung" d="M14 20h4" style="animation-delay:.6s"/><path class="i-rung" d="M11 25h10" style="animation-delay:.9s"/></g>`),
-      fiz: W(`<g class="i-spin"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)" opacity=".7"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)" opacity=".7"/></g><circle cx="16" cy="16" r="2.6" fill="currentColor" stroke="none"/><circle r="1.9" fill="#fff" stroke="none"><animateMotion dur="2.2s" repeatCount="indefinite" path="M3 16a13 5 0 1 0 26 0a13 5 0 1 0-26 0"/></circle>`),
+      fiz: W(`<g class="i-spin"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)" opacity=".7"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)" opacity=".7"/></g><circle cx="16" cy="16" r="2.6" fill="currentColor" stroke="none"/><circle cx="29" cy="16" r="1.9" fill="#fff" stroke="none"/>`),
       kim: W(`<path d="M12 4h8M14 4v8L7 25a2 2 0 0 0 1.8 3h14.4a2 2 0 0 0 1.8-3L18 12V4"/><path class="i-liq" d="M10.2 19.5h11.6L25 25a2 2 0 0 1-1.8 3H8.8A2 2 0 0 1 7 25z" fill="currentColor" fill-opacity=".38" stroke="none"/><g fill="currentColor" stroke="none"><circle class="i-bub" cx="13" cy="24" r="1.4"/><circle class="i-bub" cx="17" cy="25" r="1" style="animation-delay:.7s"/><circle class="i-bub" cx="19.5" cy="23.5" r="1.2" style="animation-delay:1.3s"/></g>`),
       tar: W(`<g class="i-flip"><path d="M8 4h16M8 28h16"/><path d="M10 4c0 8 5 9 5 12s-5 4-5 12M22 4c0 8-5 9-5 12s5 4 5 12"/><path class="i-top" d="M11.5 8h9c-.8 3-3.5 5-4.5 6.5C15 13 12.3 11 11.5 8z" fill="currentColor" fill-opacity=".55" stroke="none"/><path class="i-bot" d="M11 27c.5-3 3.5-5 5-6 1.5 1 4.5 3 5 6z" fill="currentColor" fill-opacity=".55" stroke="none"/><path class="i-sand" d="M16 15v11" stroke-dasharray="1.5 2.5" stroke-width="1.4"/></g>`),
-      geo: W(`<circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity=".1"/><path d="M4 16h24M6.5 10h19M6.5 22h19" opacity=".5"/><ellipse cx="16" cy="16" ry="12" rx="6"><animate attributeName="rx" values="12;0;12" dur="5s" repeatCount="indefinite"/></ellipse><ellipse cx="16" cy="16" ry="12" rx="6" opacity=".6"><animate attributeName="rx" values="0;12;0" dur="5s" repeatCount="indefinite"/></ellipse>`),
+      geo: W(`<circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity=".1"/><path d="M4 16h24M6.5 10h19M6.5 22h19" opacity=".5"/><ellipse cx="16" cy="16" ry="12" rx="6"/><ellipse cx="16" cy="16" ry="12" rx="2" opacity=".6"/>`),
       en: bub("EN"), ru: bub("RU"),
     };
   })();
@@ -242,7 +242,7 @@
       <section class="am-ms rv" id="milliy">
         <span class="am-ms-aur a1" aria-hidden="true"></span><span class="am-ms-aur a2" aria-hidden="true"></span><span class="am-ms-aur a3" aria-hidden="true"></span>
         <header class="am-ms-head">
-          <img class="am-ms-logo" src="assets/ms-emblem.svg?v=2" alt="Milliy sertifikat logotipi">
+          <img class="am-ms-logo" src="assets/ms-emblem.svg?v=3" alt="Milliy sertifikat logotipi">
           <div class="am-ms-ttl"><span class="am-ms-kick">✦ IMTIHON SIMULYATORI</span><h2>Milliy sertifikat</h2><p>Haqiqiy imtihon tartibida mashq qiling: vaqt, javoblar varaqasi, ball va daraja.</p></div>
           <div class="am-ms-count"><span><b>1</b><small>tayyor</small></span><span><b>8</b><small>tez kunda</small></span></div>
         </header>
@@ -288,10 +288,6 @@
     typeWords(root.querySelector(".am-type"), ["ko‘rib", "ushlab", "o‘ynab", "tajriba qilib", "his qilib"]);
     root.querySelector('a[href="#start"]').addEventListener("click", (e) => { e.preventDefault(); root.querySelector("#start").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); });
     tilt(root); reveal(root);
-    root.querySelectorAll(".am-ms-card").forEach((c) => {
-      c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`); });
-      c.addEventListener("pointerdown", (e) => { const r = c.getBoundingClientRect(), w = document.createElement("i"); w.className = "am-ms-tap"; w.style.left = `${e.clientX - r.left}px`; w.style.top = `${e.clientY - r.top}px`; c.appendChild(w); setTimeout(() => w.remove(), 700); });
-    });
     if (window.AMALIY_CT) window.AMALIY_CT.homeBanner(root);
   }
 

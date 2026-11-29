@@ -18,9 +18,7 @@
   </defs>
   <circle cx="100" cy="100" r="97" fill="url(#ring)"/>
   <circle cx="100" cy="100" r="90" fill="url(#glass)"/>
-  <circle cx="100" cy="100" r="82" fill="none" stroke="url(#ring)" stroke-width="1.6" stroke-dasharray="3 6" opacity=".8">
-    <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="40s" repeatCount="indefinite"/>
-  </circle>
+  <circle cx="100" cy="100" r="82" fill="none" stroke="url(#ring)" stroke-width="1.6" stroke-dasharray="3 6" opacity=".8"/>
   <text font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#e0f2fe" letter-spacing="3"><textPath href="#top" startOffset="50%" text-anchor="middle">MILLIY SERTIFIKAT</textPath></text>
   <text font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#fde68a" letter-spacing="2.4"><textPath href="#bot" startOffset="50%" text-anchor="middle">SO‘FI OLLOHYOR</textPath></text>
   <g fill="#fde68a"><path d="M33 100l2.4-4.2 2.4 4.2-2.4 4.2z"/><path d="M162 100l2.4-4.2 2.4 4.2-2.4 4.2z"/></g>
