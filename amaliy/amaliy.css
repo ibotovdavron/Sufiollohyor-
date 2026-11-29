@@ -416,3 +416,21 @@ b.v { color: #fde047; }
 .am-sert-tx b { font-size: clamp(20px, 2.6vw, 28px); } .am-sert-tx em { font-style: normal; opacity: .85; font-size: 14px; }
 .am-sert-go { padding: 12px 18px; border-radius: 14px; background: linear-gradient(135deg, #fde68a, #d4a73a); color: #1c1917; font-weight: 900; white-space: nowrap; }
 @media (max-width: 700px) { .am-sert-hero { grid-template-columns: auto 1fr; } .am-sert-go { grid-column: 1 / -1; text-align: center; } .am-sert-emb { width: 70px; height: 70px; } }
+/* Milliy sertifikat bo'limi */
+.am-ms { margin: 26px 0 10px; }
+.am-ms-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: clamp(20px, 2.6vw, 28px); margin: 0 0 14px; }
+.am-ms-h img { width: 38px; height: 38px; } .am-ms-h small { font-size: 14px; font-weight: 600; opacity: .7; }
+.am-ms .am-sert-hero { margin: 0 0 14px; }
+.am-ms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.am-ms-card { position: relative; display: grid; gap: 6px; padding: 16px; border-radius: 18px; color: #fff; cursor: default; overflow: hidden;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 22%, #0b1220), #0b1220); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); opacity: .92; }
+.am-ms-ic { font-size: 30px; filter: grayscale(.25); }
+.am-ms-card b { font-size: 15px; line-height: 1.3; }
+.am-ms-card em { font-style: normal; font-size: 13px; color: var(--c); font-weight: 800; display: flex; align-items: center; gap: 7px; }
+.am-ms-spin { width: 13px; height: 13px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 30%, transparent); border-top-color: var(--c); animation: amMsSpin 1s linear infinite; }
+.am-ms-bar { height: 5px; border-radius: 5px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.am-ms-bar i { display: block; height: 100%; width: 40%; border-radius: 5px; background: var(--c); animation: amMsLoad 2.2s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes amMsSpin { to { transform: rotate(360deg); } }
+@keyframes amMsLoad { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+@media (prefers-reduced-motion: reduce) { .am-ms-spin, .am-ms-bar i { animation: none; } }
+@media (max-width: 560px) { .am-ms-grid { grid-template-columns: 1fr 1fr; gap: 9px; } .am-ms-card { padding: 12px; gap: 4px; } .am-ms-ic { font-size: 24px; } .am-ms-card b { font-size: 13px; } .am-ms-card em { font-size: 12px; } }

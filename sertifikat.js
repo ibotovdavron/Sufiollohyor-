@@ -22,8 +22,8 @@
     const saved = LS.get(KEY, null), hist = LS.get(HIST, []);
     app.innerHTML = `
       <section class="ms-hero">
-        <img class="ms-emb" src="assets/ms-emblem.svg" alt="Sertifikat matematika emblemasi">
-        <div class="ms-badge">📜 MILLIY SERTIFIKAT · MATEMATIKA</div>
+        <img class="ms-emb" src="assets/ms-emblem.svg" alt="Matematika milliy sertifikat emblemasi">
+        <div class="ms-badge">📜 MATEMATIKA MILLIY SERTIFIKAT</div>
         <h1>Imtihon simulyatori</h1>
         <p>Haqiqiy milliy sertifikat imtihoni tartibida: 45 ta topshiriq, 150 daqiqa, javoblar varaqasi va 75 ballik natija. Har bir variant raqami — yangi savollar to‘plami.</p>
       </section>
@@ -68,7 +68,7 @@
     ex = state; ex.qs = G.variant(ex.seed); document.body.classList.add("ms-on"); LS.set(KEY, { seed: ex.seed, start: ex.start, ans: ex.ans, done: false });
     const Q = ex.qs;
     app.innerHTML = `
-      <div class="ms-top"><img class="ms-top-emb" src="assets/ms-emblem.svg" alt=""><span class="ms-tt">MILLIY SERTIFIKAT · MATEMATIKA · <b>${ex.seed}-variant</b></span><span class="ms-timer" id="msTimer">2:30:00</span><span class="ms-prog" id="msProg"></span><button class="ms-btn" id="msEnd">✅ Yakunlash</button></div>
+      <div class="ms-top"><img class="ms-top-emb" src="assets/ms-emblem.svg" alt=""><span class="ms-tt">MATEMATIKA MILLIY SERTIFIKAT · <b>${ex.seed}-variant</b></span><span class="ms-timer" id="msTimer">2:30:00</span><span class="ms-prog" id="msProg"></span><button class="ms-btn" id="msEnd">✅ Yakunlash</button></div>
       <div class="ms-exam">
         <div class="ms-book">${Q.map(qHTML).join("")}</div>
         <aside class="ms-sheet" id="msSheet"><button class="ms-sheet-tg" id="msSheetTg">📋 Javoblar varaqasi</button><div class="ms-sheet-in">${sheetHTML(Q)}</div></aside>
@@ -146,7 +146,7 @@
       <section class="ms-res">
         ${cert}
         <div class="ms-res-card">
-          <small>MILLIY SERTIFIKAT · MATEMATIKA · ${ex.seed}-variant</small>
+          <small>MATEMATIKA MILLIY SERTIFIKAT · ${ex.seed}-variant</small>
           <div class="ms-grade g-${g.replace("+", "p")}">${g}</div>
           <div class="ms-ball"><b>${fmtN(ball)}</b> / 75 ball · <b class="ms-pc">${fmtN(pct(ball))} %</b></div>
           <div class="ms-scale">${[["C", 46], ["C+", 50], ["B", 55], ["B+", 60], ["A", 65], ["A+", 70]].map(([l, v]) => `<span class="${ball >= v ? "on" : ""}"><b>${l}</b>${v}</span>`).join("")}</div>

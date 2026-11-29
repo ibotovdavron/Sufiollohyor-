@@ -225,6 +225,19 @@
         </div>
       </section>
 
+      <section class="am-ms rv" id="milliy">
+        <h2 class="am-ms-h"><img src="assets/ms-emblem.svg" alt=""> Milliy sertifikat <small>imtihon simulyatorlari</small></h2>
+        <a class="am-sert-hero" href="sertifikat.html">
+          <img src="assets/ms-emblem.svg" alt="" class="am-sert-emb">
+          <span class="am-sert-tx"><small>✅ TAYYOR · MILLIY SERTIFIKAT FORMATIDA</small><b>📐 Matematika milliy sertifikat</b><em>Haqiqiy imtihon tartibi: 45 topshiriq · 150 daqiqa · javoblar varaqasi · 75 ballik natija · A+ … C daraja</em></span>
+          <span class="am-sert-go">Imtihonni boshlash →</span>
+        </a>
+        <div class="am-ms-grid">
+          ${[["📝", "Ona tili va adabiyot", "#f472b6"], ["🧬", "Biologiya", "#22c55e"], ["⚛️", "Fizika", "#38bdf8"], ["⚗️", "Kimyo", "#a78bfa"], ["🏛️", "Tarix", "#f59e0b"], ["🌍", "Geografiya", "#14b8a6"], ["🇬🇧", "Ingliz tili", "#60a5fa"], ["🇷🇺", "Rus tili", "#f87171"]]
+            .map(([ic, n, c], i) => `<div class="am-ms-card" style="--c:${c};--d:${i * 0.25}s" aria-disabled="true"><span class="am-ms-ic">${ic}</span><b>${n} milliy sertifikat</b><em><i class="am-ms-spin" aria-hidden="true"></i>Yuklanmoqda…</em><span class="am-ms-bar" aria-hidden="true"><i></i></span></div>`).join("")}
+        </div>
+      </section>
+
       <section class="am-how rv">
         ${[["🌍", "Hayotiy misol", "Bu bilim qayerda kerak?"], ["📖", "Oddiy tushuntirish", "Qisqa va tushunarli"], ["🔬", "Jonli tajriba", "Surib, bosib ko‘ring"], ["✅", "Kichik test", "O‘zingizni sinang"]]
           .map(([ic, b, s_], i) => `<div class="am-how-step" style="--d:${i * 140}ms"><span class="ic">${ic}</span><b>${b}</b><small>${s_}</small></div>`).join('<i class="am-how-line" aria-hidden="true"></i>')}
@@ -253,12 +266,7 @@
             <em>${d ? `${d}/${tot} o‘rganildi →` : `${tot} ta mavzu →`}</em></a>`;
         }).join("")}
       </div>
-
-      <a class="am-sert-hero rv" href="sertifikat.html">
-        <img src="assets/ms-emblem.svg" alt="" class="am-sert-emb">
-        <span class="am-sert-tx"><small>MILLIY SERTIFIKAT FORMATIDA</small><b>📜 Sertifikat matematika</b><em>Haqiqiy imtihon tartibi: 45 topshiriq · 150 daqiqa · javoblar varaqasi · 75 ballik natija · A+ … C daraja</em></span>
-        <span class="am-sert-go">Imtihonni boshlash →</span>
-      </a>`;
+`;
 
     startSky(root.querySelector(".am-sky"));
     root.querySelectorAll(".am-stats b").forEach(countUp);
