@@ -23,6 +23,7 @@
     ["Uslub va so‘z boyligi", "Nutq ravon, takrorlar kam, so‘zlar o‘rinli tanlangan"],
   ];
   const LEVELS = [[15, "To‘liq"], [10, "Qisman"], [5, "Kam"], [0, "Yo‘q"]];
+  const ESSE_AUTO = 50; // esse yozilgan bo‘lsa avtomatik qo‘yiladigan ball
   let ex = null, tick = 0;
   const fmt = (ms) => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`; };
 
@@ -54,7 +55,7 @@
           <li>Yopiq testlarda bitta harfni belgilang. Yozma topshiriqlarda javobni <b>imloviy jihatdan to‘g‘ri</b> yozing: xato yozilgan javob hisobga olinmaydi.</li>
           <li>Essening tavsiya etiladigan hajmi kamida 150 so‘z. U mavzuga mos, mantiqiy va savodli bo‘lishi kerak.</li>
           <li>Vaqt tugaganda imtihon avtomatik yakunlanadi. Sahifani yangilasangiz ham vaqt va javoblar saqlanib qoladi.</li>
-          <li class="muted">Eslatma: rasmiy imtihonda esseni ekspertlar baholaydi. Bu yerda esse mezonlar asosida o‘zingiz yoki ustozingiz tomonidan baholanadi, test bali esa haqiqiy natijalar jadvali asosida taxminan hisoblanadi.</li>
+          <li class="muted">Eslatma: rasmiy imtihonda esseni ekspertlar baholaydi. Bu yerda esse yozilgan bo‘lsa, unga avtomatik <b>50 ball</b> qo‘yiladi (yozilmasa — 0). Test bali haqiqiy natijalar jadvali asosida taxminan hisoblanadi.</li>
         </ul>
       </section>
       <section class="ms-start">
@@ -127,7 +128,7 @@
     if (left <= 0) { clearInterval(tick); alert("Imtihon vaqti tugadi! Javoblaringiz qabul qilindi."); finish(); }
   }
 
-  // =============================== ESSE BAHOSI ===============================
+  // =============================== YAKUNLASH ===============================
   function finish() {
     clearInterval(tick); document.body.classList.remove("ms-on");
     let raw = 0; const sec = { 1: 0, 2: 0, 3: 0, 4: 0 };
@@ -138,28 +139,7 @@
     });
     const res = { seed: ex.seed, raw, sec, test: G.TB[Math.min(49, raw)], used: Math.min(DUR, Date.now() - ex.start), essay: ex.essay, topic: ex.es.topic, rows };
     LS.del(KEY);
-    if (!words(res.essay)) return result(res, 0, null);
-    const w = words(res.essay);
-    app.innerHTML = `
-      <section class="ms-res">
-        <div class="ms-res-card">
-          <small>ONA TILI VA ADABIYOT · ${res.seed}-variant</small>
-          <h2>✍️ Esseni baholash</h2>
-          <p>Test qismi tekshirildi: <b>${raw}/49</b> to‘g‘ri, test bali <b>${fmtN(res.test)}</b>. Endi esseni mezonlar bo‘yicha baholang. Iloji bo‘lsa, buni ustozingiz bilan birga qiling.</p>
-        </div>
-        <div class="ms-ctx ms-text"><b>Mavzu: «${esc(res.topic)}»</b> · ${w} so‘z${w < 150 ? ` <span class="ms-warn">⚠ hajm tavsiya etilganidan kam</span>` : ""}<p style="white-space:pre-wrap">${esc(res.essay)}</p></div>
-        <div class="ms-rubric">${RUBRIC.map(([t, d], i) => `<div class="ms-rb"><div><b>${t}</b><small>${d}</small></div><div class="ms-rb-l">${LEVELS.map(([v, l]) => `<button type="button" data-rb="${i}" data-v="${v}">${l}<i>${v}</i></button>`).join("")}</div></div>`).join("")}</div>
-        <div class="ms-row"><span class="ms-rb-sum" id="msRbSum">Esse bali: — / 75</span><button class="ms-btn big" id="msRbGo" disabled>📊 Natijani ko‘rish</button></div>
-      </section>`;
-    const sc = {};
-    app.querySelectorAll("[data-rb]").forEach((b) => (b.onclick = () => {
-      sc[b.dataset.rb] = +b.dataset.v; app.querySelectorAll(`[data-rb="${b.dataset.rb}"]`).forEach((x) => x.classList.toggle("on", x === b));
-      const n = Object.keys(sc).length, s = Object.values(sc).reduce((a, v) => a + v, 0);
-      document.getElementById("msRbSum").textContent = `Esse bali: ${s} / 75${n < RUBRIC.length ? ` (${RUBRIC.length - n} ta mezon qoldi)` : ""}`;
-      document.getElementById("msRbGo").disabled = n < RUBRIC.length;
-    }));
-    document.getElementById("msRbGo").onclick = () => result(res, Object.values(sc).reduce((a, v) => a + v, 0), sc);
-    window.scrollTo(0, 0);
+    return result(res, words(res.essay) ? ESSE_AUTO : 0, null);
   }
 
   // =============================== NATIJA ===============================
@@ -194,7 +174,7 @@
           <div class="ms-grade g-${g.replace("+", "p")}">${g}</div>
           <div class="ms-ball"><b>${fmtN(ball)}</b> ball · <b class="ms-pc">${fmtN(pct(ball))} %</b></div>
           <div class="ms-scale">${[["C", 46], ["C+", 50], ["B", 55], ["B+", 60], ["A", 65], ["A+", 70]].map(([l, v]) => `<span class="${ball >= v ? "on" : ""}"><b>${l}</b>${v}</span>`).join("")}</div>
-          <p>Ball = (test bali <b>${fmtN(res.test)}</b> + esse <b>${esse}</b>) ÷ 2</p>
+          <p>Ball = (test bali <b>${fmtN(res.test)}</b> + esse <b>${esse}</b>) ÷ 2${esse ? " · esse avtomatik baholandi" : ""}</p>
           <div class="ms-secs"><span>Tilshunoslik: <b>${res.sec[1]}/12</b></span><span>Adabiyot: <b>${res.sec[2]}/5</b></span><span>O‘qish savodxonligi: <b>${res.sec[3]}/15</b></span><span>Yozma tahlil: <b>${res.sec[4]}/17</b></span><span>Jami: <b>${res.raw}/49</b></span><span>Sarflangan vaqt: <b>${fmt(res.used)}</b></span></div>
           ${sc ? `<div class="ms-secs">${RUBRIC.map(([t], i) => `<span>${t}: <b>${sc[i]}/15</b></span>`).join("")}</div>` : ""}
           <div class="ms-row"><button class="ms-btn" id="msHome">↺ Yangi imtihon</button><button class="ms-btn ghost" onclick="window.print()">🖨 Chop etish</button></div>
