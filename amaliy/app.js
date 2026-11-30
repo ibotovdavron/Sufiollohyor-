@@ -244,12 +244,13 @@
         <header class="am-ms-head">
           <img class="am-ms-logo" src="assets/ms-emblem.svg?v=3" alt="Milliy sertifikat logotipi">
           <div class="am-ms-ttl"><span class="am-ms-kick">✦ IMTIHON SIMULYATORI</span><h2>Milliy sertifikat</h2><p>Haqiqiy imtihon tartibida mashq qiling: vaqt, javoblar varaqasi, ball va daraja.</p></div>
-          <div class="am-ms-count"><span><b>1</b><small>tayyor</small></span><span><b>8</b><small>tez kunda</small></span></div>
+          <div class="am-ms-count"><span><b>2</b><small>tayyor</small></span><span><b>7</b><small>tez kunda</small></span></div>
         </header>
         <div class="am-ms-grid">
           <a class="am-ms-card ready" href="sertifikat.html" style="--ic:#f59e0b;--i:0"><i class="am-ms-hud" aria-hidden="true"></i><span class="am-ms-ic">${MS_IC.mat}</span><b>Matematika</b><small>milliy sertifikat</small><em class="am-ms-pill">✅ Tayyor<span class="am-ms-go"> · Boshlash</span> →</em></a>
-          ${[["ona", "Ona tili va adabiyot", "#f472b6"], ["bio", "Biologiya", "#22c55e"], ["fiz", "Fizika", "#38bdf8"], ["kim", "Kimyo", "#a78bfa"], ["tar", "Tarix", "#f59e0b"], ["geo", "Geografiya", "#14b8a6"], ["en", "Ingliz tili", "#60a5fa"], ["ru", "Rus tili", "#f87171"]]
-            .map(([ic, n, c], i) => `<div class="am-ms-card" style="--ic:${c};--i:${i + 1}" aria-disabled="true"><i class="am-ms-hud" aria-hidden="true"></i><span class="am-ms-ic">${MS_IC[ic]}</span><b>${n}</b><small>milliy sertifikat</small><em class="am-ms-pill">⏳ Tez kunda</em></div>`).join("")}
+          <a class="am-ms-card ready" href="onatili-sertifikat.html" style="--ic:#f472b6;--i:1"><i class="am-ms-hud" aria-hidden="true"></i><span class="am-ms-ic">${MS_IC.ona}</span><b>Ona tili va adabiyot</b><small>milliy sertifikat</small><em class="am-ms-pill">✅ Tayyor<span class="am-ms-go"> · Boshlash</span> →</em></a>
+          ${[["bio", "Biologiya", "#22c55e"], ["fiz", "Fizika", "#38bdf8"], ["kim", "Kimyo", "#a78bfa"], ["tar", "Tarix", "#f59e0b"], ["geo", "Geografiya", "#14b8a6"], ["en", "Ingliz tili", "#60a5fa"], ["ru", "Rus tili", "#f87171"]]
+            .map(([ic, n, c], i) => `<div class="am-ms-card" style="--ic:${c};--i:${i + 2}" aria-disabled="true"><i class="am-ms-hud" aria-hidden="true"></i><span class="am-ms-ic">${MS_IC[ic]}</span><b>${n}</b><small>milliy sertifikat</small><em class="am-ms-pill">⏳ Tez kunda</em></div>`).join("")}
         </div>
       </section>
 
