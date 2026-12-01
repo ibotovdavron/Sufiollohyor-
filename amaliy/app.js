@@ -254,7 +254,7 @@
         </div>
       </section>
 
-      <a class="am-xb rv" href="xalqaro.html"><span class="am-xb-ic">🌍</span><span class="am-xb-tx"><small>XALQARO BAHOLASH TADQIQOTLARI</small><b>TIMSS · PISA mashq testlari</b><em>Xalqaro shkala bo‘yicha ball va daraja · kamera nazorati · g‘irromlikni aniqlash</em></span><span class="am-xb-go">Boshlash →</span></a>
+      <a class="am-xb rv" href="xalqaro.html#sinf"><span class="am-xb-logos"><img src="assets/xb-timss.svg?v=1" alt="TIMSS"><img src="assets/xb-pisa.svg?v=1" alt="PISA"><img src="assets/xb-talis.svg?v=1" alt="TALIS"></span><span class="am-xb-tx"><small>XALQARO BAHOLASH TADQIQOTLARI</small><b>TIMSS · PISA · TALIS</b><em>Sinfingizni tanlang va testni boshlang · xalqaro shkala bo‘yicha ball · kamera nazorati</em></span><span class="am-xb-go">▶ Testni boshlash</span></a>
 
       <section class="am-how rv">
         ${[["🌍", "Hayotiy misol", "Bu bilim qayerda kerak?"], ["📖", "Oddiy tushuntirish", "Qisqa va tushunarli"], ["🔬", "Jonli tajriba", "Surib, bosib ko‘ring"], ["✅", "Kichik test", "O‘zingizni sinang"]]

@@ -27,6 +27,13 @@
 
   // ---------- Holat ----------
   let cur = null, tick = 0, stream = null, armed = false, faceStart = "";
+  // ---------- Sinf va o‘quvchi tanlash ----------
+  const SEL = "sofi_xb_sel_v1"; let sel = LS.get(SEL, {});
+  const STU = ((window.CENTER_DATA && window.CENTER_DATA.students) || []).filter((x) => x && x.name && x.group);
+  const gradeOf = (g) => parseInt(g, 10) || 0;
+  const GROUPS = [...new Set(STU.map((x) => x.group))].sort((a, b) => gradeOf(a) - gradeOf(b) || a.localeCompare(b));
+  const FIT = { timss4m: (g) => g <= 6, timss8m: (g) => g >= 7 && g <= 9, timss8s: (g) => g >= 7 && g <= 9, pisam: (g) => g >= 8, pisar: (g) => g >= 8, pisas: (g) => g >= 8 };
+  const testsFor = (grp) => { const g = gradeOf(grp); if (!g) return T; const f = T.filter((t) => (FIT[t.id] || (() => true))(g)); return f.length ? f : T; };
 
   // ======================== BOSH SAHIFA ========================
   function home(msg) {
@@ -52,13 +59,27 @@
         <small class="muted">Sayt ikkinchi telefonni to‘sa olmaydi, shuning uchun kamera tasviri ustoz nazorati uchun ko‘rinib turadi.</small>
       </section>
       ${msg || ""}
-      <section class="xb-group timss"><h2><img src="assets/xb-timss.svg?v=1" alt=""> TIMSS <small>Matematika va tabiiy fanlar · IEA</small></h2><div class="xb-grid">${T.filter((t) => t.org === "TIMSS").map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><b><span class="xb-emo">${t.icon}</span> ${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Boshlash →</span></button>`).join("")}</div></section>
-      <section class="xb-group pisa"><h2><img src="assets/xb-pisa.svg?v=1" alt=""> PISA <small>Savodxonlik · OECD</small></h2><div class="xb-grid">${T.filter((t) => t.org === "PISA").map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><b><span class="xb-emo">${t.icon}</span> ${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Boshlash →</span></button>`).join("")}</div></section>
+      <section class="xb-pick" id="xbPick">
+        <h2><span class="xb-step">1</span> Sinfingizni tanlang</h2>
+        <div class="xb-cls">${[...GROUPS, "Boshqa"].map((g) => `<button type="button" data-g="${esc(g)}" class="${sel.grp === g ? "on" : ""}">${esc(g)}</button>`).join("")}</div>
+        ${sel.grp ? `<h2><span class="xb-step">2</span> Ism familiyangiz</h2>
+          ${STU.some((x) => x.group === sel.grp) ? `<select id="xbWho"><option value="">— ro‘yxatdan tanlang —</option>${STU.filter((x) => x.group === sel.grp).map((x) => `<option ${sel.who === x.name ? "selected" : ""}>${esc(x.name)}</option>`).join("")}<option value="__">Ro‘yxatda yo‘qman — o‘zim yozaman</option></select>` : ""}
+          <input id="xbWhoTx" placeholder="Ism familiya" value="${esc(sel.who && !STU.some((x) => x.group === sel.grp && x.name === sel.who) ? sel.who : "")}" style="${STU.some((x) => x.group === sel.grp) && !(sel.who && !STU.some((x) => x.group === sel.grp && x.name === sel.who)) ? "display:none" : ""}">
+          <h2><span class="xb-step">3</span> Testni tanlang <small>${esc(sel.grp)} uchun</small></h2>
+          ${["TIMSS", "PISA"].map((org) => { const ts = testsFor(sel.grp).filter((t) => t.org === org); return ts.length ? `<div class="xb-org-h"><img src="assets/xb-${org.toLowerCase()}.svg?v=1" alt=""><b>${org}</b><small>${org === "TIMSS" ? "Matematika va tabiiy fanlar · IEA" : "Savodxonlik · OECD"}</small></div><div class="xb-grid ${org.toLowerCase()}">${ts.map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><b><span class="xb-emo">${t.icon}</span> ${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Testni boshlash →</span></button>`).join("")}</div>` : ""; }).join("")}` : `<p class="muted">Sinf tanlangach, sizga mos TIMSS yoki PISA testlari chiqadi.</p>`}
+      </section>
       <section class="xb-group talis"><div class="xb-talis"><img src="assets/xb-talis.svg?v=1" alt="TALIS"><div><b>TALIS — o‘qituvchilar tadqiqoti</b><small>TALIS o‘quvchilar uchun test emas. U o‘qituvchilar va maktab rahbarlari o‘rtasida o‘tkaziladigan so‘rovnoma bo‘lib, o‘qitish sharoiti, kasbiy rivojlanish va maktab muhitini o‘rganadi. Unda ball yoki to‘g‘ri javob yo‘q.</small></div></div></section>
       <section class="xb-scales"><h2>📏 Baholash shkalalari</h2>${Object.values(SCALES).map((s) => { const lv = s.levels.filter((l) => l[0]).slice().reverse(); return `<div class="xb-sc"><b>${s.title}</b><div class="xb-steps">${lv.map((l, i) => `<span style="--k:${i / Math.max(1, lv.length - 1)}"><i>${l[0]}+</i>${l[1].replace(" (", "<br><small>(").replace(")", ")</small>")}</span>`).join("")}</div></div>`; }).join("")}
         <p class="muted">Rasmiy tadqiqotlarda ball murakkab statistik model asosida hisoblanadi, o‘rtacha qiymat 500 atrofida. Bu yerdagi ball mashq uchun taxminiy hisob.</p></section>
-      ${hist.length ? `<section class="ms-hist xb-hist"><h2>🕘 Oldingi natijalar</h2>${hist.slice(0, 10).map((h) => `<div><b>${esc(h.name)}</b><span>${h.date}${h.who ? " · " + esc(h.who) : ""}</span>${h.cheat ? `<em class="xb-bad">⛔ G‘irromlik</em><strong>${esc(h.reason)}</strong>` : `<em>${esc(h.level)}</em><strong>${h.score} ball</strong>`}</div>`).join("")}</section>` : ""}`;
-    app.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => prepare(T.find((t) => t.id === b.dataset.t))));
+      ${hist.length ? `<section class="ms-hist xb-hist"><h2>🕘 Oldingi natijalar</h2>${hist.slice(0, 10).map((h) => `<div><b>${esc(h.name)}</b><span>${h.date}${h.who ? " · " + esc(h.who) : ""}${h.grp ? " · " + esc(h.grp) : ""}</span>${h.cheat ? `<em class="xb-bad">⛔ G‘irromlik</em><strong>${esc(h.reason)}</strong>` : `<em>${esc(h.level)}</em><strong>${h.score} ball</strong>`}</div>`).join("")}</section>` : ""}`;
+    app.querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => { sel = { grp: b.dataset.g, who: sel.grp === b.dataset.g ? sel.who : "" }; LS.set(SEL, sel); home(); document.getElementById("xbPick").scrollIntoView({ block: "start" }); }));
+    const ws = document.getElementById("xbWho"), wt = document.getElementById("xbWhoTx");
+    if (ws) ws.onchange = () => { if (ws.value === "__") { wt.style.display = ""; wt.focus(); sel.who = wt.value.trim(); } else { wt.style.display = "none"; sel.who = ws.value; } LS.set(SEL, sel); };
+    if (wt) wt.oninput = () => { sel.who = wt.value.trim(); LS.set(SEL, sel); };
+    app.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => {
+      if (!sel.who) { (ws && ws.style.display !== "none" && ws.value !== "__" ? ws : wt).focus(); if (wt && ws && ws.value !== "__") ws.classList.add("err"); else if (wt) wt.classList.add("err"); return; }
+      prepare(T.find((t) => t.id === b.dataset.t));
+    }));
   }
 
   // ======================== TAYYORGARLIK (kamera) ========================
@@ -66,7 +87,7 @@
     app.innerHTML = `
       <section class="xb-prep" style="--c:${t.org === "PISA" ? "#a78bfa" : "#38bdf8"}">
         <div class="xb-prep-h"><img class="xb-plogo" src="assets/xb-${t.org.toLowerCase()}.svg?v=1" alt="${t.org}"><div><h2>${esc(t.name)}</h2><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span></div></div>
-        <label class="ms-lbl">Ism familiyangiz <input id="xbName" value="${esc(me())}" placeholder="Ism familiya"></label>
+        <div class="xb-who">👤 <b>${esc(sel.who || me() || "—")}</b> · 🏫 ${esc(sel.grp || "—")}</div>
         <div class="xb-camprev"><video id="xbPrev" autoplay playsinline muted></video><span id="xbCamSt">📷 Kamera ulanmoqda…</span></div>
         <div class="ms-row"><button class="ms-btn big" id="xbGo" disabled>🚀 Testni boshlash</button><button class="ms-btn ghost" id="xbBack">← Orqaga</button></div>
         <small class="muted">«Testni boshlash» bosilgach, ekran to‘liq ochiladi. Shundan keyin boshqa oynaga o‘tmang.</small>
@@ -82,14 +103,14 @@
       st.innerHTML = "⛔ Kameraga ruxsat berilmadi yoki kamera topilmadi. Test faqat kamera yoqilgan holda o‘tkaziladi. Brauzer sozlamalarida kameraga ruxsat bering va sahifani yangilang.";
       st.classList.add("xb-bad");
     }
-    go.onclick = () => { const nm = document.getElementById("xbName").value.trim(); LS.set("sofi_ms_name", nm); begin(t, nm); };
+    go.onclick = () => begin(t, sel.who || me(), sel.grp || "");
   }
 
   // ======================== TEST ========================
-  function begin(t, who) {
+  function begin(t, who, grp) {
     const items = t.items.map((it, i) => (it.o ? { ...it, i, opts: shuffle(it.o) } : { ...it, i }));
-    cur = { t, who, items, ans: {}, start: Date.now(), dur: t.min * 60000 };
-    LS.set(ACT, { id: t.id, name: t.name, who, start: cur.start });
+    cur = { t, who, grp, items, ans: {}, start: Date.now(), dur: t.min * 60000 };
+    LS.set(ACT, { id: t.id, name: t.name, who, grp, start: cur.start });
     document.body.classList.add("ms-on", "xb-lock");
     app.innerHTML = `
       <div class="ms-top"><span class="ms-tt">${t.icon} <b>${esc(t.name)}</b></span><span class="ms-timer" id="xbTimer">${fmt(cur.dur)}</span><span class="ms-prog" id="xbProg"></span><button class="ms-btn" id="xbEnd">✅ Yakunlash</button></div>
@@ -172,14 +193,14 @@
     if (!cur || !armed) return;
     const face = snap(), c = cur; cur = null; stopAll(); LS.del(ACT);
     const used = Date.now() - c.start;
-    saveHist({ name: c.t.name, who: c.who, cheat: true, reason });
+    saveHist({ name: c.t.name, who: c.who, grp: c.grp, cheat: true, reason });
     app.innerHTML = `
       <section class="xb-cheat">
         <div class="xb-cheat-ic">⛔</div>
         <h1>Test to‘xtatildi</h1>
         <h2>G‘IRROMLIK aniqlandi</h2>
         <p class="xb-reason">Sabab: <b>${esc(reason)}</b></p>
-        <div class="xb-cheat-info">${face || faceStart ? `<img src="${face || faceStart}" alt="Ishtirokchi">` : ""}<div><span>Ishtirokchi: <b>${esc(c.who || "—")}</b></span><span>Test: <b>${esc(c.t.name)}</b></span><span>Ishlangan vaqt: <b>${fmt(used)}</b></span><span>Javob berilgan: <b>${Object.keys(c.ans).length}/${c.items.length}</b></span><span>Vaqt: <b>${new Date().toLocaleString("ru-RU")}</b></span></div></div>
+        <div class="xb-cheat-info">${face || faceStart ? `<img src="${face || faceStart}" alt="Ishtirokchi">` : ""}<div><span>Ishtirokchi: <b>${esc(c.who || "—")}</b>${c.grp ? " (" + esc(c.grp) + ")" : ""}</span><span>Test: <b>${esc(c.t.name)}</b></span><span>Ishlangan vaqt: <b>${fmt(used)}</b></span><span>Javob berilgan: <b>${Object.keys(c.ans).length}/${c.items.length}</b></span><span>Vaqt: <b>${new Date().toLocaleString("ru-RU")}</b></span></div></div>
         <p>Test qoidalariga ko‘ra natija hisobga olinmaydi. Ustozingizga murojaat qiling.</p>
         <div class="ms-row"><button class="ms-btn" id="xbHome">↺ Bosh sahifa</button></div>
       </section>`;
@@ -197,13 +218,13 @@
       if (good) ok++; return { k, it, good, yours, right };
     });
     const p = ok / c.items.length, score = scaleScore(p), lv = levelOf(c.t.scale, score), sc = SCALES[c.t.scale];
-    saveHist({ name: c.t.name, who: c.who, score, level: lv[1] });
+    saveHist({ name: c.t.name, who: c.who, grp: c.grp, score, level: lv[1] });
     const marks = sc.levels.filter((l) => l[0]).slice().reverse();
     app.innerHTML = `
       <section class="ms-res">
         <div class="ms-res-card xb-res">
           ${face ? `<img class="xb-face" src="${face}" alt="Ishtirokchi">` : ""}
-          <small>${esc(c.t.name)}${c.who ? " · " + esc(c.who) : ""}</small>
+          <small>${esc(c.t.name)}${c.who ? " · " + esc(c.who) : ""}${c.grp ? " · " + esc(c.grp) : ""}</small>
           <div class="xb-score">${score}<small> ball</small></div>
           <div class="xb-level">${esc(lv[1])}</div>
           ${lv[2] ? `<p>${esc(lv[2])}</p>` : ""}
@@ -223,7 +244,8 @@
   // Sahifa test vaqtida yopilgan/yangilangan bo‘lsa — g‘irromlik deb qayd etiladi
   const act = LS.get(ACT, null);
   if (act) {
-    LS.del(ACT); saveHist({ name: act.name, who: act.who, cheat: true, reason: "Test vaqtida sahifa yopildi yoki yangilandi" });
+    LS.del(ACT); saveHist({ name: act.name, who: act.who, grp: act.grp, cheat: true, reason: "Test vaqtida sahifa yopildi yoki yangilandi" });
     home(`<section class="xb-cheat small"><div class="xb-cheat-ic">⛔</div><h2>Oldingi test to‘xtatilgan — g‘irromlik</h2><p>«${esc(act.name)}» testi vaqtida sahifa yopildi yoki yangilandi. Natija hisobga olinmadi.</p></section>`);
   } else home();
+  if (/sinf/.test(location.hash)) { const pk = document.getElementById("xbPick"); if (pk) pk.scrollIntoView({ block: "start" }); }
 })();
