@@ -1,19 +1,63 @@
-/* Xalqaro baholash (TIMSS, PISA) sahifasi */
-.xb-hero { background: linear-gradient(135deg, rgba(14, 165, 233, .2), rgba(139, 92, 246, .18)); padding-right: 24px; }
-.xb-rules, .xb-scales, .xb-prep { margin-top: 18px; padding: 18px 20px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
-.xb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
-.xb-card { display: grid; gap: 6px; align-content: start; text-align: left; padding: 18px; border-radius: 20px; border: 1px solid rgba(56, 189, 248, .45); color: var(--white, #fff); font: inherit; cursor: pointer;
-  background: linear-gradient(160deg, rgba(56, 189, 248, .16), rgba(10, 20, 50, .5)); box-shadow: 0 0 20px rgba(56, 189, 248, .15); transition: transform .2s; }
-.xb-card:hover { transform: translateY(-3px); }
-.xb-card.xb-pisa { border-color: rgba(167, 139, 250, .5); background: linear-gradient(160deg, rgba(167, 139, 250, .18), rgba(20, 10, 50, .5)); }
-.xb-card.xb-talis { cursor: default; border-style: dashed; border-color: rgba(148, 163, 184, .5); background: rgba(255, 255, 255, .03); }
-.xb-ic { font-size: 34px; } .xb-org { justify-self: start; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 900; letter-spacing: .1em; background: rgba(255, 255, 255, .1); }
-.xb-card b { font-size: 17px; } .xb-card small { opacity: .78; line-height: 1.5; } .xb-card em { font-style: normal; font-weight: 800; color: #7dd3fc; font-size: 13px; }
-.xb-sc { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); }
-.xb-sc b { flex-basis: 100%; } .xb-sc span { font-size: 13px; padding: 3px 9px; border-radius: 8px; background: rgba(255, 255, 255, .06); } .xb-sc i { font-style: normal; font-weight: 800; color: #fde047; }
-.xb-camprev { position: relative; display: grid; gap: 8px; justify-items: start; margin: 14px 0; }
-.xb-camprev video { width: 240px; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: #000; transform: scaleX(-1); border: 2px solid #38bdf8; }
+/* Xalqaro baholash (TIMSS, PISA) — zamonaviy shisha dizayn (statik, animatsiyasiz) */
+.xb-wrap { position: relative; overflow: hidden; margin-top: 8px; padding: 24px; border-radius: 28px; color: #fff;
+  background-image: linear-gradient(rgba(125, 211, 252, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(125, 211, 252, .07) 1px, transparent 1px),
+    radial-gradient(90% 120% at 0% 0%, rgba(14, 165, 233, .45), transparent 60%), radial-gradient(80% 120% at 100% 100%, rgba(139, 92, 246, .45), transparent 60%), linear-gradient(160deg, #0b1838, #120a33);
+  background-size: 28px 28px, 28px 28px, auto, auto, auto; border: 1px solid rgba(125, 211, 252, .35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 20px 50px rgba(0, 0, 0, .4); }
+.xb-head { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; }
+.xb-globe { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 28px; font-size: 54px;
+  background: linear-gradient(145deg, #7dd3fc, #0284c7 55%, #4c1d95); border: 1px solid rgba(255, 255, 255, .4); box-shadow: 0 14px 34px rgba(14, 165, 233, .45), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.xb-kick { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; letter-spacing: .12em; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2); }
+.xb-ttl h1 { margin: 8px 0 6px; font-size: clamp(32px, 5vw, 52px); line-height: 1; letter-spacing: -.02em; background: linear-gradient(90deg, #fff, #7dd3fc 50%, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.xb-ttl p { margin: 0; max-width: 680px; font-size: 15px; opacity: .85; }
+.xb-stats { display: flex; gap: 10px; }
+.xb-stats span { display: grid; place-items: center; min-width: 76px; padding: 10px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .15); }
+.xb-stats b { font-size: 24px; line-height: 1.1; } .xb-stats small { font-size: 11px; opacity: .7; }
+.xb-feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+.xb-feat div { display: grid; gap: 3px; align-content: start; padding: 14px; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); }
+.xb-feat div.red { background: rgba(239, 68, 68, .14); border-color: rgba(248, 113, 113, .5); }
+.xb-feat span { font-size: 24px; } .xb-feat b { font-size: 15px; } .xb-feat small { font-size: 12.5px; opacity: .78; line-height: 1.45; }
+.xb-note { margin: 12px 2px 0; font-size: 12.5px; opacity: .65; }
+.xb-group { margin-top: 26px; }
+.xb-group h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; font-size: clamp(18px, 2.4vw, 22px); }
+.xb-group h2 small { font-size: 13px; font-weight: 600; opacity: .6; }
+.xb-tag { display: inline-block; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: 900; letter-spacing: .1em; color: #fff; background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+.pisa .xb-tag, .xb-prep .xb-tag.pisa { background: linear-gradient(135deg, #8b5cf6, #c026d3); }
+.talis .xb-tag { background: linear-gradient(135deg, #64748b, #334155); }
+.xb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.xb-card { --c: #38bdf8; position: relative; overflow: hidden; display: grid; gap: 8px; align-content: start; text-align: left; padding: 18px; border-radius: 22px; color: #fff; font: inherit; cursor: pointer;
+  background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--c) 28%, transparent), transparent 60%), linear-gradient(165deg, rgba(20, 35, 75, .85), rgba(10, 16, 40, .9));
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 18%, transparent), inset 0 1px 0 rgba(255, 255, 255, .18); transition: transform .2s, box-shadow .2s; }
+.pisa .xb-card { --c: #a78bfa; }
+.xb-card:hover { transform: translateY(-3px); box-shadow: 0 0 34px color-mix(in srgb, var(--c) 35%, transparent), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.xb-ic { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; font-size: 32px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c, #38bdf8) 70%, #fff), var(--c, #38bdf8) 55%, color-mix(in srgb, var(--c, #38bdf8) 60%, #000));
+  border: 1px solid rgba(255, 255, 255, .35); box-shadow: 0 10px 24px color-mix(in srgb, var(--c, #38bdf8) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.xb-card b { font-size: 18px; line-height: 1.25; } .xb-card small { font-size: 13px; opacity: .75; line-height: 1.5; }
+.xb-meta { display: flex; flex-wrap: wrap; gap: 6px; } .xb-meta i { font-style: normal; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); }
+.xb-go { justify-self: start; margin-top: 4px; padding: 8px 14px; border-radius: 12px; font-weight: 900; font-size: 14px; color: #06142e; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 60%, #fff), var(--c)); }
+.xb-talis { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 20px; border: 1px dashed rgba(148, 163, 184, .5); background: rgba(255, 255, 255, .03); }
+.xb-talis .xb-ic { --c: #64748b; flex: none; } .xb-talis b { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; } .xb-talis small { opacity: .75; line-height: 1.5; }
+.xb-scales, .xb-hist { margin-top: 26px; padding: 18px 20px; border-radius: 22px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+.xb-scales h2, .xb-hist h2 { margin-top: 0; }
+.xb-sc { padding: 12px 0; border-bottom: 1px dashed var(--line); } .xb-sc > b { display: block; margin-bottom: 8px; }
+.xb-steps { display: flex; gap: 4px; }
+.xb-steps span { flex: 1; min-width: 0; padding: 8px 6px; border-radius: 10px; text-align: center; font-size: 11.5px; line-height: 1.3; color: #fff;
+  background: color-mix(in srgb, #22c55e calc(var(--k) * 100%), #ef4444); opacity: .92; }
+.xb-steps span i { display: block; font-style: normal; font-weight: 900; font-size: 14px; } .xb-steps span small { opacity: .8; font-size: 10px; }
+/* Tayyorgarlik */
+.xb-prep { margin-top: 12px; padding: 22px; border-radius: 24px; border: 1px solid rgba(125, 211, 252, .35); background: linear-gradient(160deg, rgba(14, 40, 80, .7), rgba(18, 10, 51, .7)); color: #fff; }
+.xb-prep-h { display: flex; gap: 14px; align-items: center; } .xb-prep-h h2 { margin: 6px 0; }
+.xb-camprev { display: grid; gap: 8px; justify-items: start; margin: 16px 0; }
+.xb-camprev video { width: 260px; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; background: #000; transform: scaleX(-1); border: 2px solid #38bdf8; box-shadow: 0 0 24px rgba(56, 189, 248, .35); }
+.xb-camprev span { padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, .08); font-size: 13px; font-weight: 700; }
 .xb-bad { color: #f87171 !important; font-weight: 800; }
+@media (max-width: 760px) {
+  .xb-wrap { padding: 18px; border-radius: 22px; }
+  .xb-head { grid-template-columns: auto 1fr; } .xb-globe { width: 70px; height: 70px; font-size: 38px; border-radius: 20px; }
+  .xb-stats { grid-column: 1 / -1; } .xb-stats span { flex: 1; }
+  .xb-feat { grid-template-columns: 1fr 1fr; }
+  .xb-steps { flex-wrap: wrap; } .xb-steps span { flex: 1 1 22%; }
+}
 /* Test vaqtidagi kamera oynasi */
 .xb-cam { position: fixed; right: 14px; bottom: 14px; z-index: 200; width: 150px; border-radius: 14px; overflow: hidden; border: 2px solid #ef4444; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); background: #000; }
 .xb-cam video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transform: scaleX(-1); }
@@ -31,7 +75,7 @@ body.xb-lock .topbar { display: none; }
 .xb-modal > div { max-width: 420px; padding: 20px; border-radius: 18px; background: #0f172a; color: #fff; border: 1px solid #334155; text-align: center; }
 .xb-modal .ms-row { justify-content: center; }
 /* G‘irromlik ekrani */
-.xb-cheat { margin: 20px 0; padding: 28px 22px; border-radius: 22px; text-align: center; border: 2px solid #ef4444; background: linear-gradient(160deg, rgba(239, 68, 68, .22), rgba(60, 10, 10, .6)); }
+.xb-cheat { margin: 20px 0; padding: 28px 22px; border-radius: 22px; text-align: center; color: #fff; border: 2px solid #ef4444; background: linear-gradient(160deg, rgba(239, 68, 68, .22), rgba(60, 10, 10, .6)); }
 .xb-cheat-ic { font-size: 58px; } .xb-cheat h1 { margin: 6px 0; color: #fca5a5; } .xb-cheat h2 { margin: 0 0 12px; color: #fff; letter-spacing: .06em; }
 .xb-cheat.small { padding: 16px; } .xb-cheat.small .xb-cheat-ic { font-size: 36px; } .xb-cheat.small h2 { font-size: 18px; }
 .xb-reason { font-size: 17px; }
@@ -44,7 +88,8 @@ body.xb-lock .topbar { display: none; }
 .xb-face { width: 96px; border-radius: 50%; aspect-ratio: 1; object-fit: cover; border: 3px solid #38bdf8; transform: scaleX(-1); }
 .xb-score { font-size: 56px; font-weight: 900; line-height: 1; margin-top: 8px; } .xb-score small { font-size: 18px; opacity: .7; }
 .xb-level { display: inline-block; margin: 10px 0; padding: 6px 16px; border-radius: 99px; background: linear-gradient(135deg, #f59e0b, #fde047); color: #1c1917; font-weight: 900; font-size: 18px; }
-.xb-bar { position: relative; height: 12px; margin: 26px 8px 30px; border-radius: 12px; background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e, #38bdf8); }
+.xb-bar { position: relative; height: 12px; margin: 26px 14px 30px; border-radius: 12px; background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e, #38bdf8); }
 .xb-bar i { position: absolute; top: -8px; width: 4px; height: 28px; margin-left: -2px; border-radius: 3px; background: #fff; box-shadow: 0 0 8px #fff; }
 .xb-bar span { position: absolute; top: 16px; transform: translateX(-50%); font-size: 11px; opacity: .8; }
 .ms-hist .xb-bad { font-style: normal; }
+.xb-prep .ms-lbl { display: grid; gap: 6px; margin-top: 14px; max-width: 420px; } .xb-prep .ms-lbl input { width: 100%; box-sizing: border-box; }
