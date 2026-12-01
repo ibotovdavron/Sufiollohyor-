@@ -42,7 +42,7 @@
   async function draw(cv, d, pic) {
     const x = cv.getContext("2d"), W = cv.width, H = cv.height;
     const ink = "#1c1917", SERIF = "Georgia, 'Times New Roman', 'Noto Serif', serif", SANS = "Arial, Helvetica, sans-serif";
-    const [emb, cen, ph] = await Promise.all([loadImg(d.emblem || "assets/ms-emblem.svg?v=3"), loadImg("assets/markaz-logo.png"), loadImg(pic.img)]);
+    const [emb, cen, ph] = await Promise.all([loadImg(d.emblem || "assets/ms-emblem.svg?v=3"), loadImg("assets/markaz-logo-t.png"), loadImg(pic.img)]);
     const T = (t, px, X, Y, o = {}) => { x.font = `${o.w || "700"} ${px}px ${o.f || SERIF}`; x.fillStyle = o.c || ink; x.textAlign = o.a || "left"; x.textBaseline = "alphabetic"; x.fillText(t, X, Y); return x.measureText(t).width; };
     // 1. oltin fon (markazi yorug‘roq)
     const rg = x.createRadialGradient(W / 2, H * 0.45, 60, W / 2, H * 0.45, W * 0.9); rg.addColorStop(0, "#fbf6e6"); rg.addColorStop(0.55, "#efe1b6"); rg.addColorStop(1, "#d9c287"); x.fillStyle = rg; x.fillRect(0, 0, W, H);
@@ -97,7 +97,7 @@
     // 9. pastki qism
     const dt = new Date(); T("Berilgan sanasi: ", 26, L, 1500, { w: "400" }); x.font = `400 26px ${SERIF}`; const bw = x.measureText("Berilgan sanasi: ").width; T(dt.toLocaleDateString("ru-RU"), 26, L + bw, 1500, { w: "700" });
     T("Turi: mashq natijasi", 26, W - 120, 1500, { a: "right", w: "700" });
-    x.fillStyle = "#fff"; x.fillRect(W / 2 - 75, 1525, 150, 150); if (cen) x.drawImage(cen, W / 2 - 67, 1533, 134, 134);
+    if (cen) { const s = 150 / Math.max(cen.width, cen.height); x.drawImage(cen, W / 2 - cen.width * s / 2, 1600 - cen.height * s / 2, cen.width * s, cen.height * s); }
     T("O‘quv markazi", 26, W / 2 - 100, 1610, { a: "right", w: "700" }); T("SO‘FI OLLOHYOR", 26, W / 2 + 100, 1610, { a: "left", w: "700" });
     T("Mashq natijasi · rasmiy sertifikat emas. Rasmiy sertifikat faqat Bilim va malakalarni baholash agentligi imtihonida beriladi.", 17, W / 2, H - 58, { a: "center", w: "400", f: SANS, c: "#6b5a2a" });
   }
