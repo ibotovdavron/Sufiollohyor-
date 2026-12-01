@@ -78,3 +78,16 @@ body.xb-lock .topbar { display: none; }
 .xb-bar span { position: absolute; top: 16px; transform: translateX(-50%); font-size: 11px; opacity: .8; }
 .ms-hist .xb-bad { font-style: normal; }
 .xb-prep .ms-lbl { display: grid; gap: 6px; margin-top: 14px; max-width: 420px; } .xb-prep .ms-lbl input { width: 100%; box-sizing: border-box; }
+/* Sinf va o‘quvchi tanlash */
+.xb-pick { margin-top: 18px; padding: 18px; border-radius: 18px; border: 2px solid rgba(14, 165, 233, .5); background: rgba(14, 165, 233, .06); scroll-margin-top: 10px; }
+.xb-pick h2 { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; font-size: 19px; } .xb-pick h2 small { font-size: 13px; opacity: .6; font-weight: 600; }
+.xb-step { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #0ea5e9; color: #fff; font-size: 15px; font-weight: 900; flex: none; }
+.xb-cls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.xb-cls button { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+.xb-cls button.on { background: #0ea5e9; border-color: #0ea5e9; color: #fff; }
+.xb-pick select, .xb-pick input { width: 100%; max-width: 420px; box-sizing: border-box; margin-bottom: 10px; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); color: inherit; font: inherit; }
+.xb-pick select option { color: #111; }
+.xb-pick .err { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, .3); }
+.xb-org-h { display: flex; align-items: center; gap: 10px; margin: 14px 0 10px; } .xb-org-h img { width: 42px; height: 42px; } .xb-org-h b { font-size: 18px; } .xb-org-h small { opacity: .6; }
+.xb-grid.pisa .xb-card { --c: #8b5cf6; }
+.xb-who { margin: 14px 0 4px; padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, .06); font-size: 15px; }

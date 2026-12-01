@@ -575,3 +575,5 @@ b.v { color: #fde047; }
 .am-xb-tx b { font-size: clamp(18px, 2.4vw, 24px); } .am-xb-tx em { font-style: normal; font-size: 13px; opacity: .8; }
 .am-xb-go { padding: 10px 16px; border-radius: 12px; background: #38bdf8; color: #082f49; font-weight: 900; white-space: nowrap; }
 @media (max-width: 640px) { .am-xb { grid-template-columns: auto 1fr; } .am-xb-go { grid-column: 1 / -1; text-align: center; } }
+.am-xb-logos { display: flex; } .am-xb-logos img { width: 58px; height: 58px; margin-left: -10px; border-radius: 50%; background: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .35); } .am-xb-logos img:first-child { margin-left: 0; }
+@media (max-width: 640px) { .am-xb-logos img { width: 44px; height: 44px; } }
