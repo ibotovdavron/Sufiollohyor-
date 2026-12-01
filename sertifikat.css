@@ -147,3 +147,29 @@ body.ms-on .bottom-nav { display: none !important; }
 .sc-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0 6px; }
 @media print { .sc-box h2, .sc-box p, .sc-ch, .sc-emo, .sc-name, .sc-row { display: none; } }
 .sc-wrap canvas { max-width: 560px; }
+/* Imtihon nazorati (kamera) */
+.sc-face { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; transform: scaleX(-1); }
+.pr-prep { margin-top: 12px; padding: 20px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+.pr-prep h2 { margin: 0 0 6px; }
+.pr-name { display: grid; gap: 6px; max-width: 420px; margin: 14px 0; font-weight: 700; }
+.pr-name input { padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); color: inherit; font: inherit; }
+.pr-camprev { display: grid; gap: 8px; justify-items: start; margin: 12px 0; }
+.pr-camprev video { width: 260px; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: #000; transform: scaleX(-1); border: 2px solid #38bdf8; }
+.pr-camprev span { padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, .08); font-size: 13px; font-weight: 700; }
+.pr-rules { margin: 10px 0 14px; padding-left: 4px; list-style: none; display: grid; gap: 6px; font-size: 14px; }
+.pr-bad { color: #f87171 !important; font-weight: 800; font-style: normal; }
+.pr-cam { position: fixed; right: 14px; bottom: 14px; z-index: 200; width: 150px; border-radius: 14px; overflow: hidden; border: 2px solid #ef4444; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); background: #000; }
+.pr-cam video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transform: scaleX(-1); }
+.pr-cam span { position: absolute; left: 6px; top: 6px; padding: 2px 7px; border-radius: 6px; background: rgba(0, 0, 0, .6); color: #fff; font-size: 11px; font-weight: 800; }
+@media (max-width: 640px) { .pr-cam { width: 100px; right: 8px; bottom: 60px; } }
+body.pr-lock { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.pr-lock input, body.pr-lock textarea { -webkit-user-select: text; user-select: text; }
+.pr-toast { position: fixed; left: 50%; top: 70px; z-index: 300; transform: translate(-50%, -20px); opacity: 0; pointer-events: none; padding: 10px 16px; border-radius: 12px; background: #b91c1c; color: #fff; font-weight: 800; transition: .25s; }
+.pr-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.pr-cheat { margin: 20px 0; padding: 28px 22px; border-radius: 22px; text-align: center; color: #fff; border: 2px solid #ef4444; background: linear-gradient(160deg, rgba(239, 68, 68, .22), rgba(60, 10, 10, .6)); }
+.pr-cheat-ic { font-size: 58px; } .pr-cheat h1 { margin: 6px 0; color: #fca5a5; } .pr-cheat h2 { margin: 0 0 12px; letter-spacing: .06em; }
+.pr-cheat.small { padding: 16px; margin-top: 8px; } .pr-cheat.small .pr-cheat-ic { font-size: 36px; } .pr-cheat.small h2 { font-size: 18px; }
+.pr-reason { font-size: 17px; }
+.pr-info { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: center; margin: 16px auto; text-align: left; }
+.pr-info img { width: 140px; border-radius: 12px; border: 2px solid #ef4444; transform: scaleX(-1); } .pr-info div { display: grid; gap: 4px; }
+.pr-cheat .ms-row { justify-content: center; }

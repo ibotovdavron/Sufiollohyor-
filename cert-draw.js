@@ -16,6 +16,7 @@
         <label class="sc-name">Ism familiyangiz <input id="scName" value="${esc(d.who || "")}" placeholder="Ism familiyangizni yozing"></label>
         <p>Sertifikatga nima qo‘yilsin: <b>rasm</b> yoki <b>emoji</b>?</p>
         <div class="sc-ch">
+          ${d.face ? `<button type="button" data-k="face"><img src="${d.face}" alt="" class="sc-face">📷 Imtihon vaqtidagi rasmim</button>` : ""}
           <label class="sc-up" data-k="up">🖼 Rasm yuklash<input type="file" id="scPhoto" accept="image/*" hidden></label>
           <button type="button" data-k="emoji">😀 Emoji tanlash</button>
         </div>
@@ -28,6 +29,7 @@
     const on = (k) => el.querySelectorAll("[data-k]").forEach((b) => b.classList.toggle("on", b.dataset.k === k));
     const redraw = () => { if (pic) { wrap.hidden = false; draw($("#scCv"), { ...d, who: $("#scName").value.trim() || "Ishtirokchi" }, pic); } };
     $("#scName").oninput = () => { try { localStorage.setItem("sofi_ms_name", JSON.stringify($("#scName").value)); } catch (e) { /* bo‘sh */ } clearTimeout(mount._t); mount._t = setTimeout(redraw, 250); };
+    const fb = el.querySelector('[data-k="face"]'); if (fb) fb.onclick = () => { emo.hidden = true; on("face"); pic = { img: d.face, mirror: true }; redraw(); wrap.scrollIntoView({ behavior: "smooth", block: "center" }); };
     el.querySelector('[data-k="emoji"]').onclick = () => { emo.hidden = false; on("emoji"); };
     emo.querySelectorAll("[data-em]").forEach((b) => (b.onclick = () => { emo.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); pic = { emoji: b.dataset.em }; redraw(); wrap.scrollIntoView({ behavior: "smooth", block: "center" }); }));
     $("#scPhoto").onchange = (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { emo.hidden = true; on("up"); pic = { img: r.result }; redraw(); wrap.scrollIntoView({ behavior: "smooth", block: "center" }); }; r.readAsDataURL(f); };
@@ -81,7 +83,7 @@
     const PX = W - 120 - 190, PY = 700, PW = 190, PH = 240;
     x.fillStyle = "#fff"; x.fillRect(PX - 4, PY - 4, PW + 8, PH + 8); x.strokeStyle = "#8a7a50"; x.lineWidth = 2; x.strokeRect(PX - 4, PY - 4, PW + 8, PH + 8);
     x.save(); x.beginPath(); x.rect(PX, PY, PW, PH); x.clip(); x.fillStyle = "#eef2f7"; x.fillRect(PX, PY, PW, PH);
-    if (ph) { const s = Math.max(PW / ph.width, PH / ph.height), w = ph.width * s, h = ph.height * s; x.drawImage(ph, PX + PW / 2 - w / 2, PY + PH / 2 - h / 2, w, h); }
+    if (ph) { const s = Math.max(PW / ph.width, PH / ph.height), w = ph.width * s, h = ph.height * s; if (pic.mirror) { x.translate(PX + PW / 2, 0); x.scale(-1, 1); x.translate(-(PX + PW / 2), 0); } x.drawImage(ph, PX + PW / 2 - w / 2, PY + PH / 2 - h / 2, w, h); }
     else { x.font = `${PW * 0.7}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(pic.emoji || "🎓", PX + PW / 2, PY + PH / 2 + 8); }
     x.restore();
     line(985);
