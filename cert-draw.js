@@ -20,7 +20,7 @@
           <button type="button" data-k="emoji">😀 Emoji tanlash</button>
         </div>
         <div class="sc-emo" id="scEmo" hidden>${EMO.map((e) => `<button type="button" data-em="${e}">${e}</button>`).join("")}</div>
-        <div class="sc-wrap" id="scWrap" hidden><canvas id="scCv" width="1600" height="1130"></canvas>
+        <div class="sc-wrap" id="scWrap" hidden><canvas id="scCv" width="1240" height="1754"></canvas>
           <div class="sc-row"><button type="button" class="ms-btn big" id="scDl">⬇ Sertifikatni yuklab olish</button><button type="button" class="ms-btn ghost" id="scShare" hidden>📤 Ulashish / galereyaga saqlash</button></div>
           <small class="muted">Telefonda yuklab olingan sertifikat «Yuklanmalar» (Downloads) papkasida bo‘ladi.</small></div>
       </div>`;
@@ -41,69 +41,65 @@
 
   async function draw(cv, d, pic) {
     const x = cv.getContext("2d"), W = cv.width, H = cv.height;
-    const ink = "#0b1220", gold = "#e0a82e", col = "#1d4ed8", col2 = "#f59e0b", SANS = "'Segoe UI', Inter, Roboto, Arial, sans-serif";
+    const ink = "#1c1917", SERIF = "Georgia, 'Times New Roman', 'Noto Serif', serif", SANS = "Arial, Helvetica, sans-serif";
     const [emb, cen, ph] = await Promise.all([loadImg(d.emblem || "assets/ms-emblem.svg?v=3"), loadImg("assets/markaz-logo.png"), loadImg(pic.img)]);
-    const T = (t, px, X, Y, o = {}) => { x.font = `${o.w || "700"} ${px}px ${o.f || SANS}`; x.fillStyle = o.c || ink; x.textAlign = o.a || "left"; x.textBaseline = "alphabetic"; x.fillText(t, X, Y); return x.measureText(t).width; };
-    const rr = (X, Y, w, h, r) => { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); };
-    const lg = (x0, y0, x1, y1, a, b) => { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
-    // tashqi fon
-    x.fillStyle = lg(0, 0, W, H, "#06102a", "#14204a"); x.fillRect(0, 0, W, H);
-    [[180, 160, 520, "#2563eb"], [W - 140, H - 120, 560, "#f59e0b"], [W - 320, 120, 380, "#22d3ee"]].forEach(([a, b, r, c]) => { const g = x.createRadialGradient(a, b, 0, a, b, r); g.addColorStop(0, c + "77"); g.addColorStop(1, c + "00"); x.fillStyle = g; x.fillRect(0, 0, W, H); });
-    x.save(); x.globalAlpha = 0.07; x.strokeStyle = "#fff"; for (let i = 0; i < W; i += 40) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); } for (let j = 0; j < H; j += 40) { x.beginPath(); x.moveTo(0, j); x.lineTo(W, j); x.stroke(); } x.restore();
-    // karta
-    const M = 56, CW = W - 2 * M, CH = H - 2 * M;
-    x.save(); x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 60; x.shadowOffsetY = 18; rr(M, M, CW, CH, 44); x.fillStyle = "#fff"; x.fill(); x.restore();
-    x.save(); rr(M, M, CW, CH, 44); x.clip(); x.fillStyle = lg(M, M, M + CW, M + CH, "#ffffff", "#fbf8ef"); x.fillRect(M, M, CW, CH);
-    // suv belgisi: markaz logosi, nomi va «MASHQ»
-    if (cen) { x.globalAlpha = 0.045; x.drawImage(cen, W - M - 520, M + 70, 460, 460); }
-    x.save(); x.globalAlpha = 0.03; x.fillStyle = ink; x.font = `900 24px ${SANS}`; x.textAlign = "center"; x.textBaseline = "middle"; x.translate(W / 2, H / 2); x.rotate(-Math.PI / 9);
-    for (let r = -7; r <= 7; r++) for (let c = -3; c <= 3; c++) x.fillText("SO‘FI OLLOHYOR O‘QUV MARKAZI", c * 520 + (r % 2 ? 260 : 0), r * 110);
-    x.globalAlpha = 0.045; x.font = `900 220px ${SANS}`; x.fillText("MASHQ", 120, 160); x.restore();
-    x.fillStyle = lg(M, 0, M + CW, 0, col, col2); x.fillRect(M, M, CW, 12);
+    const T = (t, px, X, Y, o = {}) => { x.font = `${o.w || "700"} ${px}px ${o.f || SERIF}`; x.fillStyle = o.c || ink; x.textAlign = o.a || "left"; x.textBaseline = "alphabetic"; x.fillText(t, X, Y); return x.measureText(t).width; };
+    // 1. oltin fon (markazi yorug‘roq)
+    const rg = x.createRadialGradient(W / 2, H * 0.45, 60, W / 2, H * 0.45, W * 0.9); rg.addColorStop(0, "#fbf6e6"); rg.addColorStop(0.55, "#efe1b6"); rg.addColorStop(1, "#d9c287"); x.fillStyle = rg; x.fillRect(0, 0, W, H);
+    // 2. olti burchakli naqsh (to‘r)
+    const hex = (cx, cy, r) => { x.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + Math.PI / 6; x[i ? "lineTo" : "moveTo"](cx + r * Math.cos(a), cy + r * Math.sin(a)); } x.closePath(); };
+    x.save(); x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = 1.4; const r0 = 16, hw = Math.sqrt(3) * r0;
+    for (let row = 0, y = 0; y < H + r0; row++, y += r0 * 1.5) for (let xx = (row % 2) * hw / 2; xx < W + hw; xx += hw) { hex(xx, y, r0); x.stroke(); }
     x.restore();
-    // chap: rasm/emoji
-    const PX = M + 70, PY = M + 110, PS = 380;
-    x.save(); x.shadowColor = "rgba(29,78,216,.4)"; x.shadowBlur = 40; x.shadowOffsetY = 14; rr(PX - 10, PY - 10, PS + 20, PS + 20, 70); x.fillStyle = lg(PX, PY, PX + PS, PY + PS, col, col2); x.fill(); x.restore();
-    rr(PX - 3, PY - 3, PS + 6, PS + 6, 64); x.fillStyle = "#fff"; x.fill();
-    x.save(); rr(PX + 6, PY + 6, PS - 12, PS - 12, 58); x.clip(); x.fillStyle = lg(PX, PY, PX + PS, PY + PS, "#eef2ff", "#fff7ed"); x.fillRect(PX, PY, PS, PS);
-    if (ph) { const s = Math.max(PS / ph.width, PS / ph.height), w = ph.width * s, h = ph.height * s; x.drawImage(ph, PX + PS / 2 - w / 2, PY + PS / 2 - h / 2, w, h); }
-    else { x.font = `${PS * 0.62}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(pic.emoji || "🎓", PX + PS / 2, PY + PS / 2 + 12); }
+    // 3. burchak bezaklari (katta naqsh)
+    const star = (cx, cy, s) => { x.save(); x.strokeStyle = "rgba(255,255,255,.9)"; x.lineWidth = 7; for (let k = 0; k < 6; k++) { x.save(); x.translate(cx, cy); x.rotate(k * Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(s * 0.5, -s * 0.29); x.lineTo(s, 0); x.lineTo(s * 0.5, s * 0.29); x.closePath(); x.stroke(); x.restore(); } x.restore(); };
+    x.save(); x.beginPath(); x.rect(0, 0, W, H); x.clip();
+    [[W - 120, 150, 120], [W - 30, 330, 100], [W - 300, 40, 90], [130, H - 160, 120], [30, H - 340, 100], [300, H - 40, 90]].forEach(([a, b, s]) => star(a, b, s));
     x.restore();
-    // oltin muhr + emblema
-    const sx = PX + PS / 2, sy = PY + PS + 175, sr = 118;
-    x.save(); x.translate(sx, sy); for (let i = 0; i < 36; i++) { x.rotate(Math.PI / 18); x.beginPath(); x.moveTo(0, -sr); x.lineTo(14, -sr + 22); x.lineTo(-14, -sr + 22); x.closePath(); x.fillStyle = i % 2 ? "#f6d365" : gold; x.fill(); } x.restore();
-    x.beginPath(); x.arc(sx, sy, sr - 18, 0, Math.PI * 2); x.fillStyle = lg(sx - sr, sy - sr, sx + sr, sy + sr, "#fde68a", "#b7791f"); x.fill();
-    if (emb) x.drawImage(emb, sx - (sr - 26), sy - (sr - 26), 2 * (sr - 26), 2 * (sr - 26));
-    // o‘ng: matnlar
-    const RX = PX + PS + 110, RW = W - M - 80 - RX;
-    x.font = `800 20px ${SANS}`; const kick = "MILLIY SERTIFIKAT FORMATIDAGI MASHQ IMTIHONI", kw = x.measureText(kick).width + 44;
-    rr(RX, M + 92, kw, 44, 22); x.fillStyle = "#1d4ed818"; x.fill(); T(kick, 20, RX + 22, M + 121, { w: "800", c: col });
-    x.font = `900 124px ${SANS}`; x.fillStyle = lg(RX, 0, RX + 820, 0, ink, col); x.textAlign = "left"; x.fillText("Sertifikat", RX - 4, M + 270);
-    T("Ushbu sertifikat faxr bilan topshiriladi", 26, RX, M + 330, { w: "500", c: "#64748b" });
-    let fs = 78; x.font = `900 ${fs}px ${SANS}`; while (x.measureText(d.who).width > RW && fs > 40) { fs -= 4; x.font = `900 ${fs}px ${SANS}`; }
-    T(d.who, fs, RX, M + 420, { w: "900", c: ink });
-    let chx = RX; const chip = (t, bg, fg) => { x.font = `800 22px ${SANS}`; const w = x.measureText(t).width + 36; rr(chx, M + 448, w, 46, 23); x.fillStyle = bg; x.fill(); T(t, 22, chx + 18, M + 479, { w: "800", c: fg }); chx += w + 12; };
-    chip("📘 " + d.subject, "#dbeafe", "#1d4ed8"); chip("🔢 " + d.variant + "-variant", "#fef3c7", "#b45309"); if (d.extra) chip(d.extra, "#dcfce7", "#15803d");
-    // ball halqasi va daraja
-    const gx = RX + 120, gy = M + 660, gr = 108, frac = Math.max(0, Math.min(1, d.ball / (d.max || 75)));
-    x.lineCap = "round"; x.lineWidth = 22; x.strokeStyle = "#e2e8f0"; x.beginPath(); x.arc(gx, gy, gr, Math.PI * 0.75, Math.PI * 2.25); x.stroke();
-    x.strokeStyle = lg(gx - gr, 0, gx + gr, 0, col, col2); x.beginPath(); x.arc(gx, gy, gr, Math.PI * 0.75, Math.PI * (0.75 + 1.5 * Math.max(0.02, frac))); x.stroke(); x.lineCap = "butt";
-    T(fmtN(d.ball), 58, gx, gy + 14, { a: "center", w: "900", c: ink }); T("BALL", 20, gx, gy + 46, { a: "center", w: "800", c: "#94a3b8" });
-    const tx = gx + gr + 50;
-    T("DARAJA", 20, tx, gy - 52, { w: "800", c: "#94a3b8" });
-    x.font = `900 52px ${SANS}`; const lw = Math.max(120, x.measureText(d.grade).width + 60); rr(tx, gy - 34, lw, 80, 40); x.fillStyle = lg(tx, 0, tx + lw, 0, "#f59e0b", gold); x.fill();
-    T(d.grade, 52, tx + lw / 2, gy + 25, { a: "center", w: "900", c: "#fff" });
-    T(`Foiz ko‘rsatkichi: ${fmtN(d.pct)} %`, 26, tx + lw + 30, gy + 4, { w: "800", c: ink });
-    T("Darajalar: C 46+ · C+ 50+ · B 55+ · B+ 60+ · A 65+ · A+ 70+", 20, tx, gy + 82, { w: "600", c: "#64748b" });
-    // pastki qator
-    const fy = H - M - 70;
-    x.strokeStyle = "#e2e8f0"; x.lineWidth = 2; x.beginPath(); x.moveTo(RX, fy - 62); x.lineTo(W - M - 80, fy - 62); x.stroke();
-    T("SANA", 17, RX, fy - 22, { w: "800", c: "#94a3b8" }); T(new Date().toLocaleDateString("ru-RU"), 30, RX, fy + 16, { w: "800", c: ink });
-    if (cen) x.drawImage(cen, RX + 330, fy - 50, 76, 76);
-    T("SO‘FI OLLOHYOR", 21, RX + 420, fy - 12, { w: "900", c: ink }); T("O‘QUV MARKAZI", 17, RX + 420, fy + 14, { w: "800", c: "#16a34a" });
-    const no = "№ MS-" + String(Math.abs([...(d.who + d.subject + d.variant + d.ball)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) | 0, 7)) % 1000000).padStart(6, "0");
-    T("SERTIFIKAT RAQAMI", 17, W - M - 80, fy - 22, { a: "right", w: "800", c: "#94a3b8" }); T(no, 30, W - M - 80, fy + 16, { a: "right", w: "800", c: ink });
-    T("Mashq natijasi · rasmiy sertifikat emas — rasmiy sertifikat faqat Bilim va malakalarni baholash agentligi imtihonida beriladi", 15, W / 2, H - M - 18, { a: "center", w: "500", c: "#a3adc2" });
+    // 4. ramka
+    x.strokeStyle = "#a8862f"; x.lineWidth = 6; x.strokeRect(30, 30, W - 60, H - 60); x.strokeStyle = "#fff"; x.lineWidth = 3; x.strokeRect(44, 44, W - 88, H - 88);
+    // 5. suv belgisi: markaz logosi, nomi, «MASHQ»
+    x.save(); if (cen) { x.globalAlpha = 0.06; x.drawImage(cen, W / 2 - 330, H / 2 - 300, 660, 660); }
+    x.globalAlpha = 0.05; x.fillStyle = "#5b4a16"; x.font = `900 26px ${SANS}`; x.textAlign = "center"; x.textBaseline = "middle"; x.translate(W / 2, H / 2); x.rotate(-Math.PI / 6);
+    for (let r = -9; r <= 9; r++) for (let c = -2; c <= 2; c++) x.fillText("SO‘FI OLLOHYOR O‘QUV MARKAZI", c * 560 + (r % 2 ? 280 : 0), r * 120);
+    x.globalAlpha = 0.07; x.font = `900 250px ${SANS}`; x.fillText("MASHQ", 0, 60); x.restore();
+    // 6. sarlavha
+    if (emb) x.drawImage(emb, W / 2 - 95, 110, 190, 190);
+    T("SO‘FI OLLOHYOR O‘QUV MARKAZI", 30, W / 2, 360, { a: "center", w: "700" });
+    T("MILLIY SERTIFIKAT SIMULYATORI", 30, W / 2, 400, { a: "center", w: "700" });
+    x.fillStyle = ink; x.fillRect(120, 440, W - 240, 6);
+    T("UMUMTA’LIM FANINI BILISH DARAJASI", 34, W / 2, 520, { a: "center", w: "700" });
+    T("BO‘YICHA MASHQ IMTIHONI NATIJASI", 34, W / 2, 565, { a: "center", w: "700" });
+    const L = 130, V = 560, line = (y) => { x.strokeStyle = "rgba(120,100,50,.35)"; x.lineWidth = 2; x.beginPath(); x.moveTo(120, y); x.lineTo(W - 120, y); x.stroke(); };
+    const no = "MS" + String(new Date().getFullYear()).slice(2) + " " + String(Math.abs([...(d.who + d.subject + d.variant + d.ball)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) | 0, 7)) % 10000000).padStart(7, "0");
+    T("Sertifikat raqami:", 26, L, 640, { w: "400" }); T(no, 28, 780, 640, { a: "left", w: "700" }); line(675);
+    // 7. shaxsiy ma’lumotlar + rasm
+    const parts = String(d.who || "").trim().split(/\s+/), fam = (parts[0] || "—").toUpperCase(), ism = (parts.slice(1).join(" ") || "—").toUpperCase();
+    T("Familiyasi:", 26, L, 740, { w: "400" }); T(fam, 28, 480, 740);
+    T("Ismi:", 26, L, 795, { w: "400" }); T(ism, 28, 480, 795);
+    T("Variant:", 26, L, 850, { w: "400" }); T(String(d.variant), 28, 480, 850);
+    const PX = W - 120 - 190, PY = 700, PW = 190, PH = 240;
+    x.fillStyle = "#fff"; x.fillRect(PX - 4, PY - 4, PW + 8, PH + 8); x.strokeStyle = "#8a7a50"; x.lineWidth = 2; x.strokeRect(PX - 4, PY - 4, PW + 8, PH + 8);
+    x.save(); x.beginPath(); x.rect(PX, PY, PW, PH); x.clip(); x.fillStyle = "#eef2f7"; x.fillRect(PX, PY, PW, PH);
+    if (ph) { const s = Math.max(PW / ph.width, PH / ph.height), w = ph.width * s, h = ph.height * s; x.drawImage(ph, PX + PW / 2 - w / 2, PY + PH / 2 - h / 2, w, h); }
+    else { x.font = `${PW * 0.7}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(pic.emoji || "🎓", PX + PW / 2, PY + PH / 2 + 8); }
+    x.restore();
+    line(985);
+    // 8. natija
+    const row = (k, v, y, big) => { T(k, 30, L, y, { w: "400" }); T(v, big ? 34 : 30, 780, y, { w: "700" }); };
+    row("Umumta’lim fani:", d.subject, 1060);
+    row("Umumiy to‘plagan bali:", fmtN(d.ball), 1120);
+    row("Umumiy ballga nisbatan foiz ko‘rsatkichi:", fmtN(d.pct) + " %", 1180);
+    row("Sertifikat darajasi:", d.grade, 1240, true);
+    if (d.extra) { T("Test sinovi natijasi:", 26, L + 6, 1330, { w: "400" }); T(d.extra, 26, W - 120, 1330, { a: "right", w: "400" }); }
+    else { T("Test sinovi natijasi:", 26, L + 6, 1330, { w: "400" }); T(fmtN(d.ball), 26, W - 120, 1330, { a: "right", w: "400" }); }
+    line(1440);
+    // 9. pastki qism
+    const dt = new Date(); T("Berilgan sanasi: ", 26, L, 1500, { w: "400" }); x.font = `400 26px ${SERIF}`; const bw = x.measureText("Berilgan sanasi: ").width; T(dt.toLocaleDateString("ru-RU"), 26, L + bw, 1500, { w: "700" });
+    T("Turi: mashq natijasi", 26, W - 120, 1500, { a: "right", w: "700" });
+    x.fillStyle = "#fff"; x.fillRect(W / 2 - 75, 1525, 150, 150); if (cen) x.drawImage(cen, W / 2 - 67, 1533, 134, 134);
+    T("O‘quv markazi", 26, W / 2 - 100, 1610, { a: "right", w: "700" }); T("SO‘FI OLLOHYOR", 26, W / 2 + 100, 1610, { a: "left", w: "700" });
+    T("Mashq natijasi · rasmiy sertifikat emas. Rasmiy sertifikat faqat Bilim va malakalarni baholash agentligi imtihonida beriladi.", 17, W / 2, H - 58, { a: "center", w: "400", f: SANS, c: "#6b5a2a" });
   }
   window.SofiCert = { mount };
 })();

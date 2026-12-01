@@ -146,3 +146,4 @@ body.ms-on .bottom-nav { display: none !important; }
 .sc-wrap { margin-top: 16px; } .sc-wrap canvas { width: 100%; max-width: 900px; height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
 .sc-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0 6px; }
 @media print { .sc-box h2, .sc-box p, .sc-ch, .sc-emo, .sc-name, .sc-row { display: none; } }
+.sc-wrap canvas { max-width: 560px; }
