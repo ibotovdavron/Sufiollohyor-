@@ -1,54 +1,39 @@
-/* Xalqaro baholash (TIMSS, PISA) — zamonaviy shisha dizayn (statik, animatsiyasiz) */
-.xb-wrap { position: relative; overflow: hidden; margin-top: 8px; padding: 24px; border-radius: 28px; color: #fff;
-  background-image: linear-gradient(rgba(125, 211, 252, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(125, 211, 252, .07) 1px, transparent 1px),
-    radial-gradient(90% 120% at 0% 0%, rgba(14, 165, 233, .45), transparent 60%), radial-gradient(80% 120% at 100% 100%, rgba(139, 92, 246, .45), transparent 60%), linear-gradient(160deg, #0b1838, #120a33);
-  background-size: 28px 28px, 28px 28px, auto, auto, auto; border: 1px solid rgba(125, 211, 252, .35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 20px 50px rgba(0, 0, 0, .4); }
-.xb-head { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; }
-.xb-globe { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 28px; font-size: 54px;
-  background: linear-gradient(145deg, #7dd3fc, #0284c7 55%, #4c1d95); border: 1px solid rgba(255, 255, 255, .4); box-shadow: 0 14px 34px rgba(14, 165, 233, .45), inset 0 1px 0 rgba(255, 255, 255, .6); }
-.xb-kick { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; letter-spacing: .12em; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2); }
-.xb-ttl h1 { margin: 8px 0 6px; font-size: clamp(32px, 5vw, 52px); line-height: 1; letter-spacing: -.02em; background: linear-gradient(90deg, #fff, #7dd3fc 50%, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.xb-ttl p { margin: 0; max-width: 680px; font-size: 15px; opacity: .85; }
-.xb-stats { display: flex; gap: 10px; }
-.xb-stats span { display: grid; place-items: center; min-width: 76px; padding: 10px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .15); }
-.xb-stats b { font-size: 24px; line-height: 1.1; } .xb-stats small { font-size: 11px; opacity: .7; }
-.xb-feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
-.xb-feat div { display: grid; gap: 3px; align-content: start; padding: 14px; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); }
-.xb-feat div.red { background: rgba(239, 68, 68, .14); border-color: rgba(248, 113, 113, .5); }
-.xb-feat span { font-size: 24px; } .xb-feat b { font-size: 15px; } .xb-feat small { font-size: 12.5px; opacity: .78; line-height: 1.45; }
-.xb-note { margin: 12px 2px 0; font-size: 12.5px; opacity: .65; }
-.xb-group { margin-top: 26px; }
-.xb-group h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; font-size: clamp(18px, 2.4vw, 22px); }
-.xb-group h2 small { font-size: 13px; font-weight: 600; opacity: .6; }
-.xb-tag { display: inline-block; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: 900; letter-spacing: .1em; color: #fff; background: linear-gradient(135deg, #0ea5e9, #2563eb); }
-.pisa .xb-tag, .xb-prep .xb-tag.pisa { background: linear-gradient(135deg, #8b5cf6, #c026d3); }
-.talis .xb-tag { background: linear-gradient(135deg, #64748b, #334155); }
-.xb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-.xb-card { --c: #38bdf8; position: relative; overflow: hidden; display: grid; gap: 8px; align-content: start; text-align: left; padding: 18px; border-radius: 22px; color: #fff; font: inherit; cursor: pointer;
-  background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--c) 28%, transparent), transparent 60%), linear-gradient(165deg, rgba(20, 35, 75, .85), rgba(10, 16, 40, .9));
-  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 18%, transparent), inset 0 1px 0 rgba(255, 255, 255, .18); transition: transform .2s, box-shadow .2s; }
-.pisa .xb-card { --c: #a78bfa; }
-.xb-card:hover { transform: translateY(-3px); box-shadow: 0 0 34px color-mix(in srgb, var(--c) 35%, transparent), inset 0 1px 0 rgba(255, 255, 255, .25); }
-.xb-ic { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; font-size: 32px;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--c, #38bdf8) 70%, #fff), var(--c, #38bdf8) 55%, color-mix(in srgb, var(--c, #38bdf8) 60%, #000));
-  border: 1px solid rgba(255, 255, 255, .35); box-shadow: 0 10px 24px color-mix(in srgb, var(--c, #38bdf8) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, .5); }
-.xb-card b { font-size: 18px; line-height: 1.25; } .xb-card small { font-size: 13px; opacity: .75; line-height: 1.5; }
-.xb-meta { display: flex; flex-wrap: wrap; gap: 6px; } .xb-meta i { font-style: normal; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 99px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); }
-.xb-go { justify-self: start; margin-top: 4px; padding: 8px 14px; border-radius: 12px; font-weight: 900; font-size: 14px; color: #06142e; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 60%, #fff), var(--c)); }
-.xb-talis { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 20px; border: 1px dashed rgba(148, 163, 184, .5); background: rgba(255, 255, 255, .03); }
-.xb-talis .xb-ic { --c: #64748b; flex: none; } .xb-talis b { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; } .xb-talis small { opacity: .75; line-height: 1.5; }
-.xb-scales, .xb-hist { margin-top: 26px; padding: 18px 20px; border-radius: 22px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
-.xb-scales h2, .xb-hist h2 { margin-top: 0; }
-.xb-sc { padding: 12px 0; border-bottom: 1px dashed var(--line); } .xb-sc > b { display: block; margin-bottom: 8px; }
+/* Xalqaro baholash (TIMSS, PISA) — sodda dizayn */
+.xb-head { margin-top: 8px; padding: 22px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); text-align: center; }
+.xb-head h1 { margin: 0 0 6px; font-size: clamp(24px, 3.6vw, 34px); }
+.xb-head p { margin: 0 auto; max-width: 640px; opacity: .8; }
+.xb-logos { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 18px; }
+.xb-logos div { display: grid; justify-items: center; gap: 4px; width: 130px; }
+.xb-logos img { width: 92px; height: 92px; } .xb-logos b { font-size: 16px; } .xb-logos small { font-size: 12px; opacity: .65; }
+.xb-rules { margin-top: 14px; padding: 16px 18px; border-radius: 16px; border: 1px solid rgba(248, 113, 113, .4); background: rgba(239, 68, 68, .06); }
+.xb-rules ul { margin: 8px 0; padding-left: 4px; list-style: none; display: grid; gap: 6px; } .xb-rules li { font-size: 14px; }
+.xb-group { margin-top: 24px; }
+.xb-group h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 22px; }
+.xb-group h2 img { width: 44px; height: 44px; } .xb-group h2 small { font-size: 13px; font-weight: 600; opacity: .6; }
+.xb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.xb-card { --c: #0ea5e9; display: grid; gap: 8px; align-content: start; text-align: left; padding: 16px; border-radius: 16px; color: inherit; font: inherit; cursor: pointer;
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-top: 4px solid var(--c); }
+.pisa .xb-card { --c: #8b5cf6; }
+.xb-card:hover { background: rgba(255, 255, 255, .07); }
+.xb-card b { font-size: 17px; line-height: 1.3; } .xb-emo { margin-right: 2px; }
+.xb-card small { font-size: 13px; opacity: .72; line-height: 1.5; }
+.xb-meta { display: flex; flex-wrap: wrap; gap: 6px; } .xb-meta i { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: rgba(255, 255, 255, .07); }
+.xb-go { justify-self: start; margin-top: 2px; padding: 7px 14px; border-radius: 10px; font-weight: 800; font-size: 14px; color: #fff; background: var(--c); }
+.xb-talis { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; border: 1px dashed var(--line); background: rgba(255, 255, 255, .03); }
+.xb-talis img { width: 64px; height: 64px; flex: none; } .xb-talis b { display: block; margin-bottom: 4px; } .xb-talis small { opacity: .72; line-height: 1.5; }
+.xb-scales, .xb-hist { margin-top: 24px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+.xb-scales h2, .xb-hist h2 { margin-top: 0; font-size: 20px; }
+.xb-sc { padding: 10px 0; border-bottom: 1px dashed var(--line); } .xb-sc > b { display: block; margin-bottom: 8px; font-size: 14px; }
 .xb-steps { display: flex; gap: 4px; }
-.xb-steps span { flex: 1; min-width: 0; padding: 8px 6px; border-radius: 10px; text-align: center; font-size: 11.5px; line-height: 1.3; color: #fff;
-  background: color-mix(in srgb, #22c55e calc(var(--k) * 100%), #ef4444); opacity: .92; }
-.xb-steps span i { display: block; font-style: normal; font-weight: 900; font-size: 14px; } .xb-steps span small { opacity: .8; font-size: 10px; }
+.xb-steps span { flex: 1; min-width: 0; padding: 6px 4px; border-radius: 8px; text-align: center; font-size: 11px; line-height: 1.3; color: #fff; background: color-mix(in srgb, #16a34a calc(var(--k) * 100%), #dc2626); }
+.xb-steps span i { display: block; font-style: normal; font-weight: 900; font-size: 13px; } .xb-steps span small { opacity: .8; font-size: 10px; }
+@media (max-width: 640px) { .xb-logos div { width: 96px; } .xb-logos img { width: 72px; height: 72px; } .xb-steps { flex-wrap: wrap; } .xb-steps span { flex: 1 1 22%; } }
 /* Tayyorgarlik */
-.xb-prep { margin-top: 12px; padding: 22px; border-radius: 24px; border: 1px solid rgba(125, 211, 252, .35); background: linear-gradient(160deg, rgba(14, 40, 80, .7), rgba(18, 10, 51, .7)); color: #fff; }
+.xb-prep { margin-top: 12px; padding: 20px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+.xb-plogo { width: 64px; height: 64px; flex: none; }
 .xb-prep-h { display: flex; gap: 14px; align-items: center; } .xb-prep-h h2 { margin: 6px 0; }
 .xb-camprev { display: grid; gap: 8px; justify-items: start; margin: 16px 0; }
-.xb-camprev video { width: 260px; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; background: #000; transform: scaleX(-1); border: 2px solid #38bdf8; box-shadow: 0 0 24px rgba(56, 189, 248, .35); }
+.xb-camprev video { width: 260px; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; background: #000; transform: scaleX(-1); border: 2px solid #38bdf8; }
 .xb-camprev span { padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, .08); font-size: 13px; font-weight: 700; }
 .xb-bad { color: #f87171 !important; font-weight: 800; }
 @media (max-width: 760px) {
