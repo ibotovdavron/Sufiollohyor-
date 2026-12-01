@@ -254,6 +254,8 @@
         </div>
       </section>
 
+      <a class="am-xb rv" href="xalqaro.html"><span class="am-xb-ic">🌍</span><span class="am-xb-tx"><small>XALQARO BAHOLASH TADQIQOTLARI</small><b>TIMSS · PISA mashq testlari</b><em>Xalqaro shkala bo‘yicha ball va daraja · kamera nazorati · g‘irromlikni aniqlash</em></span><span class="am-xb-go">Boshlash →</span></a>
+
       <section class="am-how rv">
         ${[["🌍", "Hayotiy misol", "Bu bilim qayerda kerak?"], ["📖", "Oddiy tushuntirish", "Qisqa va tushunarli"], ["🔬", "Jonli tajriba", "Surib, bosib ko‘ring"], ["✅", "Kichik test", "O‘zingizni sinang"]]
           .map(([ic, b, s_], i) => `<div class="am-how-step" style="--d:${i * 140}ms"><span class="ic">${ic}</span><b>${b}</b><small>${s_}</small></div>`).join('<i class="am-how-line" aria-hidden="true"></i>')}

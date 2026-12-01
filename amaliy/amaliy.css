@@ -568,3 +568,10 @@ b.v { color: #fde047; }
 .am-ms-hud::after, .am-ms-card.ready::after, .am-ms-ic::after, .am-ms-tap { display: none !important; }
 .am-ms-ic .i-ln { stroke-dashoffset: 0; }
 .am-ms-card:hover, .am-ms-card.ready:hover, .am-ms-card:hover .am-ms-ic { transform: none; }
+/* Xalqaro baholash banneri */
+.am-xb { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; margin: 14px 0 10px; padding: 16px 20px; border-radius: 22px; text-decoration: none; color: #fff;
+  background: linear-gradient(135deg, rgba(14, 165, 233, .25), rgba(139, 92, 246, .25)); border: 1px solid rgba(125, 211, 252, .5); box-shadow: 0 0 22px rgba(56, 189, 248, .18); }
+.am-xb-ic { font-size: 40px; } .am-xb-tx { display: grid; gap: 3px; } .am-xb-tx small { font-size: 11px; font-weight: 900; letter-spacing: .12em; color: #bae6fd; }
+.am-xb-tx b { font-size: clamp(18px, 2.4vw, 24px); } .am-xb-tx em { font-style: normal; font-size: 13px; opacity: .8; }
+.am-xb-go { padding: 10px 16px; border-radius: 12px; background: #38bdf8; color: #082f49; font-weight: 900; white-space: nowrap; }
+@media (max-width: 640px) { .am-xb { grid-template-columns: auto 1fr; } .am-xb-go { grid-column: 1 / -1; text-align: center; } }
