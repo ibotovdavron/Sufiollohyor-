@@ -282,6 +282,13 @@
     x.strokeStyle = gold; x.lineWidth = 16; x.strokeRect(28, 28, W - 56, H - 56);
     x.strokeStyle = navy; x.lineWidth = 3; x.strokeRect(54, 54, W - 108, H - 108);
     x.fillStyle = gold; [[54, 54], [W - 54, 54], [54, H - 54], [W - 54, H - 54]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a, b - 22); x.lineTo(a + 22, b); x.lineTo(a, b + 22); x.lineTo(a - 22, b); x.closePath(); x.fill(); });
+    // suv belgisi: markaz logosi va nomi
+    x.save(); x.beginPath(); x.rect(60, 70, W - 120, H - 130); x.clip();
+    if (cen) { x.globalAlpha = 0.07; const ls = 560; x.drawImage(cen, W / 2 - ls / 2, H / 2 - ls / 2 + 40, ls, ls); }
+    x.globalAlpha = 0.045; x.fillStyle = navy; x.font = "900 30px Arial, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.translate(W / 2, H / 2); x.rotate(-Math.PI / 7);
+    for (let r = -6; r <= 6; r++) for (let c = -3; c <= 3; c++) x.fillText("SO‘FI OLLOHYOR O‘QUV MARKAZI", c * 700 + (r % 2 ? 350 : 0), r * 150);
+    x.restore();
     x.fillStyle = col; x.fillRect(54, 54, W - 108, 10);
     if (logo) x.drawImage(logo, W / 2 - 75, 90, 150, 150);
     const T = (t, px, y, o = {}) => { x.font = `${o.w || "700"} ${px}px ${o.f || "Georgia, 'Times New Roman', serif"}`; x.fillStyle = o.c || navy; x.textAlign = o.a || "center"; x.fillText(t, o.x == null ? W / 2 : o.x, y); };
