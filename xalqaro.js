@@ -33,24 +33,28 @@
     stopAll();
     const hist = LS.get(HIST, []);
     app.innerHTML = `
-      <section class="xb-wrap">
-        <header class="xb-head">
-          <span class="xb-globe">🌍</span>
-          <div class="xb-ttl"><span class="xb-kick">✦ XALQARO BAHOLASH TADQIQOTLARI</span><h1>TIMSS · PISA</h1><p>Xalqaro tadqiqotlar uslubidagi mashq testlari: bilimni hayotiy vaziyatlarda qo‘llay olishni tekshiradi. Natija xalqaro shkalada (taxminan 300–700 ball) va daraja bilan chiqadi.</p></div>
-          <div class="xb-stats"><span><b>${T.length}</b><small>test</small></span><span><b>${T.reduce((a, t) => a + t.items.length, 0)}</b><small>topshiriq</small></span><span><b>📷</b><small>nazorat</small></span></div>
-        </header>
-        <div class="xb-feat">
-          <div><span>📷</span><b>Kamera nazorati</b><small>Test davomida yuzingiz ekran burchagida ko‘rinib turadi</small></div>
-          <div><span>⛶</span><b>To‘liq ekran</b><small>Test butun ekranda, boshqa narsa ochilmaydi</small></div>
-          <div class="red"><span>⛔</span><b>G‘irromlik = to‘xtash</b><small>Boshqa oynaga o‘tish, yopish yoki kamerani o‘chirish testni to‘xtatadi</small></div>
-          <div><span>🚫</span><b>Nusxa olish yo‘q</b><small>Nusxa olish, qo‘yish, belgilash va o‘ng tugma bloklangan</small></div>
+      <section class="xb-head">
+        <h1>Xalqaro baholash tadqiqotlari</h1>
+        <p>TIMSS va PISA uslubidagi mashq testlari. Natija xalqaro shkalada (taxminan 300–700 ball) va daraja bilan chiqadi.</p>
+        <div class="xb-logos">
+          <div><img src="assets/xb-timss.svg?v=1" alt="TIMSS"><b>TIMSS</b><small>IEA · 4- va 8-sinf</small></div>
+          <div><img src="assets/xb-pisa.svg?v=1" alt="PISA"><b>PISA</b><small>OECD · 15 yosh</small></div>
+          <div><img src="assets/xb-talis.svg?v=1" alt="TALIS"><b>TALIS</b><small>OECD · o‘qituvchilar</small></div>
         </div>
-        <p class="xb-note">Eslatma: sayt boshqa qurilmani (masalan, ikkinchi telefonni) to‘sa olmaydi, shuning uchun kamera tasviri ustoz nazorati uchun doim ko‘rinib turadi.</p>
+      </section>
+      <section class="xb-rules">
+        <b>🛡 Test nazorat ostida o‘tadi</b>
+        <ul>
+          <li>📷 Kamera yoqiladi, yuzingiz ekran burchagida ko‘rinib turadi.</li>
+          <li>⛔ Boshqa oynaga o‘tsangiz, to‘liq ekrandan chiqsangiz, sahifani yopsangiz yoki kamerani o‘chirsangiz, test to‘xtaydi va <b>g‘irromlik</b> deb yoziladi.</li>
+          <li>🚫 Nusxa olish, qo‘yish va o‘ng tugma ishlamaydi.</li>
+        </ul>
+        <small class="muted">Sayt ikkinchi telefonni to‘sa olmaydi, shuning uchun kamera tasviri ustoz nazorati uchun ko‘rinib turadi.</small>
       </section>
       ${msg || ""}
-      <section class="xb-group timss"><h2><span class="xb-tag">TIMSS</span> Matematika va tabiiy fanlar tendensiyalari <small>4- va 8-sinflar</small></h2><div class="xb-grid">${T.filter((t) => t.org === "TIMSS").map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><span class="xb-ic">${t.icon}</span><b>${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Boshlash →</span></button>`).join("")}</div></section>
-      <section class="xb-group pisa"><h2><span class="xb-tag">PISA</span> O‘quvchilarni xalqaro baholash dasturi <small>15 yosh</small></h2><div class="xb-grid">${T.filter((t) => t.org === "PISA").map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><span class="xb-ic">${t.icon}</span><b>${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Boshlash →</span></button>`).join("")}</div></section>
-      <section class="xb-group talis"><div class="xb-talis"><span class="xb-ic">👩‍🏫</span><div><b><span class="xb-tag">TALIS</span> O‘qituvchilar tadqiqoti</b><small>TALIS o‘quvchilar uchun test emas. U o‘qituvchilar va maktab rahbarlari o‘rtasida o‘tkaziladigan so‘rovnoma bo‘lib, o‘qitish sharoiti, kasbiy rivojlanish va maktab muhitini o‘rganadi. Unda ball yoki to‘g‘ri javob yo‘q.</small></div></div></section>
+      <section class="xb-group timss"><h2><img src="assets/xb-timss.svg?v=1" alt=""> TIMSS <small>Matematika va tabiiy fanlar · IEA</small></h2><div class="xb-grid">${T.filter((t) => t.org === "TIMSS").map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><b><span class="xb-emo">${t.icon}</span> ${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Boshlash →</span></button>`).join("")}</div></section>
+      <section class="xb-group pisa"><h2><img src="assets/xb-pisa.svg?v=1" alt=""> PISA <small>Savodxonlik · OECD</small></h2><div class="xb-grid">${T.filter((t) => t.org === "PISA").map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><b><span class="xb-emo">${t.icon}</span> ${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Boshlash →</span></button>`).join("")}</div></section>
+      <section class="xb-group talis"><div class="xb-talis"><img src="assets/xb-talis.svg?v=1" alt="TALIS"><div><b>TALIS — o‘qituvchilar tadqiqoti</b><small>TALIS o‘quvchilar uchun test emas. U o‘qituvchilar va maktab rahbarlari o‘rtasida o‘tkaziladigan so‘rovnoma bo‘lib, o‘qitish sharoiti, kasbiy rivojlanish va maktab muhitini o‘rganadi. Unda ball yoki to‘g‘ri javob yo‘q.</small></div></div></section>
       <section class="xb-scales"><h2>📏 Baholash shkalalari</h2>${Object.values(SCALES).map((s) => { const lv = s.levels.filter((l) => l[0]).slice().reverse(); return `<div class="xb-sc"><b>${s.title}</b><div class="xb-steps">${lv.map((l, i) => `<span style="--k:${i / Math.max(1, lv.length - 1)}"><i>${l[0]}+</i>${l[1].replace(" (", "<br><small>(").replace(")", ")</small>")}</span>`).join("")}</div></div>`; }).join("")}
         <p class="muted">Rasmiy tadqiqotlarda ball murakkab statistik model asosida hisoblanadi, o‘rtacha qiymat 500 atrofida. Bu yerdagi ball mashq uchun taxminiy hisob.</p></section>
       ${hist.length ? `<section class="ms-hist xb-hist"><h2>🕘 Oldingi natijalar</h2>${hist.slice(0, 10).map((h) => `<div><b>${esc(h.name)}</b><span>${h.date}${h.who ? " · " + esc(h.who) : ""}</span>${h.cheat ? `<em class="xb-bad">⛔ G‘irromlik</em><strong>${esc(h.reason)}</strong>` : `<em>${esc(h.level)}</em><strong>${h.score} ball</strong>`}</div>`).join("")}</section>` : ""}`;
@@ -61,7 +65,7 @@
   async function prepare(t) {
     app.innerHTML = `
       <section class="xb-prep" style="--c:${t.org === "PISA" ? "#a78bfa" : "#38bdf8"}">
-        <div class="xb-prep-h"><span class="xb-ic">${t.icon}</span><div><span class="xb-tag ${t.org === "PISA" ? "pisa" : ""}">${t.org}</span><h2>${esc(t.name)}</h2><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span></div></div>
+        <div class="xb-prep-h"><img class="xb-plogo" src="assets/xb-${t.org.toLowerCase()}.svg?v=1" alt="${t.org}"><div><h2>${esc(t.name)}</h2><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span></div></div>
         <label class="ms-lbl">Ism familiyangiz <input id="xbName" value="${esc(me())}" placeholder="Ism familiya"></label>
         <div class="xb-camprev"><video id="xbPrev" autoplay playsinline muted></video><span id="xbCamSt">📷 Kamera ulanmoqda…</span></div>
         <div class="ms-row"><button class="ms-btn big" id="xbGo" disabled>🚀 Testni boshlash</button><button class="ms-btn ghost" id="xbBack">← Orqaga</button></div>
