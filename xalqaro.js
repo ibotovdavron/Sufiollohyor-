@@ -275,51 +275,69 @@
   }
   async function drawCert(d, pic) {
     const cv = document.getElementById("xbCert"), x = cv.getContext("2d"), W = cv.width, H = cv.height;
-    const navy = "#0f2a5c", gold = "#b8901f", col = d.org === "PISA" ? "#6d28d9" : "#0369a1";
+    const ink = "#0b1733", gold = "#d4a017", col = d.org === "PISA" ? "#7c3aed" : "#0284c7", col2 = d.org === "PISA" ? "#c026d3" : "#06b6d4";
+    const SANS = "'Segoe UI', Inter, Roboto, Arial, sans-serif";
     const [logo, cen, ph] = await Promise.all([loadImg(`assets/xb-${d.org.toLowerCase()}.svg?v=1`), loadImg("assets/markaz-logo.png"), pic.img ? loadImg(pic.img) : null]);
-    // fon va ramka
-    const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#fffdf6"); bg.addColorStop(1, "#f6efdc"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
-    x.strokeStyle = gold; x.lineWidth = 16; x.strokeRect(28, 28, W - 56, H - 56);
-    x.strokeStyle = navy; x.lineWidth = 3; x.strokeRect(54, 54, W - 108, H - 108);
-    x.fillStyle = gold; [[54, 54], [W - 54, 54], [54, H - 54], [W - 54, H - 54]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a, b - 22); x.lineTo(a + 22, b); x.lineTo(a, b + 22); x.lineTo(a - 22, b); x.closePath(); x.fill(); });
-    // suv belgisi: markaz logosi va nomi
-    x.save(); x.beginPath(); x.rect(60, 70, W - 120, H - 130); x.clip();
-    if (cen) { x.globalAlpha = 0.07; const ls = 560; x.drawImage(cen, W / 2 - ls / 2, H / 2 - ls / 2 + 40, ls, ls); }
-    x.globalAlpha = 0.045; x.fillStyle = navy; x.font = "900 30px Arial, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
-    x.translate(W / 2, H / 2); x.rotate(-Math.PI / 7);
-    for (let r = -6; r <= 6; r++) for (let c = -3; c <= 3; c++) x.fillText("SO‘FI OLLOHYOR O‘QUV MARKAZI", c * 700 + (r % 2 ? 350 : 0), r * 150);
+    const T = (t, px, X, Y, o = {}) => { x.font = `${o.w || "700"} ${px}px ${o.f || SANS}`; x.fillStyle = o.c || ink; x.textAlign = o.a || "left"; x.textBaseline = "alphabetic"; x.fillText(t, X, Y); };
+    const rr = (X, Y, w, h, r) => { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); };
+    // fon
+    x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
+    // chap panel
+    const PW = 540, g = x.createLinearGradient(0, 0, PW, H); g.addColorStop(0, ink); g.addColorStop(1, col); x.fillStyle = g; x.fillRect(0, 0, PW, H);
+    x.save(); x.beginPath(); x.rect(0, 0, PW, H); x.clip(); x.globalAlpha = 0.12; x.strokeStyle = "#fff"; x.lineWidth = 2;
+    [[PW, 0, 260], [PW, 0, 380], [PW, 0, 500], [0, H, 220], [0, H, 340]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, Math.PI * 2); x.stroke(); });
+    x.globalAlpha = 0.08; x.fillStyle = "#fff"; for (let i = 0; i < 14; i++) for (let j = 0; j < 9; j++) { x.beginPath(); x.arc(40 + j * 26, H - 360 + i * 26, 2.2, 0, Math.PI * 2); x.fill(); }
     x.restore();
-    x.fillStyle = col; x.fillRect(54, 54, W - 108, 10);
-    if (logo) x.drawImage(logo, W / 2 - 75, 90, 150, 150);
-    const T = (t, px, y, o = {}) => { x.font = `${o.w || "700"} ${px}px ${o.f || "Georgia, 'Times New Roman', serif"}`; x.fillStyle = o.c || navy; x.textAlign = o.a || "center"; x.fillText(t, o.x == null ? W / 2 : o.x, y); };
-    T("SERTIFIKAT", 104, 345, { c: navy, w: "900" });
-    x.save(); x.font = "700 24px Arial, sans-serif"; x.fillStyle = gold; x.textAlign = "center"; x.fillText(`XALQARO BAHOLASH · ${d.org} USLUBIDAGI MASHQ TESTI`.split("").join("\u200a"), W / 2, 392); x.restore();
     // rasm / emoji
-    const cx = 330, cy = 640, R = 165;
-    x.save(); x.beginPath(); x.arc(cx, cy, R + 12, 0, Math.PI * 2); x.fillStyle = gold; x.fill(); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.fillStyle = "#fff"; x.fill(); x.clip();
+    const cx = PW / 2, cy = 400, R = 170;
+    x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 40; x.beginPath(); x.arc(cx, cy, R + 14, 0, Math.PI * 2); x.fillStyle = "#fff"; x.fill(); x.restore();
+    x.beginPath(); x.arc(cx, cy, R + 14, 0, Math.PI * 2); x.lineWidth = 6; x.strokeStyle = gold; x.stroke();
+    x.save(); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.fillStyle = "#f1f5f9"; x.fill(); x.clip();
     if (ph) { const s = Math.max((2 * R) / ph.width, (2 * R) / ph.height), w = ph.width * s, h = ph.height * s; if (pic.mirror) { x.translate(cx, 0); x.scale(-1, 1); x.translate(-cx, 0); } x.drawImage(ph, cx - w / 2, cy - h / 2, w, h); }
-    else { x.font = `${R * 1.25}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(pic.emoji || "🎓", cx, cy + 8); }
+    else { x.font = `${R * 1.2}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(pic.emoji || "🎓", cx, cy + 10); }
     x.restore();
-    // matn
-    const L = 560, wrapT = (t, px, y, max, o = {}) => { x.font = `${o.w || "400"} ${px}px ${o.f || "Georgia, serif"}`; const ws = t.split(" "); let line = "", yy = y; ws.forEach((w) => { const tt = line ? line + " " + w : w; if (x.measureText(tt).width > max && line) { T(line, px, yy, { ...o, a: "left", x: L }); line = w; yy += px * 1.35; } else line = tt; }); if (line) T(line, px, yy, { ...o, a: "left", x: L }); return yy; };
-    T("Ushbu sertifikat", 32, 500, { a: "left", x: L, w: "400", c: "#475569" });
-    let fs = 70; x.font = `900 ${fs}px Georgia, serif`; while (x.measureText(d.who).width > W - L - 120 && fs > 36) { fs -= 4; x.font = `900 ${fs}px Georgia, serif`; }
-    T(d.who, fs, 580, { a: "left", x: L, w: "900", c: navy });
-    x.fillStyle = gold; x.fillRect(L, 604, Math.min(W - L - 120, x.measureText(d.who).width + 20), 4);
-    let y = wrapT(`${d.grp ? d.grp + " o‘quvchisiga " : ""}«${d.test}» testini topshirib, ${d.ok}/${d.n} ta topshiriqni to‘g‘ri bajargani uchun berildi.`, 30, 665, W - L - 120, { c: "#1f2937" });
-    T(`${d.score} ball`, 64, y + 95, { a: "left", x: L, w: "900", c: col });
-    x.font = "900 64px Georgia, serif"; const sw = x.measureText(`${d.score} ball`).width;
-    x.font = "700 30px Arial, sans-serif"; const lw = x.measureText(d.level).width + 40; const lx = L + sw + 30, ly = y + 48;
-    x.fillStyle = gold; x.beginPath(); x.roundRect ? x.roundRect(lx, ly, lw, 56, 28) : x.rect(lx, ly, lw, 56); x.fill();
-    T(d.level, 30, ly + 39, { a: "left", x: lx + 20, f: "Arial, sans-serif", c: "#fff" });
-    // pastki qism
-    const by = H - 205; x.strokeStyle = "#cbd5e1"; x.lineWidth = 2; x.beginPath(); x.moveTo(120, by - 30); x.lineTo(W - 120, by - 30); x.stroke();
-    T("Sana", 22, by + 10, { a: "left", x: 130, f: "Arial, sans-serif", c: "#64748b", w: "400" }); T(new Date().toLocaleDateString("ru-RU"), 32, by + 52, { a: "left", x: 130, c: navy });
-    if (cen) x.drawImage(cen, W / 2 - 34, by - 14, 68, 68);
-    T("So‘fi Ollohyor o‘quv markazi", 26, by + 84, { c: navy, w: "700" });
+    if (logo) { x.save(); x.beginPath(); x.arc(cx, 700, 66, 0, Math.PI * 2); x.fillStyle = "#fff"; x.fill(); x.restore(); x.drawImage(logo, cx - 62, 638, 124, 124); }
+    T(d.org, 40, cx, 815, { a: "center", c: "#fff", w: "900" });
+    T(d.org === "PISA" ? "OECD dasturi uslubida" : "IEA tadqiqoti uslubida", 22, cx, 850, { a: "center", c: "rgba(255,255,255,.75)", w: "600" });
+    if (cen) { x.save(); rr(cx - 180, H - 190, 360, 120, 22); x.fillStyle = "rgba(255,255,255,.95)"; x.fill(); x.restore(); x.drawImage(cen, cx - 165, H - 178, 96, 96); }
+    T("SO‘FI OLLOHYOR", 22, cx - 56, H - 135, { c: ink, w: "900" }); T("O‘QUV MARKAZI", 18, cx - 56, H - 107, { c: "#16a34a", w: "800" });
+    // o‘ng qism: suv belgisi
+    const RX = PW + 80, RW = W - RX - 80;
+    x.save(); x.beginPath(); x.rect(PW, 0, W - PW, H); x.clip();
+    if (cen) { x.globalAlpha = 0.06; x.drawImage(cen, RX + RW / 2 - 260, H / 2 - 230, 520, 520); }
+    x.globalAlpha = 0.04; x.fillStyle = ink; x.font = `900 26px ${SANS}`; x.textAlign = "center"; x.textBaseline = "middle"; x.translate(PW + (W - PW) / 2, H / 2); x.rotate(-Math.PI / 8);
+    for (let r = -6; r <= 6; r++) for (let c = -2; c <= 2; c++) x.fillText("SO‘FI OLLOHYOR O‘QUV MARKAZI", c * 560 + (r % 2 ? 280 : 0), r * 130);
+    x.restore();
+    // yuqori o‘ng burchak bezagi
+    x.save(); x.beginPath(); x.moveTo(W - 260, 0); x.lineTo(W, 0); x.lineTo(W, 260); x.closePath(); const g2 = x.createLinearGradient(W - 260, 0, W, 260); g2.addColorStop(0, col); g2.addColorStop(1, col2); x.fillStyle = g2; x.fill();
+    x.beginPath(); x.moveTo(W - 300, 0); x.lineTo(W - 270, 0); x.lineTo(W, 270); x.lineTo(W, 300); x.closePath(); x.fillStyle = gold; x.fill(); x.restore();
+    // matnlar
+    let y = 150;
+    x.save(); x.font = `800 22px ${SANS}`; x.fillStyle = col; x.textAlign = "left"; x.fillText("XALQARO BAHOLASH · MASHQ TESTI".split("").join(" "), RX, y); x.restore();
+    T("SERTIFIKAT", 112, RX - 6, y + 120, { w: "900", c: ink });
+    const gl = x.createLinearGradient(RX, 0, RX + 360, 0); gl.addColorStop(0, col); gl.addColorStop(1, col2); x.fillStyle = gl; rr(RX, y + 148, 360, 10, 5); x.fill();
+    T("Ushbu sertifikat egasi", 28, RX, y + 230, { w: "500", c: "#64748b" });
+    let fs = 76; x.font = `900 ${fs}px ${SANS}`; while (x.measureText(d.who).width > RW && fs > 38) { fs -= 4; x.font = `900 ${fs}px ${SANS}`; }
+    T(d.who, fs, RX, y + 315, { w: "900", c: ink });
+    if (d.grp) { x.font = `800 24px ${SANS}`; const gw = x.measureText(d.grp).width + 36; rr(RX, y + 342, gw, 44, 22); x.fillStyle = "#e0f2fe"; x.fill(); T(d.grp, 24, RX + 18, y + 372, { w: "800", c: col }); }
+    x.font = `500 28px ${SANS}`; const words = `«${d.test}» testini topshirib, ${d.ok}/${d.n} ta topshiriqni to‘g‘ri bajardi.`.split(" "); let line = "", ly = y + 440;
+    words.forEach((w) => { const t = line ? line + " " + w : w; if (x.measureText(t).width > RW && line) { T(line, 28, RX, ly, { w: "500", c: "#334155" }); line = w; ly += 40; } else line = t; }); T(line, 28, RX, ly, { w: "500", c: "#334155" });
+    // ball kartasi
+    const by = ly + 40; x.save(); x.shadowColor = "rgba(15,23,42,.15)"; x.shadowBlur = 30; x.shadowOffsetY = 8; rr(RX, by, RW, 150, 28); x.fillStyle = "#fff"; x.fill(); x.restore();
+    rr(RX, by, RW, 150, 28); x.lineWidth = 2; x.strokeStyle = "#e2e8f0"; x.stroke();
+    rr(RX, by, 14, 150, 7); x.fillStyle = gl; x.fill();
+    T("XALQARO SHKALA BO‘YICHA", 20, RX + 44, by + 50, { w: "800", c: "#94a3b8" });
+    T(String(d.score), 78, RX + 44, by + 125, { w: "900", c: col }); x.font = `900 78px ${SANS}`; const sw = x.measureText(String(d.score)).width;
+    T("ball", 32, RX + 54 + sw, by + 125, { w: "700", c: "#64748b" });
+    x.font = `900 30px ${SANS}`; const lw = x.measureText(d.level).width + 52; const lx = RX + RW - lw - 36;
+    rr(lx, by + 52, lw, 60, 30); const gg = x.createLinearGradient(lx, 0, lx + lw, 0); gg.addColorStop(0, "#f59e0b"); gg.addColorStop(1, gold); x.fillStyle = gg; x.fill();
+    T(d.level, 30, lx + lw / 2, by + 93, { a: "center", w: "900", c: "#fff" });
+    // pastki qator
+    const fy = H - 120;
+    T("SANA", 18, RX, fy, { w: "800", c: "#94a3b8" }); T(new Date().toLocaleDateString("ru-RU"), 32, RX, fy + 40, { w: "800", c: ink });
     const no = "№ XB-" + String(Math.abs([...(d.who + d.test + d.score)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) | 0, 7)) % 1000000).padStart(6, "0");
-    T("Sertifikat raqami", 22, by + 10, { a: "right", x: W - 130, f: "Arial, sans-serif", c: "#64748b", w: "400" }); T(no, 32, by + 52, { a: "right", x: W - 130, c: navy });
-    T(`Mashq testi natijasi · ${d.org} tashkilotining rasmiy sertifikati emas`, 19, H - 78, { f: "Arial, sans-serif", c: "#94a3b8", w: "400" });
+    T("SERTIFIKAT RAQAMI", 18, W - 80, fy, { a: "right", w: "800", c: "#94a3b8" }); T(no, 32, W - 80, fy + 40, { a: "right", w: "800", c: ink });
+    T(`Mashq testi natijasi · ${d.org} tashkilotining rasmiy sertifikati emas`, 18, RX + RW / 2, H - 30, { a: "center", w: "500", c: "#94a3b8" });
     document.getElementById("xbCertWrap").scrollIntoView({ behavior: "smooth", block: "center" });
   }
   function saveHist(h) { const a = LS.get(HIST, []); a.unshift({ ...h, date: new Date().toLocaleString("uz", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) }); LS.set(HIST, a.slice(0, 40)); }
