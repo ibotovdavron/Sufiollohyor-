@@ -52,7 +52,7 @@
         <div class="ms-row"><button class="ms-btn big" id="msGo">🚀 Imtihonni boshlash</button><button class="ms-btn ghost" id="msRnd">🎲 Tasodifiy variant</button></div>
         <small class="muted">Ustoz bir xil variant raqamini aytsa, butun sinf bir xil savollarni oladi.</small>
       </section>
-      ${hist.length ? `<section class="ms-hist"><h2>Oldingi natijalar</h2>${hist.slice(0, 8).map((h) => `<div><b>${h.seed}-variant</b><span>${h.date}</span><em class="g-${h.g.replace("+", "p")}">${h.g}</em><strong>${h.ball} ball</strong></div>`).join("")}</section>` : ""}`;
+      ${hist.length ? `<section class="ms-hist"><h2>Oldingi natijalar</h2>${hist.slice(0, 8).map((h) => h.cheat ? `<div><b>${h.seed}-variant</b><span>${h.date}</span><em class="pr-bad">⛔ G‘irromlik</em><strong>${esc(h.reason)}</strong></div>` : `<div><b>${h.seed}-variant</b><span>${h.date}</span><em class="g-${h.g.replace("+", "p")}">${h.g}</em><strong>${h.ball} ball</strong></div>`).join("")}</section>` : ""}`;
     document.getElementById("msGo").onclick = () => start(+document.getElementById("msSeed").value || 1);
     document.getElementById("msRnd").onclick = () => { document.getElementById("msSeed").value = Math.floor(Math.random() * 9000) + 100; };
     const c = document.getElementById("msCont"); if (c) c.onclick = () => resume(saved);
@@ -60,11 +60,29 @@
   const fmt = (ms) => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`; };
 
   // =============================== IMTIHON ===============================
+  // ---------- Nazorat (kamera) ----------
+  const PR = window.SofiProctor; let faceShot = "";
+  const ask = (m) => (PR && PR.active() ? PR.hold(() => confirm(m)) : confirm(m));
+  const say = (m) => (PR && PR.active() ? PR.hold(() => alert(m)) : alert(m));
   function start(seed) {
-    if (!confirm(`${seed}-variant. Imtihon 150 daqiqa davom etadi. Boshlaymizmi?`)) return;
-    resume({ seed, start: Date.now(), ans: {}, done: false });
+    if (!PR) { if (!confirm(`${seed}-variant. Imtihon 150 daqiqa davom etadi. Boshlaymizmi?`)) return; return resume({ seed, start: Date.now(), ans: {}, done: false }); }
+    clearInterval(tick);
+    app.innerHTML = `
+      <section class="pr-prep">
+        <h2>🛡 Imtihon nazorat ostida o‘tadi</h2>
+        <p><b>Matematika · ${seed}-variant</b> · 150 daqiqa</p>
+        <label class="pr-name">Ism familiyangiz <input id="prName" value="${esc(me())}" placeholder="Ism familiya"></label>
+        <div class="pr-camprev"><video id="prPrev" autoplay playsinline muted></video><span id="prSt">📷 Kamera ulanmoqda…</span></div>
+        <ul class="pr-rules"><li>📷 Imtihon davomida yuzingiz ekran burchagida ko‘rinib turadi.</li><li>⛔ Boshqa oynaga o‘tsangiz, to‘liq ekrandan chiqsangiz, sahifani yopsangiz yoki kamerani o‘chirsangiz — imtihon to‘xtatiladi va <b>g‘irromlik</b> deb yoziladi.</li><li>🚫 Nusxa olish, qo‘yish va o‘ng tugma ishlamaydi.</li></ul>
+        <div class="ms-row"><button class="ms-btn big" id="prGo" disabled>🚀 Imtihonni boshlash</button><button class="ms-btn ghost" id="prBack">← Orqaga</button></div>
+      </section>`;
+    let stream = null; const stop = () => { if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; };
+    document.getElementById("prBack").onclick = () => { stop(); home(); };
+    PR.camera().then((s) => { stream = s; const v = document.getElementById("prPrev"); if (!v) return stop(); v.srcObject = s; document.getElementById("prSt").textContent = "✅ Kamera ulandi — yuzingiz ko‘rinib turibdi"; document.getElementById("prGo").disabled = false; })
+      .catch(() => { const e = document.getElementById("prSt"); if (e) { e.innerHTML = "⛔ Kameraga ruxsat berilmadi yoki kamera topilmadi. Imtihon faqat kamera yoqilgan holda o‘tkaziladi. Brauzer sozlamalarida kameraga ruxsat bering va sahifani yangilang."; e.classList.add("pr-bad"); } });
+    document.getElementById("prGo").onclick = () => { LS.set("sofi_ms_name", document.getElementById("prName").value.trim()); resume({ seed, start: Date.now(), ans: {}, done: false }, stream); };
   }
-  function resume(state) {
+  function resume(state, stream) {
     ex = state; ex.qs = G.variant(ex.seed); document.body.classList.add("ms-on"); LS.set(KEY, { seed: ex.seed, start: ex.start, ans: ex.ans, done: false });
     const Q = ex.qs;
     app.innerHTML = `
@@ -76,8 +94,9 @@
     app.querySelectorAll("[data-mc]").forEach((b) => (b.onclick = () => { const n = b.dataset.mc; ex.ans[n] = +b.dataset.v; save(); sync(); }));
     app.querySelectorAll("input[data-op]").forEach((i) => (i.oninput = () => { ex.ans[i.dataset.op] = i.value; save(); sync(i); }));
     app.querySelectorAll("[data-go]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); const el = document.getElementById("q" + a.dataset.go); el && el.scrollIntoView({ behavior: "smooth", block: "start" }); }));
-    document.getElementById("msEnd").onclick = () => { const left = Q.reduce((s, q) => s + (q.t === "open" ? 2 : 1), 0) - Object.values(ex.ans).filter((v) => v !== "" && v != null).length; if (confirm(left ? `${left} ta javob bo‘sh. Baribir yakunlaysizmi?` : "Imtihonni yakunlaysizmi?")) finish(); };
+    document.getElementById("msEnd").onclick = () => { const left = Q.reduce((s, q) => s + (q.t === "open" ? 2 : 1), 0) - Object.values(ex.ans).filter((v) => v !== "" && v != null).length; if (ask(left ? `${left} ta javob bo‘sh. Baribir yakunlaysizmi?` : "Imtihonni yakunlaysizmi?")) finish(); };
     document.getElementById("msSheetTg").onclick = () => document.getElementById("msSheet").classList.toggle("open");
+    if (PR && stream) { PR.begin({ stream, onCheat: cheat }); setTimeout(() => { faceShot = PR.snap() || faceShot; }, 1200); }
     sync(); clearInterval(tick); tick = setInterval(timer, 500); timer();
     window.scrollTo(0, 0);
   }
@@ -107,12 +126,31 @@
   function timer() {
     const left = ex.start + DUR - Date.now(), el = document.getElementById("msTimer"); if (!el) return clearInterval(tick);
     el.textContent = fmt(Math.max(0, left)); el.classList.toggle("warn", left < 15 * 60000); el.classList.toggle("crit", left < 5 * 60000);
-    if (left <= 0) { clearInterval(tick); alert("Imtihon vaqti tugadi! Javoblaringiz qabul qilindi."); finish(); }
+    if (left <= 0) { clearInterval(tick); say("Imtihon vaqti tugadi! Javoblaringiz qabul qilindi."); finish(); }
   }
+
+  // =============================== G‘IRROMLIK ===============================
+  function cheat(reason) {
+    clearInterval(tick); document.body.classList.remove("ms-on");
+    const face = (PR && PR.snap()) || faceShot; if (PR) PR.end();
+    const answered = Object.values(ex.ans).filter((v) => v !== "" && v != null).length, used = Date.now() - ex.start;
+    LS.del(KEY); cheatHist(ex.seed, reason);
+    app.innerHTML = `
+      <section class="pr-cheat">
+        <div class="pr-cheat-ic">⛔</div><h1>Imtihon to‘xtatildi</h1><h2>G‘IRROMLIK aniqlandi</h2>
+        <p class="pr-reason">Sabab: <b>${esc(reason)}</b></p>
+        <div class="pr-info">${face ? `<img src="${face}" alt="Ishtirokchi">` : ""}<div><span>Ishtirokchi: <b>${esc(me() || "—")}</b></span><span>Imtihon: <b>Matematika · ${ex.seed}-variant</b></span><span>Ishlangan vaqt: <b>${fmt(used)}</b></span><span>Javob berilgan: <b>${answered}</b></span><span>Vaqt: <b>${new Date().toLocaleString("ru-RU")}</b></span></div></div>
+        <p>Imtihon qoidalariga ko‘ra natija hisobga olinmaydi va sertifikat berilmaydi. Ustozingizga murojaat qiling.</p>
+        <div class="ms-row"><button class="ms-btn" id="prHome">↺ Bosh sahifa</button></div>
+      </section>`;
+    document.getElementById("prHome").onclick = home; window.scrollTo(0, 0);
+  }
+  function cheatHist(seed, reason) { const h = LS.get(HIST, []); h.unshift({ seed, cheat: true, reason, g: "—", ball: 0, date: new Date().toLocaleString("uz", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) }); LS.set(HIST, h.slice(0, 30)); }
 
   // =============================== NATIJA ===============================
   function finish() {
     clearInterval(tick); document.body.classList.remove("ms-on");
+    if (PR && PR.active()) { faceShot = PR.snap() || faceShot; PR.end(); }
     const Q = ex.qs; let raw = 0, sec = { mc: 0, match: 0, open: 0 };
     const rows = Q.map((q) => {
       if (q.t !== "open") { const ok = ex.ans[q.n] === q.a; if (ok) { raw++; sec[q.t]++; } return { q, ok, yours: ex.ans[q.n] == null ? "—" : (q.t === "match" ? L6 : L4)[ex.ans[q.n]] }; }
@@ -144,10 +182,13 @@
           : `<div class="ms-rv ${r.parts.every((p) => p.ok) ? "ok" : r.parts.some((p) => p.ok) ? "half" : "bad"}"><div class="ms-rv-h"><b>${r.q.n}.</b> ${r.parts.map((p, i) => `${"ab"[i]}) ${p.ok ? "✅" : "❌"} siz: <b>${esc(p.yours)}</b>, to‘g‘ri: <b>${p.right}</b>`).join(" · ")}</div><div class="ms-rv-q">${r.q.q} ${r.q.parts.map((p, i) => `<br>${"ab"[i]}) ${p.q}`).join("")}</div><div class="ms-rv-s">💡 ${r.q.sol}</div></div>`).join("")}</div>
       </section>`;
     document.getElementById("msHome").onclick = home;
-    const cx = document.getElementById("msCertX"); if (cx && window.SofiCert) window.SofiCert.mount(cx, { who: name, subject: "Matematika", variant: ex.seed, ball, max: 75, pct: pct(ball), grade: g, extra: "" });
+    const cx = document.getElementById("msCertX"); if (cx && window.SofiCert) window.SofiCert.mount(cx, { face: faceShot, who: name, subject: "Matematika", variant: ex.seed, ball, max: 75, pct: pct(ball), grade: g, extra: "" });
     window.scrollTo(0, 0);
   }
 
   const saved = LS.get(KEY, null);
-  if (saved && !saved.done && saved.start + DUR > Date.now() && /#davom/.test(location.hash)) resume(saved); else home();
+  if (saved && !saved.done && PR) {
+    LS.del(KEY); cheatHist(saved.seed, "Imtihon vaqtida sahifa yopildi yoki yangilandi"); home();
+    app.insertAdjacentHTML("afterbegin", `<section class="pr-cheat small"><div class="pr-cheat-ic">⛔</div><h2>Oldingi imtihon to‘xtatilgan — g‘irromlik</h2><p>${saved.seed}-variant imtihoni vaqtida sahifa yopildi yoki yangilandi. Natija hisobga olinmadi.</p></section>`);
+  } else if (saved && !saved.done && saved.start + DUR > Date.now() && /#davom/.test(location.hash)) resume(saved); else home();
 })();
