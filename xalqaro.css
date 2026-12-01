@@ -92,3 +92,17 @@ body.xb-lock .topbar { display: none; }
 .xb-grid.pisa .xb-card { --c: #8b5cf6; }
 .xb-who { margin: 14px 0 4px; padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, .06); font-size: 15px; }
 .xb-org-sel { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 18px; } .xb-org-sel img { width: 48px; height: 48px; } .xb-org-sel a { margin-left: auto; font-size: 13px; color: #7dd3fc; }
+/* Sertifikat */
+.xb-certbox { margin-top: 18px; padding: 18px; border-radius: 18px; border: 2px solid rgba(184, 144, 31, .6); background: rgba(250, 204, 21, .06); text-align: center; }
+.xb-certbox h2 { margin: 0 0 6px; } .xb-certbox p { margin: 0 0 12px; }
+.xb-ch { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.xb-ch > * { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+.xb-ch > *.on { background: #b8901f; border-color: #b8901f; color: #fff; }
+.xb-ch img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; transform: scaleX(-1); }
+.xb-emojis { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.xb-emojis button { width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); font-size: 28px; cursor: pointer; }
+.xb-emojis button.on { background: #b8901f; border-color: #b8901f; }
+.xb-certwrap { margin-top: 16px; }
+.xb-certwrap canvas { width: 100%; max-width: 900px; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+.xb-certwrap .ms-row { justify-content: center; margin-top: 12px; }
+@media print { .xb-certbox .xb-ch, .xb-certbox .xb-emojis, .xb-certbox p, .xb-certbox h2 { display: none; } }
