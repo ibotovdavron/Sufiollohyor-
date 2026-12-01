@@ -243,7 +243,7 @@
           </div>
           <div class="xb-emojis" id="xbEmojis" hidden>${["🎓", "🏆", "⭐", "🚀", "🦁", "🐯", "🦅", "🦉", "🐬", "🧠", "💡", "📚", "🌟", "🌸", "⚽", "🎨", "🔬", "🌍"].map((e) => `<button type="button" data-em="${e}">${e}</button>`).join("")}</div>
           <div class="xb-certwrap" id="xbCertWrap" hidden><canvas id="xbCert" width="1600" height="1130"></canvas>
-            <div class="ms-row"><button class="ms-btn big" id="xbDl">⬇ Sertifikatni yuklab olish</button></div></div>
+            <div class="ms-row"><button class="ms-btn big" id="xbDl">⬇ Sertifikatni yuklab olish</button><button class="ms-btn ghost" id="xbShare" hidden>📤 Ulashish / galereyaga saqlash</button></div><small class="muted">Telefonda yuklab olingan sertifikat «Yuklanmalar» (Downloads) papkasida bo‘ladi.</small></div>
         </div>
         <h2>Tahlil</h2>
         <div class="ms-review">${rows.map((r) => `<div class="ms-rv ${r.good ? "ok" : "bad"}"><div class="ms-rv-h"><b>${r.k + 1}.</b> ${r.good ? "✅" : "❌"} Siz: <b>${esc(r.yours)}</b> · To‘g‘ri: <b>${esc(r.right)}</b></div><div class="ms-rv-q">${r.it.q}</div></div>`).join("")}</div>
@@ -267,6 +267,9 @@
       const f = e.target.files && e.target.files[0]; if (!f) return;
       const r = new FileReader(); r.onload = () => { emo.hidden = true; show({ img: r.result }); box.querySelector(".xb-up").classList.add("on"); }; r.readAsDataURL(f);
     };
+    const sh = document.getElementById("xbShare");
+    if (navigator.canShare && window.File) { try { if (navigator.canShare({ files: [new File([""], "a.png", { type: "image/png" })] })) sh.hidden = false; } catch (e) { /* bo‘sh */ } }
+    sh.onclick = () => document.getElementById("xbCert").toBlob(async (b) => { try { await navigator.share({ files: [new File([b], "sertifikat.png", { type: "image/png" })], title: "Sertifikat" }); } catch (e) { /* bekor qilindi */ } }, "image/png");
     document.getElementById("xbDl").onclick = () => {
       const cv = document.getElementById("xbCert"), fn = `sertifikat-${(d.who || "ishtirokchi").replace(/[^\p{L}\p{N}]+/gu, "-")}.png`;
       const go = (url) => { const a = document.createElement("a"); a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); };
