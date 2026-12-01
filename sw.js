@@ -3,7 +3,7 @@
      (yangisi orqada keshga yoziladi).
    - Versiyali fayllar (?v=…): keshdan beriladi, qayta yuklanmaydi — sayt yangilanganda faqat o‘zgargan fayllar yuklanadi.
    - Versiyasiz rasm/CSS/JS: keshdan tez beriladi va orqada yangilanadi. */
-const CACHE = "sofi-v122";          // sahifalar (HTML)
+const CACHE = "sofi-v123";          // sahifalar (HTML)
 const ASSETS = "sofi-assets-v1";    // JS, CSS, rasmlar — sayt yangilanganda o‘chirilmaydi
 const LIB = "sofi-lib-v1";          // o‘zgarmaydigan katta kutubxonalar (three.js, qo‘l tanish modeli)
 const NAV_TIMEOUT = 3500;

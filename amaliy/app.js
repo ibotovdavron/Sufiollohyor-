@@ -254,7 +254,11 @@
         </div>
       </section>
 
-      <a class="am-xb rv" href="xalqaro.html#sinf"><span class="am-xb-logos"><img src="assets/xb-timss.svg?v=1" alt="TIMSS"><img src="assets/xb-pisa.svg?v=1" alt="PISA"><img src="assets/xb-talis.svg?v=1" alt="TALIS"></span><span class="am-xb-tx"><small>XALQARO BAHOLASH TADQIQOTLARI</small><b>TIMSS · PISA · TALIS</b><em>Sinfingizni tanlang va testni boshlang · xalqaro shkala bo‘yicha ball · kamera nazorati</em></span><span class="am-xb-go">▶ Testni boshlash</span></a>
+      <div class="am-xbs rv">
+        <a class="am-xb1 timss" href="xalqaro.html#timss"><img src="assets/xb-timss.svg?v=1" alt="TIMSS"><span><small>IEA · 4- va 8-sinf</small><b>TIMSS</b><em>Matematika va tabiiy fanlar</em></span><i>▶ Testni boshlash</i></a>
+        <a class="am-xb1 pisa" href="xalqaro.html#pisa"><img src="assets/xb-pisa.svg?v=1" alt="PISA"><span><small>OECD · 15 yosh</small><b>PISA</b><em>Matematik, o‘qish va tabiiy-ilmiy savodxonlik</em></span><i>▶ Testni boshlash</i></a>
+        <a class="am-xb1 talis" href="xalqaro.html#talis"><img src="assets/xb-talis.svg?v=1" alt="TALIS"><span><small>OECD · o‘qituvchilar</small><b>TALIS</b><em>O‘qituvchilar tadqiqoti (so‘rovnoma)</em></span><i>ℹ Batafsil</i></a>
+      </div>
 
       <section class="am-how rv">
         ${[["🌍", "Hayotiy misol", "Bu bilim qayerda kerak?"], ["📖", "Oddiy tushuntirish", "Qisqa va tushunarli"], ["🔬", "Jonli tajriba", "Surib, bosib ko‘ring"], ["✅", "Kichik test", "O‘zingizni sinang"]]
