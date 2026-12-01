@@ -132,3 +132,17 @@ body.ms-on .bottom-nav { display: none !important; }
 .ms-rb-l button.on { background: #2563eb; border-color: #2563eb; color: #fff; }
 .ms-rb-sum { font-weight: 800; font-size: 17px; margin-right: auto; }
 @media (max-width: 640px) { .ms-rb { grid-template-columns: 1fr; } }
+/* Yangi sertifikat (canvas) */
+.sc-box { margin: 10px 0 18px; padding: 18px; border-radius: 18px; border: 2px solid rgba(224, 168, 46, .6); background: rgba(250, 204, 21, .06); text-align: center; }
+.sc-box h2 { margin: 0 0 10px; } .sc-box p { margin: 12px 0; }
+.sc-name { display: grid; gap: 6px; max-width: 420px; margin: 0 auto; text-align: left; font-weight: 700; }
+.sc-name input { padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); color: inherit; font: inherit; }
+.sc-ch { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.sc-ch > * { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+.sc-ch > .on { background: #e0a82e; border-color: #e0a82e; color: #fff; }
+.sc-emo { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.sc-emo button { width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); font-size: 28px; cursor: pointer; }
+.sc-emo button.on { background: #e0a82e; border-color: #e0a82e; }
+.sc-wrap { margin-top: 16px; } .sc-wrap canvas { width: 100%; max-width: 900px; height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+.sc-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0 6px; }
+@media print { .sc-box h2, .sc-box p, .sc-ch, .sc-emo, .sc-name, .sc-row { display: none; } }

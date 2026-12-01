@@ -147,24 +147,7 @@
     const ball = r2((res.test + esse) / 2), g = grade(ball);
     const hist = LS.get(HIST, []); hist.unshift({ seed: res.seed, ball, g, date: new Date().toLocaleString("uz", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) }); LS.set(HIST, hist.slice(0, 30));
     const name = me(), today = new Date().toLocaleDateString("ru-RU");
-    const cert = ball >= 46 ? `
-        <div class="ms-cert" id="msCert">
-          <div class="ms-cert-wm">MASHQ</div>
-          <img class="ms-cert-emb" src="assets/ms-emblem.svg?v=3" alt="">
-          <div class="ms-cert-org">SO‘FI OLLOHYOR O‘QUV MARKAZI · MILLIY SERTIFIKAT SIMULYATORI</div>
-          <div class="ms-cert-title">MASHQ IMTIHONI NATIJASI<br><small>(Milliy sertifikat · Ona tili va adabiyot formati bo‘yicha)</small></div>
-          <table class="ms-cert-t">
-            <tr><td>F.I.Sh.:</td><td><input id="msName" value="${esc(name)}" placeholder="Ism familiyangizni yozing"></td></tr>
-            <tr><td>Fan:</td><td><b>Ona tili va adabiyot</b></td></tr>
-            <tr><td>Variant:</td><td><b>${res.seed}</b></td></tr>
-            <tr><td>Test bali / Esse:</td><td><b>${fmtN(res.test)} / ${esse}</b></td></tr>
-            <tr><td>Umumiy to‘plagan bali:</td><td><b>${fmtN(ball)}</b></td></tr>
-            <tr><td>Foiz ko‘rsatkichi:</td><td><b>${fmtN(pct(ball))} %</b></td></tr>
-            <tr><td>Daraja:</td><td><b class="ms-cert-g">${g}</b></td></tr>
-            <tr><td>Sana:</td><td><b>${today}</b></td></tr>
-          </table>
-          <div class="ms-cert-note">⚠ Bu mashq natijasi, rasmiy sertifikat emas. Rasmiy sertifikat faqat Bilim va malakalarni baholash agentligi imtihonida beriladi.</div>
-        </div>` : `
+    const cert = ball >= 46 ? `<div id="msCertX"></div>` : `
         <div class="ms-fail"><div class="ms-fail-ic">📉</div><b>Ball sertifikatga yetmadi</b><p>Sizning natijangiz: <b>${fmtN(ball)} ball</b> (${fmtN(pct(ball))} %). Sertifikat (C daraja) uchun kamida <b>46 ball</b> kerak, yana <b>${fmtN(r2(46 - ball))} ball</b> yetmadi.</p><p class="muted">${esse ? "" : "Esse yozilmagani uchun esse bali 0 deb olindi. "}Pastdagi tahlilni ko‘rib chiqing va yangi variantda qayta urinib ko‘ring.</p></div>`;
     app.innerHTML = `
       <section class="ms-res">
@@ -185,7 +168,7 @@
           : `<div class="ms-rv ${r.parts.every((p) => p.ok) ? "ok" : r.parts.some((p) => p.ok) ? "half" : "bad"}"><div class="ms-rv-h"><b>${r.q.n}.</b> ${r.parts.map((p, i) => `${r.parts.length > 1 ? AB[i] + ") " : ""}${p.ok ? "✅" : "❌"} siz: <b>${esc(p.yours)}</b>, to‘g‘ri: <b>${esc(p.right)}</b>`).join(" · ")}</div><div class="ms-rv-q">${r.q.q}</div><div class="ms-rv-s">💡 ${r.q.sol}</div></div>`).join("")}</div>
       </section>`;
     document.getElementById("msHome").onclick = home;
-    const nm = document.getElementById("msName"); if (nm) nm.oninput = () => LS.set("sofi_ms_name", nm.value);
+    const cx = document.getElementById("msCertX"); if (cx && window.SofiCert) window.SofiCert.mount(cx, { who: name, subject: "Ona tili va adabiyot", variant: res.seed, ball, max: 75, pct: pct(ball), grade: g, extra: `Test ${fmtN(res.test)} · Esse ${esse}` });
     window.scrollTo(0, 0);
   }
 
