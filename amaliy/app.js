@@ -255,8 +255,8 @@
       </section>
 
       <div class="am-xbs rv">
-        <a class="am-xb1 timss" href="xalqaro.html#timss"><img src="assets/xb-timss.svg?v=1" alt="TIMSS"><span><small>IEA · 4- va 8-sinf</small><b>TIMSS</b><em>Matematika va tabiiy fanlar</em></span><i>▶ Testni boshlash</i></a>
-        <a class="am-xb1 pisa" href="xalqaro.html#pisa"><img src="assets/xb-pisa.svg?v=1" alt="PISA"><span><small>OECD · 15 yosh</small><b>PISA</b><em>Matematik, o‘qish va tabiiy-ilmiy savodxonlik</em></span><i>▶ Testni boshlash</i></a>
+        <a class="am-xb1 timss" href="xalqaro.html#timss"><img src="assets/xb-timss.svg?v=1" alt="TIMSS"><span><small>IEA · barcha sinflar</small><b>TIMSS</b><em>Matematika va tabiiy fanlar</em></span><i>▶ Testni boshlash</i></a>
+        <a class="am-xb1 pisa" href="xalqaro.html#pisa"><img src="assets/xb-pisa.svg?v=1" alt="PISA"><span><small>OECD · barcha sinflar</small><b>PISA</b><em>Matematik, o‘qish va tabiiy-ilmiy savodxonlik</em></span><i>▶ Testni boshlash</i></a>
         <a class="am-xb1 talis" href="xalqaro.html#talis"><img src="assets/xb-talis.svg?v=1" alt="TALIS"><span><small>OECD · o‘qituvchilar</small><b>TALIS</b><em>O‘qituvchilar tadqiqoti (so‘rovnoma)</em></span><i>ℹ Batafsil</i></a>
       </div>
 

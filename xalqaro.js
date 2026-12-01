@@ -32,9 +32,8 @@
   const STU = ((window.CENTER_DATA && window.CENTER_DATA.students) || []).filter((x) => x && x.name && x.group);
   const gradeOf = (g) => parseInt(g, 10) || 0;
   const GROUPS = [...new Set(STU.map((x) => x.group))].sort((a, b) => gradeOf(a) - gradeOf(b) || a.localeCompare(b));
-  const FIT = { timss4m: (g) => g <= 6, timss8m: (g) => g >= 7 && g <= 9, timss8s: (g) => g >= 7 && g <= 9, pisam: (g) => g >= 8, pisar: (g) => g >= 8, pisas: (g) => g >= 8 };
   const ORG = () => (location.hash.match(/timss|pisa|talis/i) || [""])[0].toUpperCase();
-  const testsFor = (grp) => { const g = gradeOf(grp); if (!g) return T; const f = T.filter((t) => (FIT[t.id] || (() => true))(g)); return f.length ? f : T; };
+  const testsFor = () => T; // barcha testlar har qanday sinf uchun ochiq
 
   // ======================== BOSH SAHIFA ========================
   function home(msg) {
@@ -45,8 +44,8 @@
         <h1>Xalqaro baholash tadqiqotlari</h1>
         <p>TIMSS va PISA uslubidagi mashq testlari. Natija xalqaro shkalada (taxminan 300–700 ball) va daraja bilan chiqadi.</p>
         <div class="xb-logos">
-          <div><img src="assets/xb-timss.svg?v=1" alt="TIMSS"><b>TIMSS</b><small>IEA · 4- va 8-sinf</small></div>
-          <div><img src="assets/xb-pisa.svg?v=1" alt="PISA"><b>PISA</b><small>OECD · 15 yosh</small></div>
+          <div><img src="assets/xb-timss.svg?v=1" alt="TIMSS"><b>TIMSS</b><small>IEA · barcha sinflar</small></div>
+          <div><img src="assets/xb-pisa.svg?v=1" alt="PISA"><b>PISA</b><small>OECD · barcha sinflar</small></div>
           <div><img src="assets/xb-talis.svg?v=1" alt="TALIS"><b>TALIS</b><small>OECD · o‘qituvchilar</small></div>
         </div>
       </section>
@@ -67,7 +66,7 @@
           ${STU.some((x) => x.group === sel.grp) ? `<select id="xbWho"><option value="">— ro‘yxatdan tanlang —</option>${STU.filter((x) => x.group === sel.grp).map((x) => `<option ${sel.who === x.name ? "selected" : ""}>${esc(x.name)}</option>`).join("")}<option value="__">Ro‘yxatda yo‘qman — o‘zim yozaman</option></select>` : ""}
           <input id="xbWhoTx" placeholder="Ism familiya" value="${esc(sel.who && !STU.some((x) => x.group === sel.grp && x.name === sel.who) ? sel.who : "")}" style="${STU.some((x) => x.group === sel.grp) && !(sel.who && !STU.some((x) => x.group === sel.grp && x.name === sel.who)) ? "display:none" : ""}">
           <h2><span class="xb-step">3</span> Testni tanlang <small>${esc(sel.grp)} uchun</small></h2>
-          ${["TIMSS", "PISA"].filter((o) => !ORG() || ORG() === "TALIS" || o === ORG()).map((org) => { const ts = testsFor(sel.grp).filter((t) => t.org === org); return ts.length ? `<div class="xb-org-h"><img src="assets/xb-${org.toLowerCase()}.svg?v=1" alt=""><b>${org}</b><small>${org === "TIMSS" ? "Matematika va tabiiy fanlar · IEA" : "Savodxonlik · OECD"}</small></div><div class="xb-grid ${org.toLowerCase()}">${ts.map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><b><span class="xb-emo">${t.icon}</span> ${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Testni boshlash →</span></button>`).join("")}</div>` : ""; }).join("")}` : `<p class="muted">Sinf tanlangach, sizga mos TIMSS yoki PISA testlari chiqadi.</p>`}
+          ${["TIMSS", "PISA"].filter((o) => !ORG() || ORG() === "TALIS" || o === ORG()).map((org) => { const ts = testsFor(sel.grp).filter((t) => t.org === org); return ts.length ? `<div class="xb-org-h"><img src="assets/xb-${org.toLowerCase()}.svg?v=1" alt=""><b>${org}</b><small>${org === "TIMSS" ? "Matematika va tabiiy fanlar · IEA" : "Savodxonlik · OECD"}</small></div><div class="xb-grid ${org.toLowerCase()}">${ts.map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><b><span class="xb-emo">${t.icon}</span> ${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Testni boshlash →</span></button>`).join("")}</div>` : ""; }).join("")}` : `<p class="muted">Sinf tanlangach, barcha TIMSS va PISA testlari chiqadi — har qanday sinf istalgan testni ishlashi mumkin.</p>`}
       </section>
       <section class="xb-group talis"><div class="xb-talis"><img src="assets/xb-talis.svg?v=1" alt="TALIS"><div><b>TALIS — o‘qituvchilar tadqiqoti</b><small>TALIS o‘quvchilar uchun test emas. U o‘qituvchilar va maktab rahbarlari o‘rtasida o‘tkaziladigan so‘rovnoma bo‘lib, o‘qitish sharoiti, kasbiy rivojlanish va maktab muhitini o‘rganadi. Unda ball yoki to‘g‘ri javob yo‘q.</small></div></div></section>
       <section class="xb-scales"><h2>📏 Baholash shkalalari</h2>${Object.values(SCALES).map((s) => { const lv = s.levels.filter((l) => l[0]).slice().reverse(); return `<div class="xb-sc"><b>${s.title}</b><div class="xb-steps">${lv.map((l, i) => `<span style="--k:${i / Math.max(1, lv.length - 1)}"><i>${l[0]}+</i>${l[1].replace(" (", "<br><small>(").replace(")", ")</small>")}</span>`).join("")}</div></div>`; }).join("")}
