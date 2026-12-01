@@ -233,11 +233,87 @@
           <p class="muted">${esc(sc.title)}. Xalqaro o‘rtacha ko‘rsatkich 500 ball atrofida. Bu taxminiy mashq natijasi, rasmiy natija emas.</p>
           <div class="ms-row"><button class="ms-btn" id="xbHome">↺ Bosh sahifa</button><button class="ms-btn ghost" onclick="window.print()">🖨 Chop etish</button></div>
         </div>
+        <div class="xb-certbox" id="xbCertBox">
+          <h2>🎓 Sertifikatingiz tayyor!</h2>
+          <p>Sertifikatga nima qo‘yilsin: <b>rasm</b> yoki <b>emoji</b>?</p>
+          <div class="xb-ch">
+            ${face ? `<button type="button" data-ph="face"><img src="${face}" alt="">📷 Test vaqtidagi rasmim</button>` : ""}
+            <label class="xb-up">🖼 Rasm yuklash<input type="file" id="xbPhoto" accept="image/*" hidden></label>
+            <button type="button" data-ph="emoji">😀 Emoji tanlash</button>
+          </div>
+          <div class="xb-emojis" id="xbEmojis" hidden>${["🎓", "🏆", "⭐", "🚀", "🦁", "🐯", "🦅", "🦉", "🐬", "🧠", "💡", "📚", "🌟", "🌸", "⚽", "🎨", "🔬", "🌍"].map((e) => `<button type="button" data-em="${e}">${e}</button>`).join("")}</div>
+          <div class="xb-certwrap" id="xbCertWrap" hidden><canvas id="xbCert" width="1600" height="1130"></canvas>
+            <div class="ms-row"><button class="ms-btn big" id="xbDl">⬇ Sertifikatni yuklab olish</button></div></div>
+        </div>
         <h2>Tahlil</h2>
         <div class="ms-review">${rows.map((r) => `<div class="ms-rv ${r.good ? "ok" : "bad"}"><div class="ms-rv-h"><b>${r.k + 1}.</b> ${r.good ? "✅" : "❌"} Siz: <b>${esc(r.yours)}</b> · To‘g‘ri: <b>${esc(r.right)}</b></div><div class="ms-rv-q">${r.it.q}</div></div>`).join("")}</div>
       </section>`;
     document.getElementById("xbHome").onclick = () => home();
+    certSetup({ who: c.who || "Ishtirokchi", grp: c.grp, test: c.t.name, org: c.t.org, score, level: lv[1], ok, n: c.items.length, face });
     window.scrollTo(0, 0);
+  }
+
+  // ======================== SERTIFIKAT (rasm yoki emoji bilan, PNG yuklab olish) ========================
+  const loadImg = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  function certSetup(d) {
+    const box = document.getElementById("xbCertBox"), emo = document.getElementById("xbEmojis"), wrap = document.getElementById("xbCertWrap");
+    const show = (pic) => { box.querySelectorAll(".xb-ch > *, .xb-emojis button").forEach((b) => b.classList.remove("on")); wrap.hidden = false; drawCert(d, pic); };
+    box.querySelectorAll("[data-ph]").forEach((b) => (b.onclick = () => {
+      if (b.dataset.ph === "emoji") { emo.hidden = false; box.querySelectorAll(".xb-ch > *").forEach((x) => x.classList.toggle("on", x === b)); return; }
+      emo.hidden = true; show({ img: d.face, mirror: true }); b.classList.add("on");
+    }));
+    emo.querySelectorAll("[data-em]").forEach((b) => (b.onclick = () => { show({ emoji: b.dataset.em }); b.classList.add("on"); box.querySelector('[data-ph="emoji"]').classList.add("on"); }));
+    document.getElementById("xbPhoto").onchange = (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { emo.hidden = true; show({ img: r.result }); box.querySelector(".xb-up").classList.add("on"); }; r.readAsDataURL(f);
+    };
+    document.getElementById("xbDl").onclick = () => {
+      const cv = document.getElementById("xbCert"), fn = `sertifikat-${(d.who || "ishtirokchi").replace(/[^\p{L}\p{N}]+/gu, "-")}.png`;
+      const go = (url) => { const a = document.createElement("a"); a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); };
+      if (cv.toBlob) cv.toBlob((b) => { const u = URL.createObjectURL(b); go(u); setTimeout(() => URL.revokeObjectURL(u), 4000); }, "image/png"); else go(cv.toDataURL("image/png"));
+    };
+  }
+  async function drawCert(d, pic) {
+    const cv = document.getElementById("xbCert"), x = cv.getContext("2d"), W = cv.width, H = cv.height;
+    const navy = "#0f2a5c", gold = "#b8901f", col = d.org === "PISA" ? "#6d28d9" : "#0369a1";
+    const [logo, cen, ph] = await Promise.all([loadImg(`assets/xb-${d.org.toLowerCase()}.svg?v=1`), loadImg("assets/markaz-logo.png"), pic.img ? loadImg(pic.img) : null]);
+    // fon va ramka
+    const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#fffdf6"); bg.addColorStop(1, "#f6efdc"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    x.strokeStyle = gold; x.lineWidth = 16; x.strokeRect(28, 28, W - 56, H - 56);
+    x.strokeStyle = navy; x.lineWidth = 3; x.strokeRect(54, 54, W - 108, H - 108);
+    x.fillStyle = gold; [[54, 54], [W - 54, 54], [54, H - 54], [W - 54, H - 54]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a, b - 22); x.lineTo(a + 22, b); x.lineTo(a, b + 22); x.lineTo(a - 22, b); x.closePath(); x.fill(); });
+    x.fillStyle = col; x.fillRect(54, 54, W - 108, 10);
+    if (logo) x.drawImage(logo, W / 2 - 75, 90, 150, 150);
+    const T = (t, px, y, o = {}) => { x.font = `${o.w || "700"} ${px}px ${o.f || "Georgia, 'Times New Roman', serif"}`; x.fillStyle = o.c || navy; x.textAlign = o.a || "center"; x.fillText(t, o.x == null ? W / 2 : o.x, y); };
+    T("SERTIFIKAT", 104, 345, { c: navy, w: "900" });
+    x.save(); x.font = "700 24px Arial, sans-serif"; x.fillStyle = gold; x.textAlign = "center"; x.fillText(`XALQARO BAHOLASH · ${d.org} USLUBIDAGI MASHQ TESTI`.split("").join("\u200a"), W / 2, 392); x.restore();
+    // rasm / emoji
+    const cx = 330, cy = 640, R = 165;
+    x.save(); x.beginPath(); x.arc(cx, cy, R + 12, 0, Math.PI * 2); x.fillStyle = gold; x.fill(); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.fillStyle = "#fff"; x.fill(); x.clip();
+    if (ph) { const s = Math.max((2 * R) / ph.width, (2 * R) / ph.height), w = ph.width * s, h = ph.height * s; if (pic.mirror) { x.translate(cx, 0); x.scale(-1, 1); x.translate(-cx, 0); } x.drawImage(ph, cx - w / 2, cy - h / 2, w, h); }
+    else { x.font = `${R * 1.25}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(pic.emoji || "🎓", cx, cy + 8); }
+    x.restore();
+    // matn
+    const L = 560, wrapT = (t, px, y, max, o = {}) => { x.font = `${o.w || "400"} ${px}px ${o.f || "Georgia, serif"}`; const ws = t.split(" "); let line = "", yy = y; ws.forEach((w) => { const tt = line ? line + " " + w : w; if (x.measureText(tt).width > max && line) { T(line, px, yy, { ...o, a: "left", x: L }); line = w; yy += px * 1.35; } else line = tt; }); if (line) T(line, px, yy, { ...o, a: "left", x: L }); return yy; };
+    T("Ushbu sertifikat", 32, 500, { a: "left", x: L, w: "400", c: "#475569" });
+    let fs = 70; x.font = `900 ${fs}px Georgia, serif`; while (x.measureText(d.who).width > W - L - 120 && fs > 36) { fs -= 4; x.font = `900 ${fs}px Georgia, serif`; }
+    T(d.who, fs, 580, { a: "left", x: L, w: "900", c: navy });
+    x.fillStyle = gold; x.fillRect(L, 604, Math.min(W - L - 120, x.measureText(d.who).width + 20), 4);
+    let y = wrapT(`${d.grp ? d.grp + " o‘quvchisiga " : ""}«${d.test}» testini topshirib, ${d.ok}/${d.n} ta topshiriqni to‘g‘ri bajargani uchun berildi.`, 30, 665, W - L - 120, { c: "#1f2937" });
+    T(`${d.score} ball`, 64, y + 95, { a: "left", x: L, w: "900", c: col });
+    x.font = "900 64px Georgia, serif"; const sw = x.measureText(`${d.score} ball`).width;
+    x.font = "700 30px Arial, sans-serif"; const lw = x.measureText(d.level).width + 40; const lx = L + sw + 30, ly = y + 48;
+    x.fillStyle = gold; x.beginPath(); x.roundRect ? x.roundRect(lx, ly, lw, 56, 28) : x.rect(lx, ly, lw, 56); x.fill();
+    T(d.level, 30, ly + 39, { a: "left", x: lx + 20, f: "Arial, sans-serif", c: "#fff" });
+    // pastki qism
+    const by = H - 205; x.strokeStyle = "#cbd5e1"; x.lineWidth = 2; x.beginPath(); x.moveTo(120, by - 30); x.lineTo(W - 120, by - 30); x.stroke();
+    T("Sana", 22, by + 10, { a: "left", x: 130, f: "Arial, sans-serif", c: "#64748b", w: "400" }); T(new Date().toLocaleDateString("ru-RU"), 32, by + 52, { a: "left", x: 130, c: navy });
+    if (cen) x.drawImage(cen, W / 2 - 34, by - 14, 68, 68);
+    T("So‘fi Ollohyor o‘quv markazi", 26, by + 84, { c: navy, w: "700" });
+    const no = "№ XB-" + String(Math.abs([...(d.who + d.test + d.score)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) | 0, 7)) % 1000000).padStart(6, "0");
+    T("Sertifikat raqami", 22, by + 10, { a: "right", x: W - 130, f: "Arial, sans-serif", c: "#64748b", w: "400" }); T(no, 32, by + 52, { a: "right", x: W - 130, c: navy });
+    T(`Mashq testi natijasi · ${d.org} tashkilotining rasmiy sertifikati emas`, 19, H - 78, { f: "Arial, sans-serif", c: "#94a3b8", w: "400" });
+    document.getElementById("xbCertWrap").scrollIntoView({ behavior: "smooth", block: "center" });
   }
   function saveHist(h) { const a = LS.get(HIST, []); a.unshift({ ...h, date: new Date().toLocaleString("uz", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) }); LS.set(HIST, a.slice(0, 40)); }
 
