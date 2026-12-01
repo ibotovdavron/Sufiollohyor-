@@ -62,7 +62,7 @@
     x.save(); if (cen) { x.globalAlpha = 0.06; x.drawImage(cen, W / 2 - 330, H / 2 - 300, 660, 660); }
     x.globalAlpha = 0.05; x.fillStyle = "#5b4a16"; x.font = `900 26px ${SANS}`; x.textAlign = "center"; x.textBaseline = "middle"; x.translate(W / 2, H / 2); x.rotate(-Math.PI / 6);
     for (let r = -9; r <= 9; r++) for (let c = -2; c <= 2; c++) x.fillText("SO‘FI OLLOHYOR O‘QUV MARKAZI", c * 560 + (r % 2 ? 280 : 0), r * 120);
-    x.globalAlpha = 0.07; x.font = `900 250px ${SANS}`; x.fillText("MASHQ", 0, 60); x.restore();
+    x.restore();
     // 6. sarlavha
     if (emb) x.drawImage(emb, W / 2 - 95, 110, 190, 190);
     T("SO‘FI OLLOHYOR O‘QUV MARKAZI", 30, W / 2, 360, { a: "center", w: "700" });
