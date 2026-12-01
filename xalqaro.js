@@ -33,36 +33,35 @@
     stopAll();
     const hist = LS.get(HIST, []);
     app.innerHTML = `
-      <section class="ms-hero xb-hero">
-        <div class="ms-badge">🌍 XALQARO BAHOLASH TADQIQOTLARI</div>
-        <h1>TIMSS · PISA mashq testlari</h1>
-        <p>Xalqaro tadqiqotlar uslubidagi topshiriqlar: o‘quvchi bilimini hayotiy vaziyatlarda qo‘llay olishini tekshiradi. Natija xalqaro shkalaga o‘xshash tarzda (taxminan 300–700 ball) va daraja bilan ko‘rsatiladi.</p>
+      <section class="xb-wrap">
+        <header class="xb-head">
+          <span class="xb-globe">🌍</span>
+          <div class="xb-ttl"><span class="xb-kick">✦ XALQARO BAHOLASH TADQIQOTLARI</span><h1>TIMSS · PISA</h1><p>Xalqaro tadqiqotlar uslubidagi mashq testlari: bilimni hayotiy vaziyatlarda qo‘llay olishni tekshiradi. Natija xalqaro shkalada (taxminan 300–700 ball) va daraja bilan chiqadi.</p></div>
+          <div class="xb-stats"><span><b>${T.length}</b><small>test</small></span><span><b>${T.reduce((a, t) => a + t.items.length, 0)}</b><small>topshiriq</small></span><span><b>📷</b><small>nazorat</small></span></div>
+        </header>
+        <div class="xb-feat">
+          <div><span>📷</span><b>Kamera nazorati</b><small>Test davomida yuzingiz ekran burchagida ko‘rinib turadi</small></div>
+          <div><span>⛶</span><b>To‘liq ekran</b><small>Test butun ekranda, boshqa narsa ochilmaydi</small></div>
+          <div class="red"><span>⛔</span><b>G‘irromlik = to‘xtash</b><small>Boshqa oynaga o‘tish, yopish yoki kamerani o‘chirish testni to‘xtatadi</small></div>
+          <div><span>🚫</span><b>Nusxa olish yo‘q</b><small>Nusxa olish, qo‘yish, belgilash va o‘ng tugma bloklangan</small></div>
+        </div>
+        <p class="xb-note">Eslatma: sayt boshqa qurilmani (masalan, ikkinchi telefonni) to‘sa olmaydi, shuning uchun kamera tasviri ustoz nazorati uchun doim ko‘rinib turadi.</p>
       </section>
       ${msg || ""}
-      <section class="xb-rules">
-        <h2>🛡 Test qoidalari (nazorat ostida)</h2>
-        <ul class="ms-list">
-          <li>Test boshlanishidan oldin <b>kamera</b>ga ruxsat beriladi. Test davomida ekran burchagida yuzingiz ko‘rinib turadi.</li>
-          <li>Test <b>to‘liq ekran</b> rejimida o‘tadi. <b>Boshqa oyna yoki ilovaga o‘tsangiz, to‘liq ekrandan chiqsangiz, sahifani yopsangiz yoki kamerani o‘chirsangiz, test darhol to‘xtatiladi va «g‘irromlik» deb qayd etiladi.</b></li>
-          <li>Nusxa olish, qo‘yish, matnni belgilash va sichqonchaning o‘ng tugmasi ishlamaydi.</li>
-          <li class="muted">Eslatma: sayt boshqa qurilmani (masalan, ikkinchi telefonni) to‘sib qo‘ya olmaydi. Shuning uchun kamera tasviri ustoz nazorati uchun ekranda doim ko‘rinib turadi.</li>
-        </ul>
-      </section>
-      <section class="xb-grid">${T.map((t) => `<button type="button" class="xb-card xb-${t.org.toLowerCase()}" data-t="${t.id}"><span class="xb-ic">${t.icon}</span><span class="xb-org">${t.org}</span><b>${esc(t.name)}</b><small>${esc(t.desc)}</small><em>${t.items.length} ta topshiriq · ${t.min} daqiqa</em></button>`).join("")}
-        <div class="xb-card xb-talis"><span class="xb-ic">👩‍🏫</span><span class="xb-org">TALIS</span><b>TALIS — o‘qituvchilar tadqiqoti</b><small>TALIS o‘quvchilar uchun test emas. U o‘qituvchilar va maktab rahbarlari o‘rtasida o‘tkaziladigan so‘rovnoma bo‘lib, o‘qitish sharoiti, kasbiy rivojlanish va maktab muhitini o‘rganadi. Shuning uchun unda ball yoki to‘g‘ri javob yo‘q.</small><em>So‘rovnoma · ball qo‘yilmaydi</em></div>
-      </section>
-      <section class="xb-scales"><h2>📏 Baholash shkalalari</h2>${Object.values(SCALES).map((s) => `<div class="xb-sc"><b>${s.title}</b>${s.levels.filter((l) => l[0]).map((l) => `<span>${l[1]}: <i>${l[0]}+</i></span>`).join("")}</div>`).join("")}
+      <section class="xb-group timss"><h2><span class="xb-tag">TIMSS</span> Matematika va tabiiy fanlar tendensiyalari <small>4- va 8-sinflar</small></h2><div class="xb-grid">${T.filter((t) => t.org === "TIMSS").map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><span class="xb-ic">${t.icon}</span><b>${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Boshlash →</span></button>`).join("")}</div></section>
+      <section class="xb-group pisa"><h2><span class="xb-tag">PISA</span> O‘quvchilarni xalqaro baholash dasturi <small>15 yosh</small></h2><div class="xb-grid">${T.filter((t) => t.org === "PISA").map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><span class="xb-ic">${t.icon}</span><b>${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Boshlash →</span></button>`).join("")}</div></section>
+      <section class="xb-group talis"><div class="xb-talis"><span class="xb-ic">👩‍🏫</span><div><b><span class="xb-tag">TALIS</span> O‘qituvchilar tadqiqoti</b><small>TALIS o‘quvchilar uchun test emas. U o‘qituvchilar va maktab rahbarlari o‘rtasida o‘tkaziladigan so‘rovnoma bo‘lib, o‘qitish sharoiti, kasbiy rivojlanish va maktab muhitini o‘rganadi. Unda ball yoki to‘g‘ri javob yo‘q.</small></div></div></section>
+      <section class="xb-scales"><h2>📏 Baholash shkalalari</h2>${Object.values(SCALES).map((s) => { const lv = s.levels.filter((l) => l[0]).slice().reverse(); return `<div class="xb-sc"><b>${s.title}</b><div class="xb-steps">${lv.map((l, i) => `<span style="--k:${i / Math.max(1, lv.length - 1)}"><i>${l[0]}+</i>${l[1].replace(" (", "<br><small>(").replace(")", ")</small>")}</span>`).join("")}</div></div>`; }).join("")}
         <p class="muted">Rasmiy tadqiqotlarda ball murakkab statistik model asosida hisoblanadi, o‘rtacha qiymat 500 atrofida. Bu yerdagi ball mashq uchun taxminiy hisob.</p></section>
-      ${hist.length ? `<section class="ms-hist"><h2>Oldingi natijalar</h2>${hist.slice(0, 10).map((h) => `<div><b>${esc(h.name)}</b><span>${h.date}${h.who ? " · " + esc(h.who) : ""}</span>${h.cheat ? `<em class="xb-bad">⛔ G‘irromlik</em><strong>${esc(h.reason)}</strong>` : `<em>${esc(h.level)}</em><strong>${h.score} ball</strong>`}</div>`).join("")}</section>` : ""}`;
+      ${hist.length ? `<section class="ms-hist xb-hist"><h2>🕘 Oldingi natijalar</h2>${hist.slice(0, 10).map((h) => `<div><b>${esc(h.name)}</b><span>${h.date}${h.who ? " · " + esc(h.who) : ""}</span>${h.cheat ? `<em class="xb-bad">⛔ G‘irromlik</em><strong>${esc(h.reason)}</strong>` : `<em>${esc(h.level)}</em><strong>${h.score} ball</strong>`}</div>`).join("")}</section>` : ""}`;
     app.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => prepare(T.find((t) => t.id === b.dataset.t))));
   }
 
   // ======================== TAYYORGARLIK (kamera) ========================
   async function prepare(t) {
     app.innerHTML = `
-      <section class="xb-prep">
-        <h2>${t.icon} ${esc(t.name)}</h2>
-        <p>${t.items.length} ta topshiriq · <b>${t.min} daqiqa</b></p>
+      <section class="xb-prep" style="--c:${t.org === "PISA" ? "#a78bfa" : "#38bdf8"}">
+        <div class="xb-prep-h"><span class="xb-ic">${t.icon}</span><div><span class="xb-tag ${t.org === "PISA" ? "pisa" : ""}">${t.org}</span><h2>${esc(t.name)}</h2><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span></div></div>
         <label class="ms-lbl">Ism familiyangiz <input id="xbName" value="${esc(me())}" placeholder="Ism familiya"></label>
         <div class="xb-camprev"><video id="xbPrev" autoplay playsinline muted></video><span id="xbCamSt">📷 Kamera ulanmoqda…</span></div>
         <div class="ms-row"><button class="ms-btn big" id="xbGo" disabled>🚀 Testni boshlash</button><button class="ms-btn ghost" id="xbBack">← Orqaga</button></div>
