@@ -91,3 +91,4 @@ body.xb-lock .topbar { display: none; }
 .xb-org-h { display: flex; align-items: center; gap: 10px; margin: 14px 0 10px; } .xb-org-h img { width: 42px; height: 42px; } .xb-org-h b { font-size: 18px; } .xb-org-h small { opacity: .6; }
 .xb-grid.pisa .xb-card { --c: #8b5cf6; }
 .xb-who { margin: 14px 0 4px; padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, .06); font-size: 15px; }
+.xb-org-sel { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 18px; } .xb-org-sel img { width: 48px; height: 48px; } .xb-org-sel a { margin-left: auto; font-size: 13px; color: #7dd3fc; }

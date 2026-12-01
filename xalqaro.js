@@ -33,6 +33,7 @@
   const gradeOf = (g) => parseInt(g, 10) || 0;
   const GROUPS = [...new Set(STU.map((x) => x.group))].sort((a, b) => gradeOf(a) - gradeOf(b) || a.localeCompare(b));
   const FIT = { timss4m: (g) => g <= 6, timss8m: (g) => g >= 7 && g <= 9, timss8s: (g) => g >= 7 && g <= 9, pisam: (g) => g >= 8, pisar: (g) => g >= 8, pisas: (g) => g >= 8 };
+  const ORG = () => (location.hash.match(/timss|pisa|talis/i) || [""])[0].toUpperCase();
   const testsFor = (grp) => { const g = gradeOf(grp); if (!g) return T; const f = T.filter((t) => (FIT[t.id] || (() => true))(g)); return f.length ? f : T; };
 
   // ======================== BOSH SAHIFA ========================
@@ -60,13 +61,13 @@
       </section>
       ${msg || ""}
       <section class="xb-pick" id="xbPick">
-        <h2><span class="xb-step">1</span> Sinfingizni tanlang</h2>
+        ${ORG() && ORG() !== "TALIS" ? `<div class="xb-org-sel"><img src="assets/xb-${ORG().toLowerCase()}.svg?v=1" alt=""><b>${ORG()}</b> testlari <a href="#sinf">barcha testlar</a></div>` : ""}<h2><span class="xb-step">1</span> Sinfingizni tanlang</h2>
         <div class="xb-cls">${[...GROUPS, "Boshqa"].map((g) => `<button type="button" data-g="${esc(g)}" class="${sel.grp === g ? "on" : ""}">${esc(g)}</button>`).join("")}</div>
         ${sel.grp ? `<h2><span class="xb-step">2</span> Ism familiyangiz</h2>
           ${STU.some((x) => x.group === sel.grp) ? `<select id="xbWho"><option value="">— ro‘yxatdan tanlang —</option>${STU.filter((x) => x.group === sel.grp).map((x) => `<option ${sel.who === x.name ? "selected" : ""}>${esc(x.name)}</option>`).join("")}<option value="__">Ro‘yxatda yo‘qman — o‘zim yozaman</option></select>` : ""}
           <input id="xbWhoTx" placeholder="Ism familiya" value="${esc(sel.who && !STU.some((x) => x.group === sel.grp && x.name === sel.who) ? sel.who : "")}" style="${STU.some((x) => x.group === sel.grp) && !(sel.who && !STU.some((x) => x.group === sel.grp && x.name === sel.who)) ? "display:none" : ""}">
           <h2><span class="xb-step">3</span> Testni tanlang <small>${esc(sel.grp)} uchun</small></h2>
-          ${["TIMSS", "PISA"].map((org) => { const ts = testsFor(sel.grp).filter((t) => t.org === org); return ts.length ? `<div class="xb-org-h"><img src="assets/xb-${org.toLowerCase()}.svg?v=1" alt=""><b>${org}</b><small>${org === "TIMSS" ? "Matematika va tabiiy fanlar · IEA" : "Savodxonlik · OECD"}</small></div><div class="xb-grid ${org.toLowerCase()}">${ts.map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><b><span class="xb-emo">${t.icon}</span> ${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Testni boshlash →</span></button>`).join("")}</div>` : ""; }).join("")}` : `<p class="muted">Sinf tanlangach, sizga mos TIMSS yoki PISA testlari chiqadi.</p>`}
+          ${["TIMSS", "PISA"].filter((o) => !ORG() || ORG() === "TALIS" || o === ORG()).map((org) => { const ts = testsFor(sel.grp).filter((t) => t.org === org); return ts.length ? `<div class="xb-org-h"><img src="assets/xb-${org.toLowerCase()}.svg?v=1" alt=""><b>${org}</b><small>${org === "TIMSS" ? "Matematika va tabiiy fanlar · IEA" : "Savodxonlik · OECD"}</small></div><div class="xb-grid ${org.toLowerCase()}">${ts.map((t) => `<button type="button" class="xb-card" data-t="${t.id}"><b><span class="xb-emo">${t.icon}</span> ${esc(t.name.replace(/^\w+ · /, ""))}</b><small>${esc(t.desc)}</small><span class="xb-meta"><i>📝 ${t.items.length} ta topshiriq</i><i>⏱ ${t.min} daqiqa</i></span><span class="xb-go">Testni boshlash →</span></button>`).join("")}</div>` : ""; }).join("")}` : `<p class="muted">Sinf tanlangach, sizga mos TIMSS yoki PISA testlari chiqadi.</p>`}
       </section>
       <section class="xb-group talis"><div class="xb-talis"><img src="assets/xb-talis.svg?v=1" alt="TALIS"><div><b>TALIS — o‘qituvchilar tadqiqoti</b><small>TALIS o‘quvchilar uchun test emas. U o‘qituvchilar va maktab rahbarlari o‘rtasida o‘tkaziladigan so‘rovnoma bo‘lib, o‘qitish sharoiti, kasbiy rivojlanish va maktab muhitini o‘rganadi. Unda ball yoki to‘g‘ri javob yo‘q.</small></div></div></section>
       <section class="xb-scales"><h2>📏 Baholash shkalalari</h2>${Object.values(SCALES).map((s) => { const lv = s.levels.filter((l) => l[0]).slice().reverse(); return `<div class="xb-sc"><b>${s.title}</b><div class="xb-steps">${lv.map((l, i) => `<span style="--k:${i / Math.max(1, lv.length - 1)}"><i>${l[0]}+</i>${l[1].replace(" (", "<br><small>(").replace(")", ")</small>")}</span>`).join("")}</div></div>`; }).join("")}
@@ -247,5 +248,6 @@
     LS.del(ACT); saveHist({ name: act.name, who: act.who, grp: act.grp, cheat: true, reason: "Test vaqtida sahifa yopildi yoki yangilandi" });
     home(`<section class="xb-cheat small"><div class="xb-cheat-ic">⛔</div><h2>Oldingi test to‘xtatilgan — g‘irromlik</h2><p>«${esc(act.name)}» testi vaqtida sahifa yopildi yoki yangilandi. Natija hisobga olinmadi.</p></section>`);
   } else home();
-  if (/sinf/.test(location.hash)) { const pk = document.getElementById("xbPick"); if (pk) pk.scrollIntoView({ block: "start" }); }
+  const jump = () => { const o = ORG(); const el = o === "TALIS" ? document.querySelector(".xb-talis") : (o || /sinf/.test(location.hash)) ? document.getElementById("xbPick") : null; if (el) el.scrollIntoView({ block: "start" }); };
+  jump(); window.addEventListener("hashchange", () => { if (!cur) { home(); jump(); } });
 })();
