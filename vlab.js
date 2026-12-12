@@ -134,15 +134,61 @@
   let items = [], uid = 0, sel = null, picked = null, guide = null, logN = 0;
   const bench = () => document.getElementById("vlBench");
 
-  // ============================ CHIZISH ============================
-  const bottle = (s) => { const d = SUB[s]; const col = d.st === "l" ? d.c : d.st === "g" ? "#cbd5e1" : d.c; return `<svg viewBox="0 0 40 52" class="vl-ico"><rect x="13" y="2" width="14" height="7" rx="2" fill="${d.st === "g" ? "#64748b" : "#334155"}"/><path d="M11 9 h18 v6 q7 3 7 10 v20 q0 5 -5 5 h-22 q-5 0 -5 -5 v-20 q0 -7 7 -10z" fill="rgba(255,255,255,.85)" stroke="#94a3b8"/>${d.st === "l" ? `<path d="M5 30 h30 v15 q0 5 -5 5 h-20 q-5 0 -5 -5z" fill="${col}" opacity="${Math.max(0.35, d.a || 0.3)}"/>` : d.st === "s" ? `<g fill="${col}" stroke="#64748b" stroke-width=".6"><circle cx="14" cy="44" r="4"/><circle cx="22" cy="45" r="4.5"/><circle cx="28" cy="43" r="3.5"/><circle cx="18" cy="39" r="3.5"/></g>` : `<g fill="#e2e8f0" opacity=".9"><circle cx="16" cy="32" r="6"/><circle cx="25" cy="30" r="7"/><circle cx="20" cy="40" r="6"/></g>`}<rect x="9" y="22" width="22" height="7" rx="1.5" fill="#fff" stroke="#cbd5e1"/></svg>`; };
-  const vesIco = (k) => `<svg viewBox="0 0 100 140" class="vl-ico"><path d="${VES[k].path}" fill="rgba(224,242,254,.35)" stroke="#e2e8f0" stroke-width="3"/></svg>`;
-  const toolIco = (k) => k === "lamp" ? `<svg viewBox="0 0 60 70" class="vl-ico"><path d="M30 6 q8 12 0 20 q-8 -8 0 -20z" fill="#f97316"/><rect x="27" y="26" width="6" height="8" fill="#e5e7eb"/><path d="M14 36 h32 l6 26 q0 4 -4 4 h-36 q-4 0 -4 -4z" fill="rgba(186,230,253,.55)" stroke="#e2e8f0" stroke-width="2"/></svg>`
-    : k === "thermo" ? `<svg viewBox="0 0 30 80" class="vl-ico"><rect x="11" y="4" width="8" height="58" rx="4" fill="#f8fafc" stroke="#94a3b8"/><rect x="13" y="30" width="4" height="34" fill="#ef4444"/><circle cx="15" cy="68" r="8" fill="#ef4444"/></svg>`
-    : `<svg viewBox="0 0 30 80" class="vl-ico"><rect x="12" y="4" width="6" height="72" rx="3" fill="rgba(224,242,254,.8)" stroke="#94a3b8"/></svg>`;
-  const iconOf = (cat, k) => (cat === "ves" ? vesIco(k) : cat === "tool" ? toolIco(k) : bottle(k));
-  const nameOf = (cat, k) => (cat === "ves" ? VES[k].n : cat === "tool" ? TOOLS[k].n : SUB[k].n);
-
+  // ============================ CHIZISH (haqiqiy ko‘rinish) ============================
+  const hx = (c) => { c = (c || "#ffffff").replace("#", ""); if (c.length === 3) c = c.split("").map((x) => x + x).join(""); return [0, 2, 4].map((i) => parseInt(c.substr(i, 2), 16)); };
+  const rgb = (a, al) => (al == null ? `rgb(${a.map(Math.round).join(",")})` : `rgba(${a.map(Math.round).join(",")},${al})`);
+  const BROWN = ["AgNO3", "H2O2", "HNO3k", "I2"], DROP = ["phen", "litmus", "mo"];
+  const FORM = { Zn: "gran", Mg: "ribbon", Fe: "nail", Cu: "wire", Na: "cube", Al: "foil", CaCO3: "chunk", Na2CO3: "powder", CaO: "chunk", MnO2: "powder", KMnO4: "crystal", NaCls: "powder", sugar: "powder",
+    thermite: "powder", NH4Cl: "powder", starch: "powder", CuDep: "coat", CuO: "powder", MgO: "powder", C: "carbon", K2MnO4: "powder", FeMelt: "melt", CaOs: "chunk" };
+  let gid = 0;
+  /** Qattiq modda shakli (idish tubida yoki banka ichida) */
+  function solid(k, cx, by, s, extra) {
+    const c = (SUB[k] && SUB[k].c) || "#999", f = FORM[k] || "powder", id = "s" + ++gid;
+    const metal = (col) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${col}"/><stop offset="1" stop-color="#374151"/></linearGradient></defs>`;
+    if (f === "gran") return metal(c) + [[-14, 0, 6], [-4, -2, 7], [7, 0, 6], [15, -1, 5], [2, -8, 5]].map(([dx, dy, r]) => `<path d="M${cx + dx * s - r * s} ${by + dy * s} l${r * s * 0.6} ${-r * s} l${r * s} ${r * s * 0.2} l${r * s * 0.5} ${r * s * 0.8} l${-r * s * 0.7} ${r * s * 0.6} z" fill="url(#${id})" stroke="#1f2937" stroke-width=".5"/>`).join("");
+    if (f === "ribbon") return metal(c) + `<path d="M${cx - 22 * s} ${by - 2} q${10 * s} ${-12 * s} ${20 * s} ${-3 * s} t${22 * s} ${-4 * s}" fill="none" stroke="url(#${id})" stroke-width="${3.2 * s}" stroke-linecap="round"/>`;
+    if (f === "nail") { const cu = extra || 0, col = cu > 0.05 ? `rgb(${Math.round(107 + (180 - 107) * cu)},${Math.round(114 + (83 - 114) * cu)},${Math.round(128 + (9 - 128) * cu)})` : c;
+      return metal(col) + `<g transform="rotate(-12 ${cx} ${by - 4})"><rect x="${cx - 24 * s}" y="${by - 6 * s}" width="${44 * s}" height="${3.4 * s}" rx="1" fill="url(#${id})" stroke="#111827" stroke-width=".4"/><rect x="${cx - 27 * s}" y="${by - 8.5 * s}" width="${3.5 * s}" height="${8.5 * s}" rx="1" fill="url(#${id})"/><path d="M${cx + 20 * s} ${by - 6 * s} l${6 * s} ${1.7 * s} l${-6 * s} ${1.7 * s}z" fill="url(#${id})"/></g>`; }
+    if (f === "wire") return `<path d="M${cx - 16 * s} ${by - 4} c${4 * s} ${-14 * s} ${10 * s} ${-14 * s} ${8 * s} 0 s${10 * s} ${-14 * s} ${8 * s} 0 s${10 * s} ${-14 * s} ${8 * s} 0 s${10 * s} ${-14 * s} ${8 * s} 0" fill="none" stroke="#c2410c" stroke-width="${2.2 * s}" stroke-linecap="round"/><path d="M${cx - 16 * s} ${by - 5} c${4 * s} ${-14 * s} ${10 * s} ${-14 * s} ${8 * s} 0" fill="none" stroke="#fdba74" stroke-width="${0.8 * s}"/>`;
+    if (f === "cube") return `<g><rect x="${cx - 6 * s}" y="${by - 10 * s}" width="${12 * s}" height="${9 * s}" rx="${1.5 * s}" fill="#d1d5db" stroke="#6b7280" stroke-width=".6"/><rect x="${cx - 5 * s}" y="${by - 9.5 * s}" width="${10 * s}" height="${2 * s}" fill="#fff" opacity=".7"/></g>`;
+    if (f === "foil") return metal(c) + `<path d="M${cx - 14 * s} ${by} l${4 * s} ${-12 * s} l${8 * s} ${4 * s} l${6 * s} ${-6 * s} l${8 * s} ${10 * s} l${-6 * s} ${4 * s} z" fill="url(#${id})" stroke="#64748b" stroke-width=".5"/>`;
+    if (f === "chunk") return [[-12, 0, 9], [3, -1, 10], [14, 0, 7]].map(([dx, dy, r]) => `<path d="M${cx + dx * s - r * s} ${by} q${-1} ${-r * s * 1.1} ${r * s * 0.8} ${-r * s * 1.2} q${r * s} ${0} ${r * s * 1.2} ${r * s * 1.2} z" fill="${c}" stroke="#94a3b8" stroke-width=".6"/>`).join("");
+    if (f === "crystal") return [[-12, 0], [-4, 0], [5, 0], [12, 0], [0, -6]].map(([dx, dy], i) => `<path d="M${cx + dx * s} ${by + dy * s} l${3 * s} ${-9 * s} l${3 * s} ${9 * s} z" fill="#3b0764" stroke="#a855f7" stroke-width=".6" transform="rotate(${i * 23 - 30} ${cx + dx * s} ${by})"/>`).join("");
+    if (f === "coat") return `<ellipse cx="${cx}" cy="${by - 3}" rx="${18 * s}" ry="${4 * s}" fill="#b45309"/><g fill="#92400e">${[0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${cx - 15 * s + i * 6 * s}" cy="${by - 4 - (i % 2) * 2}" r="${1.8 * s}"/>`).join("")}</g>`;
+    if (f === "melt") return `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#fef9c3"/><stop offset=".4" stop-color="#fb923c"/><stop offset="1" stop-color="#7c2d12"/></radialGradient></defs><ellipse cx="${cx}" cy="${by - 4}" rx="${20 * s}" ry="${6 * s}" fill="url(#${id})"/>`;
+    if (f === "carbon") return `<path d="M${cx - 18 * s} ${by} q${-4} ${-40 * s} ${8 * s} ${-70 * s} q${10 * s} ${-14 * s} ${22 * s} ${-2 * s} q${8 * s} ${30 * s} ${6 * s} ${72 * s} z" fill="#0a0a0a"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => `<circle cx="${cx - 8 * s + (i % 3) * 8 * s}" cy="${by - 12 * s - i * 8 * s}" r="${1.6 * s}" fill="#262626"/>`).join("")}`;
+    // kukun uyumi
+    return `<path d="M${cx - 22 * s} ${by} q${22 * s} ${-18 * s} ${44 * s} 0 z" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width=".5"/>${[0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${cx - 12 * s + i * 5 * s}" cy="${by - 2 - (i % 3) * 2.5 * s}" r="${0.9 * s}" fill="rgba(0,0,0,.18)"/>`).join("")}`;
+  }
+  /** Reaktiv idishi (palitra uchun) */
+  function bottle(k) {
+    const d = SUB[k], id = "b" + ++gid;
+    if (d.st === "g") return `<svg viewBox="0 0 48 64" class="vl-ico"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset=".4" stop-color="#f1f5f9"/><stop offset="1" stop-color="#475569"/></linearGradient></defs><rect x="14" y="14" width="20" height="46" rx="9" fill="url(#${id})" stroke="#334155"/><rect x="20" y="6" width="8" height="9" fill="#1f2937"/><rect x="15" y="3" width="18" height="4" rx="2" fill="#111827"/><rect x="16" y="30" width="16" height="10" rx="1.5" fill="#fff"/><text x="24" y="38" text-anchor="middle" font-size="6" font-weight="700" fill="#0f172a">CO₂</text></svg>`;
+    if (DROP.includes(k)) return `<svg viewBox="0 0 48 64" class="vl-ico"><path d="M17 26 h14 q4 2 4 7 v22 q0 5 -5 5 h-12 q-5 0 -5 -5 v-22 q0 -5 4 -7z" fill="rgba(255,255,255,.55)" stroke="#cbd5e1"/><path d="M13 42 h22 v13 q0 5 -5 5 h-12 q-5 0 -5 -5z" fill="${k === "phen" ? "#f8fafc" : d.c}" opacity=".75"/><rect x="20" y="18" width="8" height="9" fill="#e5e7eb" stroke="#94a3b8"/><ellipse cx="24" cy="12" rx="6" ry="8" fill="#111827"/><rect x="14" y="31" width="20" height="8" rx="1.5" fill="#fff"/></svg>`;
+    if (d.st === "s") return `<svg viewBox="0 0 48 64" class="vl-ico"><defs><clipPath id="${id}"><rect x="8" y="18" width="32" height="42" rx="6"/></clipPath></defs><rect x="8" y="18" width="32" height="42" rx="6" fill="rgba(255,255,255,.6)" stroke="#cbd5e1"/><g clip-path="url(#${id})">${solid(k, 24, 58, 0.62)}</g><rect x="7" y="10" width="34" height="9" rx="2.5" fill="#1e293b"/><rect x="11" y="26" width="26" height="9" rx="1.5" fill="#fff" opacity=".95"/><text x="24" y="33" text-anchor="middle" font-size="5.6" font-weight="700" fill="#0f172a">${esc(d.f.replace(/ .*$/, "").slice(0, 9))}</text></svg>`;
+    const brown = BROWN.includes(k);
+    return `<svg viewBox="0 0 48 64" class="vl-ico"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${brown ? "rgba(146,64,14,.75)" : "rgba(255,255,255,.55)"}"/><stop offset=".45" stop-color="${brown ? "rgba(180,83,9,.45)" : "rgba(255,255,255,.2)"}"/><stop offset="1" stop-color="${brown ? "rgba(120,53,15,.85)" : "rgba(203,213,225,.6)"}"/></linearGradient></defs>
+      <path d="M19 14 h10 v6 q11 4 11 15 v20 q0 6 -6 6 h-20 q-6 0 -6 -6 v-20 q0 -11 11 -15z" fill="url(#${id})" stroke="${brown ? "#78350f" : "#cbd5e1"}"/>
+      <path d="M9 40 h30 v15 q0 5 -5 5 h-20 q-5 0 -5 -5z" fill="${d.c}" opacity="${brown ? 0.35 : Math.max(0.3, d.a || 0.3)}"/>
+      <path d="M18 4 h12 l-1 10 h-10z" fill="rgba(226,232,240,.95)" stroke="#94a3b8"/><rect x="12" y="30" width="24" height="9" rx="1.5" fill="#fff"/><text x="24" y="37" text-anchor="middle" font-size="5.6" font-weight="700" fill="#0f172a">${esc(d.f.replace(/ .*$/, "").slice(0, 9))}</text>
+      <path d="M13 34 v18" stroke="#fff" stroke-width="2" opacity=".4" stroke-linecap="round"/></svg>`;
+  }
+  const lampSVG = (on, w) => { const id = "f" + ++gid; return `<svg viewBox="0 0 60 80" class="vl-ico" ${w ? `style="width:${w}px"` : ""}><defs><radialGradient id="${id}" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#60a5fa"/><stop offset=".35" stop-color="#fde047"/><stop offset=".8" stop-color="#f97316"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient></defs>
+    ${on ? `<path class="vl-flame" d="M30 2 q10 14 6 24 q-2 6 -6 6 q-4 0 -6 -6 q-4 -10 6 -24z" fill="url(#${id})"/>` : ""}<rect x="28.5" y="28" width="3" height="8" fill="#e7e5e4"/><rect x="23" y="35" width="14" height="8" rx="1.5" fill="#9ca3af" stroke="#4b5563"/>
+    <path d="M10 46 h40 q6 6 6 16 q0 14 -26 14 q-26 0 -26 -14 q0 -10 6 -16z" fill="rgba(224,242,254,.45)" stroke="#e2e8f0" stroke-width="1.5"/><path d="M6 60 q0 14 24 14 q24 0 24 -14z" fill="#bfdbfe" opacity=".55"/><path d="M12 52 q-2 8 0 14" stroke="#fff" stroke-width="2" opacity=".6"/></svg>`; };
+  const toolIco = (k) => k === "lamp" ? lampSVG(true)
+    : k === "thermo" ? `<svg viewBox="0 0 30 80" class="vl-ico"><rect x="11" y="3" width="8" height="62" rx="4" fill="rgba(255,255,255,.9)" stroke="#94a3b8"/><rect x="13.5" y="28" width="3" height="38" fill="#dc2626"/><circle cx="15" cy="69" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width=".6"/>${[10, 18, 26, 34, 42, 50].map((y) => `<line x1="19" x2="22" y1="${y}" y2="${y}" stroke="#475569" stroke-width=".8"/>`).join("")}</svg>`
+    : `<svg viewBox="0 0 30 80" class="vl-ico"><rect x="12.5" y="4" width="5" height="72" rx="2.5" fill="rgba(224,242,254,.85)" stroke="#94a3b8"/><rect x="13.5" y="8" width="1.4" height="64" fill="#fff" opacity=".8"/></svg>`;
+  function liquidColor(v) {
+    const ph = phOf(v); let best = null;
+    Object.entries(v.c).forEach(([k, n]) => { const d = SUB[k]; if (!n || !d || d.ind || !d.c || !(d.st === "l" || d.st === "aq")) return; const a = d.a || 0.2; if (!best || a > best[1]) best = [d.c, a]; });
+    let ind = null;
+    if (v.c.phen) ind = ph >= 8.2 ? ["#ec4899", 0.72] : null;
+    if (v.c.litmus) ind = ph < 5 ? ["#dc2626", 0.72] : ph > 8 ? ["#2563eb", 0.72] : ["#7c3aed", 0.58];
+    if (v.c.mo) ind = ph < 3.1 ? ["#dc2626", 0.75] : ph > 4.4 ? ["#facc15", 0.7] : ["#f97316", 0.72];
+    if (ind && (!best || ind[1] >= best[1] - 0.1)) best = ind;
+    return best || ["#dbeafe", 0.22];
+  }
   function phOf(v) {
     const has = (k) => (v.c[k] || 0) > 0;
     if (ACIDS.some(has)) return 1;
@@ -150,55 +196,113 @@
     if (has("Na2CO3")) return 11;
     return 7;
   }
-  function liquidColor(v) {
-    const ph = phOf(v), cols = [];
-    Object.entries(v.c).forEach(([k, n]) => { const d = SUB[k]; if (!n || !d || d.ind || !d.c || !(d.st === "l" || d.st === "aq")) return; cols.push([d.c, d.a || 0.2]); });
-    let ind = null;
-    if (v.c.phen) ind = ph >= 8.2 ? ["#ec4899", 0.7] : null;
-    if (v.c.litmus) ind = ph < 5 ? ["#dc2626", 0.7] : ph > 8 ? ["#2563eb", 0.7] : ["#7c3aed", 0.55];
-    if (v.c.mo) ind = ph < 3.1 ? ["#dc2626", 0.75] : ph > 4.4 ? ["#facc15", 0.7] : ["#f97316", 0.7];
-    if (ind) cols.push(ind);
-    if (!cols.length) return ["#bae6fd", 0.25];
-    cols.sort((a, b) => b[1] - a[1]); return cols[0];
+  // Vizual holat: rang, qattiq moddalar va cho‘kma asta-sekin o‘zgaradi (haqiqiy reaksiya tezligi)
+  function visInit(v) { const [c, a] = liquidColor(v); v.col = hx(c); v.al = a; v.sv = {}; v.pv = 0; Object.entries(v.c).forEach(([k, n]) => { if (SUB[k] && SUB[k].st === "s") v.sv[k] = n; }); }
+  const pptTotal = (v) => Object.entries(v.c).reduce((a, [k, n]) => a + (SUB[k] && SUB[k].st === "p" ? n : 0), 0);
+  function vesselSVG(v, icon) {
+    const V = VES[v.k], vol = Math.min(1, v.vol / V.cap), h = (V.bot - V.top) * vol, liqTop = V.bot - h, cid = "c" + v.id + "_" + ++gid, gg = "g" + gid, lg = "l" + gid;
+    const pt = pptTotal(v), pptH = Math.min(h * 0.4, (v.pv || 0) * 7), turb = Math.max(0, Math.min(0.75, (pt - (v.pv || 0)) * 0.9));
+    const pptCol = (() => { const e = Object.entries(v.c).filter(([k, n]) => n > 0 && SUB[k].st === "p"); return e.length ? SUB[e[e.length - 1][0]].c : "#fff"; })();
+    const cx = (V.mouth[0] + V.mouth[1]) / 2, w = V.mouth[1] - V.mouth[0], s = V.wide ? 1 : Math.min(1, (V.k === "probirka" ? 22 : w * 1.6) / 46);
+    // qattiq moddalar
+    let sol = "", sx = 0; const ks = Object.keys(v.sv || {}).filter((k) => (v.sv[k] || 0) > 0.03);
+    ks.forEach((k) => {
+      if (k === "CuDep" && (v.sv.Fe || 0) > 0.03) return;
+      const amt = Math.min(1, v.sv[k]), sc = s * (0.45 + 0.55 * amt);
+      if (k === "Na" && vol > 0) { const t = Date.now() / 300, dx = v.naUntil > Date.now() ? Math.sin(t) * (w / 2 - 8) * 0.8 : 0; sol += solid("Na", cx + dx, liqTop + 3, sc * 0.8); return; }
+      sol += solid(k, cx + (ks.length > 1 ? (sx++ % 2 ? 9 : -9) * s : 0), V.bot - 1, sc, k === "Fe" ? Math.min(1, v.sv.CuDep || 0) : 0);
+    });
+    const [lr, lgc, lb] = v.col || [219, 234, 254];
+    const lit = [Math.min(255, lr + 40), Math.min(255, lgc + 40), Math.min(255, lb + 40)];
+    const grads = V.k === "stakan" ? [[200, 50], [150, 75], [100, 100], [50, 117]] : V.k === "kolba" ? [[150, 88], [100, 105], [50, 120]] : [];
+    return `<svg viewBox="-10 0 120 150" class="vl-ves-svg"><defs>
+        <linearGradient id="${gg}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".18" stop-color="#fff" stop-opacity=".08"/><stop offset=".75" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+        <linearGradient id="${lg}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${rgb(lit)}"/><stop offset="1" stop-color="${rgb(v.col || [219, 234, 254])}"/></linearGradient>
+        <clipPath id="${cid}"><path d="${V.path} Z"/></clipPath></defs>
+      ${icon ? "" : `<ellipse cx="${cx}" cy="${V.bot + 3}" rx="${V.wide ? 42 : Math.max(16, w * 0.9)}" ry="3.5" fill="#000" opacity=".28"/>`}
+      <g clip-path="url(#${cid})">
+        ${vol > 0 ? `<rect x="-10" y="${liqTop}" width="120" height="${h + 4}" fill="url(#${lg})" opacity="${Math.min(0.92, (v.al || 0.22) + 0.08)}"/><path d="M-10 ${liqTop + 1.2} Q${cx} ${liqTop + 3.2} 110 ${liqTop + 1.2}" stroke="#fff" stroke-width="1.6" fill="none" opacity=".55"/>` : ""}
+        ${turb > 0.02 ? `<rect x="-10" y="${liqTop}" width="120" height="${h}" fill="${pptCol}" opacity="${turb}"/>` : ""}
+        ${pptH > 0.5 ? `<path d="M-10 ${V.bot - pptH} q30 -2.5 60 0 t60 0 V${V.bot + 4} H-10z" fill="${pptCol}" opacity=".95"/>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<circle cx="${V.mouth[0] + (i * 13) % Math.max(10, w)}" cy="${V.bot - pptH * (0.3 + (i % 3) * 0.2)}" r="1.3" fill="rgba(0,0,0,.12)"/>`).join("")}` : ""}
+        ${sol}
+      </g>
+      <path d="${V.path}" fill="url(#${gg})" stroke="rgba(248,250,252,.95)" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="${V.path}" fill="none" stroke="rgba(148,163,184,.55)" stroke-width=".6" transform="translate(1.2 0)"/>
+      <line x1="${V.mouth[0] - 2.5}" x2="${V.mouth[1] + 2.5}" y1="${V.k === "kosa" ? 92 : 7}" y2="${V.k === "kosa" ? 92 : 7}" stroke="rgba(248,250,252,.95)" stroke-width="3" stroke-linecap="round"/>
+      ${grads.map(([ml, y]) => `<line x1="${V.mouth[0] + (V.k === "kolba" ? (y - 52) * 0.36 + 6 : 4)}" x2="${V.mouth[0] + (V.k === "kolba" ? (y - 52) * 0.36 + 16 : 14)}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.75)" stroke-width=".9"/><text x="${V.mouth[0] + (V.k === "kolba" ? (y - 52) * 0.36 + 18 : 16)}" y="${y + 2.2}" font-size="5.5" fill="rgba(255,255,255,.8)" font-family="Arial">${ml}</text>`).join("")}
+      ${V.k === "stakan" ? `<text x="62" y="40" font-size="6" fill="rgba(255,255,255,.75)" font-family="Arial">250 ml</text>` : ""}
+      <path d="M${V.mouth[0] + 3.5} ${Math.max(V.top - 10, 12)} v${(V.bot - V.top) * 0.55}" stroke="#fff" stroke-width="2.6" opacity=".35" stroke-linecap="round"/></svg>`;
   }
-  function vesselSVG(v) {
-    const V = VES[v.k], vol = Math.min(1, v.vol / V.cap), h = (V.bot - V.top) * vol, [lc, la] = liquidColor(v), cid = "c" + v.id;
-    const ppt = Object.entries(v.c).filter(([k, n]) => n > 0 && SUB[k] && SUB[k].st === "p"), solids = Object.entries(v.c).filter(([k, n]) => n > 0 && SUB[k] && SUB[k].st === "s");
-    const pptH = Math.min(h * 0.45, ppt.reduce((a, [, n]) => a + n * 7, 0));
-    let chunks = ""; let i = 0;
-    solids.forEach(([k, n]) => { for (let j = 0; j < Math.min(5, n * 3); j++, i++) { const x = (V.mouth[0] + V.mouth[1]) / 2 - 16 + ((i * 13) % 32) + (V.wide ? (i % 2 ? 14 : -14) : 0), y = V.bot - 5 - ((i * 7) % 9); chunks += `<circle cx="${x}" cy="${y}" r="${k === "Mg" || k === "Cu" || k === "Fe" ? 3 : 4.5}" fill="${SUB[k].c}" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>`; } });
-    const glow = v.heat ? `<ellipse cx="50" cy="${V.bot + 4}" rx="30" ry="6" fill="#f97316" opacity=".35"/>` : "";
-    return `<svg viewBox="0 0 100 140" class="vl-ves-svg"><defs><clipPath id="${cid}"><path d="${V.path} Z"/></clipPath></defs>${glow}
-      <g clip-path="url(#${cid})">${vol > 0 ? `<rect x="0" y="${V.bot - h}" width="100" height="${h + 2}" fill="${lc}" opacity="${la}"/><rect x="0" y="${V.bot - h}" width="100" height="2.5" fill="#fff" opacity=".35"/>` : ""}
-        ${pptH ? `<rect x="0" y="${V.bot - pptH}" width="100" height="${pptH + 2}" fill="${SUB[ppt[ppt.length - 1][0]].c}" opacity=".95"/>` : ""}${chunks}${v.cloud ? `<rect x="0" y="${V.bot - h}" width="100" height="${h}" fill="${v.cloud}" opacity=".45" class="vl-cloud"/>` : ""}</g>
-      <path d="${V.path}" fill="rgba(224,242,254,.12)" stroke="rgba(241,245,249,.95)" stroke-width="2.6" stroke-linejoin="round"/>
-      ${V.grad ? [50, 75, 100].map((y) => `<line x1="24" x2="34" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`).join("") : ""}
-      <path d="M${V.mouth[0] + 4} ${V.top + 6} v${Math.max(10, (V.bot - V.top) * 0.5)}" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/></svg>`;
-  }
+  const vesIco = (k) => vesselSVG({ id: "i" + k, k, c: {}, vol: 0, sv: {}, pv: 0 }, true);
+  const iconOf = (cat, k) => (cat === "ves" ? vesIco(k) : cat === "tool" ? toolIco(k) : bottle(k));
+  const nameOf = (cat, k) => (cat === "ves" ? VES[k].n : cat === "tool" ? TOOLS[k].n : SUB[k].n);
+  /** Qizdirish qurilmasi: probirka uchun shtativ, boshqa idishlar uchun uchoyoq va to‘r */
+  const rigSVG = (v) => {
+    const tube = v.k === "probirka" || v.k === "yumaloq";
+    return `<svg viewBox="0 0 160 110" class="vl-rig-svg">
+      ${tube ? `<rect x="6" y="100" width="70" height="8" rx="2" fill="#374151"/><rect x="14" y="-170" width="5" height="272" fill="url(#rod)" /><rect x="10" y="-150" width="13" height="9" rx="2" fill="#374151"/><rect x="22" y="-148" width="50" height="5" fill="#6b7280"/><path d="M70 -152 h22 v14 h-22 z" fill="none" stroke="#374151" stroke-width="3"/><defs><linearGradient id="rod" x1="0" x2="1"><stop offset="0" stop-color="#6b7280"/><stop offset=".5" stop-color="#e5e7eb"/><stop offset="1" stop-color="#4b5563"/></linearGradient></defs>`
+        : `<path d="M44 4 L30 104 M116 4 L130 104 M80 4 L80 30" stroke="#374151" stroke-width="4" stroke-linecap="round"/><rect x="34" y="0" width="92" height="6" rx="1" fill="#6b7280"/><path d="M38 1 h84 M38 3 h84 M38 5 h84" stroke="#cbd5e1" stroke-width=".5" stroke-dasharray="1.5 1.5"/><circle cx="80" cy="3" r="9" fill="#f5f5f4" opacity=".7"/>`}
+      <g transform="translate(55 ${tube ? 4 : 30}) scale(.84)">${lampSVG(!!v.heat)}</g></svg>`;
+  };
   function render(v) {
     const el = document.getElementById("it" + v.id); if (!el) return;
     if (v.type === "ves") {
       el.querySelector(".vl-body").innerHTML = vesselSVG(v);
-      const cont = Object.entries(v.c).filter(([, n]) => n > 0).map(([k]) => SUB[k].f).filter((x, i, a) => a.indexOf(x) === i);
+      const cont = Object.entries(v.c).filter(([k, n]) => n > 0 && SUB[k]).map(([k]) => SUB[k].f).filter((x, i, a) => a.indexOf(x) === i);
       el.querySelector(".vl-lbl").innerHTML = `<b>${esc(VES[v.k].n)}</b>${cont.length ? `<span>${cont.map(esc).join(" · ")}</span>` : `<span class="mut">bo‘sh</span>`}`;
-      el.querySelector(".vl-lamp").hidden = !v.lamp; el.querySelector(".vl-lamp").classList.toggle("on", !!v.heat);
-      const th = el.querySelector(".vl-th"); th.hidden = !v.thermo; th.textContent = `🌡 ${Math.round(v.temp)} °C`;
+      const rg = el.querySelector(".vl-lamp"); rg.hidden = !v.lamp; if (v.lamp) rg.innerHTML = rigSVG(v);
+      el.classList.toggle("tube", v.k === "probirka" || v.k === "yumaloq");
+      const th = el.querySelector(".vl-th"); th.hidden = !v.thermo; th.innerHTML = `<i class="vl-th-bar"><b style="height:${Math.max(6, Math.min(100, v.temp / 1.2))}%"></b></i>${Math.round(v.temp)} °C`;
     }
     el.classList.toggle("sel", sel === v.id);
   }
 
   // ============================ EFFEKTLAR ============================
-  function fx(v, f) {
-    const el = document.getElementById("it" + v.id); if (!el || !f) return; const box = el.querySelector(".vl-fx");
-    const V = VES[v.k], volTop = V.bot - (V.bot - V.top) * Math.min(1, v.vol / V.cap), sc = (box.offsetWidth || 140) / 100;
-    if (f.b) { for (let i = 0; i < f.b * 6; i++) { const s = document.createElement("i"); s.className = "vl-bub"; s.style.left = `${V.mouth[0] + 4 + Math.random() * (V.mouth[1] - V.mouth[0] - 8) * (V.wide ? 1 : 1)}%`; s.style.bottom = `${(140 - V.bot) / 1.4 + 2}%`; s.style.setProperty("--h", `${Math.max(14, (V.bot - volTop) * sc)}px`); s.style.animationDelay = `${Math.random() * 2.4}s`; s.style.width = s.style.height = `${3 + Math.random() * 5}px`; box.appendChild(s); setTimeout(() => s.remove(), 5200); } }
-    if (f.s) { for (let i = 0; i < 6; i++) { const s = document.createElement("i"); s.className = "vl-smoke"; s.style.background = f.s; s.style.left = `${(V.mouth[0] + V.mouth[1]) / 2 - 8 + Math.random() * 16}%`; s.style.top = `${V.top / 1.4 - 6}%`; s.style.animationDelay = `${i * 0.35}s`; box.appendChild(s); setTimeout(() => s.remove(), 4800); } }
-    if (f.fl) { const s = document.createElement("i"); s.className = "vl-flash"; s.style.background = `radial-gradient(circle, #fff 0%, ${f.fl} 35%, transparent 70%)`; box.appendChild(s); setTimeout(() => s.remove(), 1600);
-      for (let i = 0; i < 18; i++) { const p = document.createElement("i"); p.className = "vl-spark"; p.style.background = f.fl; p.style.setProperty("--dx", `${(Math.random() - 0.5) * 160}px`); p.style.setProperty("--dy", `${-40 - Math.random() * 110}px`); p.style.left = "50%"; p.style.top = `${volTop / 1.4}%`; box.appendChild(p); setTimeout(() => p.remove(), 1400); } }
-    if (f.foam) { const s = document.createElement("i"); s.className = "vl-foam"; s.style.background = f.foam; s.style.left = `${V.mouth[0]}%`; s.style.width = `${V.mouth[1] - V.mouth[0]}%`; s.style.bottom = `${100 - V.top / 1.4}%`; box.appendChild(s); setTimeout(() => s.remove(), 6000); }
-    if (f.p) { v.cloud = "#ffffff"; setTimeout(() => { v.cloud = null; render(v); }, 1800); }
-    if (f.t) { v.temp += f.t; render(v); }
+  function bubble(v, el) {
+    const box = el.querySelector(".vl-fx"), V = VES[v.k], liqTop = V.bot - (V.bot - V.top) * Math.min(1, v.vol / V.cap), W = box.offsetWidth || 160, sc = W / 120;
+    if (v.vol <= 0) return;
+    const s = document.createElement("i"); s.className = "vl-bub";
+    const x0 = (V.mouth[0] + 10) + Math.random() * (V.mouth[1] - V.mouth[0] - 0) * 0.85 - (V.k === "kolba" ? 0 : 6);
+    s.style.left = `${(x0 + (V.k === "kolba" ? (Math.random() - 0.5) * 40 : 0)) * sc}px`; s.style.top = `${(V.bot - 4) * sc}px`;
+    s.style.setProperty("--h", `${Math.max(10, (V.bot - 4 - liqTop)) * sc}px`); const r = 2 + Math.random() * 4; s.style.width = s.style.height = r + "px";
+    s.style.animationDuration = `${1.2 + Math.random() * 1.2}s`; box.appendChild(s); setTimeout(() => s.remove(), 2600);
   }
+  function smoke(v, el) {
+    const box = el.querySelector(".vl-fx"), V = VES[v.k], sc = (box.offsetWidth || 160) / 120, s = document.createElement("i");
+    s.className = "vl-smoke"; s.style.background = v.smokeCol || "#e5e7eb"; s.style.left = `${((V.mouth[0] + V.mouth[1]) / 2 + 10 + (Math.random() - 0.5) * 10) * sc - 11}px`; s.style.top = `${(V.k === "kosa" ? 86 : 2) * sc}px`;
+    box.appendChild(s); setTimeout(() => s.remove(), 3400);
+  }
+  function fx(v, f) {
+    const el = document.getElementById("it" + v.id); if (!el || !f) return; const box = el.querySelector(".vl-fx"), now = Date.now();
+    const V = VES[v.k], sc = (box.offsetWidth || 160) / 120, liqTop = V.bot - (V.bot - V.top) * Math.min(1, v.vol / V.cap);
+    if (f.b) { v.bubUntil = Math.max(v.bubUntil || 0, now + 4500 + f.b * 1500); v.bubRate = Math.max(v.bubRate || 0, f.b); }
+    if (f.s) { v.smokeUntil = now + 5000; v.smokeCol = f.s; }
+    if (f.fl) { const s = document.createElement("i"); s.className = "vl-flash"; s.style.background = `radial-gradient(circle, #fff 0%, ${f.fl} 35%, transparent 70%)`; box.appendChild(s); setTimeout(() => s.remove(), 1600);
+      for (let i = 0; i < 22; i++) { const p = document.createElement("i"); p.className = "vl-spark"; p.style.background = f.fl; p.style.color = f.fl; p.style.setProperty("--dx", `${(Math.random() - 0.5) * 180}px`); p.style.setProperty("--dy", `${-40 - Math.random() * 120}px`); p.style.left = `${((V.mouth[0] + V.mouth[1]) / 2 + 10) * sc}px`; p.style.top = `${liqTop * sc}px`; box.appendChild(p); setTimeout(() => p.remove(), 1400); } }
+    if (f.foam) { const s = document.createElement("i"); s.className = "vl-foam"; s.style.background = f.foam; s.style.left = `${(V.mouth[0] + 10) * sc}px`; s.style.width = `${(V.mouth[1] - V.mouth[0]) * sc}px`; s.style.bottom = `${(150 - 7) * sc}px`; s.style.bottom = `calc(100% - ${8 * sc}px)`; box.appendChild(s); setTimeout(() => s.remove(), 6000); }
+    if (f.t) v.tTarget = (v.tTarget || v.temp) + f.t;
+  }
+  // Animatsiya sikli: rang, erish, cho‘kish, pufakchalar, tutun, harorat
+  setInterval(() => {
+    const now = Date.now();
+    items.forEach((v) => {
+      if (v.type !== "ves") return; const el = document.getElementById("it" + v.id); if (!el) return;
+      let ch = false; const [tc, ta] = liquidColor(v), T = hx(tc);
+      if (!v.col) visInit(v);
+      const dc = Math.abs(v.col[0] - T[0]) + Math.abs(v.col[1] - T[1]) + Math.abs(v.col[2] - T[2]) + Math.abs((v.al || 0) - ta) * 255;
+      if (dc > 2) { v.col = v.col.map((x, i) => x + (T[i] - x) * 0.06); v.al += (ta - v.al) * 0.06; ch = true; }
+      Object.keys({ ...v.sv, ...v.c }).forEach((k) => { if (!SUB[k] || SUB[k].st !== "s") return; const tgt = v.c[k] || 0, cur = v.sv[k] || 0; if (Math.abs(tgt - cur) > 0.01) { v.sv[k] = cur + (tgt - cur) * (tgt > cur ? 0.08 : 0.035); ch = true; } else v.sv[k] = tgt; });
+      const pt = pptTotal(v); if (Math.abs(pt - v.pv) > 0.01) { v.pv += (pt - v.pv) * 0.03; ch = true; } else v.pv = pt;
+      if (v.naUntil > now) ch = true;
+      if (v.bubUntil > now && v.vol > 0) for (let i = 0; i < v.bubRate; i++) if (Math.random() < 0.6) bubble(v, el);
+      if (v.smokeUntil > now && Math.random() < 0.35) smoke(v, el);
+      if (v.heat && v.vol > 0 && v.temp > 95 && Math.random() < 0.5) bubble(v, el);
+      const tgtT = v.heat ? (v.vol ? 100 : 420) : 25; if (v.tTarget != null) { v.temp += (v.tTarget - v.temp) * 0.15; if (Math.abs(v.tTarget - v.temp) < 1) v.tTarget = null; } else v.temp += (tgtT - v.temp) * (v.heat ? 0.02 : 0.01);
+      if (v.thermo) { const th = el.querySelector(".vl-th"); th.innerHTML = `<i class="vl-th-bar"><b style="height:${Math.max(6, Math.min(100, v.temp / 1.2))}%"></b></i>${Math.round(v.temp)} °C`; }
+      if (ch) el.querySelector(".vl-body").innerHTML = vesselSVG(v);
+      if (v.heat && Math.random() < 0.02) react(v, true);
+    });
+  }, 100);
 
   // ============================ REAKSIYA DVIGATELI ============================
   function react(v, quiet) {
@@ -208,6 +312,7 @@
       if (!r) break;
       r.need.forEach((k) => { if (!(r.keep || []).includes(k)) v.c[k] = Math.max(0, v.c[k] - 1); });
       (r.prod || []).forEach((k) => { v.c[k] = (v.c[k] || 0) + 1; });
+      if (r.id === "NaH2O") v.naUntil = Date.now() + 6000;
       did++; render(v); fx(v, r.fx); log(r, v); checkGoal(r.id);
     }
     if (!did && !quiet) render(v);
@@ -222,7 +327,7 @@
   function addSub(v, k) {
     const d = SUB[k], V = VES[v.k];
     if (d.st === "l") { if (v.vol >= V.cap) return toast("Idish to‘lib qoldi! Boshqa idish oling."); v.vol++; }
-    v.c[k] = (v.c[k] || 0) + 1;
+    v.c[k] = (v.c[k] || 0) + 1; if (d.st === "s") { v.sv = v.sv || {}; v.sv[k] = (v.sv[k] || 0) + 1; }
     if (d.st === "g") toast(`${d.f} gazi idish orqali o‘tkazildi`);
     render(v); if (!react(v)) toast(`${d.n} → ${V.n}`);
   }
@@ -231,9 +336,9 @@
   function addItem(type, k, x, y) {
     const b = bench(), r = b.getBoundingClientRect();
     const it = { id: ++uid, type, k, x: x ?? r.width / 2 - 60, y: y ?? 60, c: {}, vol: 0, temp: 25, heat: false, lamp: false, thermo: false };
-    items.push(it);
+    items.push(it); visInit(it);
     const el = document.createElement("div"); el.className = `vl-item vl-${type}`; el.id = "it" + it.id; el.style.left = it.x + "px"; el.style.top = it.y + "px";
-    el.innerHTML = `<div class="vl-th" hidden></div><div class="vl-body"></div><div class="vl-fx"></div><div class="vl-lamp" hidden>${toolIco("lamp")}</div><div class="vl-lbl"></div>`;
+    el.innerHTML = `<div class="vl-th" hidden></div><div class="vl-body"></div><div class="vl-fx"></div><div class="vl-lamp" hidden></div><div class="vl-lbl"></div>`;
     b.appendChild(el); makeDrag(el, it); render(it); return it;
   }
   function makeDrag(el, it) {
@@ -268,7 +373,7 @@
       if (a === "heat") { v.lamp = true; v.heat = !v.heat; render(v); if (v.heat) react(v); }
       if (a === "stir") react(v);
       if (a === "thermo") { v.thermo = !v.thermo; render(v); }
-      if (a === "empty") { v.c = {}; v.vol = 0; v.temp = 25; v.heat = false; render(v); }
+      if (a === "empty") { v.c = {}; v.vol = 0; v.temp = 25; v.heat = false; v.sv = {}; v.pv = 0; v.bubUntil = 0; v.smokeUntil = 0; render(v); }
       if (a === "del") { document.getElementById("it" + v.id).remove(); items = items.filter((x) => x !== v); sel = null; }
       toolbar();
     }));
@@ -297,7 +402,7 @@
   function loadExp(e) {
     tab("lab"); clearBench(); guide = e;
     const b = bench().getBoundingClientRect(), n = e.setup.length;
-    e.setup.forEach(([k, subs], i) => { const it = addItem("ves", k, (b.width / (n + 1)) * (i + 1) - 80, Math.max(30, b.height / 2 - 110)); subs.forEach((s) => { const d = SUB[s]; if (d.st === "l") it.vol++; it.c[s] = (it.c[s] || 0) + 1; }); render(it); });
+    e.setup.forEach(([k, subs], i) => { const it = addItem("ves", k, (b.width / (n + 1)) * (i + 1) - 80, Math.max(30, b.height / 2 - 110)); subs.forEach((s) => { const d = SUB[s]; if (d.st === "l") it.vol++; it.c[s] = (it.c[s] || 0) + 1; }); visInit(it); render(it); });
     showGuide();
   }
   function showGuide(done) {
@@ -312,8 +417,6 @@
   let toastT = 0;
   function toast(m) { const t = document.getElementById("vlToast"); if (!t) return; t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2000); }
 
-  // Harorat asta-sekin xona haroratiga qaytadi; qizdirilsa ko‘tariladi
-  setInterval(() => items.forEach((v) => { if (v.type !== "ves") return; const t0 = v.temp; v.temp = v.heat ? Math.min(v.vol ? 100 : 400, v.temp + 4) : v.temp + (25 - v.temp) * 0.04; if (v.thermo && Math.abs(t0 - v.temp) > 0.4) render(v); if (v.heat && Math.random() < 0.15) react(v, true); }), 1000);
 
   // ============================ SAHIFA ============================
   function tab(t) { app.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === t)); document.getElementById("vlLab").hidden = t !== "lab"; document.getElementById("vlLib").hidden = t !== "lib"; }
