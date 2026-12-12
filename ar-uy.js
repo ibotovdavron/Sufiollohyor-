@@ -29,9 +29,12 @@
       <section class="au-cards">
         <div><span>📷</span><b>QR skaner</b><small>Kamerani QR kodga qarating — uy uning ustida chiqadi.</small><button type="button" class="au-btn" id="auScan">📷 Skanerni ochish</button></div>
         <div><span>🔲</span><b>QR kod olish</b><small>O‘quvchi ismini yozing — uning uyiga QR kod chiqadi va chop etiladi.</small><div class="au-row"><input id="auName" placeholder="Ism familiya"><button type="button" class="au-btn" id="auQr">🔲 QR kod</button></div></div>
+        <div><span>🖼</span><b>Rasmlarim</b><small>AR’da 📸 tugmasi bilan olingan rasmlar shu yerda saqlanadi — xohlagan vaqtda yuklab oling yoki ulashing.</small><button type="button" class="au-btn" id="auGal">🖼 Rasmlarni ko‘rish <span id="auGalN"></span></button></div>
       </section>
       <p class="au-note">💡 Uyni ➕ ➖ tugmalari yoki ikki barmoq bilan kattalashtiring, ⟲ ⟳ bilan buring. Yorug‘ joyda, QR kod tekis va to‘liq ko‘rinib tursin.</p>`;
     document.getElementById("auScan").onclick = scanner;
+    document.getElementById("auGal").onclick = gallery;
+    photos.all().then((l) => { const e = document.getElementById("auGalN"); if (e && l.length) e.textContent = "(" + l.length + ")"; });
     document.getElementById("auQr").onclick = () => { const n = document.getElementById("auName").value.trim(); if (n.length >= 3) qrPage(n); };
   }
 
@@ -110,6 +113,47 @@
     const out = new T.Group(); out.add(root); root.scale.setScalar(1 / S); return out;
   }
 
+  // ============================ RASMLAR (qurilmada saqlanadi: IndexedDB) ============================
+  const photos = (() => {
+    let dbp = null;
+    const open = () => dbp || (dbp = new Promise((ok, no) => { const r = indexedDB.open("sofi_ar_uy", 1); r.onupgradeneeded = () => r.result.createObjectStore("p", { keyPath: "id" }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
+    const tx = async (mode, fn) => { const d = await open(); return new Promise((ok, no) => { const t = d.transaction("p", mode), st = t.objectStore("p"), r = fn(st); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }); };
+    return {
+      add: (o) => tx("readwrite", (st) => st.put(o)).catch(() => null),
+      del: (id) => tx("readwrite", (st) => st.delete(id)).catch(() => null),
+      all: () => tx("readonly", (st) => st.getAll()).then((l) => (l || []).sort((a, b) => b.id - a.id)).catch(() => []),
+    };
+  })();
+  const fname = (o) => `uy-${(o.name || "ar").replace(/[^\p{L}\p{N}]+/gu, "-")}-${new Date(o.id).toISOString().slice(0, 16).replace(/[:T]/g, "-")}.jpg`;
+  function preview(o, onDel) {
+    const url = URL.createObjectURL(o.blob), box = document.createElement("div"); box.className = "au-pv";
+    box.innerHTML = `<div class="au-pv-in"><img src="${url}" alt="AR rasm"><div class="au-pv-b">
+      <a class="au-btn" href="${url}" download="${esc(fname(o))}">⬇ Yuklab olish</a>
+      ${navigator.canShare ? `<button type="button" class="au-btn ghost" data-a="share">📤 Ulashish</button>` : ""}
+      ${onDel ? `<button type="button" class="au-btn ghost" data-a="del">🗑 O‘chirish</button>` : ""}
+      <button type="button" class="au-btn ghost" data-a="x">✕ Yopish</button></div>
+      <small>✅ Rasm «Rasmlarim»da saqlandi — xohlagan vaqtda qayta yuklab olishingiz mumkin.</small></div>`;
+    const close = () => { box.remove(); URL.revokeObjectURL(url); };
+    box.onclick = async (e) => {
+      const a = e.target.closest("[data-a]")?.dataset.a; if (e.target === box || a === "x") close();
+      if (a === "share") { const f = new File([o.blob], fname(o), { type: "image/jpeg" }); try { if (navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: "Mening uyim · AR" }); } catch (er) { /* bekor qilindi */ } }
+      if (a === "del" && confirm("Rasm o‘chirilsinmi?")) { await photos.del(o.id); close(); onDel(); }
+    };
+    document.body.appendChild(box);
+  }
+  async function gallery() {
+    stopCam();
+    const list = await photos.all();
+    app.innerHTML = `<section class="au-gal"><div class="au-bar"><button type="button" class="au-btn ghost" id="auBack">← Orqaga</button><b>🖼 Rasmlarim (${list.length})</b></div>
+      ${list.length ? `<div class="au-gal-g">${list.map((o, i) => `<button type="button" data-i="${i}"><img alt="" data-i="${i}"><small>${esc(o.title || "Uy")} · ${new Date(o.id).toLocaleString("uz")}</small></button>`).join("")}</div>`
+        : `<p class="au-note">Hali rasm yo‘q. Skanerni oching, uy chiqqanda 📸 tugmasini bosing.</p>`}</section>`;
+    document.getElementById("auBack").onclick = home;
+    const urls = [];
+    app.querySelectorAll(".au-gal-g img").forEach((im) => { const u = URL.createObjectURL(list[+im.dataset.i].blob); urls.push(u); im.src = u; });
+    app.querySelectorAll(".au-gal-g button").forEach((b) => (b.onclick = () => preview(list[+b.dataset.i], () => { urls.forEach(URL.revokeObjectURL); gallery(); })));
+  }
+  const logoImg = new Image(); logoImg.src = "assets/markaz-logo-t.png";
+
   // ============================ SKANER + AR ============================
   let stream = null, raf = 0;
   function stopCam() { cancelAnimationFrame(raf); if (window.__auFit) removeEventListener("resize", window.__auFit); if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; document.body.classList.remove("au-on"); }
@@ -118,6 +162,7 @@
       <section class="au-view">
         <video id="auVid" playsinline muted autoplay></video><canvas id="au3d"></canvas>
         <div class="au-top"><button type="button" id="auX">✕</button><span id="auInfo">QR kodni qidiryapman…</span></div>
+        <button type="button" class="au-snap" id="auSnap" hidden aria-label="Rasmga olish">📸</button><div class="au-flash" id="auFlash"></div>
         <div class="au-hint" id="auHint">🔲 Kamerani uy QR kodiga qarating</div>
       </section>`;
     document.body.classList.add("au-on");
@@ -145,6 +190,19 @@
     const sun = new T.DirectionalLight(0xfff1dc, 2.1); sun.position.set(0.55, 1.2, 0.4); sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; stage.add(sun); stage.add(sun.target);
     const frame = new T.LineSegments(new T.EdgesGeometry(new T.PlaneGeometry(1, 1)), new T.LineBasicMaterial({ color: 0x22c55e })); anchor.add(frame);
+    let curTitle = "", snapReq = false;
+    const snapB = document.getElementById("auSnap"), flash = document.getElementById("auFlash");
+    snapB.onclick = () => { snapReq = true; };
+    function makeShot() { // kamera kadri + 3D uy + suv belgisi
+      const W = vid.videoWidth, H = vid.videoHeight, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+      x.drawImage(vid, 0, 0, W, H); x.drawImage(c3, 0, 0, W, H);
+      const u = Math.min(W, H) / 100, bh = u * 13, g = x.createLinearGradient(0, H - bh * 1.6, 0, H); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.72)"); x.fillStyle = g; x.fillRect(0, H - bh * 1.6, W, bh * 1.6);
+      let lx = u * 3; if (logoImg.complete && logoImg.naturalWidth) { const lh = bh * 0.72, lw = (lh * logoImg.naturalWidth) / logoImg.naturalHeight; x.drawImage(logoImg, lx, H - bh * 0.86, lw, lh); lx += lw + u * 2; }
+      x.fillStyle = "#fff"; x.textBaseline = "alphabetic"; x.font = `800 ${u * 4.2}px system-ui, sans-serif`; x.fillText(`🏠 ${curTitle || "Mening uyim"} · ${curName}`, lx, H - bh * 0.48);
+      x.font = `600 ${u * 2.8}px system-ui, sans-serif`; x.fillStyle = "rgba(255,255,255,.85)"; x.fillText(`SO‘FI OLLOHYOR O‘QUV MARKAZI · Arxitektor 3D AR · ${new Date().toLocaleDateString("uz")}`, lx, H - bh * 0.16);
+      flash.classList.remove("on"); void flash.offsetWidth; flash.classList.add("on");
+      c.toBlob(async (blob) => { if (!blob) return; const o = { id: Date.now(), name: curName, title: curTitle, blob }; await photos.add(o); preview(o); }, "image/jpeg", 0.92);
+    }
     let curName = "", loading = false, house = null, failed = new Set();
     let size = +(localStorage.getItem("sofi_ar_uy_size") || 2.4), turn = 0;
     function setSize(v) {
@@ -160,7 +218,7 @@
       if (!b || !b.list.length) { failed.add(name); info.textContent = `⚠ «${name}» uyi topilmadi`; return; }
       if (house) stage.remove(house);
       house = buildDiorama(b.list); stage.add(house); curName = name;
-      info.innerHTML = `🏠 <b>${esc(b.title || "Uy")}</b> · ${esc(name)}`; kb.hidden = false;
+      info.innerHTML = `🏠 <b>${esc(b.title || "Uy")}</b> · ${esc(name)}`; kb.hidden = false; snapB.hidden = false; curTitle = b.title || "";
     }
     // o'lcham va aylantirish tugmalari, ikki barmoq bilan kattalashtirish
     const kb = document.createElement("div"); kb.className = "au-kb"; kb.hidden = true;
@@ -188,6 +246,7 @@
       if (flt.ok() && lost < 1.5) { anchor.visible = true; flt.apply(anchor); hint.hidden = !!house; frame.visible = !house; }
       else { anchor.visible = false; hint.hidden = false; if (lost > 4) flt.reset(); }
       renderer.render(scene, camera);
+      if (snapReq) { snapReq = false; if (house && anchor.visible) makeShot(); else { hint.hidden = false; hint.textContent = "🔲 Avval uy QR kod ustida ko‘rinsin, keyin 📸 bosing"; } }
     }
     raf = requestAnimationFrame(loop);
   }

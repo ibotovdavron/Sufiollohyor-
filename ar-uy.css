@@ -51,3 +51,16 @@ body.au-on .topbar, body.au-on .bottom-nav, body.au-on .footer { display: none !
 .au-sheet h2 { margin: 0; } .au-qr svg { width: min(360px, 80vw); height: auto; display: block; } .au-who { font-size: 18px; } .au-sheet p { margin: 0; } .au-warn { color: #b45309; font-weight: 700; }
 @media print { body * { visibility: hidden; } .au-sheet, .au-sheet * { visibility: visible; } .au-sheet { position: absolute; left: 0; top: 0; width: 100%; max-width: none; box-shadow: none; } .au-qr svg { width: 12cm; } }
 .au-kb button { color: #fff; } .au-kb[hidden] { display: none; }
+/* Rasmga olish */
+.au-snap { position: absolute; z-index: 3; right: 16px; bottom: calc(86px + env(safe-area-inset-bottom)); width: 68px; height: 68px; border-radius: 50%; border: 4px solid #fff; background: rgba(14, 165, 233, .9); font-size: 30px; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
+.au-snap[hidden] { display: none; }
+.au-flash { position: absolute; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; }
+.au-flash.on { animation: auFlash .45s ease-out; } @keyframes auFlash { 0% { opacity: .85; } 100% { opacity: 0; } }
+.au-pv { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .82); }
+.au-pv-in { display: grid; gap: 12px; justify-items: center; max-width: 720px; width: 100%; color: #fff; text-align: center; }
+.au-pv-in img { max-width: 100%; max-height: 68vh; border-radius: 14px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
+.au-pv-b { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; } .au-pv-b .au-btn { text-decoration: none; } .au-pv-b .ghost { color: #fff; }
+.au-gal { margin-bottom: 90px; } .au-gal .au-bar b { align-self: center; }
+.au-gal-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.au-gal-g button { display: grid; gap: 4px; padding: 6px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.au-gal-g img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: #111; } .au-gal-g small { font-size: 12px; opacity: .75; }
