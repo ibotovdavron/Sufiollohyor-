@@ -965,7 +965,7 @@
   const arBar = $("dkArBar");
   function arBarSync() { if (!arBar) return; arBar.querySelectorAll("[data-ark]").forEach((b) => b.classList.toggle("on", b.dataset.ark === AR.kind)); }
   if (arBar) {
-    arBar.innerHTML = Object.entries(ARK).map(([k, [l, c]]) => `<button type="button" data-ark="${k}" style="--c:${c}">${l}</button>`).join("") + `<button type="button" data-arflip title="Old/orqa kamera">🔄 Kamera</button>`;
+    arBar.innerHTML = Object.entries(ARK).map(([k, [l, c]]) => `<button type="button" data-ark="${k}" style="--c:${c}">${l}</button>`).join("") + `<button type="button" data-arflip title="Old/orqa kamera">🔄 Kamera</button><a href="ar-xona.html" style="--c:#38bdf8" class="dk-arlink" title="Sinf o‘rtasidagi markerda 3D shakl — har bir telefon o‘z tomonidan ko‘radi">🏫 Sinf AR</a>`;
     arBar.addEventListener("click", async (e) => {
       const b = e.target.closest("[data-ark]"); if (b) { AR.kind = b.dataset.ark; arBarSync(); return; }
       if (e.target.closest("[data-arflip]")) await arFlip();

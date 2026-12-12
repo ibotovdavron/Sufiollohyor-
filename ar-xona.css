@@ -1,0 +1,37 @@
+/* AR sinf xonasi */
+.ax-hero { margin: 8px 0 14px; padding: 22px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(14, 165, 233, .18), rgba(168, 85, 247, .16)); }
+.ax-hero h1 { margin: 0 0 6px; font-size: clamp(24px, 3.6vw, 36px); } .ax-hero p { margin: 0; opacity: .85; max-width: 760px; }
+.ax-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.ax-steps > div { display: grid; gap: 8px; align-content: start; padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); }
+.ax-steps span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #0ea5e9; color: #fff; font-weight: 900; }
+.ax-steps b { font-size: 17px; } .ax-steps small { opacity: .75; line-height: 1.5; }
+.ax-btn { justify-self: start; padding: 10px 16px; border-radius: 12px; border: 0; background: #0ea5e9; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.ax-btn.ghost { background: rgba(255, 255, 255, .08); border: 1px solid var(--line); color: inherit; }
+.ax-join { display: flex; gap: 8px; } .ax-join input { width: 110px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); color: inherit; font: inherit; font-size: 20px; font-weight: 900; letter-spacing: .2em; text-align: center; }
+.ax-note { margin-top: 14px; opacity: .7; font-size: 14px; }
+/* Marker */
+.ax-print-bar { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0 12px; }
+.ax-sheet { max-width: 640px; margin: 0 auto; padding: 24px; border-radius: 12px; background: #fff; color: #111; text-align: center; }
+.ax-sheet h2 { margin: 0 0 14px; font-size: 18px; letter-spacing: .08em; } .ax-marker svg { display: block; width: 100%; max-width: 520px; margin: 0 auto; image-rendering: pixelated; shape-rendering: crispEdges; }
+.ax-sheet p { margin: 14px 0 6px; } .ax-sheet small { color: #555; }
+@media print { body * { visibility: hidden; } .ax-sheet, .ax-sheet * { visibility: visible; } .ax-sheet { position: absolute; left: 0; top: 0; width: 100%; max-width: none; } .ax-marker svg { width: 16cm; max-width: none; } }
+/* Ustoz paneli */
+.ax-teach { max-width: 640px; margin: 8px auto 90px; padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); }
+.ax-code { display: grid; justify-items: center; gap: 2px; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, #0ea5e9, #7c3aed); color: #fff; text-align: center; }
+.ax-code small { font-weight: 800; letter-spacing: .14em; opacity: .85; } .ax-code b { font-size: 46px; letter-spacing: .2em; line-height: 1.1; } .ax-code span { font-size: 13px; opacity: .9; }
+.ax-st { margin: 10px 0; font-size: 14px; } .ax-teach h3 { margin: 14px 0 8px; font-size: 15px; }
+.ax-kinds { display: flex; flex-wrap: wrap; gap: 6px; } .ax-kinds button { padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.ax-kinds button.on { background: #0ea5e9; border-color: #0ea5e9; color: #fff; }
+.ax-teach input[type=range] { width: 100%; }
+.ax-cols { display: flex; gap: 8px; } .ax-cols button { width: 34px; height: 34px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; } .ax-cols button.on { border-color: #fff; box-shadow: 0 0 0 2px #0ea5e9; }
+.ax-tg { display: flex; align-items: center; gap: 8px; margin: 6px 0; } .ax-row { margin-top: 16px; }
+/* AR ko'rinish (to'liq ekran) */
+body.ax-on .topbar, body.ax-on .bottom-nav, body.ax-on .footer { display: none !important; }
+.ax-view { position: fixed; inset: 0; z-index: 100; background: #000; overflow: hidden; }
+.ax-view video, .ax-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ax-top { position: absolute; z-index: 3; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 12px 10px; background: linear-gradient(180deg, rgba(0, 0, 0, .6), transparent); color: #fff; font-weight: 800; }
+.ax-top button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .55); color: #fff; font-size: 18px; cursor: pointer; }
+.ax-face { margin-left: auto; padding: 5px 10px; border-radius: 99px; background: rgba(14, 165, 233, .85); font-size: 13px; } .ax-face:empty { display: none; }
+.ax-hint { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 18px; border-radius: 14px; background: rgba(0, 0, 0, .6); color: #fff; font-weight: 800; text-align: center; max-width: 80%; }
+.ax-kb { position: absolute; z-index: 3; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; border-radius: 16px; background: rgba(0, 0, 0, .55); }
+.ax-kb button { width: 46px; height: 46px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); font-size: 22px; cursor: pointer; }

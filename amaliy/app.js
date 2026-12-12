@@ -260,6 +260,7 @@
         <a class="am-xb1 talis" href="xalqaro.html#talis"><img src="assets/xb-talis.svg?v=1" alt="TALIS"><span><small>OECD · o‘qituvchilar</small><b>TALIS</b><em>O‘qituvchilar tadqiqoti (so‘rovnoma)</em></span><i>ℹ Batafsil</i></a>
       </div>
       ${vlabBanner()}
+      ${arxBanner()}
 
       <section class="am-how rv">
         ${[["🌍", "Hayotiy misol", "Bu bilim qayerda kerak?"], ["📖", "Oddiy tushuntirish", "Qisqa va tushunarli"], ["🔬", "Jonli tajriba", "Surib, bosib ko‘ring"], ["✅", "Kichik test", "O‘zingizni sinang"]]
@@ -302,6 +303,7 @@
   /* ---------- Virtual kimyo laboratoriyasi banneri ---------- */
   const isKim = (s_) => /kimyo/i.test((s_ && (s_.id + " " + s_.name)) || "");
   const vlabBanner = (small) => `<a class="am-vlab${small ? " sm" : ""}" href="vlab.html"><span class="am-vlab-ic">🧪</span><span class="am-vlab-tx"><small>VIRTUAL LABORATORIYA</small><b>Kimyo tajribalarini o‘zingiz o‘tkazing</b><em>Idish va moddalarni stolga sudrang · reaksiyalar jonli · 21 ta tayyor tajriba</em></span><span class="am-vlab-go">▶ Laboratoriyaga kirish</span></a>`;
+  const arxBanner = () => `<a class="am-vlab arx" href="ar-xona.html"><span class="am-vlab-ic">🏫</span><span class="am-vlab-tx"><small>AR SINF XONASI</small><b>3D shaklni sinf o‘rtasiga «qo‘ying»</b><em>Har bir o‘quvchi telefoni orqali shaklni har tomondan — oldi, orqasi, usti, yonidan ko‘radi</em></span><span class="am-vlab-go">▶ Kirish</span></a>`;
 
   function viewSubjects(cls) {
     root.innerHTML = `

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020b09">
+  <meta name="description" content="AR sinf xonasi: sinf o‘rtasidagi markerda 3D shakl — har bir o‘quvchi telefoni orqali har tomondan ko‘radi.">
+  <title>AR sinf xonasi | So‘fi Ollohyor</title>
+  <link rel="stylesheet" href="style.css?v=15">
+  <script>try{var t=localStorage.getItem("sofi_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="ar-xona.css?v=1">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topinner">
+    <a class="brand" href="index.html">
+      <img class="brand-image" src="assets/markaz-logo.png" alt="Markaz logotipi">
+      <span class="brand-name">SO‘FI OLLOHYOR<small>O‘QUV MARKAZI</small></span>
+    </a>
+    <div class="social"><a href="amaliy.html">← Amaliy darslar</a></div>
+  </div>
+</header>
+
+<main class="wrap" id="axApp"></main>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="Asosiy menyu"></nav>
+<script src="lib/supabase.js"></script>
+<script src="config.js"></script>
+<script src="data.js?v=16"></script>
+<script src="app.js?v=12"></script>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/aruco/cv.js"></script>
+<script src="lib/aruco/aruco.js"></script>
+<script src="lib/aruco/svd.js"></script>
+<script src="lib/aruco/posit1.js"></script>
+<script src="ar-xona.js?v=5"></script>
+</body>
+</html>
