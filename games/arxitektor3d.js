@@ -1579,6 +1579,34 @@
   }
   Arch3D.CATALOG = CAT;
   Arch3D.BY_ID = BY_ID;
+  /** Rendererisiz 3D guruh (AR uchun): uy jihozlari ro'yxatidan tayyor Three.js guruhi */
+  Arch3D.makeGroup = (list) => {
+    const g = new T.Group(), cache = new Map();
+    (list || []).forEach((rec) => {
+      const it = BY_ID[rec.t]; if (!it) return;
+      const k = rec.t + "|" + rec.c + "|" + (rec.m || "");
+      try { if (!cache.has(k)) cache.set(k, it.build(rec.c, rec.m || "suvoq")); } catch (e) { return; }
+      const o = cache.get(k).clone(), p = placement(rec);
+      o.position.set(p.x, p.y, p.z); o.rotation.y = p.ry; g.add(o);
+    });
+    // qiya tomlar (o'yindagi kabi yaxlit tom yasaladi)
+    const byL = {}, roofC = {};
+    (list || []).forEach((rec) => { if (rec.t === "qiya_tom") { (byL[rec.l] = byL[rec.l] || new Set()).add(rec.x + "," + rec.z); roofC[rec.l] = roofC[rec.l] ?? rec.c; } });
+    Object.keys(byL).forEach((L) => {
+      const R = byL[L], has = (x, z) => R.has(x + "," + z), tint = roofC[L] != null && roofC[L] > 0 ? PALETTE[roofC[L]] : 0xffffff, corners = new Map(), q = [];
+      R.forEach((k) => { const [x, z] = k.split(",").map(Number); [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([a, b]) => corners.set((x + a) + "," + (z + b), Infinity)); });
+      corners.forEach((_, k) => { const [x, z] = k.split(",").map(Number); if (!(has(x, z) && has(x - 1, z) && has(x, z - 1) && has(x - 1, z - 1))) { corners.set(k, 0); q.push(k); } });
+      while (q.length) { const k = q.shift(), [x, z] = k.split(",").map(Number), d = corners.get(k); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const nk = (x + a) + "," + (z + b); if (corners.has(nk) && corners.get(nk) > d + 1) { corners.set(nk, d + 1); q.push(nk); } } }
+      const y0 = +L * H + H, pos = [], uv = [], idx = [], vid = new Map();
+      const V = (x, z) => { const k = x + "," + z; if (vid.has(k)) return vid.get(k); const h = corners.get(k) * 0.55; vid.set(k, pos.length / 3); pos.push(x, y0 + h + 0.02, z); uv.push(x * 0.5, (z + h) * 0.5); return vid.get(k); };
+      R.forEach((k) => { const [x, z] = k.split(",").map(Number); const a = V(x, z), b = V(x + 1, z), c = V(x, z + 1), d = V(x + 1, z + 1);
+        const ha = corners.get(x + "," + z), hd = corners.get((x + 1) + "," + (z + 1)), hb = corners.get((x + 1) + "," + z), hc = corners.get(x + "," + (z + 1));
+        if (ha === hd && hb !== hc) idx.push(a, c, d, a, d, b); else idx.push(a, c, b, b, c, d); });
+      const geo = new T.BufferGeometry(); geo.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+      const m = new T.Mesh(geo, mat("roof", tint, { key: "auto", rep: [1, 1] })); m.material.side = T.DoubleSide; g.add(m);
+    });
+    return g;
+  };
   Arch3D.CATEGORIES = CATEGORIES;
   Arch3D.PALETTE = PALETTE;
   Arch3D.WALL_MATS = WALL_MATS;

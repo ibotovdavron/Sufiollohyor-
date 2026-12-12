@@ -17,7 +17,7 @@
   let libs = null;
   const loadLibs = () => libs || (libs = (async () => {
     if (!window.THREE) await loadScript("lib/three.min.js?v=149");
-    if (!window.SofiArch3D) await loadScript("games/arxitektor3d.js?v=4");
+    if (!window.SofiArch3D) await loadScript("games/arxitektor3d.js?v=6");
   })().catch((e) => { libs = null; throw e; }));
   const sfx = {
     put() { api.beep(420, 0.05, "triangle", 0.05); setTimeout(() => api.beep(300, 0.05, "triangle", 0.04), 45); },
@@ -574,6 +574,8 @@
           <button type="button" class="ar-btn" data-m="focus">🎯 Uyni markazga</button>
           <button type="button" class="ar-btn" data-m="visit">🏡 Mehmonga borish</button>
           <button type="button" class="ar-btn" data-m="rating">🏆 Reyting</button>
+          <button type="button" class="ar-btn gold" data-m="qr">🔲 Uyimning QR kodi</button>
+          <button type="button" class="ar-btn gold" data-m="scan">📷 QR skaner (AR)</button>
           <button type="button" class="ar-btn danger" data-m="clear">🗑️ Hammasini o‘chirish</button>
         </div>
         <p class="ar-muted">Maslahat: sichqonchaning o‘ng tugmasi yoki ikki barmoq bilan kamerani suring, g‘ildirak / chimdish bilan yaqinlashtiring. R — burish, Ctrl+Z — bekor qilish.</p>`);
@@ -583,6 +585,8 @@
         const m = b.dataset.m;
         if (m.startsWith("tpl:")) { closeSheet(); loadTemplate(m.slice(4)); }
         else if (m === "focus") { closeSheet(); scene.focusAll(); }
+        else if (m === "qr") { if (isGuest(st)) return api.toast("Mehmon uyi saqlanmaydi — QR kod uchun o‘z ismingiz bilan kiring.", "bad"); if (!st.list.length) return api.toast("Avval uy quring 🙂", "bad"); save(st, true); setTimeout(() => window.open("ar-uy.html?qr=" + encodeURIComponent(st.name), "_blank"), 600); }
+        else if (m === "scan") window.open("ar-uy.html", "_blank");
         else if (m === "clear") { if (confirm("Hamma jihozlar o‘chirilsinmi? (“Bekor” bilan qaytarish mumkin)")) { pushUndo(); st.list = []; scene.setPieces([]); commit(); closeSheet(); drawAll(); } }
         else panel(m);
       }));
