@@ -259,6 +259,7 @@
         <a class="am-xb1 pisa" href="xalqaro.html#pisa"><img src="assets/xb-pisa.svg?v=1" alt="PISA"><span><small>OECD · barcha sinflar</small><b>PISA</b><em>Matematik, o‘qish va tabiiy-ilmiy savodxonlik</em></span><i>▶ Testni boshlash</i></a>
         <a class="am-xb1 talis" href="xalqaro.html#talis"><img src="assets/xb-talis.svg?v=1" alt="TALIS"><span><small>OECD · o‘qituvchilar</small><b>TALIS</b><em>O‘qituvchilar tadqiqoti (so‘rovnoma)</em></span><i>ℹ Batafsil</i></a>
       </div>
+      ${vlabBanner()}
 
       <section class="am-how rv">
         ${[["🌍", "Hayotiy misol", "Bu bilim qayerda kerak?"], ["📖", "Oddiy tushuntirish", "Qisqa va tushunarli"], ["🔬", "Jonli tajriba", "Surib, bosib ko‘ring"], ["✅", "Kichik test", "O‘zingizni sinang"]]
@@ -298,6 +299,10 @@
     if (window.AMALIY_CT) window.AMALIY_CT.homeBanner(root);
   }
 
+  /* ---------- Virtual kimyo laboratoriyasi banneri ---------- */
+  const isKim = (s_) => /kimyo/i.test((s_ && (s_.id + " " + s_.name)) || "");
+  const vlabBanner = (small) => `<a class="am-vlab${small ? " sm" : ""}" href="vlab.html"><span class="am-vlab-ic">🧪</span><span class="am-vlab-tx"><small>VIRTUAL LABORATORIYA</small><b>Kimyo tajribalarini o‘zingiz o‘tkazing</b><em>Idish va moddalarni stolga sudrang · reaksiyalar jonli · 21 ta tayyor tajriba</em></span><span class="am-vlab-go">▶ Laboratoriyaga kirish</span></a>`;
+
   function viewSubjects(cls) {
     root.innerHTML = `
       ${crumbs([["#", "Amaliy darslar"], ["", cls.name]])}
@@ -311,7 +316,8 @@
           <b>${esc(s_.name)}</b>
           <small>${esc(s_.note || "1-chorak mavzulari")}</small><em>${s_.topics.length} ta mavzu →</em></a>`;
         }).join("")}
-      </div>`;
+      </div>
+      ${cls.subjects.some(isKim) ? vlabBanner() : ""}`;
     tilt(root);
   }
 
@@ -327,6 +333,7 @@
           ${bar(d, tot)}${window.AMALIY_SIRLI && /^\d+$/.test(cls.id) ? `<small class="am-sirli-chip">🕵️ Sirli xato yulduzlari: ⭐ ${window.AMALIY_SIRLI.total()}</small>` : ""}</div>
         ${firstNew ? `<a class="am-btn primary sm" href="#${cls.id}/${sub.id}/${firstNew.id}">${d ? "▶ Keyingisi" : "🚀 Boshlash"}</a>` : ""}
       </section>
+      ${isKim(sub) ? vlabBanner() : ""}
       <h2 class="am-step"><span>3</span> Mavzuni tanlang</h2>
       <input class="am-search" type="search" placeholder="🔎 Mavzu qidirish..." aria-label="Mavzu qidirish">
       <div class="am-topics">
@@ -390,6 +397,7 @@
     root.innerHTML = `
       <div class="am-readbar" aria-hidden="true"><i></i></div>
       ${crumbs([["#", "Amaliy darslar"], ["#" + cls.id, cls.name], ["#" + cls.id + "/" + sub.id, sub.name], ["", t.title]])}
+      ${isKim(sub) ? vlabBanner(true) : ""}
       <article class="am-lesson" style="--c:${sub.color}">
         <header class="am-lhead">
           <span class="am-lhead-art" aria-hidden="true"><i>${sub.icon || "📘"}</i><i>✦</i><i>✧</i><i>✦</i></span>
