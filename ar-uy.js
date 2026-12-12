@@ -1,7 +1,7 @@
 /* So‘fi Ollohyor — Arxitektor 3D: QR kodli AR.
    Har bir o‘quvchi uyiga QR kod beriladi. QR kod chop etib qo‘yiladi; telefon skaneri QR kodni topganda
    o‘sha o‘quvchining uyi QR kod ustida, uning o‘lchamiga teng bo‘lib, haqiqatda turgandek ko‘rinadi.
-   QR aniqlash: jsQR (Apache-2.0), QR yaratish: qrcode-generator (MIT), holat: js-aruco2 posit (MIT), 3D: three.js. */
+   QR aniqlash: jsQR (Apache-2.0), QR yaratish: qrcode-generator (MIT), holat: gomografiya (lib/planar-pose.js), 3D: three.js. */
 (() => {
   "use strict";
   const app = document.getElementById("auApp"); if (!app) return;
@@ -70,11 +70,10 @@
     catch (e) { hint.textContent = "⛔ Kameraga ruxsat berilmadi. Brauzer sozlamalarida ruxsat bering va sahifani yangilang."; return; }
     vid.srcObject = stream; await vid.play().catch(() => {});
     await new Promise((r) => (vid.videoWidth ? r() : (vid.onloadedmetadata = r)));
-    const DW = 480, DH = Math.round((DW * vid.videoHeight) / vid.videoWidth) || 360;
+    const DW = 640, DH = Math.round((DW * vid.videoHeight) / vid.videoWidth) || 480, FOC = PlanarPose.focal(DW, DH);
     const dc = document.createElement("canvas"); dc.width = DW; dc.height = DH; const dx = dc.getContext("2d", { willReadFrequently: true });
-    const MS = 100, posit = new POS.Posit(MS, DW);
     const renderer = new T.WebGLRenderer({ canvas: c3, alpha: true, antialias: true }); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(DW, DH, false);
-    const scene = new T.Scene(), camera = new T.PerspectiveCamera((2 * Math.atan(DH / 2 / DW) * 180) / Math.PI, DW / DH, 1, 100000);
+    const scene = new T.Scene(), camera = new T.PerspectiveCamera((2 * Math.atan(DH / 2 / FOC) * 180) / Math.PI, DW / DH, 0.01, 1000);
     scene.add(new T.HemisphereLight(0xffffff, 0x8899aa, 0.9)); const sun = new T.DirectionalLight(0xffffff, 0.8); sun.position.set(0.5, 1, 0.4); scene.add(sun);
     const anchor = new T.Group(); anchor.visible = false; scene.add(anchor);
     const world = new T.Group(); world.rotation.x = Math.PI / 2; anchor.add(world);
@@ -91,24 +90,22 @@
       house = new T.Group(); house.add(g); house.scale.setScalar(k); world.add(house); curName = name;
       info.innerHTML = `🏠 <b>${esc(b.title || "Uy")}</b> · ${esc(name)}`;
     }
-    const sm = { q: new T.Quaternion(), p: new T.Vector3(), ok: false };
+    const flt = new PlanarPose.Filter();
     let lost = 99, t0 = performance.now(), last = 0;
     function loop(t) {
       raf = requestAnimationFrame(loop); const dt = Math.min(0.1, (t - t0) / 1000); t0 = t;
-      if (vid.readyState >= 2 && t - last > 45) {
+      if (vid.readyState >= 2 && t - last > 40) {
         last = t; dx.drawImage(vid, 0, 0, DW, DH);
         let code = null; try { code = jsQR(dx.getImageData(0, 0, DW, DH).data, DW, DH, { inversionAttempts: "dontInvert" }); } catch (e) { /* kadr tashlab ketiladi */ }
         if (code && code.location) {
           const m = /[?&]u=([^&#]+)/.exec(code.data || ""); if (m) show(decodeURIComponent(m[1]));
-          const L = code.location, cs = [L.topLeftCorner, L.topRightCorner, L.bottomRightCorner, L.bottomLeftCorner].map((p) => ({ x: p.x - DW / 2, y: DH / 2 - p.y }));
-          const pose = posit.pose(cs), r = pose.bestRotation, tr = pose.bestTranslation;
-          const q = new T.Quaternion().setFromEuler(new T.Euler(-Math.asin(-r[1][2]), -Math.atan2(r[0][2], r[2][2]), Math.atan2(r[1][0], r[1][1]))), p = new T.Vector3(tr[0], tr[1], -tr[2]);
-          if (!sm.ok) { sm.q.copy(q); sm.p.copy(p); sm.ok = true; } else { sm.q.slerp(q, 0.55); sm.p.lerp(p, 0.55); }
-          lost = 0;
+          const L = code.location, M = PlanarPose.solve([L.topLeftCorner, L.topRightCorner, L.bottomRightCorner, L.bottomLeftCorner], DW, DH, FOC);
+          if (M) { flt.push(M, t); lost = 0; }
         } else lost += dt;
       }
-      if (sm.ok && lost < 0.7) { anchor.visible = true; anchor.quaternion.copy(sm.q); anchor.position.copy(sm.p); anchor.scale.setScalar(MS); hint.hidden = !!house; frame.visible = !house; }
-      else { anchor.visible = false; hint.hidden = false; }
+      // QR bir lahza ko'rinmay qolsa ham uy joyida turadi (1,5 soniyagacha)
+      if (flt.ok() && lost < 1.5) { anchor.visible = true; flt.apply(anchor); hint.hidden = !!house; frame.visible = !house; }
+      else { anchor.visible = false; hint.hidden = false; if (lost > 4) flt.reset(); }
       renderer.render(scene, camera);
     }
     raf = requestAnimationFrame(loop);

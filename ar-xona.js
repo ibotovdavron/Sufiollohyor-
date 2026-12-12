@@ -252,13 +252,13 @@
     }));
 
     // aniqlash
-    const DW = 480, DH = Math.round((DW * vid.videoHeight) / vid.videoWidth) || 360;
+    const DW = 640, DH = Math.round((DW * vid.videoHeight) / vid.videoWidth) || 480, FOC = PlanarPose.focal(DW, DH);
     const dc = document.createElement("canvas"); dc.width = DW; dc.height = DH; const dx = dc.getContext("2d", { willReadFrequently: true });
-    const detector = new AR.Detector({ dictionaryName: "ARUCO_MIP_36h12" }), MSIZE = 100, posit = new POS.Posit(MSIZE, DW);
+    const detector = new AR.Detector({ dictionaryName: "ARUCO_MIP_36h12" });
     // sahna
     const renderer = new T.WebGLRenderer({ canvas: c3, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(DW, DH, false);
-    const scene = new T.Scene(), camera = new T.PerspectiveCamera((2 * Math.atan(DH / 2 / DW) * 180) / Math.PI, DW / DH, 1, 100000);
+    const scene = new T.Scene(), camera = new T.PerspectiveCamera((2 * Math.atan(DH / 2 / FOC) * 180) / Math.PI, DW / DH, 0.01, 1000);
     scene.add(new T.AmbientLight(0xffffff, 0.75)); const sun = new T.DirectionalLight(0xffffff, 0.8); sun.position.set(0.4, 1, 0.6); scene.add(sun);
     const anchor = new T.Group(); scene.add(anchor); anchor.visible = false;
     const world = new T.Group(); world.rotation.x = Math.PI / 2; anchor.add(world); // world: +Y — yuqori (marker normali), +Z — old
@@ -278,25 +278,20 @@
       if (az >= ax) return v.z > 0 ? "👁 Old tomondan" : "👁 Orqa tomondan";
       return v.x > 0 ? "👁 O‘ng tomondan" : "👁 Chap tomondan";
     };
-    const sm = { q: new T.Quaternion(), p: new T.Vector3(), ok: false };
-    let lost = 99, t0 = performance.now();
+    const flt = new PlanarPose.Filter();
+    let lost = 99, t0 = performance.now(), last = 0;
     function loop(t) {
       raf = requestAnimationFrame(loop); const dt = Math.min(0.1, (t - t0) / 1000); t0 = t;
-      if (vid.readyState >= 2) {
-        dx.drawImage(vid, 0, 0, DW, DH);
+      if (vid.readyState >= 2 && t - last > 40) {
+        last = t; dx.drawImage(vid, 0, 0, DW, DH);
         let ms = []; try { ms = detector.detect(dx.getImageData(0, 0, DW, DH)); } catch (e) { /* kadr tashlab ketiladi */ }
         const m = ms.find((k) => k.id === MARKER_ID) || ms[0];
-        if (m) {
-          const pose = posit.pose(m.corners.map((c) => ({ x: c.x - DW / 2, y: DH / 2 - c.y }))), r = pose.bestRotation, tr = pose.bestTranslation;
-          const q = new T.Quaternion().setFromEuler(new T.Euler(-Math.asin(-r[1][2]), -Math.atan2(r[0][2], r[2][2]), Math.atan2(r[1][0], r[1][1]))), p = new T.Vector3(tr[0], tr[1], -tr[2]);
-          if (!sm.ok) { sm.q.copy(q); sm.p.copy(p); sm.ok = true; } else { sm.q.slerp(q, 0.5); sm.p.lerp(p, 0.5); }
-          lost = 0;
-        } else lost += dt;
-        if (sm.ok && lost < 0.6) {
-          anchor.visible = true; anchor.quaternion.copy(sm.q); anchor.position.copy(sm.p); anchor.scale.setScalar(MSIZE); hint.hidden = true;
-          anchor.updateMatrixWorld(true); faceEl.textContent = FACE(new T.Vector3(0, 0, 0).applyMatrix4(world.matrixWorld.clone().invert()).normalize());
-        } else { anchor.visible = false; hint.hidden = false; faceEl.textContent = ""; }
+        if (m) { const M = PlanarPose.solve(m.corners, DW, DH, FOC); if (M) { flt.push(M, t); lost = 0; } } else lost += dt;
       }
+      if (flt.ok() && lost < 1.5) {
+        anchor.visible = true; flt.apply(anchor); hint.hidden = true;
+        anchor.updateMatrixWorld(true); faceEl.textContent = FACE(new T.Vector3(0, 0, 0).applyMatrix4(world.matrixWorld.clone().invert()).normalize());
+      } else { anchor.visible = false; hint.hidden = false; faceEl.textContent = ""; if (lost > 4) flt.reset(); }
       nodes.forEach((n) => { const s = n.userData.spin; if (state.spin) s.rotation.y += dt * 0.6; else s.rotation.y *= 0.9; });
       ring.material.opacity = 0.35 + Math.sin(t / 400) * 0.15;
       renderer.render(scene, camera);
