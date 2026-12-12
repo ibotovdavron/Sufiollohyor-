@@ -13,7 +13,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1a14; col
 .dk.mirror #dkVideo { transform: scaleX(-1); }
 /* kamera fonda bo'lmasa — kichik oynada ko'rinadi */
 .dk.has-cam:not([data-bg="cam"]) #dkVideo { opacity: 1; inset: auto 10px 10px auto; width: 180px; height: 120px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .5); z-index: 4; }
-#dk3d, #dkHand { pointer-events: none; }
+#dk3d, #dkAR, #dkHand { pointer-events: none; }
 #dkDraw { cursor: crosshair; }
 
 .dk-bar { position: absolute; z-index: 10; left: 8px; right: 8px; top: calc(8px + env(safe-area-inset-top)); display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 16px; background: rgba(8, 14, 12, .82); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(8px); overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
@@ -147,3 +147,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1a14; col
 .dk .dk-mb canvas { position: static; inset: auto; }
 .dk .dk-mb-grid canvas { width: 100%; height: auto; }
 .dk .dk-mb-big { width: auto; height: min(calc(100% - 70px), calc((100vw - 60px) * .625)); }
+/* 🕶 AR shakl tanlash paneli */
+.dk-arbar { position: absolute; z-index: 11; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: calc(100% - 20px); padding: 8px; border-radius: 16px; background: rgba(8, 10, 20, .78); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(6px); }
+.dk-arbar button { padding: 7px 11px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--c, #94a3b8) 60%, transparent); background: rgba(255, 255, 255, .06); color: #fff; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
+.dk-arbar button.on { background: color-mix(in srgb, var(--c) 35%, transparent); box-shadow: 0 0 14px var(--c); }

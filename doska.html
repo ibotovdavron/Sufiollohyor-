@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1a14">
   <meta name="description" content="So‘fi Ollohyor — elektron doska: barmoq bilan yozish, jonli kamera va qo‘l ishoralari bilan 3D shakllar">
   <title>Doska | So‘fi Ollohyor</title>
-  <link rel="stylesheet" href="doska.css?v=7">
+  <link rel="stylesheet" href="doska.css?v=8">
 </head>
 <body>
 
@@ -14,6 +14,7 @@
   <video id="dkVideo" playsinline muted autoplay></video>
   <canvas id="dkDraw"></canvas>
   <canvas id="dk3d"></canvas>
+  <canvas id="dkAR"></canvas>
   <canvas id="dkHand"></canvas>
 
   <div class="dk-bar" id="dkBar">
@@ -34,6 +35,7 @@
     <button class="dk-b wide" data-act="cam" title="Shu qurilma kamerasi">📷 Kamera</button>
     <button class="dk-b wide" data-act="phone" title="Telefonni kamera qilib ulash">📱 Telefon</button>
     <button class="dk-b wide" data-act="hands" title="Qo‘l ishoralari">🖐 Ishoralar</button>
+    <button class="dk-b wide" data-act="ar" title="AR: qo‘lda neon 3D shakl — o‘quvchilar efirda ko‘radi">🕶 AR</button>
     <span class="dk-sep"></span>
     <button class="dk-b wide" data-act="live" title="Jonli efir — o‘quvchilarga ovoz bilan uzatish">📡 Efir</button>
     <button class="dk-b" data-act="mic" title="Mikrofon (ovoz)">🎙</button>
@@ -47,6 +49,7 @@
   </div>
 
   <div class="dk-shapes" id="dkShapes" hidden></div>
+  <div class="dk-arbar" id="dkArBar" hidden></div>
   <div class="dk-sel" id="dkSel" hidden>
     <button data-s="smaller" title="Kichraytirish">➖</button>
     <button data-s="bigger" title="Kattalashtirish">➕</button>
@@ -98,6 +101,6 @@
 <script src="config.js"></script>
 <script src="lobby.js?v=1"></script>
 <script src="lib/three.min.js"></script>
-<script src="doska.js?v=8"></script>
+<script src="doska.js?v=9"></script>
 </body>
 </html>

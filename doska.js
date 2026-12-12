@@ -237,8 +237,8 @@
   // =====================================================================
   // DOSKA
   // =====================================================================
-  const root = $("dk"), video = $("dkVideo"), cDraw = $("dkDraw"), c3d = $("dk3d"), cHand = $("dkHand");
-  const g = cDraw.getContext("2d"), gh = cHand.getContext("2d");
+  const root = $("dk"), video = $("dkVideo"), cDraw = $("dkDraw"), c3d = $("dk3d"), cHand = $("dkHand"), cAR = $("dkAR");
+  const g = cDraw.getContext("2d"), gh = cHand.getContext("2d"), ga = cAR.getContext("2d");
   const statusEl = $("dkStatus"), panel = $("dkPanel");
   let W = 0, H = 0, DPR = 1;
   const COLORS = ["#ffffff", "#fde047", "#f87171", "#4ade80", "#60a5fa", "#f472b6", "#111827"];
@@ -302,8 +302,8 @@
   // ---------- o'lcham ----------
   function resize() {
     W = root.clientWidth; H = root.clientHeight; DPR = Math.min(2, window.devicePixelRatio || 1);
-    for (const c of [cDraw, cHand]) { c.width = W * DPR; c.height = H * DPR; }
-    g.setTransform(DPR, 0, 0, DPR, 0, 0); gh.setTransform(DPR, 0, 0, DPR, 0, 0);
+    for (const c of [cDraw, cHand, cAR]) { c.width = W * DPR; c.height = H * DPR; }
+    g.setTransform(DPR, 0, 0, DPR, 0, 0); gh.setTransform(DPR, 0, 0, DPR, 0, 0); ga.setTransform(DPR, 0, 0, DPR, 0, 0);
     renderer.setPixelRatio(DPR); renderer.setSize(W, H, false);
     cam.left = 0; cam.right = W; cam.top = H; cam.bottom = 0; cam.updateProjectionMatrix();
     redraw();
@@ -523,7 +523,7 @@
     }
     x.fillStyle = BGCOL[S.bg] || "#000"; x.fillRect(0, 0, w, h);
     if (vok && S.bg === "cam") drawCover(x, w, h);
-    x.drawImage(cDraw, 0, 0, w, h); x.drawImage(c3d, 0, 0, w, h);
+    x.drawImage(cDraw, 0, 0, w, h); x.drawImage(c3d, 0, 0, w, h); x.drawImage(cAR, 0, 0, w, h);
     if (vok && S.bg !== "cam") { // fon kamera bo'lmasa, ustoz burchakda ko'rinadi
       const pw = Math.round(w * 0.24), ph = Math.round((pw * 3) / 4), X = w - pw - 12, Y = h - ph - 12;
       x.fillStyle = "rgba(0,0,0,.5)"; x.fillRect(X - 3, Y - 3, pw + 6, ph + 6); drawCover(x, pw, ph, X, Y);
@@ -864,7 +864,136 @@
     status(`${KINDS[kind][0]} chiqdi — 👌 bilan ko‘chiring, ✊ bilan aylantiring (qo‘l istalgan joyda)`, 3500);
     return sh;
   }
+
+  // ---------- 🕶 AR: qo'lda neon 3D shakl (o'quvchilar efir orqali ko'radi) ----------
+  const AR = { kind: "kub", x: 0, y: 0, s: 0, rx: 0.5, ry: 0.6, rz: 0, tx: 0, ty: 0, ts: 0, trz: 0, has: false, lost: 9, trail: [], hold: { g: "", t: 0 }, face: "user", P: [[], []] };
+  const ARK = {
+    uchburchak: ["🔺 Uchburchak", "#22d3ee"], kvadrat: ["⬜ To‘rtburchak", "#4ade80"], kub: ["🧊 Kub", "#fb923c"], prizma: ["🔷 Prizma", "#f472b6"],
+    piramida: ["⛰ Piramida", "#facc15"], silindr: ["🥫 Silindr", "#e2e8f0"], shar: ["🌐 Shar", "#a78bfa"],
+  };
+  const AR_PICK = { point: "uchburchak", two: "kvadrat", three: "kub", four: "prizma" };
+  /** Shakl uchlari va qirralari (birlik o'lchamda) */
+  const ARG = (() => {
+    const G = {}, ring = (n, r, y, ax = "y") => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, c = Math.cos(a) * r, d = Math.sin(a) * r; return ax === "y" ? [c, y, d] : ax === "z" ? [c, d, y] : [y, c, d]; });
+    const loop = (off, n) => Array.from({ length: n }, (_, i) => [off + i, off + ((i + 1) % n)]);
+    // kub
+    const cv = []; for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) cv.push([x, y, z]);
+    G.kub = { v: cv, e: [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]] };
+    // to'rtburchak (ichma-ich ikki ramka)
+    G.kvadrat = { v: [[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0], [-0.8, -0.8, 0], [0.8, -0.8, 0], [0.8, 0.8, 0], [-0.8, 0.8, 0]], e: [...loop(0, 4), ...loop(4, 4)] };
+    // uchburchak
+    const tri = (k) => [[0, -1.15 * k, 0], [1 * k, 0.6 * k, 0], [-1 * k, 0.6 * k, 0]];
+    G.uchburchak = { v: [...tri(1), ...tri(0.78)], e: [...loop(0, 3), ...loop(3, 3)] };
+    // uchburchakli prizma
+    const t1 = ring(3, 1.1, -1, "z").map(([x, y, z]) => [x, y, z]), t2 = ring(3, 1.1, 1, "z");
+    G.prizma = { v: [...t1, ...t2], e: [...loop(0, 3), ...loop(3, 3), [0, 3], [1, 4], [2, 5]] };
+    // piramida
+    G.piramida = { v: [[-1, 0.8, -1], [1, 0.8, -1], [1, 0.8, 1], [-1, 0.8, 1], [0, -1.2, 0]], e: [...loop(0, 4), [0, 4], [1, 4], [2, 4], [3, 4]] };
+    // silindr
+    const n = 28, top = ring(n, 0.95, -1), bot = ring(n, 0.95, 1), sv = [...top, ...bot], se = [...loop(0, n), ...loop(n, n)];
+    for (let i = 0; i < n; i += 4) se.push([i, n + i]);
+    G.silindr = { v: sv, e: se };
+    // shar (meridianlar va parallellar)
+    const shv = [], she = []; const add = (pts) => { const o = shv.length; shv.push(...pts); she.push(...loop(o, pts.length)); };
+    for (let m = 0; m < 4; m++) { const a = (m / 4) * Math.PI; add(Array.from({ length: 28 }, (_, i) => { const t = (i / 28) * Math.PI * 2; return [Math.cos(t) * Math.cos(a), Math.sin(t), Math.cos(t) * Math.sin(a)]; })); }
+    for (const yy of [-0.6, 0, 0.6]) add(ring(28, Math.sqrt(1 - yy * yy), yy));
+    G.shar = { v: shv, e: she };
+    return G;
+  })();
+  function arProject(v, x0, y0, s, rx, ry, rz) {
+    let [x, y, z] = v;
+    let c = Math.cos(rx), sn = Math.sin(rx); [y, z] = [y * c - z * sn, y * sn + z * c];
+    c = Math.cos(ry); sn = Math.sin(ry); [x, z] = [x * c + z * sn, -x * sn + z * c];
+    c = Math.cos(rz); sn = Math.sin(rz); [x, y] = [x * c - y * sn, x * sn + y * c];
+    const f = 1 / (1 + z * 0.16); return [x0 + x * s * f, y0 + y * s * f, z];
+  }
+  function arStroke(st, a, glow) {
+    const G = ARG[AR.kind], col = ARK[AR.kind][1], pts = G.v.map((v) => arProject(v, st.x, st.y, st.s, st.rx, st.ry, st.rz));
+    ga.globalAlpha = a; ga.strokeStyle = col; ga.lineWidth = glow ? 3.2 : 2; ga.shadowColor = col; ga.shadowBlur = glow ? 22 : 8; ga.lineCap = "round";
+    ga.beginPath(); for (const [i, j] of G.e) { ga.moveTo(pts[i][0], pts[i][1]); ga.lineTo(pts[j][0], pts[j][1]); } ga.stroke();
+    if (glow) { ga.shadowBlur = 0; ga.strokeStyle = "rgba(255,255,255,.85)"; ga.lineWidth = 1.1; ga.stroke(); ga.fillStyle = "#fff"; for (const p of pts.length <= 12 ? pts : []) { ga.beginPath(); ga.arc(p[0], p[1], 2.4, 0, 7); ga.fill(); } }
+  }
+  function arDraw(dt) {
+    ga.clearRect(0, 0, W, H); if (!S.ar) return;
+    if (!AR.s) { AR.x = AR.tx = W / 2; AR.y = AR.ty = H / 2; AR.s = AR.ts = Math.min(W, H) * 0.14; }
+    const k = AR.has ? 0.35 : 0.08;
+    AR.x += (AR.tx - AR.x) * k; AR.y += (AR.ty - AR.y) * k; AR.s += (AR.ts - AR.s) * k;
+    let dz = AR.trz - AR.rz; dz = Math.atan2(Math.sin(dz), Math.cos(dz)); AR.rz += dz * k;
+    AR.ry += dt * 0.9; AR.rx = 0.45 + Math.sin(performance.now() / 1700) * 0.18;
+    AR.lost = AR.has ? 0 : AR.lost + dt;
+    const st = { x: AR.x, y: AR.y, s: AR.s, rx: AR.rx, ry: AR.ry, rz: AR.rz };
+    AR.trail.unshift(st); if (AR.trail.length > 7) AR.trail.pop();
+    const vis = AR.lost > 1.5 ? Math.max(0.35, 1 - (AR.lost - 1.5) * 0.5) : 1;
+    ga.save();
+    ga.globalCompositeOperation = "lighter";
+    for (let i = AR.trail.length - 1; i >= 1; i--) arStroke(AR.trail[i], (0.22 - i * 0.028) * vis, false);
+    arStroke(st, vis, true);
+    ga.restore();
+    ga.globalAlpha = 1; ga.shadowBlur = 0;
+  }
+  function arHands(list, dt) {
+    gh.clearRect(0, 0, W, H);
+    const P = list.map((lm, i) => { let Q = lm.map(toScreen); const o = AR.P[i]; if (o && o.length === 21) Q = Q.map((p, k) => [o[k][0] + (p[0] - o[k][0]) * 0.55, o[k][1] + (p[1] - o[k][1]) * 0.55]); AR.P[i] = Q; return Q; });
+    for (let i = list.length; i < 2; i++) AR.P[i] = [];
+    AR.has = P.length > 0;
+    // nozik barmoq nuqtalari (o'quvchilarga ko'rinmaydi)
+    gh.fillStyle = "rgba(255,255,255,.7)"; P.forEach((Q) => { for (const kk of [4, 8, 12, 16, 20]) { gh.beginPath(); gh.arc(Q[kk][0], Q[kk][1], 3, 0, 7); gh.fill(); } });
+    if (P.length === 2) {
+      // ikki qo'l: shakl qo'llar o'rtasida, masofa — o'lcham, qo'llar chizig'i — burilish
+      const a = P[0][9], b = P[1][9], d = d2(a, b);
+      AR.tx = (a[0] + b[0]) / 2; AR.ty = (a[1] + b[1]) / 2; AR.ts = Math.max(30, Math.min(Math.min(W, H) * 0.34, d * 0.3)); AR.trz = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      AR.hold = { g: "", t: 0 };
+    } else if (P.length === 1) {
+      const Q = P[0], { g: gs, size } = classify(Q);
+      if (gs === AR.hold.g) AR.hold.t += dt; else AR.hold = { g: gs, t: 0, done: false };
+      if (AR_PICK[gs] && AR.hold.t > 0.7 && !AR.hold.done && AR.kind !== AR_PICK[gs]) { AR.kind = AR_PICK[gs]; AR.hold.done = true; arBarSync(); status(`🕶 ${ARK[AR.kind][0]}`, 1500); }
+      const ang = Math.atan2(Q[9][1] - Q[0][1], Q[9][0] - Q[0][0]);
+      if (gs === "pinch") {
+        // chimchilab ushlash: shakl bosh va ko'rsatkich barmoq orasida
+        const pin = [(Q[4][0] + Q[8][0]) / 2, (Q[4][1] + Q[8][1]) / 2];
+        AR.tx = pin[0]; AR.ty = pin[1]; AR.ts = Math.max(26, size * 0.55);
+      } else {
+        // kaftda: shakl kaft ustida "suzib" turadi
+        const ux = Math.cos(ang), uy = Math.sin(ang);
+        AR.tx = Q[9][0] + ux * size * 0.35; AR.ty = Q[9][1] + uy * size * 0.35; AR.ts = Math.max(30, Math.min(Math.min(W, H) * 0.35, size * 0.75));
+      }
+      AR.trz = ang + Math.PI / 2;
+      // ishora ushlanayotgani — kichik halqa
+      if (AR_PICK[gs] && !AR.hold.done) { gh.strokeStyle = ARK[AR_PICK[gs]][1]; gh.lineWidth = 5; gh.beginPath(); gh.arc(Q[0][0], Q[0][1] + 26, 14, -Math.PI / 2, -Math.PI / 2 + Math.min(1, AR.hold.t / 0.7) * Math.PI * 2); gh.stroke(); }
+    }
+  }
+  const arBar = $("dkArBar");
+  function arBarSync() { if (!arBar) return; arBar.querySelectorAll("[data-ark]").forEach((b) => b.classList.toggle("on", b.dataset.ark === AR.kind)); }
+  if (arBar) {
+    arBar.innerHTML = Object.entries(ARK).map(([k, [l, c]]) => `<button type="button" data-ark="${k}" style="--c:${c}">${l}</button>`).join("") + `<button type="button" data-arflip title="Old/orqa kamera">🔄 Kamera</button>`;
+    arBar.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-ark]"); if (b) { AR.kind = b.dataset.ark; arBarSync(); return; }
+      if (e.target.closest("[data-arflip]")) await arFlip();
+    });
+    arBarSync();
+  }
+  async function arFlip() {
+    AR.face = AR.face === "user" ? "environment" : "user";
+    try {
+      const ns = await getCam({ video: { facingMode: AR.face, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+      if (localStream) localStream.getTracks().forEach((t) => t.stop());
+      closePhone(); localStream = ns; setVideo(ns, AR.face === "user"); S.mirror = AR.face === "user"; root.classList.toggle("mirror", S.mirror); mark();
+      status(AR.face === "user" ? "🤳 Old kamera" : "📷 Orqa kamera — qo‘lingizni telefon oldida ushlang", 2500);
+    } catch (e) { AR.face = AR.face === "user" ? "environment" : "user"; status("❌ Kamerani almashtirib bo‘lmadi: " + e.message, 4000); }
+  }
+  async function arToggle() {
+    S.ar = !S.ar;
+    if (S.ar) {
+      if (!video.srcObject) { await toggleCam(); if (!video.srcObject) { S.ar = false; mark(); return status("📷 AR uchun kamera kerak", 4000); } }
+      setBg("cam"); S.airDraw0 = S.airDraw; S.airDraw = false;
+      if (!S.hands) { S.hands = true; S.wantHands = true; await initHands(); }
+      if (arBar) arBar.hidden = false; AR.s = 0;
+      status("🕶 AR yoqildi: qo‘lingizni kameraga ko‘rsating — shakl kaftingizda paydo bo‘ladi. ☝️ uchburchak · ✌️ to‘rtburchak · 3 kub · 4 prizma · 👌 barmoqlar orasida ushlash · 🙌 ikki qo‘l bilan kattalashtirish. O‘quvchilarga ko‘rsatish uchun 📡 Efir ni yoqing.", 9000);
+    } else { if (arBar) arBar.hidden = true; S.airDraw = S.airDraw0 !== false; ga.clearRect(0, 0, W, H); status("🕶 AR o‘chirildi", 1500); }
+    mark();
+  }
   function processHands(list, dt) {
+    if (S.ar) return arHands(list, dt);
     gh.clearRect(0, 0, W, H);
     const seen = [];
     const both = list.length === 2;
@@ -939,7 +1068,7 @@
   $("dkSize").oninput = (e) => (S.size = Number(e.target.value));
   function setTool(t) { S.tool = t; document.querySelectorAll("[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === t)); cDraw.style.cursor = t === "move" ? "grab" : "crosshair"; if (t !== "move") select(null); }
   function setBg(b) { S.bg = b; root.dataset.bg = b; if (b === "white" && S.color === "#ffffff") colorsEl.lastChild.click(); if (b !== "white" && S.color === "#111827") colorsEl.firstChild.click(); }
-  function mark() { const q = (a) => document.querySelector(`[data-act="${a}"]`); q("cam").classList.toggle("on", !!localStream); q("phone").classList.toggle("on", !!pc); q("hands").classList.toggle("on", S.hands); q("mirror").classList.toggle("on", S.mirror && !!video.srcObject); q("live").classList.toggle("on", LV.on); q("mic").classList.toggle("on", LV.mic); q("rec").classList.toggle("on", !!LV.rec); q("share").classList.toggle("on", !!LV.scr); }
+  function mark() { const q = (a) => document.querySelector(`[data-act="${a}"]`); if (q("ar")) q("ar").classList.toggle("on", !!S.ar); q("cam").classList.toggle("on", !!localStream); q("phone").classList.toggle("on", !!pc); q("hands").classList.toggle("on", S.hands); q("mirror").classList.toggle("on", S.mirror && !!video.srcObject); q("live").classList.toggle("on", LV.on); q("mic").classList.toggle("on", LV.mic); q("rec").classList.toggle("on", !!LV.rec); q("share").classList.toggle("on", !!LV.scr); }
   function showPanel(html) { panel.innerHTML = `<button class="x" aria-label="Yopish">✕</button>` + html; panel.hidden = false; panel.querySelector(".x").onclick = () => (panel.hidden = true); }
   const shapesEl = $("dkShapes");
   Object.entries(KINDS).forEach(([k, [label]]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.onclick = () => { addShape(k, W / 2 + (Math.random() - 0.5) * 120, H / 2 + (Math.random() - 0.5) * 80); shapesEl.hidden = true; setTool("move"); }; shapesEl.append(b); });
@@ -968,6 +1097,7 @@
       if (S.hands) { if (!video.srcObject) { await toggleCam(); if (!video.srcObject) { S.hands = false; mark(); if (pc || room) status("📱 Telefon ulanishi bilan ishoralar o‘zi yoqiladi", 6000); return; } } await initHands(); }
       else { gh.clearRect(0, 0, W, H); status("Ishoralar o‘chirildi", 1500); }
     }
+    else if (a === "ar") await arToggle();
     else if (a === "mirror") { S.mirror = !S.mirror; root.classList.toggle("mirror", S.mirror); mark(); }
     else if (a === "save") save();
     else if (a === "live") { if (LV.on) livePanel(); else { try { liveInit(); } catch (e) { return status("❌ " + e.message, 6000); } livePanel(); } }
@@ -1021,6 +1151,7 @@
       try { const r = HL.lm.detectForVideo(video, t); HL.lastLm = r.landmarks; processHands(r.landmarks || [], ddt); HL.count = (r.landmarks || []).length; } catch (e) { /* kadr tashlab ketiladi */ }
     }
     render3d(dt);
+    arDraw(dt);
     liveDraw(t);
     if ((LV.on || LV.rec || LV.mic) && t - LV.badgeT > 150) { LV.badgeT = t; liveBadge(); }
     requestAnimationFrame(loop);
