@@ -50,3 +50,4 @@ body.au-on .topbar, body.au-on .bottom-nav, body.au-on .footer { display: none !
 .au-sheet { max-width: 520px; margin: 0 auto; padding: 26px; border-radius: 16px; background: #fff; color: #111; text-align: center; display: grid; gap: 10px; justify-items: center; }
 .au-sheet h2 { margin: 0; } .au-qr svg { width: min(360px, 80vw); height: auto; display: block; } .au-who { font-size: 18px; } .au-sheet p { margin: 0; } .au-warn { color: #b45309; font-weight: 700; }
 @media print { body * { visibility: hidden; } .au-sheet, .au-sheet * { visibility: visible; } .au-sheet { position: absolute; left: 0; top: 0; width: 100%; max-width: none; box-shadow: none; } .au-qr svg { width: 12cm; } }
+.au-kb button { color: #fff; } .au-kb[hidden] { display: none; }
