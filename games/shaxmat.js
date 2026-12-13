@@ -47,6 +47,7 @@
     if (!window.THREE) await loadScript("lib/three.min.js?v=149");
     if (!window.Chess) await loadScript("lib/chess.js?v=1");
     if (!window.SofiBoard3D) await loadScript("games/chess3d.js?v=3");
+    if (!window.SofiChess2D) await loadScript("games/chess2d.js?v=1");
   })().catch((e) => { libs = null; throw e; }));
 
   // ---------- Bot: alohida oqimda o'ylaydi (games/bot-worker.js), reyting yozilmaydi ----------
@@ -727,6 +728,7 @@
             <div class="cs-promo" id="csPromo" hidden></div>
             <div class="cs-overlay" id="csOverlay" hidden></div>
             <div class="cs-view-btns">
+              <button type="button" class="cs-round cs-dim" id="csDim" title="2D / 3D ko‘rinish">2D</button>
               <button type="button" class="cs-round" id="csFlip" title="Taxtani aylantirish">🔄</button>
               <button type="button" class="cs-round" id="csCenter" title="Ko‘rinishni tiklash">🎯</button>
             </div>
@@ -747,14 +749,35 @@
     let localMoves = [];
     let lastSound = 0;
     let lastEndKey = "";
-    try {
-      board = new window.SofiBoard3D($("#cs3d", m), { orientation: "w", onSquare });
-    } catch (e) {
-      $("#cs3d", m).insertAdjacentHTML("beforeend", `<div class="cs-nogl">😔 Qurilmangiz 3D grafikani qo‘llamaydi (WebGL). Boshqa brauzer yoki qurilmadan urinib ko‘ring.</div>`);
+    // 2D / 3D ko'rinish (tanlov eslab qolinadi; WebGL bo'lmasa — 2D)
+    let dim = "3d";
+    try { if (localStorage.getItem("sofi_chess_view") === "2d") dim = "2d"; } catch (e) {}
+    function makeBoard(d) {
+      if (board) { board.destroy(); board = null; }
+      const el = $("#cs3d", m);
+      $$(".cs-nogl", el).forEach((x) => x.parentNode.removeChild(x));
+      const orientation = myColor || "w";
+      if (d === "3d") {
+        try { board = new window.SofiBoard3D(el, { orientation, onSquare }); } catch (e) { board = null; d = "2d"; }
+      }
+      if (!board) {
+        try { board = new window.SofiChess2D(el, { orientation, onSquare }); }
+        catch (e) { el.insertAdjacentHTML("beforeend", `<div class="cs-nogl">😔 Taxtani chizib bo‘lmadi. Sahifani yangilang.</div>`); }
+      }
+      dim = d;
+      el.dataset.dim = d;
+      const b = $("#csDim", m);
+      if (b) { b.textContent = d === "3d" ? "2D" : "3D"; b.title = d === "3d" ? "2D taxtaga o‘tish" : "3D taxtaga o‘tish"; }
+      if (board) { board.setPosition(chess.board()); if (myColor) board.setOrientation(myColor, false); drawMarks(); }
+      root.__board = board;
     }
-    if (board) board.setPosition(chess.board());
-    root.__board = board;
+    makeBoard(dim);
     onClose(() => { if (board) board.destroy(); board = null; });
+    $("#csDim", m).onclick = () => {
+      const d = dim === "3d" ? "2d" : "3d";
+      try { localStorage.setItem("sofi_chess_view", d); } catch (e) {}
+      makeBoard(d);
+    };
 
     $("#csFlip", m).onclick = () => board && board.flip();
     $("#csCenter", m).onclick = () => board && board.setOrientation(myColor || "w");

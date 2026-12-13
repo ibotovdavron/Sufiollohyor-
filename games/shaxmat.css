@@ -218,6 +218,9 @@ body.cs-open .bottom-nav { display: none; }
   .cs-game { display: flex; flex-direction: column; height: auto; min-height: 100%; padding: 8px 10px 20px; gap: 10px; }
   .cs-3d { flex: none; height: min(calc(88vw + 30px), 60vh); min-height: 300px; }
   .cs-moves { max-height: 150px; flex: none; }
+  .cs-3d[data-dim="2d"] { height: calc(min(calc(88vw + 30px), 60vh) + 50px); }
+  .cs-3d[data-dim="2d"] .c2-wrap { padding-bottom: 50px; }
+  .cs-3d[data-dim="2d"] .cs-view-btns { top: auto; bottom: 6px; right: 50%; transform: translateX(50%); flex-direction: row; }
   .cs-clock { font-size: 20px; min-width: 78px; padding: 5px 10px; }
   .cs-av { width: 36px; height: 36px; border-radius: 12px; }
   .cs-brand b { display: none; }
@@ -233,3 +236,4 @@ body.cs-open .bottom-nav { display: none; }
   .cs-ov-ico { font-size: 40px; }
   .cs-ov-card h3 { font-size: 22px; }
 }
+.cs-dim { font: 800 13px/1 Inter, system-ui, sans-serif; color: #bff5dc; }
