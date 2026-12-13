@@ -681,7 +681,7 @@
   if (/\/games\/|admin-|ar-uy|ar-xona|sertifikat|404/.test(p)) return;
   const go = () => {
     if (document.getElementById("sofiBot")) return;
-    const s = document.createElement("script"); s.src = "yordamchi.js?v=2"; s.defer = true;
+    const s = document.createElement("script"); s.src = "yordamchi.js?v=3"; s.defer = true;
     document.body.appendChild(s);
   };
   if (document.readyState === "complete") setTimeout(go, 700); else addEventListener("load", () => setTimeout(go, 700));

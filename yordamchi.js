@@ -113,7 +113,7 @@
 
   // ===================== Oyna (HTML) =====================
   const css = document.createElement("link");
-  css.rel = "stylesheet"; css.href = "yordamchi.css?v=2";
+  css.rel = "stylesheet"; css.href = "yordamchi.css?v=3";
   document.head.appendChild(css);
 
   const box = document.createElement("div");
