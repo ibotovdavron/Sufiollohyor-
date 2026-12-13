@@ -49,7 +49,7 @@
     { q: "Qanday ro‘yxatdan o‘taman?", k: ["royxat", "ro'yxat", "registr", "kiraman", "kirish", "akkaunt", "hisob", "google", "login", "otaman"], a: "wave",
       t: "Pastki menyudagi <b>«Profil»</b> bo‘limiga o‘ting va <b>«Google bilan davom etish»</b> tugmasini bosing. Keyin kim ekaningizni (o‘quvchi, o‘qituvchi yoki ota-ona) tanlab, sinf va fanlarni belgilaysiz — tamom! Parol o‘ylab topish shart emas.",
       l: [["👤 Ro‘yxatdan o‘tish", "profile.html"]] },
-    { q: "Kursga qanday yozilaman?", k: ["kurs", "yozil", "anketa", "qatnash", "qabul", "boshla"], a: "point",
+    { q: "Kursga qanday yozilaman?", k: ["kurs", "yozil", "anketa", "qatnash", "qabul"], a: "point",
       t: `<b>«Kurslar»</b> sahifasida kerakli kursni tanlab, <b>«Anketa to‘ldirish»</b>ni bosing. Ism, sinf va telefonni yozasiz — Telegram’da anketa tayyor holda ochiladi, faqat «Yuborish»ni bosasiz. Yoki qo‘ng‘iroq qiling: <b>${PHONE.replace(/(\+998)(\d\d)(\d{3})(\d\d)(\d\d)/, "$1 $2 $3 $4 $5")}</b>.`,
       l: [["📚 Kurslar", "kurslar.html"], ["📞 Qo‘ng‘iroq", "tel:" + PHONE]] },
     { q: "Kurslar narxi qancha?", k: ["narx", "pul", "tolov", "to'lov", "qancha", "som", "so'm", "arzon"], a: "thumbs",
@@ -115,13 +115,18 @@
   box.id = "sofiBot";
   box.innerHTML = `
     <div class="sb-bubble" hidden role="dialog" aria-label="${NAME} — yordamchi">
-      <div class="sb-head"><b>🤖 ${NAME}</b><small>yordamchi</small><button type="button" class="sb-x" aria-label="Yopish">✕</button></div>
-      <div class="sb-txt" aria-live="polite"></div>
+      <div class="sb-head"><span class="sb-ava">🤖</span><span class="sb-who"><b>${NAME}</b><small><i></i> onlayn · yordamchi</small></span>
+        <button type="button" class="sb-hb" data-h="tour" title="Saytni ko‘rsat" aria-label="Saytni ko‘rsat">🧭</button>
+        <button type="button" class="sb-hb" data-h="fun" title="Harakat qil" aria-label="Harakat qil">🎭</button>
+        <button type="button" class="sb-hb" data-h="hide" title="Yashirish" aria-label="Yashirish">🙈</button>
+        <button type="button" class="sb-x" aria-label="Yopish">✕</button></div>
+      <div class="sb-log" aria-live="polite"></div>
       <div class="sb-chips"></div>
       <div class="sb-nav" hidden><button type="button" class="sb-prev">◀ Oldingi</button><span class="sb-step"></span><button type="button" class="sb-next">Keyingi ▶</button></div>
-      <form class="sb-ask"><input type="text" maxlength="120" placeholder="Savolingizni yozing…" aria-label="Savol"><button type="submit" aria-label="Yuborish">➤</button></form>
+      <form class="sb-ask"><input type="text" maxlength="160" placeholder="Savolingizni yozing…" aria-label="Savol" enterkeyhint="send"><button type="submit" aria-label="Yuborish">➤</button></form>
     </div>
     <button type="button" class="sb-bot" aria-label="${NAME} yordamchisini ochish"><canvas></canvas><span class="sb-ping" hidden></span></button>
+    <span class="sb-z" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>
     <button type="button" class="sb-tab" aria-label="${NAME}ni qaytarish">🤖</button>`;
   document.body.appendChild(box);
   const spot = document.createElement("div");
@@ -129,71 +134,115 @@
   document.body.appendChild(spot);
 
   const $ = (s) => box.querySelector(s);
-  const bubble = $(".sb-bubble"), txt = $(".sb-txt"), chips = $(".sb-chips"), nav = $(".sb-nav");
+  const bubble = $(".sb-bubble"), log = $(".sb-log"), chips = $(".sb-chips"), nav = $(".sb-nav");
   const ask = $(".sb-ask"), input = ask.querySelector("input");
 
-  let typingTimer = 0;
-  function say(html, anim) {
-    bubble.hidden = false;
+  // ----- Chat: xabarlar tarixi (shu brauzer oynasida sahifadan sahifaga saqlanadi) -----
+  const HKEY = "sofi_bot_chat";
+  let history = [];
+  try { history = JSON.parse(sessionStorage.getItem(HKEY)) || []; } catch (e) { history = []; }
+  const saveHist = () => { try { sessionStorage.setItem(HKEY, JSON.stringify(history.slice(-30))); } catch (e) { /* bo'sh */ } };
+  let mode = "chat", typingTimer = 0, queue = Promise.resolve();
+  const linksHtml = (l) => l && l.length ? `<span class="sb-links">${l.map(([t, h]) => `<a href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`).join("")}</span>` : "";
+  const scrollEnd = () => { log.scrollTop = log.scrollHeight; };
+  function addMsg(who, html) {
+    const m = document.createElement("div");
+    m.className = "sb-m " + who; m.innerHTML = html; log.appendChild(m); scrollEnd(); return m;
+  }
+  function renderHistory() { log.innerHTML = ""; history.forEach((h) => addMsg(h.w, h.h)); }
+  function typeInto(el, html, done) {
     clearInterval(typingTimer);
-    if (anim) play(anim);
-    if (LITE || REDUCE) { txt.innerHTML = html; talk(1.2); return; }
-    // Matnni harfma-harf chiqarish (teglarni buzmasdan)
+    if (LITE || REDUCE) { el.innerHTML = html; scrollEnd(); done && done(); return; }
     const parts = html.split(/(<[^>]+>)/);
     let out = "", i = 0, j = 0;
-    talk(Math.min(4, html.replace(/<[^>]+>/g, "").length / 45));
     typingTimer = setInterval(() => {
       for (let n = 0; n < 3; n++) {
         while (i < parts.length && parts[i].startsWith("<")) out += parts[i++];
-        if (i >= parts.length) { clearInterval(typingTimer); break; }
+        if (i >= parts.length) { clearInterval(typingTimer); el.innerHTML = html; scrollEnd(); done && done(); return; }
         out += parts[i][j++] || "";
         if (j >= parts[i].length) { i++; j = 0; }
       }
-      txt.innerHTML = out;
+      el.innerHTML = out; scrollEnd();
     }, 16);
   }
-  const chip = (label, fn, cls = "") => { const b = document.createElement("button"); b.type = "button"; b.className = "sb-chip " + cls; b.innerHTML = label; b.onclick = fn; return b; };
-  const linkChip = ([label, href]) => { const a = document.createElement("a"); a.className = "sb-chip go"; a.href = href; a.innerHTML = label; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
-  function setChips(list) { chips.innerHTML = ""; list.forEach((c) => chips.appendChild(c)); }
-  function close() { bubble.hidden = true; endSpot(); clearInterval(typingTimer); }
+  // Robot gapiradi. tour: true — sayohat rejimi (bitta xabar, tarixga yozilmaydi)
+  function say(html, anim, opt = {}) {
+    if (sleeping) wake(true);
+    clearTimeout(sleepTimer);
+    bubble.hidden = false;
+    if (anim) play(anim);
+    talk(Math.min(4, html.replace(/<[^>]+>/g, "").length / 45));
+    const full = html + linksHtml(opt.links);
+    if (opt.tour) { log.innerHTML = ""; typeInto(addMsg("bot", ""), full); return; }
+    history.push({ w: "bot", h: full }); saveHist();
+    queue = queue.then(() => new Promise((res) => {
+      const m = addMsg("bot typing", "<i></i><i></i><i></i>");
+      setTimeout(() => { m.className = "sb-m bot"; typeInto(m, full, res); }, opt.fast ? 150 : 550);
+    }));
+  }
+  function userSay(text) { const h = esc(text); history.push({ w: "me", h }); saveHist(); addMsg("me", h); }
 
-  // ----- Menyu va javoblar -----
-  function menu(more) {
-    nav.hidden = true; ask.hidden = false; endSpot();
-    say(more ? "Yana qanday savol bor? Tanlang yoki o‘zingiz yozing 👇" : "Nima yordam kerak? Savolni tanlang yoki o‘zingiz yozing 👇", more ? null : "wave");
-    const list = (more ? FAQ.slice(6) : FAQ.slice(0, 6)).map((f) => chip(esc(f.q), () => answer(f)));
-    if (!more) list.push(chip("➕ Boshqa savollar", () => menu(true), "alt"));
-    else list.push(chip("◀ Asosiy savollar", () => menu(false), "alt"));
-    list.push(chip("🧭 Saytni ko‘rsat", () => startTour(0), "tour"));
-    if (PAGE_HELP[PAGE]) list.push(chip("📄 Bu sahifa nima?", () => { say(PAGE_HELP[PAGE], "point"); }, "alt"));
-    list.push(chip("🎭 Harakat qil!", () => play(["dance", "spin", "jump", "clap", "laugh", "wave"][Math.floor(Math.random() * 6)]), "alt"));
-    list.push(chip("🙈 Yashirish", hide, "alt"));
+  const chip = (label, fn, cls = "") => { const b = document.createElement("button"); b.type = "button"; b.className = "sb-chip " + cls; b.innerHTML = label; b.onclick = fn; return b; };
+  function setChips(list) { chips.innerHTML = ""; list.forEach((c) => chips.appendChild(c)); chips.scrollLeft = 0; }
+  function close() { bubble.hidden = true; endSpot(); clearInterval(typingTimer); napLater(15000); }
+
+  // ----- Uyqu: ish tugagach robot burchakda faqat boshi ko'rinib uxlab turadi -----
+  let sleeping = false, sleepTimer = 0;
+  function sleep() {
+    clearTimeout(sleepTimer);
+    if (step >= 0 || box.classList.contains("min")) return;
+    bubble.hidden = true; endSpot(); clearInterval(typingTimer);
+    sleeping = true; anim = null; box.classList.add("sleep");
+  }
+  function wake(quiet) {
+    if (!sleeping) return;
+    sleeping = false; box.classList.remove("sleep");
+    if (!quiet) play("wake");
+  }
+  function napLater(ms) { clearTimeout(sleepTimer); sleepTimer = setTimeout(() => { if (bubble.hidden && step < 0) sleep(); }, ms); }
+
+  // ----- Chat oynasi -----
+  function suggest() {
+    const list = FAQ.map((f) => chip(esc(f.q), () => askFaq(f)));
+    if (PAGE_HELP[PAGE]) list.unshift(chip("📄 Bu sahifa nima?", () => { userSay("Bu sahifa nima?"); say(PAGE_HELP[PAGE], "point"); }, "alt"));
     setChips(list);
   }
-  function answer(f) {
-    nav.hidden = true; ask.hidden = false; endSpot();
-    say(f.t, f.a);
-    setChips([...(f.l || []).map(linkChip), chip("◀ Savollar", () => menu(false), "alt")]);
+  function openChat(greet) {
+    mode = "chat"; endSpot();
+    nav.hidden = true; ask.hidden = false; bubble.hidden = false;
+    renderHistory(); suggest();
+    if (greet) say(greet, "wave");
+    else if (!history.length) say("Salom! 👋 Men — <b>" + NAME + "</b>. Pastdagi tayyor savollardan birini tanlang yoki savolingizni o‘zingiz yozing 👇", "wave");
+    else play("wave");
   }
+  const menu = () => openChat();
+  function askFaq(f) { userSay(f.q); answer(f); }
+  function answer(f) { say(f.t, f.a, { links: f.l }); }
   const norm = (s) => String(s).toLowerCase().replace(/[‘’ʻʼ`´]/g, "'").replace(/\s+/g, " ").trim();
   ask.onsubmit = (e) => {
     e.preventDefault();
-    const q = norm(input.value); if (!q) return;
+    const raw = input.value.trim(); if (!raw) return;
+    const q = norm(raw);
     input.value = "";
+    userSay(raw);
     const flat = q.replace(/'/g, "");
     let best = null, score = 0;
     FAQ.forEach((f) => {
       const s = f.k.reduce((a, k) => a + (q.includes(k) || flat.includes(k.replace(/'/g, "")) ? k.length : 0), 0);
       if (s > score) { score = s; best = f; }
     });
-    if (/salom|assalom|hayrli|qalay/.test(flat) && score < 4) { say("Va alaykum assalom! 😊 Qanday yordam bera olaman?", "wave"); setChips([chip("◀ Savollar", () => menu(false), "alt")]); return; }
-    if (/rahmat|raxmat|tashakkur|zor|zo'r|ajoyib/.test(q) && score < 4) { say("Arzimaydi! 🤗 Yana savol bo‘lsa — bemalol so‘rang.", "thumbs"); setChips([chip("◀ Savollar", () => menu(false), "alt")]); return; }
+    if (/salom|assalom|hayrli|qalay|yaxshimi/.test(flat) && score < 4) return say("Va alaykum assalom! 😊 Qanday yordam bera olaman?", "wave");
+    if (/rahmat|raxmat|tashakkur|zor|ajoyib|barakalla/.test(flat) && score < 4) return say("Arzimaydi! 🤗 Yana savol bo‘lsa — bemalol so‘rang.", "thumbs");
+    if (/raqs|o'yna|oyna|sakra|qarsak/.test(q) && score < 4) { const a = /sakra/.test(q) ? "jump" : /qarsak/.test(q) ? "clap" : "dance"; return say("Mana! 🕺", a); }
     if (best) answer(best);
-    else {
-      say("Hmm… 🤔 Bu savolga hali javobim yo‘q. Markazga yozing yoki qo‘ng‘iroq qiling — albatta yordam berishadi!", "think");
-      setChips([linkChip(["📞 Qo‘ng‘iroq", "tel:" + PHONE]), linkChip(["✈️ Telegram", TG]), chip("◀ Savollar", () => menu(false), "alt")]);
-    }
+    else say("Hmm… 🤔 Bu savolga hali javobim yo‘q. Pastdagi tayyor savollarni ko‘ring yoki markazga yozing — albatta yordam berishadi!", "think", { links: [["📞 Qo‘ng‘iroq", "tel:" + PHONE], ["✈️ Telegram", TG]] });
   };
+  box.querySelectorAll("[data-h]").forEach((b) => (b.onclick = () => {
+    const h = b.dataset.h;
+    if (h === "tour") startTour(TOUR.findIndex((x) => x.p === PAGE) >= 0 && PAGE !== "index.html" ? TOUR.findIndex((x) => x.p === PAGE) : 0);
+    else if (h === "fun") play(["dance", "spin", "jump", "clap", "laugh", "wave"][Math.floor(Math.random() * 6)]);
+    else hide();
+  }));
 
   // ----- Sayohat -----
   let step = -1, spotEl = null;
@@ -202,21 +251,24 @@
     step = i; ls("sofi_bot_tour", i);
     const s = TOUR[i];
     if (s.p !== PAGE) { location.href = s.p; return; }
-    ask.hidden = true; nav.hidden = false;
+    mode = "tour"; ask.hidden = true; nav.hidden = false;
     $(".sb-step").innerHTML = `<i style="width:${((i + 1) / TOUR.length) * 100}%"></i><em>${i + 1} / ${TOUR.length}</em>`;
     $(".sb-prev").disabled = i === 0;
     $(".sb-next").textContent = s.end ? "Tugatish ✓" : TOUR[i + 1] && TOUR[i + 1].p !== PAGE ? "Keyingi sahifa ▶" : "Keyingi ▶";
     setChips([chip("✕ Sayohatni tugatish", endTour, "alt")]);
-    say(s.t, s.a);
+    say(s.t, s.a, { tour: true });
     focus(s.s);
   }
   function endTour() {
     ls("sofi_bot_tour", null); step = -1; endSpot();
-    say("Mayli! Kerak bo‘lsa, menga bosing — saytni yana ko‘rsataman yoki savollaringizga javob beraman 😊", "thumbs");
-    nav.hidden = true; ask.hidden = false;
-    setChips([chip("◀ Savollar", () => menu(false), "alt")]);
+    openChat("Mayli! Kerak bo‘lsam — shu yerdaman. Hozircha burchakda biroz dam olaman 😴 Boshimga bossangiz, uyg‘onaman!");
+    sleepTimer = setTimeout(sleep, 6000);
   }
-  $(".sb-next").onclick = () => { if (TOUR[step].end) { ls("sofi_bot_tour", null); step = -1; endSpot(); nav.hidden = true; ask.hidden = false; play("clap"); menu(false); return; } showStep(step + 1); };
+  $(".sb-next").onclick = () => { if (TOUR[step].end) {
+      ls("sofi_bot_tour", null); step = -1; endSpot(); nav.hidden = true; ask.hidden = true; mode = "chat";
+      say("Hammasini ko‘rsatib bo‘ldim! 🥱 Endi burchakda biroz uxlab olaman. Savolingiz bo‘lsa — boshimga bosing, darhol uyg‘onaman!", "clap", { tour: true });
+      setChips([]); sleepTimer = setTimeout(sleep, 5000); return;
+    } showStep(step + 1); };
   $(".sb-prev").onclick = () => { if (step > 0) showStep(step - 1); };
 
   function focus(sel) {
@@ -252,13 +304,18 @@
 
   // ----- Tugmalar -----
   function hide() { close(); box.classList.add("min"); ls("sofi_bot_min", "1"); stopLoop(); }
-  $(".sb-tab").onclick = () => { box.classList.remove("min"); ls("sofi_bot_min", null); startLoop(); play("jump"); menu(false); };
+  $(".sb-tab").onclick = () => { box.classList.remove("min"); ls("sofi_bot_min", null); startLoop(); play("jump"); openChat(); };
   $(".sb-x").onclick = () => { if (step >= 0) endTour(); else close(); };
   $(".sb-bot").onclick = () => {
     $(".sb-ping").hidden = true; ls("sofi_bot_seen", "1");
-    if (!bubble.hidden && step < 0) { play(["laugh", "jump", "spin", "clap"][Math.floor(Math.random() * 4)]); return; }
+    if (sleeping) {
+      wake();
+      setTimeout(() => openChat("Uf, yaxshi uxladim! 😊 Nima yordam kerak? Tayyor savollardan tanlang yoki o‘zingiz yozing 👇"), 1300);
+      return;
+    }
     if (step >= 0) { bubble.hidden = false; return; }
-    menu(false);
+    if (!bubble.hidden) { close(); return; }
+    openChat();
   };
 
   // ===================== 3D robot =====================
@@ -284,6 +341,7 @@
     point: [2.4, (t, p) => { const k = clamp01(t * 3) * clamp01((2.4 - t) * 3); p.lsz = -0.14 - 1.9 * k; p.lsx = -0.5 * k; p.lex = -0.1; p.ry = -0.45 * k; p.hy = -0.35 * k; p.hz = 0.08 * k; p.rsz = 0.25 * k + 0.14; }],
     think: [2.8, (t, p) => { const k = clamp01(t * 3) * clamp01((2.8 - t) * 3); p.rsx = -1.0 * k; p.rsz = 0.14 - 0.5 * k; p.rex = -0.25 - 1.75 * k; p.hz = 0.22 * k; p.hy = 0.25 * k; p.hx = -0.1 * k; p.eyes = k > 0.5 ? 1 : 0; p.mouth = 1 - 0.4 * k; }],
     dance: [3.2, (t, p) => { const k = clamp01(t * 3) * clamp01((3.2 - t) * 3); const s = Math.sin(t * 7); p.ry = 0.5 * s * k; p.rz = 0.12 * s * k; p.y = 0.12 * Math.abs(Math.sin(t * 7)) * k; p.rsz = 0.14 + (1.4 + 0.8 * s) * k; p.lsz = -0.14 - (1.4 - 0.8 * s) * k; p.rez = 0.4 * s * k; p.lez = -0.4 * s * k; p.ll = 0.3 * s * k; p.rl = -0.3 * s * k; p.hz = -0.15 * s * k; p.mouth = 1.3; }],
+    wake: [1.9, (t, p) => { const k = clamp01(t * 2.5) * clamp01((1.9 - t) * 2.5); const yawn = t < 1.1 ? Math.sin(clamp01(t / 1.1) * Math.PI) : 0; p.rsz = 0.14 + 2.6 * k; p.lsz = -p.rsz; p.rez = 0.3 * k; p.lez = -0.3 * k; p.hx = -0.25 * yawn; p.mouth = 1 + 1.6 * yawn; p.eyes = t < 1.1 ? 2 : 1; p.sq = 1 + 0.05 * yawn; p.y = 0.04 * Math.sin(t * 5); }],
     spin: [1.7, (t, p) => { const k = ease(clamp01(t / 1.5)); p.ry = Math.PI * 2 * k; p.y = 0.25 * Math.sin(clamp01(t / 1.5) * Math.PI); p.rsz = 0.14 + 1.2 * Math.sin(k * Math.PI); p.lsz = -p.rsz; }]
   };
   function play(name) {
@@ -399,7 +457,7 @@
     scene.add(new T.HemisphereLight(0xffffff, 0x2a3550, 1.15));
     const key = new T.DirectionalLight(0xffffff, 1.5); key.position.set(2.5, 4, 5); scene.add(key);
     const rim = new T.DirectionalLight(0x5fd8ff, 1.3); rim.position.set(-3, 2.5, -3); scene.add(rim);
-    R = buildRobot(T);
+    R = buildRobot(T); DIM = new T.Color(0x1b6f88); BRIGHT = new T.Color(0x3be3ff);
     scene.add(R.root); scene.add(R.glow);
     clock = new T.Clock();
     resize();
@@ -419,14 +477,15 @@
     raf = requestAnimationFrame(frame);
     const t = clock.elapsedTime;
     const busy = anim || t < talkUntil || t - lastAct < 4;
-    const minGap = LITE ? 1000 / 24 : busy ? 0 : 1000 / 30;
+    const minGap = sleeping ? 1000 / 12 : LITE ? 1000 / 24 : busy ? 0 : 1000 / 30;
     if (now - lastFrame < minGap) return;
     lastFrame = now;
     const dt = Math.min(0.05, clock.getDelta());
     const p = { ...P0 };
     // Doimiy nafas olish
     p.y = 0.035 * Math.sin(t * 2.1); p.hx = 0.05 * Math.sin(t * 1.3); p.rsz += 0.03 * Math.sin(t * 2.1); p.lsz -= 0.03 * Math.sin(t * 2.1);
-    p.hy = look.x * 0.45; p.hx += look.y * 0.25;
+    if (sleeping) { p.y = 0; p.hz = 0.36; p.hx = 0.26 + 0.05 * Math.sin(t * 1.3); p.hy = -0.12; p.eyes = 2; p.mouth = 0.55 + 0.25 * Math.sin(t * 1.3); p.rsz = 0.14; p.lsz = -0.14; }
+    else { p.hy = look.x * 0.45; p.hx += look.y * 0.25; }
     if (anim) {
       const [dur, fn] = ANIMS[anim]; animT += dt;
       fn(animT, p);
@@ -445,13 +504,15 @@
     r.R.sh.rotation.set(cur.rsx, 0, cur.rsz); r.R.el.rotation.set(cur.rex, 0, cur.rez);
     r.L.sh.rotation.set(cur.lsx, 0, cur.lsz); r.L.el.rotation.set(cur.lex, 0, cur.lez);
     r.LL.rotation.x = cur.ll; r.RL.rotation.x = cur.rl;
-    r.eyes.forEach((e) => { e.visible = !p.eyes; e.scale.y = blink; });
-    r.rings.forEach((e) => { e.visible = !!p.eyes; e.scale.y = blink; });
+    r.eyes.forEach((e) => { e.visible = p.eyes !== 1; e.rotation.z = p.eyes === 2 ? Math.PI : 0; e.scale.y = p.eyes === 2 ? 0.45 : blink; });
+    r.rings.forEach((e) => { e.visible = p.eyes === 1; e.scale.y = blink; });
+    r.antMat.color.lerp(sleeping ? DIM : BRIGHT, k * 0.5);
     r.mouth.scale.set(1 + (cur.mouth - 1) * 0.3, cur.mouth, 1);
     const gl = 1 - Math.min(0.5, cur.y * 0.6);
     r.glow.scale.set(gl, 0.6 * gl, 1); r.glow.material.opacity = 0.5 + 0.5 * gl;
     renderer.render(scene, camera);
   }
+  let DIM = null, BRIGHT = null;
   function startLoop() { if (running || !R || box.classList.contains("min")) return; running = true; lastFrame = 0; clock.getDelta(); raf = requestAnimationFrame(frame); }
   function stopLoop() { running = false; cancelAnimationFrame(raf); }
   document.addEventListener("visibilitychange", () => (document.hidden ? stopLoop() : startLoop()));
@@ -473,13 +534,14 @@
     setTimeout(() => {
       if (!bubble.hidden) return;
       nav.hidden = true; ask.hidden = true;
-      say(`Salom! 👋 Men — <b>${NAME}</b>, markazimizning yordamchisiman. Saytda birinchi marta ekansiz — hammasini ko‘rsatib beraymi?`, "wave");
+      say(`Salom! 👋 Men — <b>${NAME}</b>, markazimizning yordamchisiman. Saytda birinchi marta ekansiz — hammasini ko‘rsatib beraymi?`, "wave", { tour: true });
       setChips([
         chip("🧭 Ha, ko‘rsat!", () => { $(".sb-ping").hidden = true; startTour(PAGE === "index.html" ? 0 : TOUR.findIndex((s) => s.p === PAGE) >= 0 ? TOUR.findIndex((s) => s.p === PAGE) : 0); }, "tour"),
-        chip("💬 Savolim bor", () => { $(".sb-ping").hidden = true; ls("sofi_bot_seen", "1"); menu(false); }),
-        chip("Keyinroq", () => { $(".sb-ping").hidden = true; ls("sofi_bot_seen", "1"); close(); play("thumbs"); }, "alt")
+        chip("💬 Savolim bor", () => { $(".sb-ping").hidden = true; ls("sofi_bot_seen", "1"); openChat(); }),
+        chip("Keyinroq", () => { $(".sb-ping").hidden = true; ls("sofi_bot_seen", "1"); close(); play("thumbs"); sleepTimer = setTimeout(sleep, 2200); }, "alt")
       ]);
     }, 2500);
   }
-  window.SofiBot = { play, say, menu, tour: () => startTour(0) };
+  else if (!box.classList.contains("min")) sleep(); // saytni ko'rgan foydalanuvchiga robot uxlab turadi
+  window.SofiBot = { sleep, wake, play, say, menu, tour: () => startTour(0) };
 })();
