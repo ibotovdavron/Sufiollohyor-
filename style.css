@@ -1979,3 +1979,27 @@ img {
   --line: hsl(calc(var(--th) + -0.9deg) calc(100% * var(--ts)) calc(var(--tl0) + var(--tlk) * 50% + var(--tab)) / 0.3);
   --glow: 0 0 28px hsl(calc(var(--th) + -0.9deg) calc(100% * var(--ts)) calc(var(--tl0) + var(--tlk) * 50% + var(--tab)) / 0.1);
 }
+
+
+/* =========================================
+   YENGIL REJIM (html.lite) — arzon telefonlar uchun.
+   app.js telefon kuchsiz bo'lsa (xotira ≤ 4 GB yoki ≤ 4 yadro, «trafikni tejash»
+   yoki «harakatni kamaytirish» yoqilgan) <html> ga "lite" klassini qo'shadi.
+   Ko'rinish deyarli bir xil qoladi, faqat protsessor/videokartani doim band
+   qiladigan effektlar o'chadi.
+========================================= */
+/* Doim aylanib/suzib turadigan bezak animatsiyalari to'xtatiladi (o'yin va darslardagi animatsiyalarga tegilmaydi) */
+.lite .h-ring, .lite .h-orb, .lite .h-logo, .lite .h-gold, .lite .h-leader-ring,
+.lite .ph-ring, .lite .ph-icon, .lite .ph-dot, .lite .leader-photo, .lite .leader-photo img,
+.lite .hero-photo img, .lite .sx-icon, .lite .pf-hour.running .ph-card {
+  animation: none !important;
+}
+.lite { scroll-behavior: auto !important; }
+.lite .topbar, .lite .nav-bar, .lite .bottom-nav, .lite [class*="glass"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.lite .topbar { background: hsl(calc(var(--th) + 3.2deg) calc(84.6% * var(--ts)) calc(var(--tl0) + var(--tlk) * 2.5%)); }
+.lite .nav-bar { background: hsl(calc(var(--th) + -1.7deg) calc(69.2% * var(--ts)) calc(var(--tl0) + var(--tlk) * 5.1%)); }
+.lite .h-aurora, .lite .orb { display: none !important; }
+.lite .h-ring.r3 { filter: none !important; }
