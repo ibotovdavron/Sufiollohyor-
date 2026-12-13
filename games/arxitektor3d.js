@@ -1587,7 +1587,7 @@
       const k = rec.t + "|" + rec.c + "|" + (rec.m || "");
       try { if (!cache.has(k)) cache.set(k, it.build(rec.c, rec.m || "suvoq")); } catch (e) { return; }
       const o = cache.get(k).clone(), p = placement(rec);
-      o.position.set(p.x, p.y, p.z); o.rotation.y = p.ry; g.add(o);
+      o.position.set(p.x, p.y, p.z); o.rotation.y = p.ry; o.userData.l = rec.l || 0; o.userData.roof = it.layer === "roof"; g.add(o);
     });
     // qiya tomlar (o'yindagi kabi yaxlit tom yasaladi)
     const byL = {}, roofC = {};
@@ -1603,7 +1603,7 @@
         const ha = corners.get(x + "," + z), hd = corners.get((x + 1) + "," + (z + 1)), hb = corners.get((x + 1) + "," + z), hc = corners.get(x + "," + (z + 1));
         if (ha === hd && hb !== hc) idx.push(a, c, d, a, d, b); else idx.push(a, c, b, b, c, d); });
       const geo = new T.BufferGeometry(); geo.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
-      const m = new T.Mesh(geo, mat("roof", tint, { key: "auto", rep: [1, 1] })); m.material.side = T.DoubleSide; g.add(m);
+      const m = new T.Mesh(geo, mat("roof", tint, { key: "auto", rep: [1, 1] })); m.material.side = T.DoubleSide; m.userData.l = +L; m.userData.roof = true; g.add(m);
     });
     return g;
   };

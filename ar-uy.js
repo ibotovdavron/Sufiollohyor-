@@ -28,12 +28,13 @@
       <section class="au-hero"><h1>🏗 Arxitektor 3D · QR AR</h1><p>O‘quvchi qurgan uyning QR kodini chop eting va doskaga yoki stolga qo‘ying. Telefon bilan skanerlang — uy QR kod ustida, chim ustida, haqiqatda turgandek paydo bo‘ladi. Aylanib ko‘ring!</p></section>
       <section class="au-cards">
         <div><span>📷</span><b>QR skaner</b><small>Kamerani QR kodga qarating — uy uning ustida chiqadi.</small><button type="button" class="au-btn" id="auScan">📷 Skanerni ochish</button></div>
-        <div><span>🔲</span><b>QR kod olish</b><small>O‘quvchi ismini yozing — uning uyiga QR kod chiqadi va chop etiladi.</small><div class="au-row"><input id="auName" placeholder="Ism familiya"><button type="button" class="au-btn" id="auQr">🔲 QR kod</button></div></div>
+        <div><span>🔲</span><b>QR kod olish</b><small>O‘quvchi ismini yozing — uning uyiga QR kod chiqadi va chop etiladi.</small><div class="au-row"><input id="auName" placeholder="Ism familiya"><button type="button" class="au-btn" id="auQr">🔲 QR kod</button><button type="button" class="au-btn ghost" id="au3dN">🧊 3D</button></div></div>
         <div><span>🖼</span><b>Rasmlarim</b><small>AR’da 📸 tugmasi bilan olingan rasmlar shu yerda saqlanadi — xohlagan vaqtda yuklab oling yoki ulashing.</small><button type="button" class="au-btn" id="auGal">🖼 Rasmlarni ko‘rish <span id="auGalN"></span></button></div>
       </section>
       <p class="au-note">💡 Uyni ➕ ➖ tugmalari yoki ikki barmoq bilan kattalashtiring, ⟲ ⟳ bilan buring. Yorug‘ joyda, QR kod tekis va to‘liq ko‘rinib tursin.</p>`;
     document.getElementById("auScan").onclick = scanner;
     document.getElementById("auGal").onclick = gallery;
+    document.getElementById("au3dN").onclick = () => { const n = document.getElementById("auName").value.trim(); if (n.length >= 3) viewer(n); };
     photos.all().then((l) => { const e = document.getElementById("auGalN"); if (e && l.length) e.textContent = "(" + l.length + ")"; });
     document.getElementById("auQr").onclick = () => { const n = document.getElementById("auName").value.trim(); if (n.length >= 3) qrPage(n); };
   }
@@ -49,7 +50,7 @@
           <h2>${esc(b && b.title ? b.title : "Mening uyim")}</h2>
           <div class="au-qr">${qrSVG(BASE + encodeURIComponent(name))}</div>
           <b class="au-who">🏠 ${esc(name)}${b && b.cls ? " · " + esc(b.cls) : ""}</b>
-          <p>📱 Telefon bilan skanerlang: <b>sufiollohyor.uz/ar-uy.html</b> → «Skanerni ochish» — uy shu QR kod ustida 3D ko‘rinadi.</p>
+          <p>📱 Telefon bilan skanerlang: <b>sufiollohyor.uz/ar-uy.html</b> → «Skanerni ochish» — uy shu QR kod ustida 3D ko‘rinadi. Oddiy kamera bilan skanerlansa — uy ekranda 3D ochiladi: aylantiring, yaqinlashtiring, ichiga kiring.</p>
           ${b ? `<small>${b.list.length} ta jihozdan qurilgan</small>` : `<small class="au-warn">⚠ Bu nomdagi uy topilmadi — avval o‘yinda uy quring va saqlang.</small>`}
         </div>
       </section>`;
@@ -110,7 +111,7 @@
       gm.setMatrixAt(n++, m4.compose(p, q, k3));
     }
     gm.receiveShadow = true; root.add(gm);
-    const out = new T.Group(); out.add(root); root.scale.setScalar(1 / S); return out;
+    const out = new T.Group(); out.add(root); root.scale.setScalar(1 / S); out.userData.house = g; out.userData.S = S; return out;
   }
 
   // ============================ RASMLAR (qurilmada saqlanadi: IndexedDB) ============================
@@ -154,6 +155,123 @@
   }
   const logoImg = new Image(); logoImg.src = "assets/markaz-logo-t.png";
 
+  /** Rasm pastiga markaz suv belgisi */
+  function stamp(x, W, H, title, name, kind) {
+    const u = Math.min(W, H) / 100, bh = u * 13, g = x.createLinearGradient(0, H - bh * 1.6, 0, H); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.72)"); x.fillStyle = g; x.fillRect(0, H - bh * 1.6, W, bh * 1.6);
+    let lx = u * 3; if (logoImg.complete && logoImg.naturalWidth) { const lh = bh * 0.72, lw = (lh * logoImg.naturalWidth) / logoImg.naturalHeight; x.drawImage(logoImg, lx, H - bh * 0.86, lw, lh); lx += lw + u * 2; }
+    x.fillStyle = "#fff"; x.textBaseline = "alphabetic"; x.font = `800 ${u * 4.2}px system-ui, sans-serif`; x.fillText(`🏠 ${title || "Mening uyim"} · ${name}`, lx, H - bh * 0.48);
+    x.font = `600 ${u * 2.8}px system-ui, sans-serif`; x.fillStyle = "rgba(255,255,255,.85)"; x.fillText(`SO‘FI OLLOHYOR O‘QUV MARKAZI · Arxitektor 3D ${kind} · ${new Date().toLocaleDateString("uz")}`, lx, H - bh * 0.16);
+  }
+
+  // ============================ 3D KO'RISH (ekranda: aylantirish, yaqinlashtirish, ichiga kirish) ============================
+  async function viewer(name) {
+    stopCam();
+    app.innerHTML = `
+      <section class="au-view au-3d">
+        <canvas id="auV3"></canvas>
+        <div class="au-top"><button type="button" id="auX">✕</button><span id="auInfo">⏳ ${esc(name)} — uy yuklanmoqda…</span></div>
+        <div class="au-vtip" id="auTip">☝ Bir barmoq — aylantirish · ✌ ikki barmoq — yaqinlashtirish va surish</div>
+        <button type="button" class="au-snap" id="auSnap" aria-label="Rasmga olish">📸</button><div class="au-flash" id="auFlash"></div>
+        <div class="au-vb">
+          <button type="button" data-v="all">🏡<small>Umumiy</small></button>
+          <button type="button" data-v="top">⬇<small>Ustidan</small></button>
+          <button type="button" data-v="in">🚶<small>Ichiga</small></button>
+          <button type="button" data-v="roof">🏠<small>Tom</small></button>
+          <button type="button" data-v="lvl">🧱<small>Qavat</small></button>
+          <button type="button" data-v="ar">📷<small>AR</small></button>
+        </div>
+      </section>`;
+    document.body.classList.add("au-on");
+    const cv = document.getElementById("auV3"), info = document.getElementById("auInfo"), flash = document.getElementById("auFlash");
+    document.getElementById("auX").onclick = home;
+    const b = await loadBuild(name);
+    if (!b || !b.list.length) { info.textContent = `⚠ «${name}» uyi topilmadi — avval o‘yinda uy quring va saqlang.`; return; }
+    info.innerHTML = `🏠 <b>${esc(b.title || "Uy")}</b> · ${esc(name)}`;
+    if (T.ColorManagement) T.ColorManagement.legacyMode = false;
+    const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: "high-performance" });
+    renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+    const scene = new T.Scene(), camera = new T.PerspectiveCamera(55, 1, 0.0004, 30);
+    scene.environment = skyEnv(renderer);
+    const sky = new T.CanvasTexture(cnv(4, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#3f86d1"); g.addColorStop(0.55, "#a9d0ee"); g.addColorStop(1, "#e8f1ec"); x.fillStyle = g; x.fillRect(0, 0, w, h); }));
+    sky.encoding = T.sRGBEncoding; scene.background = sky;
+    scene.add(new T.HemisphereLight(0xe4f0ff, 0x6b5a3a, 0.55));
+    const sun = new T.DirectionalLight(0xfff1dc, 2.1); sun.position.set(0.66, 1.44, 0.48); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.004;
+    Object.assign(sun.shadow.camera, { left: -0.8, right: 0.8, top: 0.8, bottom: -0.8, near: 0.01, far: 4 }); scene.add(sun);
+    const ground = new T.Mesh(new T.CircleGeometry(12, 48), new T.MeshStandardMaterial({ color: 0x7c9c62, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.002; ground.receiveShadow = true; scene.add(ground);
+    const dio = buildDiorama(b.list); scene.add(dio);
+    const g = dio.userData.house, S = dio.userData.S; // 1 o'yin birligi = 1/S
+    dio.updateMatrixWorld(true); const hb = new T.Box3().setFromObject(g), hc = new T.Vector3(); hb.getCenter(hc);
+    const levels = new Set(); g.traverse((o) => { if (o.userData.l != null) levels.add(o.userData.l); }); const maxL = Math.max(0, ...levels);
+    let roofOn = true, lvl = -1; // -1 — hammasi
+    function applyVis() {
+      g.children.forEach((o) => { const l = o.userData.l || 0, top = lvl < 0 ? maxL : lvl; o.visible = l <= top && !(o.userData.roof && (!roofOn || (lvl >= 0 && l >= lvl))); });
+    }
+    const fit = () => { renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.setSize(cv.clientWidth, cv.clientHeight, false); camera.aspect = cv.clientWidth / cv.clientHeight; camera.updateProjectionMatrix(); };
+    fit(); addEventListener("resize", fit); window.__auFit = fit;
+    // --- o'zimizning aylantirish boshqaruvi (orbit) ---
+    const tgt = new T.Vector3(), cur = { th: 0.7, ph: 1.0, d: 1.6 }, want = { th: 0.7, ph: 1.0, d: 1.6 }, tgtW = new T.Vector3();
+    let inside = false;
+    // ichkariga kirish nuqtasi: uy markaziga eng yaqin pol katagi o'rtasi (devor ichiga tushmasin)
+    const BY = window.SofiArch3D.BY_ID, fl = b.list.filter((r) => !r.l && BY[r.t] && BY[r.t].layer === "floor");
+    const inPt = new T.Vector3(hc.x, hb.min.y + 1.55 / S, hc.z);
+    if (fl.length) { const mx = fl.reduce((a, r) => a + r.x, 0) / fl.length, mz = fl.reduce((a, r) => a + r.z, 0) / fl.length; let best = fl[0], bd = 1e9;
+      fl.forEach((r) => { const d = (r.x + 0.5 - mx) ** 2 + (r.z + 0.5 - mz) ** 2; if (d < bd) { bd = d; best = r; } });
+      g.localToWorld(inPt.set(best.x + 0.5, 1.55, best.z + 0.5)); }
+    const fitD = () => { const hf = 2 * Math.atan(Math.tan((camera.fov * Math.PI) / 360) * Math.min(1, camera.aspect)); return Math.max(1.2, 0.72 / Math.tan(hf / 2)); };
+    function view(kind) {
+      inside = kind === "in";
+      if (kind === "all") { tgtW.set(0, hb.max.y * 0.35, 0); Object.assign(want, { ph: 1.0, d: fitD() }); }
+      if (kind === "top") { tgtW.set(0, 0, 0); Object.assign(want, { ph: 0.06, d: fitD() * 0.95 }); }
+      if (kind === "in") { tgtW.copy(inPt); Object.assign(want, { ph: 1.5, d: 0.25 / S }); }
+    }
+    view("all"); tgt.copy(tgtW); Object.assign(cur, want);
+    const P = new Map(); let pd = 0, pm = null;
+    cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); P.set(e.pointerId, { x: e.clientX, y: e.clientY }); pd = 0; document.getElementById("auTip").hidden = true; });
+    cv.addEventListener("pointerup", (e) => { P.delete(e.pointerId); pd = 0; });
+    cv.addEventListener("pointercancel", (e) => { P.delete(e.pointerId); pd = 0; });
+    cv.addEventListener("pointermove", (e) => {
+      const p = P.get(e.pointerId); if (!p) return;
+      const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+      if (P.size === 1) { const k = inside ? 0.004 : 0.007; want.th -= dx * k; want.ph = Math.max(0.04, Math.min(inside ? 2.6 : 1.52, want.ph - dy * k * (inside ? -1 : 1))); }
+      else if (P.size === 2) {
+        const [a, c] = [...P.values()], d = Math.hypot(a.x - c.x, a.y - c.y), m = { x: (a.x + c.x) / 2, y: (a.y + c.y) / 2 };
+        if (pd) { want.d = Math.max(0.02 / S, Math.min(4, want.d * (pd / d))); const s = (want.d * 1.2 + 0.4 / S) / cv.clientHeight, fx = Math.cos(want.th), fz = -Math.sin(want.th);
+          tgtW.x -= ((m.x - pm.x) * fx + (m.y - pm.y) * Math.sin(want.th)) * s; tgtW.z -= ((m.x - pm.x) * fz + (m.y - pm.y) * Math.cos(want.th)) * s; }
+        pd = d; pm = m;
+      }
+    });
+    cv.addEventListener("wheel", (e) => { e.preventDefault(); want.d = Math.max(0.02 / S, Math.min(4, want.d * Math.exp(e.deltaY * 0.0012))); }, { passive: false });
+    const vb = app.querySelector(".au-vb");
+    vb.onclick = (e) => {
+      const k = e.target.closest("button")?.dataset.v; if (!k) return;
+      if (k === "all" || k === "top" || k === "in") { view(k); if (k === "in") { roofOn = true; } }
+      if (k === "roof") { roofOn = !roofOn; e.target.closest("button").classList.toggle("on", !roofOn); }
+      if (k === "lvl") { lvl = lvl >= maxL ? -1 : lvl + 1; e.target.closest("button").querySelector("small").textContent = lvl < 0 ? "Qavat" : lvl + 1 + "-qavat"; e.target.closest("button").classList.toggle("on", lvl >= 0); }
+      if (k === "ar") { scanner(); return; }
+      applyVis();
+    };
+    applyVis();
+    let snapReq = false; document.getElementById("auSnap").onclick = () => { snapReq = true; };
+    function loop() {
+      raf = requestAnimationFrame(loop);
+      const k = 0.2; cur.th += (want.th - cur.th) * k; cur.ph += (want.ph - cur.ph) * k; cur.d += (want.d - cur.d) * k; tgt.lerp(tgtW, k);
+      const sp = Math.sin(cur.ph);
+      camera.position.set(tgt.x + cur.d * sp * Math.sin(cur.th), tgt.y + cur.d * Math.cos(cur.ph), tgt.z + cur.d * sp * Math.cos(cur.th));
+      if (camera.position.y < 0.002) camera.position.y = 0.002;
+      const fv = inside ? 78 : 55; if (Math.abs(camera.fov - fv) > 0.1) { camera.fov += (fv - camera.fov) * k; camera.updateProjectionMatrix(); }
+      camera.lookAt(tgt); renderer.render(scene, camera);
+      if (snapReq) {
+        snapReq = false; const W = cv.width, H = cv.height, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+        x.drawImage(cv, 0, 0); stamp(x, W, H, b.title, name, "3D");
+        flash.classList.remove("on"); void flash.offsetWidth; flash.classList.add("on");
+        c.toBlob(async (blob) => { if (!blob) return; const o = { id: Date.now(), name, title: b.title, blob }; await photos.add(o); preview(o); }, "image/jpeg", 0.92);
+      }
+    }
+    raf = requestAnimationFrame(loop);
+  }
+
   // ============================ SKANER + AR ============================
   let stream = null, raf = 0;
   function stopCam() { cancelAnimationFrame(raf); if (window.__auFit) removeEventListener("resize", window.__auFit); if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; document.body.classList.remove("au-on"); }
@@ -161,7 +279,7 @@
     app.innerHTML = `
       <section class="au-view">
         <video id="auVid" playsinline muted autoplay></video><canvas id="au3d"></canvas>
-        <div class="au-top"><button type="button" id="auX">✕</button><span id="auInfo">QR kodni qidiryapman…</span></div>
+        <div class="au-top"><button type="button" id="auX">✕</button><span id="auInfo">QR kodni qidiryapman…</span><button type="button" class="au-3dbtn" id="au3dB" hidden>🧊 3D</button></div>
         <button type="button" class="au-snap" id="auSnap" hidden aria-label="Rasmga olish">📸</button><div class="au-flash" id="auFlash"></div>
         <div class="au-hint" id="auHint">🔲 Kamerani uy QR kodiga qarating</div>
       </section>`;
@@ -196,10 +314,7 @@
     function makeShot() { // kamera kadri + 3D uy + suv belgisi
       const W = vid.videoWidth, H = vid.videoHeight, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
       x.drawImage(vid, 0, 0, W, H); x.drawImage(c3, 0, 0, W, H);
-      const u = Math.min(W, H) / 100, bh = u * 13, g = x.createLinearGradient(0, H - bh * 1.6, 0, H); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.72)"); x.fillStyle = g; x.fillRect(0, H - bh * 1.6, W, bh * 1.6);
-      let lx = u * 3; if (logoImg.complete && logoImg.naturalWidth) { const lh = bh * 0.72, lw = (lh * logoImg.naturalWidth) / logoImg.naturalHeight; x.drawImage(logoImg, lx, H - bh * 0.86, lw, lh); lx += lw + u * 2; }
-      x.fillStyle = "#fff"; x.textBaseline = "alphabetic"; x.font = `800 ${u * 4.2}px system-ui, sans-serif`; x.fillText(`🏠 ${curTitle || "Mening uyim"} · ${curName}`, lx, H - bh * 0.48);
-      x.font = `600 ${u * 2.8}px system-ui, sans-serif`; x.fillStyle = "rgba(255,255,255,.85)"; x.fillText(`SO‘FI OLLOHYOR O‘QUV MARKAZI · Arxitektor 3D AR · ${new Date().toLocaleDateString("uz")}`, lx, H - bh * 0.16);
+      stamp(x, W, H, curTitle, curName, "AR");
       flash.classList.remove("on"); void flash.offsetWidth; flash.classList.add("on");
       c.toBlob(async (blob) => { if (!blob) return; const o = { id: Date.now(), name: curName, title: curTitle, blob }; await photos.add(o); preview(o); }, "image/jpeg", 0.92);
     }
@@ -218,7 +333,7 @@
       if (!b || !b.list.length) { failed.add(name); info.textContent = `⚠ «${name}» uyi topilmadi`; return; }
       if (house) stage.remove(house);
       house = buildDiorama(b.list); stage.add(house); curName = name;
-      info.innerHTML = `🏠 <b>${esc(b.title || "Uy")}</b> · ${esc(name)}`; kb.hidden = false; snapB.hidden = false; curTitle = b.title || "";
+      info.innerHTML = `🏠 <b>${esc(b.title || "Uy")}</b> · ${esc(name)}`; kb.hidden = false; snapB.hidden = false; const b3 = document.getElementById("au3dB"); b3.hidden = false; b3.onclick = () => viewer(curName); curTitle = b.title || "";
     }
     // o'lcham va aylantirish tugmalari, ikki barmoq bilan kattalashtirish
     const kb = document.createElement("div"); kb.className = "au-kb"; kb.hidden = true;
@@ -253,6 +368,6 @@
 
   const q = new URLSearchParams(location.search);
   if (q.get("qr")) qrPage(q.get("qr"));
-  else if (q.get("u")) scanner(); // QR kod oddiy kamera bilan skanerlansa — to'g'ridan-to'g'ri AR skaner ochiladi
+  else if (q.get("u")) viewer(q.get("u")); // QR kod oddiy kamera bilan skanerlansa — uy ekranda 3D ochiladi
   else home();
 })();
