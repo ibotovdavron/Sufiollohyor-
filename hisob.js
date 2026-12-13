@@ -7,14 +7,13 @@
   const D = window.CENTER_DATA || {};
   const cfg = window.SUFIOLLOHYOR_CONFIG || {};
   if (!window.supabase || !cfg.SUPABASE_URL) { app.innerHTML = `<div class="hs-card"><h2>⚠ Internet kerak</h2><p class="hs-sub">Kirish uchun internetga ulaning va sahifani yangilang.</p></div>`; return; }
-  const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "pkce", storageKey: "sofi-auth-v1" } });
+  const sb = window.SofiWelcome.client();
   window.SofiSB = sb;
 
   const SUBJ = [["matematika", "➗ Matematika"], ["ona_tili", "📖 Ona tili"], ["adabiyot", "📚 Adabiyot"], ["ingliz", "🇬🇧 Ingliz tili"], ["rus", "🇷🇺 Rus tili"], ["kimyo", "🧪 Kimyo"], ["biologiya", "🧬 Biologiya"], ["fizika", "⚛️ Fizika"], ["tarix", "🏛 Tarix"], ["geografiya", "🌍 Geografiya"], ["informatika", "💻 Informatika"]];
   const SUBJ_N = Object.fromEntries(SUBJ);
   const ROLE = { student: ["🎒", "O‘quvchi"], teacher: ["👨‍🏫", "O‘qituvchi"], parent: ["👪", "Ota-ona"] };
   const gradeTxt = (g) => (g === 12 ? "Abituriyent" : g ? g + "-sinf" : "");
-  const GOOGLE = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
 
   let session = null, prof = null;
 
@@ -35,27 +34,15 @@
 
   // ---------- Kirish ----------
   function loginView(err) {
-    app.innerHTML = `
-      <section class="hs-card hs-login">
-        <div class="hs-logo"><img src="assets/markaz-logo-t.png" alt=""></div>
-        <h1>So‘fi Ollohyor</h1><p class="hs-sub">Bilim — kelajak kaliti. Hisobingizga kiring</p>
-        ${err ? `<div class="hs-err">⚠ ${esc(err)}</div>` : ""}
-        <button type="button" class="hs-google" id="hsG">${GOOGLE}<span>Google orqali kirish</span></button>
-        <div class="hs-or">yoki</div>
-        <button type="button" class="hs-alt" id="hsOld"><em>🎓</em><span>Markaz o‘quvchisiman<small>Eski parol bilan kirish</small></span></button>
-        <p class="hs-fine">Kirish orqali <a href="maxfiylik.html">Maxfiylik siyosati</a>ga rozilik bildirasiz</p>
-      </section>`;
-    document.getElementById("hsG").onclick = async (e) => {
-      e.currentTarget.disabled = true; e.currentTarget.querySelector("span").textContent = "Google ochilmoqda…";
-      const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: "select_account" } } });
-      if (error) loginView("Google ochilmadi: " + error.message);
-    };
-    document.getElementById("hsOld").onclick = async () => { if (window.SofiAuth) { const u = await window.SofiAuth.open({ title: "Markaz o‘quvchisi" }); if (u) location.href = "index.html"; } };
+    window.SofiWelcome.render(app, {
+      msg: err ? "⚠ " + esc(err) : "",
+      onOld: async () => { if (window.SofiAuth) { const u = await window.SofiAuth.open({ title: "Markaz o‘quvchisi" }); if (u) location.href = "profile.html"; } }
+    });
   }
 
   // ---------- «Siz kimsiz?» so'rovnomasi ----------
   async function wizard() {
-    const st = { full_name: prof.full_name || "", role: prof.role || "", grade: prof.grade || 0, subjects: [...(prof.subjects || [])], school: prof.school || "", experience: prof.experience || "", child_name: prof.child_name || "" };
+    const st = { full_name: prof.full_name || "", role: prof.role || window.SofiWelcome.pickedRole(), grade: prof.grade || 0, subjects: [...(prof.subjects || [])], school: prof.school || "", experience: prof.experience || "", child_name: prof.child_name || "" };
     let step = 1;
     const chips = (sel) => SUBJ.map(([k, t]) => `<button type="button" class="hs-chip${sel.includes(k) ? " on" : ""}" data-s="${k}">${t}</button>`).join("");
     const grades = () => Array.from({ length: 12 }, (_, i) => i + 1).map((g) => `<button type="button" class="hs-g${st.grade === g ? " on" : ""}" data-g="${g}">${g === 12 ? "🎓" : g}</button>`).join("");
@@ -154,7 +141,8 @@
       </section>
       ${prof.role === "student" && !prof.legacy_name ? `<section class="hs-card"><h3>🎓 Markazda o‘qiysizmi?</h3><p class="hs-sub">Eski akkauntingizni bog‘lang — yulduzlar, natijalar va o‘yinlaringiz shu hisobga o‘tadi.</p><div id="hsLink">${askLink ? "" : `<button type="button" class="hs-btn ghost" id="hsLinkOpen">🔗 Eski akkauntni bog‘lash</button>`}</div></section>` : ""}
       <section class="hs-card hs-acts">
-        <a class="hs-btn" href="index.html">🏠 Bosh sahifaga</a>
+        <a class="hs-btn" href="profile.html">📊 Yulduzlarim va natijalarim</a>
+        <a class="hs-btn ghost" href="index.html">🏠 Bosh sahifaga</a>
         <button type="button" class="hs-btn ghost" id="hsEdit">✏️ Ma’lumotlarni o‘zgartirish</button>
         <button type="button" class="hs-btn ghost" id="hsOut">🚪 Chiqish</button>
       </section>`;

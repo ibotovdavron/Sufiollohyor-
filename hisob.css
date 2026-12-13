@@ -54,3 +54,59 @@
 .hs-badge.wait { border-color: #f0b429; color: #f0b429; }
 .hs-badge.no { border-color: #ff6b6b; color: #ff6b6b; }
 select.hs-in { appearance: auto; }
+
+/* ===== Ro‘yxatdan o‘tish / Kirish oynasi (kirish.js) ===== */
+.kw { position: relative; max-width: 540px; margin: 18px auto 10px; padding: 26px 18px 22px; border-radius: 30px; text-align: center; overflow: hidden;
+  background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--green) 22%, transparent), transparent 60%), var(--panel);
+  border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, .35); }
+.kw::before { content: ""; position: absolute; inset: -40% -20% auto; height: 260px; background: conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--green) 25%, transparent), transparent 40%); filter: blur(40px); opacity: .6; pointer-events: none; }
+.kw > * { position: relative; }
+.kw-hero { position: relative; width: 170px; height: 170px; margin: 0 auto 6px; display: grid; place-items: center; }
+.kw-logo { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; background: #fff; border: 3px solid var(--green); box-shadow: 0 0 0 8px color-mix(in srgb, var(--green) 15%, transparent), 0 0 40px color-mix(in srgb, var(--green) 45%, transparent); }
+.kw-logo img { width: 100%; height: 100%; object-fit: cover; }
+.kw-orbit { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed var(--line); animation: kwSpin 24s linear infinite; }
+.kw-orbit i { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px; display: grid; place-items: center; font-style: normal; font-size: 18px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line);
+  transform: rotate(calc(var(--k) * 60deg)) translate(85px) rotate(calc(var(--k) * -60deg)); }
+.kw-orbit i:nth-child(1) { --k: 0; } .kw-orbit i:nth-child(2) { --k: 1; } .kw-orbit i:nth-child(3) { --k: 2; }
+.kw-orbit i:nth-child(4) { --k: 3; } .kw-orbit i:nth-child(5) { --k: 4; } .kw-orbit i:nth-child(6) { --k: 5; }
+@keyframes kwSpin { to { transform: rotate(360deg); } }
+.lite .kw-orbit { animation: none; } .lite .kw::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .kw-orbit { animation: none; } }
+.kw-h { margin: 6px 0 6px; font-family: "Playfair Display", Georgia, serif; font-size: clamp(28px, 8vw, 40px); line-height: 1.1; color: var(--white); }
+.kw-h span { display: block; background: linear-gradient(90deg, var(--green), var(--mint), var(--gold, #f5c542)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kw-sub { margin: 0 auto 14px; max-width: 400px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.kw-msg { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 107, 107, .12); border: 1px solid rgba(255, 107, 107, .45); font-weight: 700; font-size: 14px; }
+.kw-steps { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 4px 0 16px; font-size: 12px; color: var(--muted); }
+.kw-steps span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); font-weight: 800; font-size: 12px; }
+.kw-steps span.on { background: var(--green); color: #02140e; border-color: var(--green); }
+.kw-steps em { font-style: normal; font-weight: 700; }
+.kw-steps i { width: 14px; height: 1px; background: var(--line); }
+.kw-q { margin: 0 0 8px; font-weight: 800; color: var(--white); font-size: 15px; }
+.kw-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kw-role { display: grid; justify-items: center; gap: 3px; padding: 14px 6px 12px; border-radius: 18px; border: 1px solid var(--line); background: var(--bg); color: var(--white); font: inherit; cursor: pointer; transition: transform .15s, border-color .15s; }
+.kw-role em { font-style: normal; font-size: 30px; line-height: 1.1; }
+.kw-role b { font-size: 14px; }
+.kw-role small { color: var(--muted); font-size: 11px; line-height: 1.3; }
+.kw-role:active { transform: scale(.97); }
+.kw-role.on { border-color: var(--green); background: color-mix(in srgb, var(--green) 14%, var(--bg)); box-shadow: 0 0 0 2px var(--green) inset; }
+.kw-google { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; margin-top: 16px; padding: 16px; border-radius: 16px; border: 0; background: #fff; color: #1f1f1f; font: inherit; font-size: 17px; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, .3), 0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent); }
+.kw-google svg { width: 24px; height: 24px; flex: none; }
+.kw-google:disabled { opacity: .7; cursor: wait; }
+.kw-err { margin: 8px 0 0; min-height: 0; color: #ff6b6b; font-weight: 700; font-size: 14px; }
+.kw-err:empty { display: none; }
+.kw-note { margin: 10px 0 18px; color: var(--muted); font-size: 13px; }
+.kw-perks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
+.kw-perks div { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 11px 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+.kw-perks em { grid-row: span 2; font-style: normal; font-size: 24px; }
+.kw-perks b { font-size: 13.5px; color: var(--white); }
+.kw-perks small { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+.kw-or { display: flex; align-items: center; gap: 10px; margin: 20px 0 10px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.kw-or::before, .kw-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.kw-old { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); color: var(--white); font: inherit; text-align: left; cursor: pointer; }
+.kw-old em { font-style: normal; font-size: 26px; }
+.kw-old span { flex: 1; display: grid; gap: 2px; } .kw-old b { font-size: 15px; } .kw-old small { color: var(--muted); font-size: 12.5px; }
+.kw-old i { font-style: normal; font-size: 26px; color: var(--muted); }
+.kw-fine { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
+.kw-fine a { color: var(--green); }
+@media (max-width: 380px) { .kw-role small { display: none; } .kw-perks { grid-template-columns: 1fr; } }
+a.pf-out { display: inline-block; text-decoration: none; border-color: var(--line); background: var(--bg); color: var(--white); margin-right: 6px; }

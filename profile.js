@@ -16,21 +16,14 @@
   // ---------- Kirish ----------
   function topBar() {
     const me = A && A.me();
-    $("#pfTop").innerHTML = me ? `<button class="pf-out" type="button" id="pfOut">🚪 Chiqish</button>` : "";
+    const g = window.SofiWelcome && window.SofiWelcome.signedIn();
+    $("#pfTop").innerHTML = (g ? `<a class="pf-out" href="hisob.html">👤 Hisobim</a> ` : "") + (me ? `<button class="pf-out" type="button" id="pfOut">🚪 Chiqish</button>` : "");
     const o = $("#pfOut");
-    if (o) o.onclick = () => { A.logout(); render(); };
+    if (o) o.onclick = async () => { A.logout(); const c = g && window.SofiWelcome.client(); if (c) { try { await c.auth.signOut(); } catch (e) { /* oflayn */ } } render(); };
   }
 
   function loginView() {
-    app.innerHTML = `
-      <section class="pf-login">
-        <div class="pf-lock">🔐</div>
-        <h1>Shaxsiy <span>profil</span></h1>
-        <p>Yulduzlaringiz, reytingdagi o‘rningiz, o‘yinlar va marafon natijalaringizni ko‘rish uchun ismingizni tanlab, <b>shaxsiy parolingizni</b> kiriting.</p>
-        <button class="pf-btn" type="button" id="pfLogin">🔑 Kirish</button>
-        <small>Parolni ustozingiz yoki markaz rahbaridan oling. Parolni hech kimga bermang!</small>
-      </section>`;
-    $("#pfLogin").onclick = async () => { const u = await A.open({ title: "Profilga kirish" }); if (u) render(); };
+    window.SofiWelcome.render(app, { onOld: async () => { const u = await A.open({ title: "Profilga kirish" }); if (u) render(); } });
   }
 
   // ---------- Ma'lumotlar ----------
@@ -412,7 +405,9 @@
 
   function render() {
     topBar();
+    const hr = $("#pfHour"); if (hr) hr.hidden = !(A && A.me());
     const me = A && A.me();
+    if (!me && window.SofiWelcome && window.SofiWelcome.signedIn()) { location.replace("hisob.html"); return; }
     if (!me) return loginView();
     if (me.role === "teacher") return teacherView(me);
     profileView(me);
