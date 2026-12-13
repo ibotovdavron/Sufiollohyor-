@@ -674,3 +674,15 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
+
+// Bilimbot — 3D yordamchi robot (yordamchi.js). Test, AR va admin sahifalarida chiqmaydi.
+(() => {
+  const p = location.pathname;
+  if (/\/games\/|admin-|ar-uy|ar-xona|sertifikat|404/.test(p)) return;
+  const go = () => {
+    if (document.getElementById("sofiBot")) return;
+    const s = document.createElement("script"); s.src = "yordamchi.js?v=1"; s.defer = true;
+    document.body.appendChild(s);
+  };
+  if (document.readyState === "complete") setTimeout(go, 700); else addEventListener("load", () => setTimeout(go, 700));
+})();
