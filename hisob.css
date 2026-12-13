@@ -1,0 +1,56 @@
+/* Hisobim — Google orqali kirish va profil */
+#hsApp { max-width: 520px; margin: 0 auto; padding: 22px 16px 40px; display: grid; gap: 14px; }
+.hs-load { text-align: center; padding: 60px 0; color: var(--muted); font-weight: 700; }
+.hs-card { padding: 22px 20px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); box-shadow: var(--glow); }
+.hs-card h1, .hs-card h2, .hs-card h3 { margin: 0 0 4px; color: var(--white); }
+.hs-card h1 { font-size: 26px; } .hs-card h2 { font-size: 22px; } .hs-card h3 { font-size: 18px; }
+.hs-sub { margin: 4px 0 12px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.hs-login { text-align: center; padding-top: 30px; }
+.hs-logo { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 2px solid var(--line); overflow: hidden; }
+.hs-logo img { width: 76%; }
+.hs-google { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; margin-top: 18px; padding: 14px; border-radius: 14px; border: 1px solid #dadce0; background: #fff; color: #1f1f1f; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.hs-google svg { width: 22px; height: 22px; flex: none; }
+.hs-google:disabled { opacity: .7; cursor: wait; }
+.hs-or { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--muted); font-size: 13px; }
+.hs-or::before, .hs-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.hs-alt, .hs-role { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--white); font: inherit; text-align: left; cursor: pointer; }
+.hs-alt em, .hs-role em { font-style: normal; font-size: 26px; flex: none; }
+.hs-alt span, .hs-role span { display: grid; gap: 2px; font-weight: 700; }
+.hs-alt small, .hs-role small { color: var(--muted); font-weight: 500; font-size: 13px; }
+.hs-role { margin-top: 10px; }
+.hs-role.on { border-color: var(--green); outline: 2px solid var(--green); background: color-mix(in srgb, var(--green) 12%, var(--bg)); }
+.hs-fine { margin: 16px 0 0; color: var(--muted); font-size: 12.5px; }
+.hs-fine a { color: var(--green); }
+.hs-prog { display: flex; gap: 6px; margin-bottom: 14px; }
+.hs-prog i { flex: 1; height: 5px; border-radius: 5px; background: var(--line); }
+.hs-prog i.on { background: var(--green); }
+.hs-lbl { display: block; margin: 16px 0 7px; font-weight: 700; font-size: 14.5px; color: var(--white); }
+.hs-lbl small { color: var(--muted); font-weight: 500; }
+.hs-in { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--white); font: inherit; font-size: 16px; }
+.hs-in:focus { outline: 2px solid var(--green); border-color: var(--green); }
+.hs-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.hs-g { aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--white); font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+.hs-g.on { background: var(--green); color: #02140e; border-color: var(--green); }
+.hs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hs-chips.small { justify-content: center; margin: 10px 0 4px; }
+.hs-chip { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--white); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.hs-chip.on { background: color-mix(in srgb, var(--green) 20%, var(--bg)); border-color: var(--green); }
+.hs-chips.small .hs-chip { font-size: 13px; padding: 5px 10px; cursor: default; }
+.hs-btn { display: block; width: 100%; margin-top: 18px; padding: 14px; border-radius: 14px; border: 0; background: var(--green); color: #02140e; font: inherit; font-size: 16px; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer; }
+.hs-btn:disabled { opacity: .45; cursor: not-allowed; }
+.hs-btn.ghost { background: transparent; color: var(--white); border: 1px solid var(--line); }
+.hs-row { display: flex; gap: 10px; }
+.hs-row .hs-btn.ghost { width: 64px; flex: none; }
+.hs-acts { display: grid; gap: 10px; } .hs-acts .hs-btn { margin: 0; }
+.hs-warn { display: flex; gap: 10px; margin-top: 16px; padding: 12px; border-radius: 12px; background: rgba(255, 190, 40, .12); border: 1px solid rgba(255, 190, 40, .4); font-size: 14px; line-height: 1.4; }
+.hs-err { color: #ff6b6b; font-weight: 700; font-size: 14px; min-height: 1em; margin: 10px 0 0; }
+.hs-ok { padding: 14px; border-radius: 14px; background: color-mix(in srgb, var(--green) 18%, var(--panel)); border: 1px solid var(--green); font-weight: 700; }
+.hs-prof { text-align: center; }
+.hs-av { width: 88px; height: 88px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: var(--green); color: #02140e; font-size: 36px; font-weight: 800; border: 3px solid var(--line); }
+.hs-av img { width: 100%; height: 100%; object-fit: cover; }
+.hs-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.hs-badge { padding: 5px 11px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+.hs-badge.ok { border-color: var(--green); color: var(--green); }
+.hs-badge.wait { border-color: #f0b429; color: #f0b429; }
+.hs-badge.no { border-color: #ff6b6b; color: #ff6b6b; }
+select.hs-in { appearance: auto; }
