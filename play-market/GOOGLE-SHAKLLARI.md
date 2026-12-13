@@ -56,6 +56,11 @@ learning center administration.
 
 “Ulashiladimi” — **Yo‘q**: ma’lumotlar uchinchi shaxslarga berilmaydi (Supabase faqat saqlovchi xizmat — Google qoidasida bu “sharing” hisoblanmaydi).
 
+### Kamera va mikrofon (2026-dekabrdan)
+- **Photos and videos / Audio** — **Collected: No.** Sabab: imtihon nazorati va AR'da kamera tasviri faqat telefonda qayta ishlanadi, hech qayerga yuborilmaydi (Google qoidasi bo‘yicha bu “collection” emas).
+- Onlayn doskadagi “Efir” — ustozning kamera va ovozi WebRTC orqali qurilmadan qurilmaga, shifrlangan holda (DTLS-SRTP) o‘tadi, serverda saqlanmaydi. Google qoidasida uchdan-uchga shifrlangan uzatish ham “collection” hisoblanmaydi.
+- Maxfiylik siyosatida 8-bo‘lim (Kamera va mikrofon) qo‘shildi.
+
 ## 7. Government apps / Financial features / Health
 Hammasi: **No**
 
