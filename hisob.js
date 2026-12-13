@@ -154,10 +154,14 @@
       ${prof.role === "student" ? `<section class="hs-card" id="hsCls"><h3>🏫 Sinflarim</h3><p class="hs-sub">Ustozingiz bergan 6 belgili kod bilan sinfga qo‘shiling — vazifalar shu yerda chiqadi.</p>
         <form class="sc-join" id="scJoin"><input class="hs-in" maxlength="6" placeholder="KOD" aria-label="Sinf kodi" autocomplete="off" autocapitalize="characters"><button class="hs-btn" type="submit">Qo‘shilish</button></form>
         <p class="hs-err" id="scErr"></p><div id="scList"></div></section>` : ""}
+      ${prof.role === "student" ? `<section class="hs-card" id="hsPar"><h3>👪 Ota-onam</h3><p class="hs-sub">Ota-onangiz vazifalaringiz va yulduzlaringizni kuzatib borishi uchun ularga kod bering.</p><div id="prBox"></div></section>` : ""}
+      ${prof.role === "parent" ? `<section class="hs-card" id="hsKids"><h3>👪 Farzandlarim</h3><p class="hs-sub">Farzandingiz o‘z Hisobim sahifasida «Ota-ona kodini olish»ni bosadi va kodni sizga beradi. Shu kodni yozing.</p>
+        <form class="sc-join" id="kdJoin"><input class="hs-in" maxlength="6" placeholder="KOD" aria-label="Farzand kodi" autocomplete="off" autocapitalize="characters"><button class="hs-btn" type="submit">Ulash</button></form>
+        <p class="hs-err" id="kdErr"></p><div id="kdList"></div></section>` : ""}
       ${prof.is_admin ? `<button type="button" class="hs-card hs-admin" id="hsAdm"><em>🛡</em><span><b>Admin: o‘qituvchilarni tasdiqlash</b><small>Yangi so‘rovlarni ko‘rib chiqing</small></span><i id="hsAdmN" hidden></i><s>›</s></button>` : ""}
       ${prof.role === "student" && !prof.legacy_name ? `<section class="hs-card"><h3>🎓 Markazda o‘qiysizmi?</h3><p class="hs-sub">Eski akkauntingizni bog‘lang — yulduzlar, natijalar va o‘yinlaringiz shu hisobga o‘tadi.</p><div id="hsLink">${askLink ? "" : `<button type="button" class="hs-btn ghost" id="hsLinkOpen">🔗 Eski akkauntni bog‘lash</button>`}</div></section>` : ""}
       <section class="hs-card hs-acts">
-        ${prof.is_admin || prof.role === "teacher" ? `<a class="hs-btn" href="games.html">🎮 O‘yinlar (nazoratchi)</a>` : `<a class="hs-btn" href="profile.html">📊 Yulduzlarim va natijalarim</a>`}
+        ${prof.is_admin || prof.role === "teacher" ? `<a class="hs-btn" href="games.html">🎮 O‘yinlar (nazoratchi)</a>` : prof.role === "parent" ? `<a class="hs-btn" href="ranking.html">🏆 Markaz reytingi</a>` : `<a class="hs-btn" href="profile.html">📊 Yulduzlarim va natijalarim</a>`}
         <a class="hs-btn ghost" href="index.html">🏠 Bosh sahifaga</a>
         <button type="button" class="hs-btn ghost" id="hsEdit">✏️ Ma’lumotlarni o‘zgartirish</button>
         <button type="button" class="hs-btn ghost" id="hsOut">🚪 Chiqish</button>
@@ -165,6 +169,8 @@
     const lb = document.getElementById("hsLink"); if (lb) { if (askLink) linkBox(lb); const o = document.getElementById("hsLinkOpen"); if (o) o.onclick = () => linkBox(lb); }
     document.getElementById("hsEdit").onclick = wizard;
     if (document.getElementById("hsCls")) classesBox();
+    if (document.getElementById("hsPar")) parentsBox();
+    if (document.getElementById("hsKids")) kidsBox();
     const adm = document.getElementById("hsAdm");
     if (adm) {
       adm.onclick = () => { history.replaceState(null, "", "#ustozlar"); adminView(); };
@@ -222,6 +228,75 @@
     form.onsubmit = (e) => { e.preventDefault(); const c = inp.value.trim().toUpperCase(); if (c.length === 6) join(c); else err.textContent = "Kod 6 ta belgidan iborat"; };
     let pend = null; try { pend = localStorage.getItem(JOIN); } catch (e) { /* bo'sh */ }
     if (pend) { inp.value = pend; join(pend); } else draw();
+  }
+
+  // ---------- Ota-ona ↔ farzand ----------
+  const PJOIN = "sofi_parent_code";
+  const MONS = ["yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek"];
+  const dd = (x) => { const t = new Date(x); return `${t.getDate()}-${MONS[t.getMonth()]}`; };
+  // O'quvchi: kod yaratadi, ulangan ota-onalarni ko'radi
+  async function parentsBox(code) {
+    const box = document.getElementById("prBox");
+    const { data: ps } = await sb.rpc("my_parents");
+    const link = code ? location.origin + location.pathname + "?ota=" + code.code : "";
+    box.innerHTML = `
+      ${(ps || []).map((p) => `<div class="pr-row"><span>👤 <b>${esc(p.full_name || "Ota-ona")}</b> <small>· ${dd(p.created_at)} dan</small></span><button type="button" class="sc-leave" data-un="${p.parent_id}">Uzish</button></div>`).join("")}
+      ${code ? `<div class="kb-codebox"><span>Ota-ona kodi (7 kun amal qiladi, bir martalik)</span><code>${esc(code.code)}</code>
+        <div class="kb-row"><a class="kb-mini" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("So‘fi Ollohyor: vazifalarimni kuzatish uchun shu havolani oching. Kod: " + code.code)}">✈️ Telegram’da yuborish</a><button type="button" class="kb-mini" id="prCopy">📋 Nusxalash</button></div>
+        <small>Ota-onangiz Google bilan «Ota-ona» sifatida ro‘yxatdan o‘tib, shu kodni kiritadi.</small></div>`
+      : `<button type="button" class="hs-btn ghost" id="prNew">🔑 Ota-ona kodini olish</button>`}`;
+    const nb = document.getElementById("prNew");
+    if (nb) nb.onclick = async () => { nb.disabled = true; const { data, error } = await sb.rpc("parent_code_new"); if (error) { alert(error.message); nb.disabled = false; return; } parentsBox(data); };
+    const cp = document.getElementById("prCopy");
+    if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(link); cp.textContent = "✅ Nusxalandi"; } catch (e) { prompt("Havola:", link); } };
+    box.querySelectorAll("[data-un]").forEach((b) => (b.onclick = async () => {
+      if (!confirm("Bu ota-ona endi vazifalaringizni ko‘ra olmaydi. Uzilsinmi?")) return;
+      const { error } = await sb.from("parent_links").delete().eq("parent_id", b.dataset.un).eq("child_id", session.user.id);
+      if (error) return alert(error.message);
+      parentsBox(code);
+    }));
+  }
+  // Ota-ona: farzandlarini ulaydi va vazifalarini ko'radi
+  async function kidsBox() {
+    const form = document.getElementById("kdJoin"), inp = form.querySelector("input"), err = document.getElementById("kdErr"), box = document.getElementById("kdList");
+    const today = new Date().toISOString().slice(0, 10);
+    async function draw(flash) {
+      box.innerHTML = `<div class="hs-load">⏳</div>`;
+      const { data, error } = await sb.rpc("my_children");
+      if (error) { box.innerHTML = `<p class="hs-err">⚠ ${esc(error.message)}</p>`; return; }
+      const kids = data || [];
+      box.innerHTML = (flash ? `<div class="hs-ok">${esc(flash)}</div>` : "") + kids.map((c) => {
+        const all = c.classes.flatMap((k) => k.tasks);
+        const done = all.filter((t) => t.done_at).length, late = all.filter((t) => !t.done_at && t.due && t.due < today).length;
+        return `<article class="kd-kid">
+          <div class="ta-top"><div class="ta-av">${c.avatar ? `<img src="${esc(c.avatar)}" alt="" referrerpolicy="no-referrer">` : esc((c.name || "?")[0])}</div>
+            <div class="ta-who"><b>${esc(c.name || c.site_name)}</b><small>${[gradeTxt(c.grade), `⭐ ${c.stars} yulduz`].filter(Boolean).join(" · ")}</small></div></div>
+          <div class="kd-sum"><span><i>${all.length}</i>vazifa</span><span class="ok"><i>${done}</i>bajarildi</span><span class="${late ? "bad" : ""}"><i>${late}</i>muddati o‘tgan</span></div>
+          ${c.classes.length ? c.classes.map((k) => `<div class="sc-class"><h4>${esc(k.name)}<em>⭐ ${k.stars}</em></h4><small>👨‍🏫 ${esc(k.teacher || "Ustoz")}${k.subject ? " · " + esc(k.subject) : ""}</small>
+            ${k.tasks.length ? k.tasks.map((t) => `<div class="sc-task kd-t${t.done_at ? " done" : ""}"><em>${t.done_at ? "✅" : t.due && t.due < today ? "❗" : "⬜"}</em><div><b>${esc(t.title)}</b>${t.body ? `<small>${esc(t.body)}</small>` : ""}<small>Berildi ${dd(t.created_at)}${t.due ? ` · muddat ${dd(t.due)}` : ""}${t.done_at ? ` · bajarildi ${dd(t.done_at)}` : ""}</small></div></div>`).join("") : `<p class="hs-sub">Hozircha vazifa yo‘q</p>`}</div>`).join("")
+            : `<p class="hs-sub">Farzandingiz hali birorta sinfga qo‘shilmagan. Ustozi bergan kod bilan Hisobim → «Sinflarim» orqali qo‘shiladi.</p>`}
+          <button type="button" class="sc-leave" data-off="${c.id}">Farzandni uzish</button>
+        </article>`;
+      }).join("");
+      box.querySelectorAll("[data-off]").forEach((b) => (b.onclick = async () => {
+        if (!confirm("Farzandingiz ro‘yxatdan olib tashlansinmi? Qayta ulash uchun yangi kod kerak bo‘ladi.")) return;
+        const { error: e } = await sb.from("parent_links").delete().eq("parent_id", session.user.id).eq("child_id", b.dataset.off);
+        if (e) return alert(e.message);
+        draw();
+      }));
+    }
+    async function link(code) {
+      err.textContent = "";
+      const { data, error } = await sb.rpc("parent_link", { p_code: code });
+      try { localStorage.removeItem(PJOIN); } catch (e) { /* bo'sh */ }
+      if (error) { err.textContent = "⚠ " + error.message; return; }
+      if (!data.ok) { err.textContent = { code: "⚠ Kod topilmadi yoki muddati o‘tgan. Farzandingizdan yangi kod so‘rang.", many: "⚠ Bu farzandga juda ko‘p ota-ona ulangan.", role: "⚠ Faqat ota-ona hisobi ulay oladi." }[data.err] || "⚠ Ulab bo‘lmadi"; return; }
+      inp.value = "";
+      draw(`✅ ${data.name} ulandi`);
+    }
+    form.onsubmit = (e) => { e.preventDefault(); const c = inp.value.trim().toUpperCase(); if (c.length === 6) link(c); else err.textContent = "Kod 6 ta belgidan iborat"; };
+    let pend = null; try { pend = localStorage.getItem(PJOIN); } catch (e) { /* bo'sh */ }
+    if (pend) { inp.value = pend; link(pend); } else draw();
   }
 
   // ---------- Admin: o'qituvchilarni tasdiqlash ----------
@@ -290,6 +365,8 @@
     const urlErr = q.get("error_description");
     const kod = (q.get("kod") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
     if (kod) { try { localStorage.setItem(JOIN, kod); } catch (e) { /* bo'sh */ } history.replaceState(null, "", location.pathname); }
+    const ota = (q.get("ota") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+    if (ota) { try { localStorage.setItem(PJOIN, ota); } catch (e) { /* bo'sh */ } history.replaceState(null, "", location.pathname); }
     const { data } = await sb.auth.getSession();
     session = data.session;
     if (q.has("code") || q.has("error") || location.hash.includes("access_token")) history.replaceState(null, "", location.pathname + (location.hash === "#ustozlar" ? location.hash : ""));

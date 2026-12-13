@@ -49,3 +49,13 @@ textarea.hs-in { resize: vertical; min-height: 70px; }
 .sc-task.done b { text-decoration: line-through; opacity: .6; }
 .sc-leave { margin-top: 8px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; padding: 0; }
 a.hs-admin { text-decoration: none; }
+/* Hisobim → Ota-onam / Farzandlarim */
+.pr-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.pr-row small { color: var(--muted); } .pr-row .sc-leave { margin: 0; }
+.kd-kid { display: grid; gap: 10px; margin-top: 14px; padding: 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--bg); }
+.kd-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.kd-sum span { display: grid; justify-items: center; padding: 8px 4px; border-radius: 12px; background: var(--panel); color: var(--muted); font-size: 12px; text-align: center; }
+.kd-sum i { font-style: normal; font-size: 20px; font-weight: 800; color: var(--white); }
+.kd-sum .ok i { color: var(--green); } .kd-sum .bad i { color: #ff8a8a; }
+.kd-kid .sc-class { margin-top: 4px; }
+.kd-t em { font-style: normal; flex: none; font-size: 18px; }
