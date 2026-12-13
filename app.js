@@ -3,6 +3,24 @@
 
   const D = window.CENTER_DATA || {};
 
+  // Yengil rejim: arzon/kuchsiz telefonlarda to'xtovsiz animatsiyalar va xiralashtirish (blur) o'chiriladi.
+  // Sinash uchun: manzil oxiriga ?lite=1 (yoqish) yoki ?lite=0 (o'chirish) qo'shing — tanlov eslab qolinadi.
+  const LITE = (() => {
+    try {
+      const q = new URLSearchParams(location.search).get("lite");
+      if (q === "1" || q === "0") localStorage.setItem("sofi_lite", q);
+      const saved = localStorage.getItem("sofi_lite");
+      if (saved === "1") return true;
+      if (saved === "0") return false;
+    } catch (e) {}
+    const n = navigator, cn = n.connection;
+    return (n.deviceMemory > 0 && n.deviceMemory <= 4) ||
+      (n.hardwareConcurrency > 0 && n.hardwareConcurrency <= 4) ||
+      !!(cn && cn.saveData) ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+  })();
+  if (LITE) document.documentElement.classList.add("lite");
+
   // Pastki menyu
   const ICONS = {
     home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
@@ -409,12 +427,16 @@
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("sw.js").catch(() => {});
-        // Oflayn paket: sahifa ochilib, telefon bo'shaganda butun ilova orqa fonda yuklab qo'yiladi
+        // Oflayn paket (~23 MB): faqat o'rnatilgan ilovada, kuchli telefonda va tez internetda yuklanadi.
+        // Oddiy sayt mehmoni uchun yuklanmaydi — aks holda arzon telefon birinchi daqiqalarda qotib qoladi.
         const cn = navigator.connection;
-        if (cn && cn.saveData) return; // «Trafikni tejash» yoqilgan bo'lsa — yuklanmaydi
+        const isApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+        if (!isApp || LITE) return;
+        if (cn && (cn.saveData || /(^|-)2g|3g/.test(cn.effectiveType || ""))) return;
         navigator.serviceWorker.ready.then((reg) => setTimeout(() => {
-          if (reg.active) reg.active.postMessage({ t: "warm", heavy: !cn || cn.effectiveType === "4g" });
-        }, 6000)).catch(() => {});
+          // Katta 3D modellar faqat Wi-Fi'da
+          if (reg.active) reg.active.postMessage({ t: "warm", heavy: !!cn && cn.type === "wifi" });
+        }, 20000)).catch(() => {});
       });
     }
 
