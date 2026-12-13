@@ -22,14 +22,22 @@
     const A = window.SofiAuth; if (!A || !prof || !prof.onboarded) return;
     if (prof.legacy_name) {
       const s = (D.students || []).find((x) => x.name === prof.legacy_name);
-      A.save({ name: prof.legacy_name, cls: s ? s.group : gradeTxt(prof.grade), role: "student" });
+      A.save({ name: prof.legacy_name, cls: s ? s.group : gradeTxt(prof.grade), role: "student", google: 1 });
       return;
     }
     let name = (prof.full_name || "Foydalanuvchi").trim();
+    // Admin va o'qituvchilar yulduz olmaydi (role "teacher"): reyting, do'kon, Sirli xato ularni hisoblamaydi
+    const staff = prof.is_admin || prof.role === "teacher";
+    if (staff) {
+      const key = (x) => x.toLowerCase().split(/\s+/).sort().join(" ");
+      const t = (D.teachers || []).find((x) => key(x.name) === key(name)); // markaz ro'yxatidagi ustoz bo'lsa — o'sha nom
+      A.save({ name: t ? t.name : name, cls: prof.is_admin ? "Admin" : prof.teacher_status === "approved" ? "Ustoz" : "Ustoz (tasdiq kutilmoqda)", role: "teacher", admin: !!prof.is_admin, google: 1 });
+      return;
+    }
     const busy = new Set((D.students || []).map((x) => x.name).concat((D.teachers || []).map((x) => x.name)));
     if (busy.has(name)) name += " ·G"; // markaz o'quvchisi nomi bilan adashmasin
-    const cls = prof.is_admin ? "Markaz rahbari" : prof.role === "teacher" ? (prof.teacher_status === "approved" ? "Ustoz" : "Ustoz (tasdiq kutilmoqda)") : prof.role === "parent" ? "Ota-ona" : gradeTxt(prof.grade) || "Mehmon";
-    A.save({ name, cls, role: "student" });
+    const cls = prof.role === "parent" ? "Ota-ona" : gradeTxt(prof.grade) || "Mehmon";
+    A.save({ name, cls, role: "student", google: 1 });
   }
 
   // ---------- Kirish ----------
@@ -134,6 +142,7 @@
         <div class="hs-av">${av}</div>
         <h2>${esc(prof.full_name || "Foydalanuvchi")}</h2>
         <p class="hs-sub">${esc(session.user.email || "")}</p>
+        ${prof.is_admin ? `<p class="hs-adm-note">🛡 <b>Siz adminsiz</b> — butun saytda admin sifatida tanilasiz. O‘qituvchi va adminlarga yulduz berilmaydi.</p>` : prof.role === "teacher" ? `<p class="hs-adm-note">👨‍🏫 O‘qituvchilarga yulduz berilmaydi — yulduzlar faqat o‘quvchilar uchun.</p>` : ""}
         <div class="hs-tags">${prof.is_admin ? `<span class="hs-badge wait">🛡 Admin</span>` : ""}<span class="hs-badge">${ri} ${rt}</span>${prof.grade ? `<span class="hs-badge">${gradeTxt(prof.grade)}</span>` : ""}${ts}${prof.legacy_name ? `<span class="hs-badge ok">🎓 Markaz o‘quvchisi</span>` : ""}</div>
         ${prof.subjects && prof.subjects.length ? `<div class="hs-chips small">${prof.subjects.map((s) => `<span class="hs-chip on">${SUBJ_N[s] || esc(s)}</span>`).join("")}</div>` : ""}
         ${prof.school ? `<p class="hs-sub">🏫 ${esc(prof.school)}${prof.experience ? " · " + esc(prof.experience) : ""}</p>` : ""}
@@ -144,7 +153,7 @@
       ${prof.is_admin ? `<button type="button" class="hs-card hs-admin" id="hsAdm"><em>🛡</em><span><b>Admin: o‘qituvchilarni tasdiqlash</b><small>Yangi so‘rovlarni ko‘rib chiqing</small></span><i id="hsAdmN" hidden></i><s>›</s></button>` : ""}
       ${prof.role === "student" && !prof.legacy_name ? `<section class="hs-card"><h3>🎓 Markazda o‘qiysizmi?</h3><p class="hs-sub">Eski akkauntingizni bog‘lang — yulduzlar, natijalar va o‘yinlaringiz shu hisobga o‘tadi.</p><div id="hsLink">${askLink ? "" : `<button type="button" class="hs-btn ghost" id="hsLinkOpen">🔗 Eski akkauntni bog‘lash</button>`}</div></section>` : ""}
       <section class="hs-card hs-acts">
-        <a class="hs-btn" href="profile.html">📊 Yulduzlarim va natijalarim</a>
+        ${prof.is_admin || prof.role === "teacher" ? `<a class="hs-btn" href="games.html">🎮 O‘yinlar (nazoratchi)</a>` : `<a class="hs-btn" href="profile.html">📊 Yulduzlarim va natijalarim</a>`}
         <a class="hs-btn ghost" href="index.html">🏠 Bosh sahifaga</a>
         <button type="button" class="hs-btn ghost" id="hsEdit">✏️ Ma’lumotlarni o‘zgartirish</button>
         <button type="button" class="hs-btn ghost" id="hsOut">🚪 Chiqish</button>

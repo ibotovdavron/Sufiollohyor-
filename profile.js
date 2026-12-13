@@ -407,9 +407,14 @@
     topBar();
     const hr = $("#pfHour"); if (hr) hr.hidden = !(A && A.me());
     const me = A && A.me();
-    if (!me && window.SofiWelcome && window.SofiWelcome.signedIn()) { location.replace("hisob.html"); return; }
+    // Google bilan kirgan, lekin sayt holati eski (yoki hali yozilmagan) — Hisobim sahifasi uni yangilaydi
+    if ((!me || !me.google) && window.SofiWelcome && window.SofiWelcome.signedIn()) { location.replace("hisob.html"); return; }
     if (!me) return loginView();
-    if (me.role === "teacher") return teacherView(me);
+    if (me.role === "teacher") {
+      // Markaz ro'yxatida yo'q (Google orqali kelgan) o'qituvchi: yulduz berish paneli keyin ochiladi
+      if (me.google && !(D.teachers || []).some((t) => t.name === me.name)) { location.replace("hisob.html"); return; }
+      return teacherView(me);
+    }
     profileView(me);
   }
   document.addEventListener("sofi:auth", topBar);

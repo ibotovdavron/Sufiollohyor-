@@ -7,7 +7,7 @@
      (sekin-asta, 3 tadan) — keyin ilova internetsiz ham to'liq ishlaydi.
    - Supabase ma'lumotlari (o'qish): internetdan olinadi, 5 soniyada javob bo'lmasa yoki internet yo'q bo'lsa —
      oxirgi saqlangan nusxa ko'rsatiladi. */
-const CACHE = "sofi-v149";          // sahifalar (HTML)
+const CACHE = "sofi-v150";          // sahifalar (HTML)
 const ASSETS = "sofi-assets-v1";    // JS, CSS, rasmlar — sayt yangilanganda o‘chirilmaydi
 const LIB = "sofi-lib-v1";          // o‘zgarmaydigan katta kutubxonalar (three.js, qo‘l tanish modeli)
 const DATA = "sofi-data-v1";        // Supabase'dan o'qilgan ma'lumotlarning oxirgi nusxasi (oflayn uchun)
@@ -90,6 +90,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(dataFetch(e, req)); return;
   }
   if (req.method !== "GET" || url.origin !== location.origin) return; // Supabase yozish, Telegram — kesh qilinmaydi
+  if (url.pathname.includes("/assets/aqlvoy/")) return; // Aqlvoy ovozlari — brauzer o'zi oladi (audio Range so'rovlari)
 
   // lib/ — keshdan, qayta yuklamasdan
   if (url.pathname.includes("/lib/")) {

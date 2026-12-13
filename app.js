@@ -533,7 +533,7 @@
     const teachers = () => (D.teachers || []).filter((t) => !/^Ustoz \d+$/.test(t.name)).map((t) => ({ name: t.name, cls: "Ustoz", role: "teacher" }));
     const Auth = {
       me() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } },
-      save(u) { try { localStorage.setItem(KEY, JSON.stringify({ name: u.name, cls: u.cls, role: u.role || "student", at: Date.now() })); } catch (e) { /* bo'sh */ } document.dispatchEvent(new CustomEvent("sofi:auth")); },
+      save(u) { try { localStorage.setItem(KEY, JSON.stringify({ name: u.name, cls: u.cls, role: u.role || "student", ...(u.admin ? { admin: true } : {}), ...(u.google ? { google: 1 } : {}), at: Date.now() })); } catch (e) { /* bo'sh */ } document.dispatchEvent(new CustomEvent("sofi:auth")); },
       logout() { try { localStorage.removeItem(KEY); } catch (e) { /* bo'sh */ } document.dispatchEvent(new CustomEvent("sofi:auth")); },
       async verify(person, pw) {
         pw = String(pw || "").trim();
@@ -675,13 +675,13 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
 
-// Bilimbot — 3D yordamchi robot (yordamchi.js). Test, AR va admin sahifalarida chiqmaydi.
+// Aqlvoy — 3D yordamchi robot (yordamchi.js). Test, AR va admin sahifalarida chiqmaydi.
 (() => {
   const p = location.pathname;
   if (/\/games\/|admin-|ar-uy|ar-xona|sertifikat|404/.test(p)) return;
   const go = () => {
     if (document.getElementById("sofiBot")) return;
-    const s = document.createElement("script"); s.src = "yordamchi.js?v=1"; s.defer = true;
+    const s = document.createElement("script"); s.src = "yordamchi.js?v=2"; s.defer = true;
     document.body.appendChild(s);
   };
   if (document.readyState === "complete") setTimeout(go, 700); else addEventListener("load", () => setTimeout(go, 700));

@@ -21,7 +21,13 @@
     return online.filter((p) => p && p.name && isGuest(p) && !seen.has(p.name) && seen.add(p.name))
       .map((p) => ({ name: p.name, cls: GUEST_CLS, role: "guest" }));
   };
-  const findPerson = (name) => PEOPLE.find((s) => s.name === name) || onlineGuests().find((g) => g.name === name) || null;
+  // Markaz ro'yxatida yo'q, Google orqali kirgan onlayn o'yinchilar
+  const onlineOthers = () => {
+    const seen = new Set();
+    return online.filter((p) => p && p.name && !isGuest(p) && !PEOPLE.some((x) => x.name === p.name) && !seen.has(p.name) && seen.add(p.name))
+      .map((p) => ({ name: p.name, cls: p.cls, role: p.role === "teacher" ? "teacher" : "student" }));
+  };
+  const findPerson = (name) => PEOPLE.find((s) => s.name === name) || onlineGuests().find((g) => g.name === name) || onlineOthers().find((g) => g.name === name) || null;
   const listeners = { msg: [], presence: [] };
 
   // Yulduz qoidalari: bitta o'yindan kuniga ko'pi bilan 2 ta yulduz.
@@ -133,6 +139,7 @@
     session.name = student.name;
     session.cls = student.cls;
     session.role = student.role || "student";
+    session.admin = !!student.admin;
     session.at = Date.now();
     session.status = "idle";
     store.set("sofi_games_me", { name: session.name, cls: session.cls, role: session.role });
@@ -156,10 +163,10 @@
     let query = "";
     const draw = () => {
       const q = query.toLowerCase();
-      const pool = cls === GUEST_TAB ? onlineGuests() : PEOPLE;
-      const rows = pool.filter((s) => s.cls === cls && s.name.toLowerCase().includes(q));
+      const pool = cls === GUEST_TAB ? onlineGuests().concat(onlineOthers()) : PEOPLE;
+      const rows = pool.filter((s) => (cls === GUEST_TAB || s.cls === cls) && s.name.toLowerCase().includes(q));
       container.querySelector(".g-tabs").innerHTML = tabs.map((c) =>
-        `<button class="g-tab ${c === cls ? "on" : ""}" data-cls="${esc(c)}">${c === TEACHER_TAB ? "👨‍🏫 Ustozlar" : c === GUEST_TAB ? "👤 Mehmonlar" : esc(c)}</button>`).join("");
+        `<button class="g-tab ${c === cls ? "on" : ""}" data-cls="${esc(c)}">${c === TEACHER_TAB ? "👨‍🏫 Ustozlar" : c === GUEST_TAB ? "🌐 Boshqalar" : esc(c)}</button>`).join("");
       container.querySelector(".g-names").innerHTML = rows.map((s) => {
         const holder = holderOf(s.name);
         const me = s.name === session.name;
@@ -220,48 +227,42 @@
     });
   }
 
+  // Ism tanlash menyusi olib tashlandi: o'yinchi saytga kirgan hisobi (SofiAuth) bilan o'ynaydi.
+  function authPerson() {
+    const u = window.SofiAuth && window.SofiAuth.me();
+    if (!u || !u.name) return null;
+    const known = PEOPLE.find((s) => s.name === u.name);
+    const role = u.role === "teacher" ? "teacher" : "student";
+    return { name: u.name, cls: known ? known.cls : u.admin ? "Admin" : u.cls || (role === "teacher" ? "Ustoz" : GUEST_CLS), role, admin: !!u.admin };
+  }
+  function claimFromAuth(quiet) {
+    if (session.name) return true;
+    const p = authPerson();
+    if (!p) return false;
+    if (!claimName(p)) { if (!quiet) toast(`“${p.name}” hisobi boshqa oynada o‘ynayapti.`, "bad"); return false; }
+    return true;
+  }
   function askName() {
     return new Promise((resolve) => {
+      if (claimFromAuth()) { resolve(true); return; }
+      if (authPerson()) { resolve(false); return; } // hisob bor, lekin boshqa oynada band
       const card = openModal(`
-        <div class="g-modal-head"><span class="g-big">👋</span>
-          <h2>Ismingizni tanlang</h2>
-          <p>Sinfingizni tanlab, ro‘yxatdan o‘z ismingizni bosing. Band ismlar 🔒 bilan belgilangan.</p></div>
-        <form class="g-guest" data-guest-form>
-          <div class="g-guest-t"><b>👤 Mehmon sifatida o‘ynash</b><small>Markaz o‘quvchisi emasmisiz? Ismingizni yozing — parolsiz o‘ynaysiz. Mehmonlar yulduz va reyting olmaydi.</small></div>
-          <div class="g-guest-row"><input type="text" maxlength="18" autocomplete="nickname" placeholder="Ismingiz, masalan: Ali" aria-label="Mehmon ismi"><button class="btn" type="submit">Mehmon bo‘lib kirish</button></div>
-          <small class="g-pin-err"></small>
-        </form>
-        <div class="g-list"></div>`, { wide: true });
-      card.querySelector("[data-guest-form]").onsubmit = (e) => {
-        e.preventDefault();
-        const form = e.currentTarget;
-        const raw = form.querySelector("input").value.replace(/[<>"'`]/g, "").replace(/\s+/g, " ").trim();
-        const err = form.querySelector(".g-pin-err");
-        if (raw.length < 2) { err.textContent = "Ism kamida 2 ta harfdan iborat bo‘lsin."; return; }
-        const first = raw.split(" ")[0];
-        const clash = PEOPLE.some((p) => p.name.toLowerCase() === raw.toLowerCase());
-        if (clash) { err.textContent = "Bu ism markaz ro‘yxatida bor. O‘quvchi bo‘lsangiz, pastdan ismingizni tanlang."; return; }
-        let name = "Mehmon " + first[0].toUpperCase() + first.slice(1);
-        let n = 2;
-        while (holderOf(name)) name = "Mehmon " + first[0].toUpperCase() + first.slice(1) + " " + n++;
-        if (!claimName({ name, cls: GUEST_CLS, role: "guest" })) { err.textContent = "Bu ism band, boshqasini yozing."; return; }
-        closeModal();
-        toast(`Xush kelibsiz, ${name.slice(7)}! Mehmon sifatida o‘ynayapsiz 👤`, "good");
-        resolve(true);
+        <div class="g-modal-head"><span class="g-big">🔐</span>
+          <h2>O‘ynash uchun kiring</h2>
+          <p>O‘yinlarda saytdagi hisobingiz bilan qatnashasiz — ism tanlash shart emas.</p></div>
+        <div class="g-modes">
+          <a class="g-mode" href="profile.html"><span>✨</span><b>Ro‘yxatdan o‘tish / kirish</b><small>Google orqali bir bosishda</small></a>
+          ${window.SofiAuth ? `<button class="g-mode" type="button" data-old><span>🎓</span><b>Markaz o‘quvchisi</b><small>Markaz bergan parol bilan</small></button>` : ""}
+        </div>`);
+      const old = card.querySelector("[data-old]");
+      let viaOld = false;
+      if (old) old.onclick = async () => {
+        viaOld = true; closeModal();
+        const u = await window.SofiAuth.open({ title: "O‘yinga kirish" });
+        resolve(!!u && claimFromAuth());
       };
-      studentList(card.querySelector(".g-list"), {
-        mode: "pick",
-        async onPick(student) {
-          if (!(await askPin(card, student))) return;
-          if (!claimName(student)) { toast("Bu ism hozirgina band qilindi.", "bad"); return; }
-          if (window.SofiAuth) window.SofiAuth.save(student);
-          closeModal();
-          toast(student.role === "teacher" ? `Xush kelibsiz, ustoz ${student.name}! 👨‍🏫` : `Xush kelibsiz, ${student.name}! 🎉`, "good");
-          resolve(true);
-        }
-      });
       const watch = new MutationObserver(() => {
-        if (!card.isConnected) { watch.disconnect(); if (!session.name) resolve(false); }
+        if (!card.isConnected) { watch.disconnect(); if (!viaOld) resolve(!!session.name); }
       });
       watch.observe(modalRoot(), { childList: true });
     });
@@ -686,14 +687,13 @@
     const chip = $("#gPlayer");
     if (!chip) return;
     if (!session.name) {
-      chip.innerHTML = `<button class="g-chip" data-pick>👤 Ismni tanlash</button>`;
+      chip.innerHTML = `<button class="g-chip" data-pick>🔐 Kirish</button>`;
     } else {
       const total = Object.keys(GAMES).reduce((n, g) => n + earnedToday(g), 0);
       const teacher = session.role === "teacher";
       const guest = session.role === "guest";
       chip.innerHTML = `<div class="g-chip on ${teacher ? "teacher" : ""} ${guest ? "guest" : ""}"><span class="av">${teacher ? "👨‍🏫" : guest ? "👤" : esc(session.name[0])}</span>
-        <span><b>${esc(session.name)}</b><small>${teacher ? "Ustoz · nazoratchi" : guest ? "Mehmon" : GAME_STARS ? `${esc(session.cls)} · bugun ⭐ ${total}` : esc(session.cls)}</small></span>
-        <button class="g-link" data-change>almashtirish</button></div>`;
+        <span><b>${esc(session.name)}</b><small>${session.admin ? "🛡 Admin · nazoratchi" : teacher ? "Ustoz · nazoratchi" : guest ? "Mehmon" : GAME_STARS ? `${esc(session.cls)} · bugun ⭐ ${total}` : esc(session.cls)}</small></span></div>`;
     }
   }
   function renderOnlineCount() {
@@ -714,7 +714,6 @@
       const start = e.target.closest("[data-start]");
       if (start) { launch(start.dataset.start); return; }
       if (e.target.closest("[data-pick]")) askName();
-      if (e.target.closest("[data-change]")) { if (session.status === "idle") { const wasGuest = session.role === "guest"; releaseName(); if (window.SofiAuth && !wasGuest) window.SofiAuth.logout(); askName(); } }
     });
 
     renderPlayerChip();
@@ -722,16 +721,13 @@
     lobby = await SofiNet.join("lobby", { meta: meta(), onMsg: onLobbyMsg, onPresence });
     renderOnlineCount();
 
-    // Sahifa yangilansa, avvalgi ism bo'sh bo'lsa qaytariladi.
-    const authMe = window.SofiAuth && window.SofiAuth.me();
-    const me = store.get("sofi_games_me", null) || (authMe ? { name: authMe.name } : null);
-    if (me && me.name) {
-      setTimeout(() => {
-        const student = PEOPLE.find((s) => s.name === me.name) ||
-          (me.role === "guest" && /^Mehmon /.test(me.name) ? { name: me.name, cls: GUEST_CLS, role: "guest" } : null);
-        if (student && !session.name && !claimName(student)) toast(`“${me.name}” ismi hozir band.`, "bad");
-      }, 1500);
-    }
+    // Saytga kirgan hisob avtomatik ishlatiladi (ism tanlash yo'q)
+    setTimeout(() => claimFromAuth(), 1500);
+    document.addEventListener("sofi:auth", () => {
+      const p = authPerson();
+      if (session.name && (!p || p.name !== session.name) && session.status === "idle") releaseName();
+      setTimeout(() => claimFromAuth(true), 300);
+    });
     window.addEventListener("pagehide", () => lobby && lobby.leave());
   }
 

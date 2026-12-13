@@ -1,4 +1,4 @@
-/* Bilimbot — 3D yordamchi robot (yordamchi.js) */
+/* Aqlvoy — 3D yordamchi robot (yordamchi.js) */
 .sb { position: fixed; z-index: 1500; right: 8px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; font-family: inherit; }
 .sb > * { pointer-events: auto; }
 .sb-bot { position: relative; width: 112px; height: 134px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }

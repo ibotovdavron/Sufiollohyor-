@@ -1,8 +1,9 @@
-/* Bilimbot — So‘fi Ollohyor markazining 3D yordamchi roboti.
+/* Aqlvoy — So‘fi Ollohyor markazining 3D yordamchi roboti.
    - Sahifa burchagida turadi (three.js bilan chizilgan, rasm yuklanmaydi).
    - Harakatlar: qo‘l silkitish, sakrash, qarsak, kulish, «zo‘r» belgisi, ko‘rsatish, o‘ylash, raqs, aylanish.
    - Yangi foydalanuvchiga saytni sahifama-sahifa ko‘rsatadi (Oldingi / Keyingi).
-   - Tayyor savollarga avtomatik javob beradi; yozilgan savolni kalit so‘zlar bo‘yicha topadi. */
+   - Tayyor savollarga avtomatik javob beradi; yozilgan savolni kalit so‘zlar bo‘yicha topadi.
+   - Har bir tushuntirishni ovozli ham aytadi (assets/aqlvoy/*.mp3, oldindan yozib olingan; 🔊/🔇 tugmasi). */
 (() => {
   "use strict";
   if (window.__sofiBot) return;
@@ -12,7 +13,7 @@
   const PAGE = location.pathname.split("/").pop() || "index.html";
   const LITE = document.documentElement.classList.contains("lite");
   const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const NAME = "Bilimbot";
+  const NAME = "Aqlvoy";
   const PHONE = D.phone || "+998990616472";
   const TG = D.telegram || "https://t.me/sufi_ollohyor_uquv_markaz";
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, String(v)); } catch (e) { /* maxfiy rejim */ } return null; };
@@ -32,7 +33,7 @@
     { p: "kurslar.html", s: ".ks-hero", a: "wave", t: "Bu — <b>Kurslar</b> sahifasi. Matematika, Ona tili va Mental arifmetika kurslari shu yerda." },
     { p: "kurslar.html", s: ".ks-actions", a: "point", t: "Kursga yozilish uchun <b>«Anketa to‘ldirish»</b>ni bosing. Telegram’da anketa tayyor holda ochiladi — siz faqat «Yuborish»ni bosasiz." },
     { p: "kurslar.html", s: "#jadval", a: "think", t: "Dars jadvali: qaysi kun, soat nechada dars bo‘lishi shu yerda yozilgan." },
-    { p: "games.html", s: ".g-hero", a: "jump", t: "<b>O‘yinlar!</b> Bilimlar poygasi, Sirli quti, Matematika Master… Har bir g‘alaba uchun yulduz olasiz." },
+    { p: "games.html", s: ".g-hero", a: "jump", t: "<b>O‘yinlar!</b> Bilimlar poygasi, Sirli quti, Matematika Master… O‘ynab, bilimingizni sinang!" },
     { p: "games.html", s: ".g-grid", a: "clap", t: "O‘yinni tanlang va sinfdoshlaringiz bilan onlayn bellashing." },
     { p: "ranking.html", s: ".rk-stage", a: "clap", t: "<b>Reyting</b>: eng ko‘p yulduz to‘plaganlar shu shohsupada turadi!" },
     { p: "ranking.html", s: ".rk-search", a: "point", t: "Ismingizni yozib, reytingdagi o‘rningizni bilib oling." },
@@ -62,8 +63,8 @@
       t: `📍 ${esc(D.address || "Oltinsoy tumani, 68-maktab binosi")}.`,
       l: [["☎️ Aloqa", "contact.html"]] },
     { q: "Yulduzlarni qanday yig‘aman?", k: ["yulduz", "ball", "star", "yig'", "yig", "ochko"], a: "jump",
-      t: "Yulduzlar: darsdagi faollik, ustoz beradigan yulduzlar, <b>O‘yinlar</b> (Bilimlar poygasi, Sirli quti, Matematika Master), kunlik savol musobaqasi va Amaliy darslardagi «Sirli xato».",
-      l: [["🎮 O‘yinlar", "games.html"], ["🧪 Amaliy", "amaliy.html"]] },
+      t: "Yulduzlar: darsdagi faollik, ustoz beradigan yulduzlar, kunlik savol <b>musobaqasi</b> va Amaliy darslardagi «Sirli xato».",
+      l: [["🏅 Musobaqalar", "competitions.html"], ["🧪 Amaliy", "amaliy.html"]] },
     { q: "Yulduzlarni nimaga almashtiraman?", k: ["sovg", "dokon", "do'kon", "almash", "shop", "sovrin", "mukofot"], a: "laugh",
       t: "<b>Sovg‘alar do‘koni</b>da! Sovg‘ani tanlab, to‘plagan yulduzlaringizga almashtirasiz.",
       l: [["🎁 Do‘kon", "shop.html"]] },
@@ -87,14 +88,19 @@
     { q: "Markaz bilan bog‘lanish", k: ["telefon", "aloqa", "bog'lan", "boglan", "telegram", "raqam", "instagram", "yozish"], a: "wave",
       t: `📞 <b>${PHONE.replace(/(\+998)(\d\d)(\d{3})(\d\d)(\d\d)/, "$1 $2 $3 $4 $5")}</b> — qo‘ng‘iroq qiling yoki Telegram’da yozing.`,
       l: [["📞 Qo‘ng‘iroq", "tel:" + PHONE], ["✈️ Telegram", TG], ["☎️ Aloqa", "contact.html"]] },
-    { q: "Sen kimsan?", k: ["kimsan", "isming", "robot", "bilimbot", "sen kim", "nimasan"], a: "laugh",
+    { q: "Sen kimsan?", k: ["kimsan", "isming", "robot", "aqlvoy", "bilimbot", "sen kim", "nimasan"], a: "laugh",
       t: `Men — <b>${NAME}</b> 🤖, markazning raqamli yordamchisiman. Saytni ko‘rsataman va savollaringizga javob beraman. Qarsak chalish, sakrash va raqsga tushishni ham bilaman!` }
   ];
+
+  const pad2 = (n) => String(n).padStart(2, "0");
+  TOUR.forEach((s, i) => (s.v = "t" + pad2(i)));
+  FAQ.forEach((f, i) => (f.v = "f" + pad2(i)));
+  const PAGE_VOICE = { "index.html": "p-index" };
 
   const PAGE_HELP = {
     "index.html": "Bu — <b>bosh sahifa</b>: markaz haqida, e’lonlar, fanlar va raqamli platforma.",
     "kurslar.html": "Bu — <b>Kurslar</b>: kurs narxlari, dars jadvali va anketa orqali yozilish.",
-    "games.html": "Bu — <b>O‘yinlar</b>: bilim o‘yinlarida sinfdoshlar bilan bellashib, yulduz yig‘asiz.",
+    "games.html": "Bu — <b>O‘yinlar</b>: bilim o‘yinlarida sinfdoshlar bilan bellashasiz.",
     "ranking.html": "Bu — <b>Reyting</b>: kim qancha yulduz to‘plagani. Qidiruvga ismingizni yozing.",
     "shop.html": "Bu — <b>Sovg‘alar do‘koni</b>: yulduzlarni sovg‘alarga almashtirasiz.",
     "amaliy.html": "Bu — <b>Amaliy darslar</b>: mavzular, tushuntirishlar, mashqlar va «Sirli xato».",
@@ -107,7 +113,7 @@
 
   // ===================== Oyna (HTML) =====================
   const css = document.createElement("link");
-  css.rel = "stylesheet"; css.href = "yordamchi.css?v=1";
+  css.rel = "stylesheet"; css.href = "yordamchi.css?v=2";
   document.head.appendChild(css);
 
   const box = document.createElement("div");
@@ -117,6 +123,7 @@
     <div class="sb-bubble" hidden role="dialog" aria-label="${NAME} — yordamchi">
       <div class="sb-head"><span class="sb-ava">🤖</span><span class="sb-who"><b>${NAME}</b><small><i></i> onlayn · yordamchi</small></span>
         <button type="button" class="sb-hb" data-h="tour" title="Saytni ko‘rsat" aria-label="Saytni ko‘rsat">🧭</button>
+        <button type="button" class="sb-hb" data-h="snd" title="Ovoz" aria-label="Ovozni o‘chirish/yoqish">🔊</button>
         <button type="button" class="sb-hb" data-h="fun" title="Harakat qil" aria-label="Harakat qil">🎭</button>
         <button type="button" class="sb-hb" data-h="hide" title="Yashirish" aria-label="Yashirish">🙈</button>
         <button type="button" class="sb-x" aria-label="Yopish">✕</button></div>
@@ -165,6 +172,22 @@
       el.innerHTML = out; scrollEnd();
     }, 16);
   }
+  // ----- Ovoz: har bir tushuntirish oldindan yozib olingan bola ovozida aytiladi -----
+  let muted = ls("sofi_bot_mute") === "1", audio = null;
+  const sndBtn = $('[data-h="snd"]');
+  const showSnd = () => { sndBtn.textContent = muted ? "🔇" : "🔊"; sndBtn.title = muted ? "Ovozni yoqish" : "Ovozni o‘chirish"; };
+  showSnd();
+  function hush() { if (audio) { audio.pause(); audio = null; } }
+  function voice(id) {
+    hush();
+    if (!id || muted) return;
+    const a = new Audio("assets/aqlvoy/" + id + ".mp3");
+    audio = a;
+    a.addEventListener("loadedmetadata", () => { if (audio === a && isFinite(a.duration)) talk(a.duration); });
+    a.addEventListener("ended", () => { if (audio === a) audio = null; });
+    const pr = a.play();
+    if (pr && pr.catch) pr.catch(() => { if (audio === a) audio = null; }); // brauzer ruxsat bermasa — jim
+  }
   // Robot gapiradi. tour: true — sayohat rejimi (bitta xabar, tarixga yozilmaydi)
   function say(html, anim, opt = {}) {
     if (sleeping) wake(true);
@@ -173,25 +196,25 @@
     if (anim) play(anim);
     talk(Math.min(4, html.replace(/<[^>]+>/g, "").length / 45));
     const full = html + linksHtml(opt.links);
-    if (opt.tour) { log.innerHTML = ""; typeInto(addMsg("bot", ""), full); return; }
+    if (opt.tour) { voice(opt.v); log.innerHTML = ""; typeInto(addMsg("bot", ""), full); return; }
     history.push({ w: "bot", h: full }); saveHist();
     queue = queue.then(() => new Promise((res) => {
       const m = addMsg("bot typing", "<i></i><i></i><i></i>");
-      setTimeout(() => { m.className = "sb-m bot"; typeInto(m, full, res); }, opt.fast ? 150 : 550);
+      setTimeout(() => { m.className = "sb-m bot"; voice(opt.v); typeInto(m, full, res); }, opt.fast ? 150 : 550);
     }));
   }
   function userSay(text) { const h = esc(text); history.push({ w: "me", h }); saveHist(); addMsg("me", h); }
 
   const chip = (label, fn, cls = "") => { const b = document.createElement("button"); b.type = "button"; b.className = "sb-chip " + cls; b.innerHTML = label; b.onclick = fn; return b; };
   function setChips(list) { chips.innerHTML = ""; list.forEach((c) => chips.appendChild(c)); chips.scrollLeft = 0; }
-  function close() { bubble.hidden = true; endSpot(); clearInterval(typingTimer); napLater(15000); }
+  function close() { bubble.hidden = true; endSpot(); clearInterval(typingTimer); hush(); napLater(15000); }
 
   // ----- Uyqu: ish tugagach robot burchakda faqat boshi ko'rinib uxlab turadi -----
   let sleeping = false, sleepTimer = 0;
   function sleep() {
     clearTimeout(sleepTimer);
     if (step >= 0 || box.classList.contains("min")) return;
-    bubble.hidden = true; endSpot(); clearInterval(typingTimer);
+    bubble.hidden = true; endSpot(); clearInterval(typingTimer); hush();
     sleeping = true; anim = null; box.classList.add("sleep");
   }
   function wake(quiet) {
@@ -204,20 +227,20 @@
   // ----- Chat oynasi -----
   function suggest() {
     const list = FAQ.map((f) => chip(esc(f.q), () => askFaq(f)));
-    if (PAGE_HELP[PAGE]) list.unshift(chip("📄 Bu sahifa nima?", () => { userSay("Bu sahifa nima?"); say(PAGE_HELP[PAGE], "point"); }, "alt"));
+    if (PAGE_HELP[PAGE]) list.unshift(chip("📄 Bu sahifa nima?", () => { userSay("Bu sahifa nima?"); say(PAGE_HELP[PAGE], "point", { v: PAGE_VOICE[PAGE] }); }, "alt"));
     setChips(list);
   }
-  function openChat(greet) {
+  function openChat(greet, gv) {
     mode = "chat"; endSpot();
     nav.hidden = true; ask.hidden = false; bubble.hidden = false;
     renderHistory(); suggest();
-    if (greet) say(greet, "wave");
-    else if (!history.length) say("Salom! 👋 Men — <b>" + NAME + "</b>. Pastdagi tayyor savollardan birini tanlang yoki savolingizni o‘zingiz yozing 👇", "wave");
+    if (greet) say(greet, "wave", { v: gv });
+    else if (!history.length) say("Salom! 👋 Men — <b>" + NAME + "</b>. Pastdagi tayyor savollardan birini tanlang yoki savolingizni o‘zingiz yozing 👇", "wave", { v: "hello" });
     else play("wave");
   }
   const menu = () => openChat();
   function askFaq(f) { userSay(f.q); answer(f); }
-  function answer(f) { say(f.t, f.a, { links: f.l }); }
+  function answer(f) { say(f.t, f.a, { links: f.l, v: f.v }); }
   const norm = (s) => String(s).toLowerCase().replace(/[‘’ʻʼ`´]/g, "'").replace(/\s+/g, " ").trim();
   ask.onsubmit = (e) => {
     e.preventDefault();
@@ -231,15 +254,16 @@
       const s = f.k.reduce((a, k) => a + (q.includes(k) || flat.includes(k.replace(/'/g, "")) ? k.length : 0), 0);
       if (s > score) { score = s; best = f; }
     });
-    if (/salom|assalom|hayrli|qalay|yaxshimi/.test(flat) && score < 4) return say("Va alaykum assalom! 😊 Qanday yordam bera olaman?", "wave");
-    if (/rahmat|raxmat|tashakkur|zor|ajoyib|barakalla/.test(flat) && score < 4) return say("Arzimaydi! 🤗 Yana savol bo‘lsa — bemalol so‘rang.", "thumbs");
-    if (/raqs|o'yna|oyna|sakra|qarsak/.test(q) && score < 4) { const a = /sakra/.test(q) ? "jump" : /qarsak/.test(q) ? "clap" : "dance"; return say("Mana! 🕺", a); }
+    if (/salom|assalom|hayrli|qalay|yaxshimi/.test(flat) && score < 4) return say("Va alaykum assalom! 😊 Qanday yordam bera olaman?", "wave", { v: "salom" });
+    if (/rahmat|raxmat|tashakkur|zor|ajoyib|barakalla/.test(flat) && score < 4) return say("Arzimaydi! 🤗 Yana savol bo‘lsa — bemalol so‘rang.", "thumbs", { v: "rahmat" });
+    if (/raqs|o'yna|oyna|sakra|qarsak/.test(q) && score < 4) { const a = /sakra/.test(q) ? "jump" : /qarsak/.test(q) ? "clap" : "dance"; return say("Mana! 🕺", a, { v: "mana" }); }
     if (best) answer(best);
-    else say("Hmm… 🤔 Bu savolga hali javobim yo‘q. Pastdagi tayyor savollarni ko‘ring yoki markazga yozing — albatta yordam berishadi!", "think", { links: [["📞 Qo‘ng‘iroq", "tel:" + PHONE], ["✈️ Telegram", TG]] });
+    else say("Hmm… 🤔 Bu savolga hali javobim yo‘q. Pastdagi tayyor savollarni ko‘ring yoki markazga yozing — albatta yordam berishadi!", "think", { v: "nojavob", links: [["📞 Qo‘ng‘iroq", "tel:" + PHONE], ["✈️ Telegram", TG]] });
   };
   box.querySelectorAll("[data-h]").forEach((b) => (b.onclick = () => {
     const h = b.dataset.h;
     if (h === "tour") startTour(TOUR.findIndex((x) => x.p === PAGE) >= 0 && PAGE !== "index.html" ? TOUR.findIndex((x) => x.p === PAGE) : 0);
+    else if (h === "snd") { muted = !muted; ls("sofi_bot_mute", muted ? "1" : null); showSnd(); if (muted) hush(); }
     else if (h === "fun") play(["dance", "spin", "jump", "clap", "laugh", "wave"][Math.floor(Math.random() * 6)]);
     else hide();
   }));
@@ -256,17 +280,17 @@
     $(".sb-prev").disabled = i === 0;
     $(".sb-next").textContent = s.end ? "Tugatish ✓" : TOUR[i + 1] && TOUR[i + 1].p !== PAGE ? "Keyingi sahifa ▶" : "Keyingi ▶";
     setChips([chip("✕ Sayohatni tugatish", endTour, "alt")]);
-    say(s.t, s.a, { tour: true });
+    say(s.t, s.a, { tour: true, v: s.v });
     focus(s.s);
   }
   function endTour() {
     ls("sofi_bot_tour", null); step = -1; endSpot();
-    openChat("Mayli! Kerak bo‘lsam — shu yerdaman. Hozircha burchakda biroz dam olaman 😴 Boshimga bossangiz, uyg‘onaman!");
+    openChat("Mayli! Kerak bo‘lsam — shu yerdaman. Hozircha burchakda biroz dam olaman 😴 Boshimga bossangiz, uyg‘onaman!", "endtour");
     sleepTimer = setTimeout(sleep, 6000);
   }
   $(".sb-next").onclick = () => { if (TOUR[step].end) {
       ls("sofi_bot_tour", null); step = -1; endSpot(); nav.hidden = true; ask.hidden = true; mode = "chat";
-      say("Hammasini ko‘rsatib bo‘ldim! 🥱 Endi burchakda biroz uxlab olaman. Savolingiz bo‘lsa — boshimga bosing, darhol uyg‘onaman!", "clap", { tour: true });
+      say("Hammasini ko‘rsatib bo‘ldim! 🥱 Endi burchakda biroz uxlab olaman. Savolingiz bo‘lsa — boshimga bosing, darhol uyg‘onaman!", "clap", { tour: true, v: "done" });
       setChips([]); sleepTimer = setTimeout(sleep, 5000); return;
     } showStep(step + 1); };
   $(".sb-prev").onclick = () => { if (step > 0) showStep(step - 1); };
@@ -310,7 +334,7 @@
     $(".sb-ping").hidden = true; ls("sofi_bot_seen", "1");
     if (sleeping) {
       wake();
-      setTimeout(() => openChat("Uf, yaxshi uxladim! 😊 Nima yordam kerak? Tayyor savollardan tanlang yoki o‘zingiz yozing 👇"), 1300);
+      setTimeout(() => openChat("Uf, yaxshi uxladim! 😊 Nima yordam kerak? Tayyor savollardan tanlang yoki o‘zingiz yozing 👇", "wake"), 1300);
       return;
     }
     if (step >= 0) { bubble.hidden = false; return; }
@@ -534,7 +558,7 @@
     setTimeout(() => {
       if (!bubble.hidden) return;
       nav.hidden = true; ask.hidden = true;
-      say(`Salom! 👋 Men — <b>${NAME}</b>, markazimizning yordamchisiman. Saytda birinchi marta ekansiz — hammasini ko‘rsatib beraymi?`, "wave", { tour: true });
+      say(`Salom! 👋 Men — <b>${NAME}</b>, markazimizning yordamchisiman. Saytda birinchi marta ekansiz — hammasini ko‘rsatib beraymi?`, "wave", { tour: true, v: "greet" });
       setChips([
         chip("🧭 Ha, ko‘rsat!", () => { $(".sb-ping").hidden = true; startTour(PAGE === "index.html" ? 0 : TOUR.findIndex((s) => s.p === PAGE) >= 0 ? TOUR.findIndex((s) => s.p === PAGE) : 0); }, "tour"),
         chip("💬 Savolim bor", () => { $(".sb-ping").hidden = true; ls("sofi_bot_seen", "1"); openChat(); }),

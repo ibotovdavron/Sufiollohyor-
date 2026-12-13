@@ -136,3 +136,4 @@ a.pf-out { display: inline-block; text-decoration: none; border-color: var(--lin
 .ta-no { border: 1px solid rgba(255, 107, 107, .55); background: rgba(255, 107, 107, .08); color: #ff8a8a; }
 .ta-btns button:disabled { opacity: .5; }
 .ta-empty { text-align: center; } .ta-empty em { font-style: normal; font-size: 44px; } .ta-empty p { color: var(--muted); margin: 6px 0 0; }
+.hs-adm-note { margin: 8px auto 0; max-width: 420px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 196, 0, .12); border: 1px solid rgba(255, 196, 0, .35); font-size: 13px; line-height: 1.4; }
