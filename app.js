@@ -407,7 +407,15 @@
       .forEach(([n, c]) => { if (!head.querySelector(`meta[name="${n}"]`)) { const m = document.createElement("meta"); m.name = n; m.content = c; head.appendChild(m); } });
 
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
-      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+        // Oflayn paket: sahifa ochilib, telefon bo'shaganda butun ilova orqa fonda yuklab qo'yiladi
+        const cn = navigator.connection;
+        if (cn && cn.saveData) return; // «Trafikni tejash» yoqilgan bo'lsa — yuklanmaydi
+        navigator.serviceWorker.ready.then((reg) => setTimeout(() => {
+          if (reg.active) reg.active.postMessage({ t: "warm", heavy: !cn || cn.effectiveType === "4g" });
+        }, 6000)).catch(() => {});
+      });
     }
 
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;

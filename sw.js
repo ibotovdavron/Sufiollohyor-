@@ -2,11 +2,16 @@
    - Sahifalar: internetdan olinadi, lekin internet 3,5 soniyada javob bermasa — keshdagi nusxa darhol ko‘rsatiladi
      (yangisi orqada keshga yoziladi).
    - Versiyali fayllar (?v=…): keshdan beriladi, qayta yuklanmaydi — sayt yangilanganda faqat o‘zgargan fayllar yuklanadi.
-   - Versiyasiz rasm/CSS/JS: keshdan tez beriladi va orqada yangilanadi. */
-const CACHE = "sofi-v142";          // sahifalar (HTML)
+   - Versiyasiz rasm/CSS/JS: keshdan tez beriladi va orqada yangilanadi.
+   - Oflayn paket: sahifa «warm» xabarini yuborganda offline-list.json dagi barcha fayllar orqa fonda yuklab qo'yiladi
+     (sekin-asta, 3 tadan) — keyin ilova internetsiz ham to'liq ishlaydi.
+   - Supabase ma'lumotlari (o'qish): internetdan olinadi, 5 soniyada javob bo'lmasa yoki internet yo'q bo'lsa —
+     oxirgi saqlangan nusxa ko'rsatiladi. */
+const CACHE = "sofi-v143";          // sahifalar (HTML)
 const ASSETS = "sofi-assets-v1";    // JS, CSS, rasmlar — sayt yangilanganda o‘chirilmaydi
 const LIB = "sofi-lib-v1";          // o‘zgarmaydigan katta kutubxonalar (three.js, qo‘l tanish modeli)
-const NAV_TIMEOUT = 3500;
+const DATA = "sofi-data-v1";        // Supabase'dan o'qilgan ma'lumotlarning oxirgi nusxasi (oflayn uchun)
+const NAV_TIMEOUT = 3500, DATA_TIMEOUT = 5000;
 const CORE = [
   "./", "index.html", "kurslar.html", "competitions.html", "jadidlar.html", "ranking.html",
   "games.html", "shop.html", "amaliy.html", "contact.html", "sertifikat.html", "onatili-sertifikat.html", "xalqaro.html", "vlab.html", "ar-xona.html", "ar-uy.html",
@@ -30,7 +35,7 @@ async function pruneAssets() {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== ASSETS && k !== LIB).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== ASSETS && k !== LIB && k !== DATA && k !== "sofi-meta").map((k) => caches.delete(k))))
       .then(() => pruneAssets().catch(() => {}))
       .then(() => self.clients.claim())
   );
@@ -41,14 +46,54 @@ function putSafe(cacheName, req, res) {
   return res;
 }
 
+// ---------- Oflayn paket: hamma fayllarni orqa fonda yuklab qo'yish ----------
+let warming = null;
+const cacheFor = (u) => (u.includes("/lib/") ? LIB : /\.html?($|\?)/.test(u) || u.endsWith("/") ? CACHE : ASSETS);
+async function warm(heavyOk) {
+  const meta = await caches.open("sofi-meta");
+  let list; try { list = await (await fetch("offline-list.json", { cache: "no-store" })).json(); } catch (e) { return; }
+  const key = "done-" + list.v + (heavyOk ? "-h" : ""), doneRes = await meta.match(key);
+  if (doneRes) return;
+  const urls = list.core.concat(heavyOk ? list.heavy : []).map((u) => new URL(u, self.registration.scope).href);
+  let i = 0, fails = 0;
+  async function worker() {
+    while (i < urls.length) {
+      const u = urls[i++], cn = cacheFor(u), c = await caches.open(cn);
+      if (await c.match(u)) continue;
+      try { const res = await fetch(u, { cache: "no-cache" }); if (res.ok) await c.put(u, res); else fails++; } catch (e) { fails++; }
+    }
+  }
+  await Promise.all([worker(), worker(), worker()]);
+  if (!fails) await meta.put(key, new Response("1"));
+}
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.t === "warm" && !warming) warming = warm(!!e.data.heavy).catch(() => {}).finally(() => { warming = null; });
+  if (warming) e.waitUntil(warming);
+});
+
+// ---------- Supabase ma'lumotlari: internet sekin/yo'q bo'lsa oxirgi nusxa ----------
+function dataFetch(e, req) {
+  const net = fetch(req).then((res) => { if (res && res.ok) { const cp = res.clone(); caches.open(DATA).then((c) => c.put(req.url, cp)).catch(() => {}); } return res; });
+  e.waitUntil(net.catch(() => {}));
+  return new Promise((resolve) => {
+    let done = false; const fin = (r) => { if (!done && r) { done = true; resolve(r); } };
+    const fallback = () => caches.open(DATA).then((c) => c.match(req.url));
+    net.then(fin, () => fallback().then((h) => fin(h || Response.error())));
+    setTimeout(() => fallback().then((h) => fin(h)), DATA_TIMEOUT);
+  });
+}
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   const url = new URL(req.url);
-  if (req.method !== "GET" || url.origin !== location.origin) return; // Supabase, Telegram — kesh qilinmaydi
+  if (req.method === "GET" && url.hostname.endsWith(".supabase.co") && (url.pathname.startsWith("/rest/v1/") || url.pathname.startsWith("/storage/v1/object/public/"))) {
+    e.respondWith(dataFetch(e, req)); return;
+  }
+  if (req.method !== "GET" || url.origin !== location.origin) return; // Supabase yozish, Telegram — kesh qilinmaydi
 
   // lib/ — keshdan, qayta yuklamasdan
   if (url.pathname.includes("/lib/")) {
-    e.respondWith(caches.open(LIB).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => putSafe(LIB, req, res)))));
+    e.respondWith(caches.open(LIB).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => putSafe(LIB, req, res)).catch(() => c.match(req, { ignoreSearch: true })))));
     return;
   }
 
@@ -71,7 +116,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     caches.match(req).then((hit) => {
       if (hit && versioned) return hit;
-      const net = fetch(req).then((res) => putSafe(ASSETS, req, res)).catch(() => hit);
+      const net = fetch(req).then((res) => putSafe(ASSETS, req, res)).catch(() => hit || caches.match(req, { ignoreSearch: true }));
       if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
       return net;
     })
