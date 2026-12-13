@@ -28,7 +28,7 @@
     let name = (prof.full_name || "Foydalanuvchi").trim();
     const busy = new Set((D.students || []).map((x) => x.name).concat((D.teachers || []).map((x) => x.name)));
     if (busy.has(name)) name += " ·G"; // markaz o'quvchisi nomi bilan adashmasin
-    const cls = prof.role === "teacher" ? "Ustoz (yangi)" : prof.role === "parent" ? "Ota-ona" : gradeTxt(prof.grade) || "Mehmon";
+    const cls = prof.is_admin ? "Markaz rahbari" : prof.role === "teacher" ? (prof.teacher_status === "approved" ? "Ustoz" : "Ustoz (tasdiq kutilmoqda)") : prof.role === "parent" ? "Ota-ona" : gradeTxt(prof.grade) || "Mehmon";
     A.save({ name, cls, role: "student" });
   }
 
@@ -88,6 +88,7 @@
       document.getElementById("hsSave").onclick = async (e) => {
         keep(); e.currentTarget.disabled = true; e.currentTarget.textContent = "Saqlanmoqda…";
         const row = { full_name: st.full_name, role: st.role, grade: st.role === "teacher" ? null : st.grade || null, subjects: st.subjects, school: st.role === "teacher" ? st.school : null, experience: st.role === "teacher" ? st.experience : null, child_name: st.role === "parent" ? st.child_name : null, onboarded: true };
+        if (prof.is_admin) row.teacher_status = st.role === "teacher" ? "approved" : "none"; // admin o'zini o'zi tasdiqlaydi
         const { data, error } = await sb.from("profiles").update(row).eq("id", session.user.id).select().single();
         if (error) { alert("Saqlanmadi: " + error.message); draw(); return; }
         prof = data; syncSite(); profileView(st.role === "student" && !prof.legacy_name);
@@ -133,7 +134,7 @@
         <div class="hs-av">${av}</div>
         <h2>${esc(prof.full_name || "Foydalanuvchi")}</h2>
         <p class="hs-sub">${esc(session.user.email || "")}</p>
-        <div class="hs-tags"><span class="hs-badge">${ri} ${rt}</span>${prof.grade ? `<span class="hs-badge">${gradeTxt(prof.grade)}</span>` : ""}${ts}${prof.legacy_name ? `<span class="hs-badge ok">🎓 Markaz o‘quvchisi</span>` : ""}</div>
+        <div class="hs-tags">${prof.is_admin ? `<span class="hs-badge wait">🛡 Admin</span>` : ""}<span class="hs-badge">${ri} ${rt}</span>${prof.grade ? `<span class="hs-badge">${gradeTxt(prof.grade)}</span>` : ""}${ts}${prof.legacy_name ? `<span class="hs-badge ok">🎓 Markaz o‘quvchisi</span>` : ""}</div>
         ${prof.subjects && prof.subjects.length ? `<div class="hs-chips small">${prof.subjects.map((s) => `<span class="hs-chip on">${SUBJ_N[s] || esc(s)}</span>`).join("")}</div>` : ""}
         ${prof.school ? `<p class="hs-sub">🏫 ${esc(prof.school)}${prof.experience ? " · " + esc(prof.experience) : ""}</p>` : ""}
         ${prof.child_name ? `<p class="hs-sub">👧 Farzandim: ${esc(prof.child_name)}</p>` : ""}
