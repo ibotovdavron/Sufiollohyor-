@@ -150,6 +150,10 @@
         ${prof.legacy_name ? `<p class="hs-sub">🔗 Bog‘langan: <b>${esc(prof.legacy_name)}</b></p>` : ""}
         ${prof.role === "teacher" && prof.teacher_status === "rejected" ? `<div class="hs-warn">ℹ️ <span><b>So‘rovingiz rad etildi.</b>${prof.teacher_note ? " Sabab: " + esc(prof.teacher_note) : ""} Ma’lumotlarni to‘g‘rilab saqlasangiz, so‘rov qayta yuboriladi.</span></div>` : ""}
       </section>
+      ${prof.is_admin || (prof.role === "teacher" && prof.teacher_status === "approved") ? `<a class="hs-card hs-admin" href="kabinet.html"><em>🧑‍🏫</em><span><b>O‘qituvchi kabineti</b><small>Sinflar, vazifalar va yulduz berish</small></span><s>›</s></a>` : ""}
+      ${prof.role === "student" ? `<section class="hs-card" id="hsCls"><h3>🏫 Sinflarim</h3><p class="hs-sub">Ustozingiz bergan 6 belgili kod bilan sinfga qo‘shiling — vazifalar shu yerda chiqadi.</p>
+        <form class="sc-join" id="scJoin"><input class="hs-in" maxlength="6" placeholder="KOD" aria-label="Sinf kodi" autocomplete="off" autocapitalize="characters"><button class="hs-btn" type="submit">Qo‘shilish</button></form>
+        <p class="hs-err" id="scErr"></p><div id="scList"></div></section>` : ""}
       ${prof.is_admin ? `<button type="button" class="hs-card hs-admin" id="hsAdm"><em>🛡</em><span><b>Admin: o‘qituvchilarni tasdiqlash</b><small>Yangi so‘rovlarni ko‘rib chiqing</small></span><i id="hsAdmN" hidden></i><s>›</s></button>` : ""}
       ${prof.role === "student" && !prof.legacy_name ? `<section class="hs-card"><h3>🎓 Markazda o‘qiysizmi?</h3><p class="hs-sub">Eski akkauntingizni bog‘lang — yulduzlar, natijalar va o‘yinlaringiz shu hisobga o‘tadi.</p><div id="hsLink">${askLink ? "" : `<button type="button" class="hs-btn ghost" id="hsLinkOpen">🔗 Eski akkauntni bog‘lash</button>`}</div></section>` : ""}
       <section class="hs-card hs-acts">
@@ -160,12 +164,64 @@
       </section>`;
     const lb = document.getElementById("hsLink"); if (lb) { if (askLink) linkBox(lb); const o = document.getElementById("hsLinkOpen"); if (o) o.onclick = () => linkBox(lb); }
     document.getElementById("hsEdit").onclick = wizard;
+    if (document.getElementById("hsCls")) classesBox();
     const adm = document.getElementById("hsAdm");
     if (adm) {
       adm.onclick = () => { history.replaceState(null, "", "#ustozlar"); adminView(); };
       sb.from("profiles").select("id", { count: "exact", head: true }).eq("role", "teacher").eq("teacher_status", "pending").then(({ count }) => { const n = document.getElementById("hsAdmN"); if (n && count) { n.textContent = count; n.hidden = false; } });
     }
     document.getElementById("hsOut").onclick = async () => { await sb.auth.signOut(); if (window.SofiAuth) window.SofiAuth.logout(); session = prof = null; loginView(); };
+  }
+
+  // ---------- O'quvchi: sinflarim va vazifalar ----------
+  const JOIN = "sofi_join_code";
+  async function classesBox() {
+    const form = document.getElementById("scJoin"), inp = form.querySelector("input"), err = document.getElementById("scErr"), box = document.getElementById("scList");
+    const MON = ["yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek"];
+    const d = (x) => { const t = new Date(x); return `${t.getDate()}-${MON[t.getMonth()]}`; };
+    const today = new Date().toISOString().slice(0, 10);
+    async function draw(flash) {
+      const { data: cls, error } = await sb.rpc("my_classes");
+      if (error) { box.innerHTML = `<p class="hs-err">⚠ ${esc(error.message)}</p>`; return; }
+      if (!cls || !cls.length) { box.innerHTML = flash ? `<div class="hs-ok">${esc(flash)}</div>` : ""; return; }
+      const ids = cls.map((c) => c.id);
+      const [{ data: tasks }, { data: done }] = await Promise.all([
+        sb.from("assignments").select("id, class_id, title, body, link, due, created_at").in("class_id", ids).order("created_at", { ascending: false }),
+        sb.from("assignment_done").select("assignment_id").eq("student_id", session.user.id)
+      ]);
+      const mine = new Set((done || []).map((x) => x.assignment_id));
+      box.innerHTML = (flash ? `<div class="hs-ok">${esc(flash)}</div>` : "") + cls.map((c) => {
+        const ts = (tasks || []).filter((t) => t.class_id === c.id);
+        return `<div class="sc-class"><h4>${esc(c.name)}<em>⭐ ${c.stars}</em></h4><small>👨‍🏫 ${esc(c.teacher || "Ustoz")}${c.subject ? " · " + esc(c.subject) : ""}</small>
+          ${ts.length ? ts.map((t) => `<label class="sc-task${mine.has(t.id) ? " done" : ""}"><input type="checkbox" data-t="${t.id}"${mine.has(t.id) ? " checked" : ""}><div><b>${esc(t.title)}</b>${t.body ? `<small>${esc(t.body)}</small>` : ""}${t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener">🔗 Ochish</a>` : ""}<small>${d(t.created_at)}${t.due ? ` · ⏰ muddat ${d(t.due)}${t.due < today && !mine.has(t.id) ? " ❗" : ""}` : ""}</small></div></label>`).join("") : `<p class="hs-sub">Hozircha vazifa yo‘q 🎉</p>`}
+          <button type="button" class="sc-leave" data-leave="${c.id}">Sinfdan chiqish</button></div>`;
+      }).join("");
+      box.querySelectorAll("[data-t]").forEach((cb) => (cb.onchange = async () => {
+        const id = Number(cb.dataset.t);
+        const r = cb.checked ? await sb.from("assignment_done").insert({ assignment_id: id, student_id: session.user.id }) : await sb.from("assignment_done").delete().eq("assignment_id", id).eq("student_id", session.user.id);
+        if (r.error) { cb.checked = !cb.checked; alert(r.error.message); return; }
+        cb.closest(".sc-task").classList.toggle("done", cb.checked);
+      }));
+      box.querySelectorAll("[data-leave]").forEach((b) => (b.onclick = async () => {
+        const c = cls.find((x) => x.id === Number(b.dataset.leave));
+        if (!confirm(`«${c.name}» sinfidan chiqasizmi?`)) return;
+        const { error: e } = await sb.from("class_members").delete().eq("class_id", c.id).eq("student_id", session.user.id);
+        if (e) return alert(e.message);
+        draw("Sinfdan chiqdingiz");
+      }));
+    }
+    async function join(code) {
+      err.textContent = "";
+      const { data, error } = await sb.rpc("join_class", { p_code: code });
+      try { localStorage.removeItem(JOIN); } catch (e) { /* bo'sh */ }
+      if (error) { err.textContent = "⚠ " + error.message; return; }
+      if (!data.ok) { err.textContent = { code: "⚠ Bunday kod topilmadi. Ustozingizdan qayta so‘rang.", own: "Bu o‘zingizning sinfingiz." }[data.err] || "⚠ Qo‘shilib bo‘lmadi"; return; }
+      inp.value = "";
+      draw(`✅ «${data.name}» sinfiga qo‘shildingiz${data.teacher ? " (ustoz: " + data.teacher + ")" : ""}`);
+    }
+    form.onsubmit = (e) => { e.preventDefault(); const c = inp.value.trim().toUpperCase(); if (c.length === 6) join(c); else err.textContent = "Kod 6 ta belgidan iborat"; };
+    let pend = null; try { pend = localStorage.getItem(JOIN); } catch (e) { /* bo'sh */ }
+    if (pend) { inp.value = pend; join(pend); } else draw();
   }
 
   // ---------- Admin: o'qituvchilarni tasdiqlash ----------
@@ -232,6 +288,8 @@
   async function start() {
     const q = new URLSearchParams(location.search + "&" + location.hash.slice(1));
     const urlErr = q.get("error_description");
+    const kod = (q.get("kod") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+    if (kod) { try { localStorage.setItem(JOIN, kod); } catch (e) { /* bo'sh */ } history.replaceState(null, "", location.pathname); }
     const { data } = await sb.auth.getSession();
     session = data.session;
     if (q.has("code") || q.has("error") || location.hash.includes("access_token")) history.replaceState(null, "", location.pathname + (location.hash === "#ustozlar" ? location.hash : ""));

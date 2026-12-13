@@ -7,14 +7,14 @@
      (sekin-asta, 3 tadan) — keyin ilova internetsiz ham to'liq ishlaydi.
    - Supabase ma'lumotlari (o'qish): internetdan olinadi, 5 soniyada javob bo'lmasa yoki internet yo'q bo'lsa —
      oxirgi saqlangan nusxa ko'rsatiladi. */
-const CACHE = "sofi-v150";          // sahifalar (HTML)
+const CACHE = "sofi-v151";          // sahifalar (HTML)
 const ASSETS = "sofi-assets-v1";    // JS, CSS, rasmlar — sayt yangilanganda o‘chirilmaydi
 const LIB = "sofi-lib-v1";          // o‘zgarmaydigan katta kutubxonalar (three.js, qo‘l tanish modeli)
 const DATA = "sofi-data-v1";        // Supabase'dan o'qilgan ma'lumotlarning oxirgi nusxasi (oflayn uchun)
 const NAV_TIMEOUT = 3500, DATA_TIMEOUT = 5000;
 const CORE = [
   "./", "index.html", "kurslar.html", "competitions.html", "jadidlar.html", "ranking.html",
-  "games.html", "shop.html", "amaliy.html", "contact.html", "sertifikat.html", "onatili-sertifikat.html", "xalqaro.html", "vlab.html", "ar-xona.html", "ar-uy.html", "hisob.html",
+  "games.html", "shop.html", "amaliy.html", "contact.html", "sertifikat.html", "onatili-sertifikat.html", "xalqaro.html", "vlab.html", "ar-xona.html", "ar-uy.html", "hisob.html", "kabinet.html",
   "assets/markaz-logo-sm.jpg", "assets/icons/icon-192.png"
 ];
 

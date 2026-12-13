@@ -1,0 +1,51 @@
+/* O‘qituvchi kabineti (kabinet.js) va Hisobim → «Sinflarim» */
+#kbApp { max-width: 640px; margin: 0 auto; padding: 22px 16px 120px; display: grid; gap: 14px; }
+.kb-hero { display: flex; gap: 14px; align-items: center; }
+.kb-ico { font-size: 44px; flex: none; }
+.kb-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.kb-class { display: grid; gap: 6px; text-align: left; padding: 16px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); color: var(--white); font: inherit; cursor: pointer; }
+.kb-class:hover { border-color: var(--green); }
+.kb-class b { font-size: 18px; } .kb-class small { color: var(--muted); }
+.kb-stats { display: flex; gap: 12px; font-size: 13.5px; color: var(--muted); }
+.kb-code code, .kb-codebox code { font-family: ui-monospace, monospace; letter-spacing: .12em; color: var(--green); font-weight: 800; }
+.kb-codebox { display: grid; gap: 6px; justify-items: center; margin: 10px 0 4px; padding: 14px; border-radius: 16px; border: 1px dashed var(--green); background: color-mix(in srgb, var(--green) 7%, transparent); text-align: center; }
+.kb-codebox > span { color: var(--muted); font-size: 13px; }
+.kb-codebox code { font-size: 34px; }
+.kb-codebox small { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.kb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kb-mini { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--white); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; text-decoration: none; justify-self: start; }
+.kb-people { display: grid; gap: 6px; margin-top: 10px; }
+.kb-p { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; }
+.kb-p:has(input:checked) { border-color: var(--green); background: color-mix(in srgb, var(--green) 10%, var(--bg)); }
+.kb-p input { width: 20px; height: 20px; accent-color: var(--green); flex: none; }
+.ta-av.sm { width: 36px; height: 36px; font-size: 16px; }
+.kb-pn { display: grid; flex: 1; min-width: 0; } .kb-pn b { font-size: 15px; } .kb-pn small { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kb-st { font-style: normal; font-weight: 800; color: #ffd75e; white-space: nowrap; }
+.kb-x { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 13px; }
+.kb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.kb-chips button { padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--white); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.kb-chips button.on { border-color: var(--green); background: var(--green); color: #02140e; }
+.kb-chips button.neg.on { border-color: #ff6b6b; background: #ff6b6b; }
+.kb-task { gap: 8px; }
+.kb-tt { display: flex; align-items: flex-start; gap: 10px; justify-content: space-between; } .kb-tt b { font-size: 16.5px; }
+.kb-tb { margin: 0; color: var(--muted); white-space: pre-wrap; font-size: 14.5px; line-height: 1.45; }
+.kb-link { color: var(--green); font-size: 14px; word-break: break-all; }
+.kb-late { color: #ff8a8a; }
+.kb-bar { height: 6px; border-radius: 99px; background: var(--bg); overflow: hidden; } .kb-bar i { display: block; height: 100%; background: var(--green); }
+.kb-who { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13.5px; color: var(--muted); } .kb-who .ok { color: var(--white); }
+.kb-danger { color: #ff8a8a !important; border-color: rgba(255, 107, 107, .5) !important; }
+textarea.hs-in { resize: vertical; min-height: 70px; }
+/* Hisobim → Sinflarim (o'quvchi) */
+.sc-join { display: flex; gap: 8px; } .sc-join input { flex: 1; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+.sc-join button { flex: none; width: auto; margin: 0; padding: 0 18px; }
+.sc-class { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sc-class h4 { margin: 0; color: var(--white); font-size: 16px; display: flex; justify-content: space-between; gap: 8px; }
+.sc-class h4 em { font-style: normal; color: #ffd75e; white-space: nowrap; }
+.sc-class > small { color: var(--muted); }
+.sc-task { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+.sc-task input { width: 22px; height: 22px; accent-color: var(--green); flex: none; margin-top: 1px; }
+.sc-task div { display: grid; gap: 3px; min-width: 0; } .sc-task b { font-size: 14.5px; } .sc-task small { color: var(--muted); font-size: 12.5px; white-space: pre-wrap; }
+.sc-task a { color: var(--green); font-size: 13px; word-break: break-all; }
+.sc-task.done b { text-decoration: line-through; opacity: .6; }
+.sc-leave { margin-top: 8px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; padding: 0; }
+a.hs-admin { text-decoration: none; }
