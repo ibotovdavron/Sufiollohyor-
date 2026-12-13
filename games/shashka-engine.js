@@ -136,9 +136,22 @@
       return n;
     }
 
+    // Bot qidiruvi uchun: holatni saqlash va qaytarish
+    function save() {
+      return { B: B.map((row) => row.map((p) => (p ? { c: p.c, k: p.k } : null))), turnC, cont, ghosts: ghosts.slice(), n: hist.length,
+        cur: cur && { ...cur, path: cur.path.slice() }, quiet, reps: new Map(reps) };
+    }
+    function restore(st) {
+      B = st.B.map((row) => row.map((p) => (p ? { c: p.c, k: p.k } : null)));
+      turnC = st.turnC; cont = st.cont; ghosts = st.ghosts.slice(); hist.length = st.n;
+      cur = st.cur && { ...st.cur, path: st.cur.path.slice() }; quiet = st.quiet; reps = new Map(st.reps);
+    }
+
     reset();
     return {
       reset,
+      save,
+      restore,
       turn: () => turnC,
       move,
       moves: ({ square } = {}) => allSteps().filter((s) => !square || s.from === square),

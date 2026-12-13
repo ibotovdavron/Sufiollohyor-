@@ -25,8 +25,9 @@
   const START_RATING = 1200;
   // Mehmonlar (markaz o'quvchisi emas) o'ynaydi, lekin reyting olmaydi
   const isMehmon = (p) => !!p && (p.role === "guest" || p.cls === "Mehmon");
-  const rtText = (p) => (isMehmon(p) ? "reytingsiz" : (p && p.rating) || START_RATING);
-  const ratedGame = (S) => !!(S && S.players.w && S.players.b && !isMehmon(S.players.w) && !isMehmon(S.players.b));
+  const isBot = (p) => !!p && !!p.bot;
+  const rtText = (p) => (isBot(p) ? "🤖 reytingsiz" : isMehmon(p) ? "reytingsiz" : (p && p.rating) || START_RATING);
+  const ratedGame = (S) => !!(S && S.players.w && S.players.b && !isMehmon(S.players.w) && !isMehmon(S.players.b) && !isBot(S.players.w) && !isBot(S.players.b));
   const GLYPH = { w: { k: "⚪", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" }, b: { k: "⚫", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" } };
   const VALUE = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const REASONS = {
@@ -47,6 +48,25 @@
     if (!window.Chess) await loadScript("lib/chess.js?v=1");
     if (!window.SofiBoard3D) await loadScript("games/chess3d.js?v=3");
   })().catch((e) => { libs = null; throw e; }));
+
+  // ---------- Bot: alohida oqimda o'ylaydi (games/bot-worker.js), reyting yozilmaydi ----------
+  const BOT_LV = [null, { n: "Oson", i: "🙂" }, { n: "O‘rta", i: "😎" }, { n: "Qiyin", i: "🧠" }];
+  let botWorker = null, botSeq = 0;
+  const botWait = new Map();
+  function botAsk(moves, level) {
+    return new Promise((res) => {
+      try {
+        if (!botWorker) {
+          botWorker = new Worker("games/bot-worker.js?v=1");
+          botWorker.onmessage = (e) => { const f = botWait.get(e.data.id); if (f) { botWait.delete(e.data.id); f(e.data.move); } };
+          botWorker.onerror = () => { botWait.forEach((f) => f(null)); botWait.clear(); botWorker = null; };
+        }
+        const id = ++botSeq;
+        botWait.set(id, res);
+        botWorker.postMessage({ id, game: "chess", moves, level });
+      } catch (e) { res(null); }
+    });
+  }
 
   // ---------- Ovoz ----------
   const sfx = {
@@ -281,7 +301,7 @@
   const main = () => $("#csMain", root);
 
   // ---------- Menyu ----------
-  let menuState = { tc: "10+0", color: "r" };
+  let menuState = { tc: "10+0", color: "r", lv: 2, bcol: "w" };
   async function openMenu(focus = "new") {
     const m = openRoot();
     root.dataset.screen = "menu";
@@ -290,6 +310,20 @@
     else if (G.session.name) Rating.get(G.session.name).then((r) => { const el = $("#csMyR", root || document.createElement("i")); if (el) el.textContent = r.rating; });
     m.innerHTML = `
       <div class="cs-menu">
+        <div class="cs-col">
+        <section class="cs-panel cs-new cs-botp" id="csBotP">
+          <h2>🤖 Bot bilan o‘ynash</h2>
+          <p class="cs-muted">Raqib kutmasdan darhol o‘ynang. Bot bilan o‘yinlar <b>reytingga qo‘shilmaydi</b>.</p>
+          <div class="cs-label">Daraja</div>
+          <div class="cs-chips" id="csLv">${[1, 2, 3].map((l) => `<button type="button" class="cs-chip ${l === menuState.lv ? "on" : ""}" data-lv="${l}"><b>${BOT_LV[l].i}</b><small>${BOT_LV[l].n}</small></button>`).join("")}</div>
+          <div class="cs-label">Rangingiz</div>
+          <div class="cs-chips">
+            <button type="button" class="cs-chip ${menuState.bcol === "w" ? "on" : ""}" data-bcol="w"><b>⚪</b><small>Oq</small></button>
+            <button type="button" class="cs-chip ${menuState.bcol === "r" ? "on" : ""}" data-bcol="r"><b>🎲</b><small>Tasodifiy</small></button>
+            <button type="button" class="cs-chip ${menuState.bcol === "b" ? "on" : ""}" data-bcol="b"><b>⚫</b><small>Qora</small></button>
+          </div>
+          <button class="cs-btn gold big" id="csBotGo" type="button">🤖 Bot bilan boshlash</button>
+        </section>
         <section class="cs-panel cs-new" id="csNew">
           <h2>♟ Do‘st bilan o‘ynash</h2>
           <p class="cs-muted">Xona oching va do‘stingizga kodni ayting yoki taklif yuboring. Xona hammaga ko‘rinadi — boshqalar kuzatib turishi mumkin.</p>
@@ -307,6 +341,7 @@
             <button class="cs-btn" type="submit">Kirish</button>
           </form>
         </section>
+        </div>
         <div class="cs-col">
         <section class="cs-panel" id="csRooms">
           <h2>📡 Xonalar</h2>
@@ -321,6 +356,12 @@
       </div>`;
     $$("[data-tc]", m).forEach((b) => (b.onclick = () => { menuState.tc = b.dataset.tc; $$("[data-tc]", m).forEach((x) => x.classList.toggle("on", x === b)); }));
     $$("[data-col]", m).forEach((b) => (b.onclick = () => { menuState.color = b.dataset.col; $$("[data-col]", m).forEach((x) => x.classList.toggle("on", x === b)); }));
+    $$("[data-lv]", m).forEach((b) => (b.onclick = () => { menuState.lv = +b.dataset.lv; $$("[data-lv]", m).forEach((x) => x.classList.toggle("on", x === b)); }));
+    $$("[data-bcol]", m).forEach((b) => (b.onclick = () => { menuState.bcol = b.dataset.bcol; $$("[data-bcol]", m).forEach((x) => x.classList.toggle("on", x === b)); }));
+    $("#csBotGo", m).onclick = async () => {
+      if (!(await needName()) || !root) return;
+      createRoom("inf", menuState.bcol, { bot: menuState.lv });
+    };
     $("#csCreate", m).onclick = async () => {
       if (!(await needName()) || !root) return;
       createRoom(menuState.tc, menuState.color);
@@ -379,12 +420,13 @@
     main().innerHTML = `<div class="cs-wait"><span class="cs-spin"></span><p>Xona ochilmoqda…</p></div>`;
     let room = null;
     try {
-      await Promise.all([loadLibs(), window.SofiNet.init()]);
+      await Promise.all([loadLibs(), opt.bot ? null : window.SofiNet.init()]);
     } catch (e) {
       main().innerHTML = `<div class="cs-wait"><p>❌ O‘yin fayllari yuklanmadi. Internetni tekshiring.</p></div>`;
       return;
     }
     if (!root) return;
+    const BOT = opt.bot || 0;
     const myRating = isMehmon(me) ? null : (await Rating.get(me.name)).rating;
     const tc = tcById(tcId);
     const myColor = colorPref === "r" ? (Math.random() < 0.5 ? "w" : "b") : colorPref;
@@ -395,6 +437,8 @@
       result: null, draw: null, rematch: { w: false, b: false }, viewers: 0, gameId: null, deltas: null, startedAt: 0, tn: TN
     };
     S.players[myColor] = { name: me.name, cls: me.cls, cid: me.cid, rating: myRating };
+    if (BOT) S.players[myColor === "w" ? "b" : "w"] = { name: "🤖 Bot · " + BOT_LV[BOT].n, cls: "Kompyuter", cid: "bot", rating: null, bot: true };
+    const botColor = () => ["w", "b"].find((c) => S.players[c] && S.players[c].bot) || null;
     const chess = new window.Chess();
     const seen = { w: Date.now(), b: Date.now() };
     let ui = null;
@@ -408,7 +452,7 @@
     };
     const deliver = (msg) => { if (room) room.send(msg); if (ui) ui.onMsg(msg); };
     const push = () => deliver(snap());
-    const announce = () => api.send({
+    const announce = () => BOT ? null : api.send({
       t: "cs-room", code, host: me.name, hostCid: me.cid, hostRating: myRating, tc: tc.id, phase: S.phase,
       w: S.players.w && S.players.w.name, b: S.players.b && S.players.b.name,
       wr: S.players.w && S.players.w.rating, br: S.players.b && S.players.b.rating,
@@ -427,6 +471,7 @@
       S.rematch = { w: false, b: false };
       S.gameId = code + "-" + Date.now().toString(36);
       push(); announce();
+      botThink();
     }
 
     async function finish(score, reason) {
@@ -458,6 +503,24 @@
       if (chess.insufficient_material()) return finish("1/2-1/2", "material");
       if (chess.in_draw()) return finish("1/2-1/2", "fifty");
       push(); announce();
+      botThink();
+    }
+
+    // Bot navbati: yurishni so'raydi va xuddi o'yinchidek yuboradi
+    let botBusy = false;
+    async function botThink() {
+      const bc = botColor();
+      if (!BOT || botBusy || S.phase !== "play" || chess.turn() !== bc) return;
+      botBusy = true;
+      const gid = S.gameId, ply = S.moves.length, t0 = Date.now();
+      let mv = await botAsk(S.moves.slice(), BOT);
+      if (!mv) { const all = chess.moves({ verbose: true }); const r = all[Math.floor(Math.random() * all.length)]; mv = r ? r.from + r.to + (r.promotion || "") : null; }
+      const wait = Math.max(0, 450 + Math.random() * 500 - (Date.now() - t0));
+      setTimeout(() => {
+        botBusy = false;
+        if (!root || !mv || S.gameId !== gid || S.moves.length !== ply || S.phase !== "play") return;
+        engine({ t: "move", code, cid: "bot", name: S.players[bc].name, ply, uci: mv });
+      }, wait);
     }
 
     function engine(m) {
@@ -497,6 +560,7 @@
           if (S.phase === "play" && c) finish(c === "w" ? "0-1" : "1-0", S.moves.length < 2 ? "abort" : "resign");
           break;
         case "draw-offer":
+          if (S.phase === "play" && c && BOT && !S.draw) { api.toast("🤖 Bot durangga rozi emas — oxirigacha o‘ynaymiz!"); break; }
           if (S.phase === "play" && c && !S.draw && S.moves.length >= 2) { S.draw = c; push(); }
           break;
         case "draw-answer":
@@ -507,6 +571,7 @@
         case "rematch":
           if (S.phase === "end" && c) {
             S.rematch[c] = true;
+            if (BOT && botColor()) S.rematch[botColor()] = true;
             if (S.rematch.w && S.rematch.b) {
               const w = S.players.w; S.players.w = S.players.b; S.players.b = w;
               startGame();
@@ -529,14 +594,14 @@
       if (viewers !== S.viewers) { S.viewers = viewers; push(); }
     }
 
-    try {
+    if (!BOT) try {
       room = await window.SofiNet.join("cs-" + code, { meta: { cid: me.cid, name: me.name, role: "host" }, onMsg: engine, onPresence });
     } catch (e) {
       main().innerHTML = `<div class="cs-wait"><p>❌ Xona ochib bo‘lmadi. Internetni tekshiring.</p><button class="cs-btn" type="button" id="csBack">Menyu</button></div>`;
       $("#csBack", root).onclick = () => openMenu();
       return;
     }
-    if (!root) { room.leave(); return; }
+    if (!root) { if (room) room.leave(); return; }
 
     // Soat va aloqa nazorati
     const tick = setInterval(() => {
@@ -554,7 +619,7 @@
         finish(hasMaterial ? (turn === "w" ? "0-1" : "1-0") : "1/2-1/2", "time");
         return;
       }
-      const opp = ["w", "b"].find((c) => S.players[c] && S.players[c].cid !== me.cid);
+      const opp = ["w", "b"].find((c) => S.players[c] && S.players[c].cid !== me.cid && !S.players[c].bot);
       if (opp && now - seen[opp] > 45000) finish(opp === "w" ? "0-1" : "1-0", S.moves.length < 2 ? "abort" : "left");
     }, 250);
     const beat = setInterval(() => { push(); announce(); }, 3000);
@@ -562,7 +627,7 @@
     onClose(() => {
       clearInterval(tick); clearInterval(beat);
       if (S.phase === "play") engine({ t: "leave", code, cid: me.cid });
-      api.send({ t: "cs-close", code });
+      if (!BOT) api.send({ t: "cs-close", code });
       if (room) setTimeout(() => room.leave(), 300);
     });
 
@@ -571,7 +636,7 @@
       if (msg.t === "react") { if (room) room.send(full); return; }
       engine(full);
     } });
-    push();
+    if (BOT) startGame(); else push();
   }
 
   /** Turnir o'yini: host — 1-o'yinchi (oq), mehmon — 2-o'yinchi */
@@ -844,7 +909,7 @@
       const active = S && S.phase === "play" && turn() === c;
       const ms = clockLeft(c);
       return `
-        <div class="cs-av ${c}">${p ? esc(initials(p.name)) : "?"}</div>
+        <div class="cs-av ${c}">${p ? (p.bot ? "🤖" : esc(initials(p.name))) : "?"}</div>
         <div class="cs-pi">
           <b>${p ? esc(p.name) : `<span class="cs-muted">Raqib kutilmoqda…</span>`}${p && p.cid === myCid ? ` <em class="cs-you">siz</em>` : ""}</b>
           <small>${GLYPH[c].k} ${c === "w" ? "Oq" : "Qora"}${p ? ` · <span class="cs-rt">${rtText(p)}</span>` : ""}${delta !== null && delta !== undefined ? ` <span class="cs-delta ${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "+" : ""}${delta}</span>` : ""}${p && p.cls ? ` · ${esc(p.cls)}` : ""}</small>
