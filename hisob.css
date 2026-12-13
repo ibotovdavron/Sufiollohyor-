@@ -110,3 +110,29 @@ select.hs-in { appearance: auto; }
 .kw-fine a { color: var(--green); }
 @media (max-width: 380px) { .kw-role small { display: none; } .kw-perks { grid-template-columns: 1fr; } }
 a.pf-out { display: inline-block; text-decoration: none; border-color: var(--line); background: var(--bg); color: var(--white); margin-right: 6px; }
+
+/* ===== Admin: o‘qituvchilarni tasdiqlash ===== */
+.hs-admin { display: flex; align-items: center; gap: 12px; width: 100%; font: inherit; color: var(--white); text-align: left; cursor: pointer; border-color: color-mix(in srgb, #f0b429 55%, transparent); background: linear-gradient(135deg, rgba(240, 180, 41, .14), transparent 70%), var(--panel); }
+.hs-admin em { font-style: normal; font-size: 30px; }
+.hs-admin span { flex: 1; display: grid; gap: 2px; } .hs-admin b { font-size: 16px; } .hs-admin small { color: var(--muted); font-size: 13px; }
+.hs-admin i { min-width: 26px; height: 26px; padding: 0 7px; display: grid; place-items: center; border-radius: 999px; background: #ef4444; color: #fff; font-style: normal; font-weight: 800; font-size: 13px; }
+.hs-admin s { text-decoration: none; font-size: 26px; color: var(--muted); }
+.ta-back { justify-self: start; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--white); font: inherit; font-weight: 700; cursor: pointer; }
+.ta-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+.ta-tabs button { display: grid; justify-items: center; gap: 4px; padding: 10px 4px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--white); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.ta-tabs button i { font-style: normal; font-size: 20px; font-weight: 800; }
+.ta-tabs button.on { border-color: var(--green); background: color-mix(in srgb, var(--green) 14%, var(--bg)); box-shadow: 0 0 0 2px var(--green) inset; }
+.ta-card { padding: 16px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); display: grid; gap: 10px; }
+.ta-top { display: flex; align-items: center; gap: 12px; }
+.ta-av { width: 52px; height: 52px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--green); color: #02140e; font-size: 22px; font-weight: 800; }
+.ta-av img { width: 100%; height: 100%; object-fit: cover; }
+.ta-who { display: grid; min-width: 0; } .ta-who b { font-size: 16.5px; } .ta-who small { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hs-chips.small.left { justify-content: flex-start; margin: 0; }
+.ta-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 13px; }
+.ta-note { margin: 0; padding: 8px 10px; border-radius: 10px; background: rgba(255, 107, 107, .1); color: #ff9b9b; font-size: 13.5px; }
+.ta-btns { display: flex; gap: 8px; }
+.ta-btns button { flex: 1; padding: 12px; border-radius: 12px; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
+.ta-ok { border: 0; background: var(--green); color: #02140e; }
+.ta-no { border: 1px solid rgba(255, 107, 107, .55); background: rgba(255, 107, 107, .08); color: #ff8a8a; }
+.ta-btns button:disabled { opacity: .5; }
+.ta-empty { text-align: center; } .ta-empty em { font-style: normal; font-size: 44px; } .ta-empty p { color: var(--muted); margin: 6px 0 0; }

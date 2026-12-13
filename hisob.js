@@ -138,7 +138,9 @@
         ${prof.school ? `<p class="hs-sub">🏫 ${esc(prof.school)}${prof.experience ? " · " + esc(prof.experience) : ""}</p>` : ""}
         ${prof.child_name ? `<p class="hs-sub">👧 Farzandim: ${esc(prof.child_name)}</p>` : ""}
         ${prof.legacy_name ? `<p class="hs-sub">🔗 Bog‘langan: <b>${esc(prof.legacy_name)}</b></p>` : ""}
+        ${prof.role === "teacher" && prof.teacher_status === "rejected" ? `<div class="hs-warn">ℹ️ <span><b>So‘rovingiz rad etildi.</b>${prof.teacher_note ? " Sabab: " + esc(prof.teacher_note) : ""} Ma’lumotlarni to‘g‘rilab saqlasangiz, so‘rov qayta yuboriladi.</span></div>` : ""}
       </section>
+      ${prof.is_admin ? `<button type="button" class="hs-card hs-admin" id="hsAdm"><em>🛡</em><span><b>Admin: o‘qituvchilarni tasdiqlash</b><small>Yangi so‘rovlarni ko‘rib chiqing</small></span><i id="hsAdmN" hidden></i><s>›</s></button>` : ""}
       ${prof.role === "student" && !prof.legacy_name ? `<section class="hs-card"><h3>🎓 Markazda o‘qiysizmi?</h3><p class="hs-sub">Eski akkauntingizni bog‘lang — yulduzlar, natijalar va o‘yinlaringiz shu hisobga o‘tadi.</p><div id="hsLink">${askLink ? "" : `<button type="button" class="hs-btn ghost" id="hsLinkOpen">🔗 Eski akkauntni bog‘lash</button>`}</div></section>` : ""}
       <section class="hs-card hs-acts">
         <a class="hs-btn" href="profile.html">📊 Yulduzlarim va natijalarim</a>
@@ -148,7 +150,63 @@
       </section>`;
     const lb = document.getElementById("hsLink"); if (lb) { if (askLink) linkBox(lb); const o = document.getElementById("hsLinkOpen"); if (o) o.onclick = () => linkBox(lb); }
     document.getElementById("hsEdit").onclick = wizard;
+    const adm = document.getElementById("hsAdm");
+    if (adm) {
+      adm.onclick = () => { history.replaceState(null, "", "#ustozlar"); adminView(); };
+      sb.from("profiles").select("id", { count: "exact", head: true }).eq("role", "teacher").eq("teacher_status", "pending").then(({ count }) => { const n = document.getElementById("hsAdmN"); if (n && count) { n.textContent = count; n.hidden = false; } });
+    }
     document.getElementById("hsOut").onclick = async () => { await sb.auth.signOut(); if (window.SofiAuth) window.SofiAuth.logout(); session = prof = null; loginView(); };
+  }
+
+  // ---------- Admin: o'qituvchilarni tasdiqlash ----------
+  async function adminView(tab = "pending", flash = "") {
+    app.innerHTML = `<div class="hs-load">⏳ Yuklanmoqda…</div>`;
+    const { data, error } = await sb.from("profiles").select("id, full_name, email, avatar_url, subjects, school, experience, teacher_status, teacher_note, teacher_reviewed_at, created_at, updated_at").eq("role", "teacher").order("updated_at", { ascending: false });
+    if (error) { app.innerHTML = `<div class="hs-card"><h2>⚠ Xatolik</h2><p class="hs-sub">${esc(error.message)}</p></div>`; return; }
+    const list = data || [];
+    const TABS = [["pending", "⏳ Kutilmoqda"], ["approved", "✅ Tasdiqlangan"], ["rejected", "✕ Rad etilgan"]];
+    const cnt = (k) => list.filter((t) => t.teacher_status === k).length;
+    const rows = list.filter((t) => t.teacher_status === tab);
+    const MON = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+    const date = (d) => { if (!d) return ""; const x = new Date(d); return `${x.getDate()}-${MON[x.getMonth()]}, ${x.getFullYear()}`; };
+    const card = (t) => `
+      <article class="ta-card" data-id="${t.id}">
+        <div class="ta-top">
+          <div class="ta-av">${t.avatar_url ? `<img src="${esc(t.avatar_url)}" alt="" referrerpolicy="no-referrer">` : esc((t.full_name || "?")[0])}</div>
+          <div class="ta-who"><b>${esc(t.full_name || "Ismsiz")}</b><small>${esc(t.email || "")}</small></div>
+        </div>
+        ${t.subjects && t.subjects.length ? `<div class="hs-chips small left">${t.subjects.map((s) => `<span class="hs-chip on">${SUBJ_N[s] || esc(s)}</span>`).join("")}</div>` : `<p class="hs-sub">Fan ko‘rsatilmagan</p>`}
+        <div class="ta-meta">${t.school ? `<span>🏫 ${esc(t.school)}</span>` : ""}${t.experience ? `<span>⏱ ${esc(t.experience)}</span>` : ""}<span>📅 ${date(t.updated_at || t.created_at)}</span></div>
+        ${t.teacher_note && tab === "rejected" ? `<p class="ta-note">Sabab: ${esc(t.teacher_note)}</p>` : ""}
+        <div class="ta-btns">
+          ${tab !== "approved" ? `<button type="button" class="ta-ok" data-act="approved">✅ Tasdiqlash</button>` : ""}
+          ${tab !== "rejected" ? `<button type="button" class="ta-no" data-act="rejected">${tab === "approved" ? "↩ Bekor qilish" : "✕ Rad etish"}</button>` : ""}
+        </div>
+      </article>`;
+    app.innerHTML = `
+      <button type="button" class="ta-back" id="taBack">← Hisobimga qaytish</button>
+      <section class="hs-card">
+        <h2>🛡 O‘qituvchilarni tasdiqlash</h2>
+        <p class="hs-sub">Tasdiqlangan o‘qituvchilar sinf ochish, vazifa berish va kurs yaratish imkoniga ega bo‘ladi.</p>
+        ${flash ? `<div class="hs-ok">${esc(flash)}</div>` : ""}
+        <div class="ta-tabs">${TABS.map(([k, t]) => `<button type="button" class="${k === tab ? "on" : ""}" data-tab="${k}">${t}<i>${cnt(k)}</i></button>`).join("")}</div>
+      </section>
+      ${rows.length ? rows.map(card).join("") : `<section class="hs-card ta-empty"><em>${tab === "pending" ? "🎉" : "📭"}</em><p>${tab === "pending" ? "Yangi so‘rov yo‘q — hammasi ko‘rib chiqilgan" : "Bu ro‘yxat hozircha bo‘sh"}</p></section>`}`;
+    document.getElementById("taBack").onclick = () => { history.replaceState(null, "", location.pathname); profileView(false); };
+    app.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => adminView(b.dataset.tab)));
+    app.querySelectorAll("[data-act]").forEach((b) => (b.onclick = async () => {
+      const id = b.closest(".ta-card").dataset.id, act = b.dataset.act, t = list.find((x) => x.id === id);
+      let note = null;
+      if (act === "rejected") {
+        note = prompt(`${t.full_name || "O‘qituvchi"} — ${tab === "approved" ? "tasdiqni bekor qilish" : "rad etish"} sababi (ixtiyoriy, o‘qituvchiga ko‘rinadi):`, "");
+        if (note === null) return;
+        note = note.trim() || null;
+      }
+      b.disabled = true;
+      const { error: e } = await sb.from("profiles").update({ teacher_status: act, teacher_note: note, teacher_reviewed_at: new Date().toISOString() }).eq("id", id);
+      if (e) { alert("Saqlanmadi: " + e.message); b.disabled = false; return; }
+      adminView(tab, act === "approved" ? `✅ ${t.full_name} tasdiqlandi` : `${t.full_name} — ${tab === "approved" ? "tasdiq bekor qilindi" : "rad etildi"}`);
+    }));
   }
 
   async function loadProfile() {
@@ -166,10 +224,10 @@
     const urlErr = q.get("error_description");
     const { data } = await sb.auth.getSession();
     session = data.session;
-    if (q.has("code") || q.has("error") || location.hash.includes("access_token")) history.replaceState(null, "", location.pathname);
+    if (q.has("code") || q.has("error") || location.hash.includes("access_token")) history.replaceState(null, "", location.pathname + (location.hash === "#ustozlar" ? location.hash : ""));
     if (!session) { loginView(urlErr ? decodeURIComponent(urlErr.replace(/\+/g, " ")) : ""); return; }
     try { await loadProfile(); } catch (e) { app.innerHTML = `<div class="hs-card"><h2>⚠ Xatolik</h2><p class="hs-sub">${esc(e.message || e)}</p><button type="button" class="hs-btn" onclick="location.reload()">🔄 Qayta urinish</button></div>`; return; }
-    if (!prof.onboarded) wizard(); else { syncSite(); profileView(false); }
+    if (!prof.onboarded) wizard(); else { syncSite(); if (prof.is_admin && location.hash === "#ustozlar") adminView(); else profileView(false); }
   }
   sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") { session = prof = null; } });
   start();
