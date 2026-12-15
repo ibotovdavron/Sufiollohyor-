@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020b09">
+  <meta name="description" content="Matematika milliy sertifikat imtihonlarida tushgan original savollar (2022–2024): sana, variant, javob kalitlari va elektron doska. Faqat o‘qituvchilar uchun.">
+  <title>Milliy sertifikat — original savollar | So‘fi Ollohyor</title>
+  <link rel="stylesheet" href="style.css?v=16">
+  <script>try{var t=localStorage.getItem("sofi_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="oqtoplam.css?v=3">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topinner">
+    <a class="brand" href="index.html">
+      <img class="brand-image" src="assets/markaz-logo-sm.jpg" alt="Markaz logotipi">
+      <span class="brand-name">SO‘FI OLLOHYOR<small>O‘QUV MARKAZI</small></span>
+    </a>
+    <div class="social">
+      <a href="sertifikat.html">← Milliy sertifikat</a>
+    </div>
+  </div>
+</header>
+
+<section class="oq-gate" id="oqGate"><div class="oq-gate-card"><em>📗</em><h2>Tekshirilmoqda…</h2></div></section>
+
+<main class="oq" id="oqApp" hidden>
+  <aside class="oq-side" id="oqSide">
+    <div class="oq-side-head">
+      <b>📜 Original savollar</b>
+      <small id="oqTotal"></small>
+      <input type="search" id="oqSearch" placeholder="Qidirish: 2024, 12.10 yoki matn…" autocomplete="off">
+    </div>
+    <nav class="oq-toc" id="oqToc"></nav>
+    <div class="oq-results" id="oqResults" hidden></div>
+  </aside>
+  <div class="oq-scrim" id="oqScrim"></div>
+
+  <section class="oq-main">
+    <div class="oq-top">
+      <button type="button" class="oq-btn ghost oq-menu" id="oqMenu" title="Imtihonlar">☰ Imtihonlar</button>
+      <div class="oq-topic">
+        <small id="oqBob"></small>
+        <h1 id="oqTitle">Yuklanmoqda…</h1>
+      </div>
+      <div class="oq-progress" id="oqProg"></div>
+    </div>
+
+    <details class="oq-notes" id="oqNotes" hidden>
+      <summary>ℹ️ Imtihon haqida</summary>
+      <div id="oqNotesBody"></div>
+    </details>
+
+    <div class="oq-nav">
+      <button type="button" class="oq-btn" id="oqPrev" title="Oldingi (←)">◀</button>
+      <div class="oq-chips" id="oqChips"></div>
+      <button type="button" class="oq-btn" id="oqNext" title="Keyingi (→)">▶</button>
+    </div>
+
+    <article class="oq-card" id="oqCard">
+      <div class="oq-card-head">
+        <span class="oq-num" id="oqNum"></span>
+        <span class="oq-code" id="oqCode"></span>
+        <span class="oq-tags" id="oqTags"></span>
+        <button type="button" class="oq-link" id="oqRawBtn">Asl matn</button>
+      </div>
+      <div class="oq-pre" id="oqPre" hidden></div>
+      <div class="oq-text" id="oqText"></div>
+      <pre class="oq-raw" id="oqRaw" hidden></pre>
+      <div class="oq-opts" id="oqOpts"></div>
+      <div class="oq-actions">
+        <button type="button" class="oq-btn main" id="oqCheck" disabled>✔ Tekshirish</button>
+        <button type="button" class="oq-btn ghost" id="oqShow">👁 Javobni ko‘rsatish</button>
+        <button type="button" class="oq-btn ghost" id="oqSolBtn" hidden>📝 Yechimni ko‘rsatish</button>
+        <span class="oq-verdict" id="oqVerdict" role="status"></span>
+      </div>
+      <div class="oq-sol" id="oqSol" hidden></div>
+    </article>
+
+    <section class="oq-board" id="oqBoard">
+      <div class="oq-board-strip" id="oqStrip"></div>
+      <div class="oq-bar" id="oqBar">
+        <button type="button" class="oq-t on" data-tool="pen" title="Qalam (P)">✏️</button>
+        <button type="button" class="oq-t" data-tool="marker" title="Marker — shaffof (M)">🖍️</button>
+        <button type="button" class="oq-t" data-tool="erase" title="O‘chirg‘ich (E)">🧽</button>
+        <span class="oq-sep"></span>
+        <button type="button" class="oq-t" data-tool="line" title="To‘g‘ri chiziq (L)">╱</button>
+        <button type="button" class="oq-t" data-tool="arrow" title="Strelka (A)">➚</button>
+        <button type="button" class="oq-t" data-tool="rect" title="To‘rtburchak (R)">▭</button>
+        <button type="button" class="oq-t" data-tool="ellipse" title="Aylana / ellips (O)">◯</button>
+        <button type="button" class="oq-t" data-tool="text" title="Matn yozish (T)">T</button>
+        <span class="oq-sep"></span>
+        <span class="oq-colors" id="oqColors"></span>
+        <span class="oq-sizes" id="oqSizes"></span>
+        <span class="oq-sep"></span>
+        <button type="button" class="oq-t" data-act="undo" title="Orqaga (Ctrl+Z)">↶</button>
+        <button type="button" class="oq-t" data-act="redo" title="Qaytarish (Ctrl+Y)">↷</button>
+        <button type="button" class="oq-t" data-act="clear" title="Doskani tozalash">🗑</button>
+        <span class="oq-sep"></span>
+        <select id="oqBg" title="Doska foni" aria-label="Doska foni">
+          <option value="dark">⬛ Qora doska</option>
+          <option value="green">🟩 Yashil doska</option>
+          <option value="white">⬜ Oq doska</option>
+          <option value="grid">▦ Katak daftar</option>
+          <option value="lines">☰ Chiziqli</option>
+        </select>
+        <button type="button" class="oq-t" data-act="grow" title="Doskani pastga uzaytirish">⤓</button>
+        <button type="button" class="oq-t" data-act="save" title="Rasm qilib saqlash">💾</button>
+        <button type="button" class="oq-t" data-act="full" title="To‘liq ekran (F)">⛶</button>
+      </div>
+      <div class="oq-canvas-wrap" id="oqWrap">
+        <canvas id="oqCanvas"></canvas>
+        <textarea class="oq-textin" id="oqTextIn" hidden rows="1" placeholder="Yozing… (Enter — tayyor)"></textarea>
+      </div>
+    </section>
+  </section>
+</main>
+
+<script src="lib/supabase.js"></script>
+<script src="config.js"></script>
+<script src="kirish.js?v=1"></script>
+<script src="oqtoplam-gate.js?v=2" data-key="ms_original" data-bin="ms-original-data.bin?v=1" data-js="oqtoplam.js?v=3" data-what="Milliy sertifikatda tushgan original savollar va javoblari"></script>
+<script>window.OQ_CFG = { img: "ms-img", ns: "ms", words: ["imtihon", "savol"] };</script>
+</body>
+</html>

@@ -3,11 +3,12 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const DATA = window.OQ_DATA || [];
-  const LET = ["A", "B", "C", "D", "E"];
+  const CFG = Object.assign({ img: "oq-img", ns: "oq" }, window.OQ_CFG || {});
+  const LET = ["A", "B", "C", "D", "E", "F"];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const store = {
-    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* xotira yo‘q */ } },
+    get(k, d) { try { const v = localStorage.getItem(CFG.ns + k.slice(2)); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(CFG.ns + k.slice(2), JSON.stringify(v)); } catch (e) { /* xotira yo‘q */ } },
   };
 
   /* ---------- PDF matnidan kelgan formulalarni chiroyli ko‘rsatish ---------- */
@@ -35,8 +36,9 @@
   const secs = [];
   DATA.forEach((b) => b.secs.forEach((s) => { s.bob = b.title; secs.push(s); }));
   const total = secs.reduce((n, s) => n + s.items.length, 0);
-  const keyed = secs.reduce((n, s) => n + s.items.filter((i) => i.k).length, 0);
-  $("oqTotal").textContent = `${secs.length} mavzu · ${total} misol · ${keyed} tasida javob kaliti bor`;
+  const keyed = secs.reduce((n, s) => n + s.items.filter((i) => i.k || i.ka).length, 0);
+  const WORDS = CFG.words || ["mavzu", "misol"];
+  $("oqTotal").textContent = `${secs.length} ${WORDS[0]} · ${total} ${WORDS[1]} · ${keyed} tasida javob kaliti bor`;
 
   const res = store.get("oq_res", {});           // { "1.2.1:5": "ok" | "no" }
   let S = 0, I = 0, chosen = -1, revealed = false;
@@ -49,7 +51,7 @@
     secs.forEach((s, si) => {
       if (s.bob !== last) { h += `<div class="oq-bob">${esc(s.bob)}</div>`; last = s.bob; }
       const ok = secStat(si);
-      h += `<button type="button" class="oq-sec${si === S ? " on" : ""}" data-s="${si}"><i>${esc(s.id)}</i><span>${esc(s.title)}</span><em class="${ok === s.items.length ? "done" : ""}">${ok ? ok + "/" : ""}${s.items.length}</em></button>`;
+      h += `<button type="button" class="oq-sec${si === S ? " on" : ""}" data-s="${si}"><i>${esc(s.tag || s.id)}</i><span>${esc(s.title)}</span><em class="${ok === s.items.length ? "done" : ""}">${ok ? ok + "/" : ""}${s.items.length}</em></button>`;
     });
     $("oqToc").innerHTML = h;
   }
@@ -61,11 +63,12 @@
     const box = $("oqResults");
     if (q.length < 2) { box.hidden = true; $("oqToc").hidden = false; return; }
     const isCode = /^\d{2}-\d/.test(q), found = [];
+    const hit = (it) => isCode ? it.c.startsWith(q) : (plain(it.t) + " " + it.c).toLowerCase().includes(q);
     for (let si = 0; si < secs.length && found.length < 80; si++) secs[si].items.forEach((it, i) => {
       if (found.length >= 80) return;
-      if (isCode ? it.c.startsWith(q) : plain(it.t).toLowerCase().includes(q)) found.push([si, i, it]);
+      if (hit(it)) found.push([si, i, it]);
     });
-    box.innerHTML = found.length ? found.map(([si, i, it]) => `<button type="button" class="oq-res" data-s="${si}" data-i="${i}"><b>${esc(secs[si].id)} · (${esc(it.c)})</b><span>${esc(plain(it.t).slice(0, 140))}</span></button>`).join("")
+    box.innerHTML = found.length ? found.map(([si, i, it]) => `<button type="button" class="oq-res" data-s="${si}" data-i="${i}"><b>${CFG.ns === "oq" ? esc(secs[si].id) + " · " : ""}(${esc(it.c)})</b><span>${esc(plain(it.t).slice(0, 140))}</span></button>`).join("")
       : `<div class="oq-res"><span>Hech narsa topilmadi</span></div>`;
     box.hidden = false; $("oqToc").hidden = true;
   });
@@ -91,7 +94,7 @@
   }
   function renderHead() {
     const s = secs[S];
-    $("oqBob").textContent = s.bob + " · " + s.id;
+    $("oqBob").textContent = s.bob + " · " + (s.sub || s.id);
     $("oqTitle").textContent = s.title;
     $("oqNotes").hidden = !s.notes;
     $("oqNotesBody").innerHTML = s.notes ? fmt(s.notes) : "";
@@ -121,16 +124,16 @@
     const it = secs[S].items[I];
     $("oqNum").textContent = it.x ? "Namuna" : (it.n || I + 1) + ".";
     $("oqCode").textContent = "(" + it.c + ")";
-    $("oqTags").innerHTML = (it.x ? "<span>📌 Yechimi bor</span>" : "") + (it.s ? "<span>★ Murakkab</span>" : "") + (it.k ? "" : "<span>Kalit yo‘q</span>");
+    $("oqTags").innerHTML = (it.x ? "<span>📌 Yechimi bor</span>" : "") + (it.s ? "<span>★ Murakkab</span>" : "") + (it.k || it.ka ? "" : "<span>Kalit yo‘q</span>");
     $("oqPre").hidden = !it.p; $("oqPre").innerHTML = it.p ? fmt(it.p) : "";
     $("oqText").innerHTML = imgHTML(it, I) || fmt(it.t) || "<i>(matn yo‘q)</i>";
     $("oqRaw").textContent = (it.t || "") + (it.o ? "\n\n" + it.o.map((o, i) => LET[i] + ") " + o.replace(/\n/g, " ⁄ ")).join("   ") : "");
     $("oqRaw").hidden = true; $("oqText").hidden = false; $("oqRawBtn").classList.remove("on");
     $("oqOpts").classList.toggle("lt", !!(it.im && it.o));
-    $("oqOpts").innerHTML = it.o ? it.o.map((o, i) => `<button type="button" class="oq-opt" data-i="${i}" title="${esc(LET[i] + ") " + o.replace(/\n/g, " "))}"><b>${LET[i]}</b>${it.im ? "" : `<span>${fmt(o)}</span>`}</button>`).join("")
-      : `<div class="oq-verdict na">Bu misolda javob variantlari yo‘q — javobni doskada ishlang.</div>`;
+    $("oqOpts").innerHTML = it.o ? it.o.map((o, i) => `<button type="button" class="oq-opt" data-i="${i}" title="${esc(o ? LET[i] + ") " + o.replace(/\n/g, " ") : LET[i] + " javob")}"><b>${LET[i]}</b>${it.im ? "" : `<span>${fmt(o)}</span>`}</button>`).join("")
+      : `<div class="oq-verdict na" style="grid-column:1/-1">${it.ka ? "Ochiq topshiriq — a) va b) javoblarni doskada ishlang, so‘ng «Javobni ko‘rsatish»ni bosing." : "Bu misolda javob variantlari yo‘q — javobni doskada ishlang."}</div>`;
     $("oqCheck").disabled = true;
-    $("oqShow").hidden = !it.k;
+    $("oqShow").hidden = !(it.k || it.ka);
     $("oqSolBtn").hidden = !(it.x && it.sol);
     $("oqSolBtn").textContent = "📝 Yechimni ko‘rsatish";
     $("oqSol").hidden = true; $("oqSol").innerHTML = it.sol ? "<b>Yechish:</b> " + fmt(it.sol) : "";
@@ -140,7 +143,10 @@
   }
   function imgHTML(it, i) {
     if (!it.im) return "";
-    return `<div class="oq-img"><img src="oq-img/${secs[S].id}_${i}.webp" width="${it.im[0]}" height="${it.im[1]}" alt="(${esc(it.c)}) misol — kitobdan" draggable="false"></div>`;
+    return `<div class="oq-img"><img src="${CFG.img}/${secs[S].id}_${i}.webp" width="${it.im[0]}" height="${it.im[1]}" alt="(${esc(it.c)}) misol — kitobdan" draggable="false"></div>`;
+  }
+  function kaHTML(it, i) {
+    return `<div class="oq-img oq-ka"><img src="${CFG.img}/${secs[S].id}_${i}k.webp" width="${it.ka[0]}" height="${it.ka[1]}" alt="Javob kaliti" draggable="false"></div>`;
   }
   function verdict([cls, txt]) { const v = $("oqVerdict"); v.className = "oq-verdict " + cls; v.textContent = txt; }
   $("oqRawBtn").addEventListener("click", () => {
@@ -161,7 +167,7 @@
   function check() {
     const it = secs[S].items[I];
     if (chosen < 0) return;
-    if (!it.k) { verdict(["na", `Siz ${LET[chosen]} ni tanladingiz. Bu misol uchun to‘plamda javob kaliti berilmagan.`]); return; }
+    if (!it.k) { verdict(["na", `Siz ${LET[chosen]} ni tanladingiz. ` + (it.kn || "Bu misol uchun to‘plamda javob kaliti berilmagan.")]); return; }
     const k = LET.indexOf(it.k), ok = chosen === k;
     revealed = true;
     $("oqOpts").querySelectorAll(".oq-opt").forEach((b, n) => { b.classList.remove("sel"); if (n === k) b.classList.add("ok"); else if (n === chosen) b.classList.add("no"); });
@@ -174,7 +180,9 @@
   }
   $("oqCheck").addEventListener("click", check);
   $("oqShow").addEventListener("click", () => {
-    const it = secs[S].items[I]; if (!it.k) return;
+    const it = secs[S].items[I];
+    if (it.ka && !it.k) { revealed = true; $("oqSol").innerHTML = kaHTML(it, I); $("oqSol").hidden = false; verdict(["ok", "To‘g‘ri javob quyida (manbadagi kalit)"]); renderStrip(); return; }
+    if (!it.k) return;
     revealed = true;
     const k = LET.indexOf(it.k);
     $("oqOpts").querySelectorAll(".oq-opt").forEach((b, n) => { b.classList.remove("sel"); b.classList.toggle("ok", n === k); });
@@ -192,7 +200,7 @@
     const it = secs[S].items[I];
     const k = revealed && it.k ? LET.indexOf(it.k) : -1;
     if (it.im) {
-      $("oqStrip").innerHTML = imgHTML(it, I) + (chosen >= 0 || k >= 0 ? `<div class="oq-strip-opts">${chosen >= 0 ? `<span>Tanlangan: <b>${LET[chosen]}</b></span>` : ""}${k >= 0 ? `<span class="ok">To‘g‘ri javob: <b>${it.k}</b></span>` : ""}</div>` : "");
+      $("oqStrip").innerHTML = imgHTML(it, I) + (revealed && it.ka && !it.k ? kaHTML(it, I) : "") + (chosen >= 0 || k >= 0 ? `<div class="oq-strip-opts">${chosen >= 0 ? `<span>Tanlangan: <b>${LET[chosen]}</b></span>` : ""}${k >= 0 ? `<span class="ok">To‘g‘ri javob: <b>${it.k}</b></span>` : ""}</div>` : "");
       return;
     }
     $("oqStrip").innerHTML = `<b>(${esc(it.c)})</b> ${fmt(it.t)}` + (it.o ? `<div class="oq-strip-opts">${it.o.map((o, i) =>
@@ -399,12 +407,12 @@
   /* boshlash */
   setTool("pen"); setSize(4); setColor("#ffffff"); setBg(T.bgMode);
   let si = 0, ii = 0;
-  const h = decodeURIComponent(location.hash.slice(1)).match(/^([\d.]+)\/(\d+)$/);
+  const h = decodeURIComponent(location.hash.slice(1)).match(/^([\w.-]+)\/(\d+)$/);
   const pos = h ? [h[1], +h[2] - 1] : store.get("oq_pos", null);
   if (pos) { const k = secs.findIndex((s) => s.id === pos[0]); if (k >= 0) { si = k; ii = pos[1] || 0; } }
   S = -1; renderToc(); S = si; go(si, ii);
   window.addEventListener("hashchange", () => {
-    const m = decodeURIComponent(location.hash.slice(1)).match(/^([\d.]+)\/(\d+)$/);
+    const m = decodeURIComponent(location.hash.slice(1)).match(/^([\w.-]+)\/(\d+)$/);
     if (!m) return;
     const k = secs.findIndex((s) => s.id === m[1]);
     if (k >= 0 && (k !== S || +m[2] - 1 !== I)) go(k, +m[2] - 1);

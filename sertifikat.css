@@ -173,3 +173,9 @@ body.pr-lock input, body.pr-lock textarea { -webkit-user-select: text; user-sele
 .pr-info { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: center; margin: 16px auto; text-align: left; }
 .pr-info img { width: 140px; border-radius: 12px; border: 2px solid #ef4444; transform: scaleX(-1); } .pr-info div { display: grid; gap: 4px; }
 .pr-cheat .ms-row { justify-content: center; }
+
+/* Original savollar havolasi (o'qituvchilar uchun) */
+.ms-orig { display: block; margin: 0 0 18px; padding: 14px 18px; border: 1px solid #b9c6d6; border-radius: 10px; background: #f4f7fb; color: #1d2b3a; text-decoration: none; }
+.ms-orig b { display: block; font-size: 16px; margin-bottom: 4px; }
+.ms-orig span { font-size: 14px; opacity: .8; }
+.ms-orig:hover { border-color: #3d6da8; }
