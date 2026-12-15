@@ -14,7 +14,7 @@
       ["pyr3", "Tetraedr"], ["cyl", "Silindr"], ["cone", "Konus"], ["sphere", "Shar"],
     ]],
   ];
-  const SQUARE = new Set(["square", "circle", "cube", "sphere"]);
+  const SQUARE = new Set(["square", "circle", "cube", "sphere", "axes"]);
   const NAME = {}; LIST.forEach(([, a]) => a.forEach(([k, n]) => { NAME[k] = n; }));
 
   function draw(c, k, x, y, w, h, lw) {
@@ -47,10 +47,33 @@
         };
         ax(P(0, .5), P(1, .5)); ax(P(.5, 1), P(.5, 0));
         if (w > 60 && h > 60) {
-          const fs = Math.max(11, Math.min(w, h) * .07); c.font = `italic 600 ${fs}px system-ui, sans-serif`;
-          c.textBaseline = "top"; c.fillText("x", x + w - fs * .8, y + h / 2 + fs * .35);
-          c.fillText("y", x + w / 2 + fs * .45, y);
-          c.fillText("O", x + w / 2 - fs * 1.05, y + h / 2 + fs * .25);
+          // bo‘linmalar va sonlar: −20 … +20 (har ikki o‘qda)
+          const N = 20, cx = x + w / 2, cy = y + h / 2;
+          const sx = (w / 2 - L * 1.6) / N, sy = (h / 2 - L * 1.6) / N;
+          const nf = Math.max(9, Math.min(15, Math.min(sx, sy) * 1.15));
+          const every = (st, need) => [1, 2, 5, 10].find((k) => k * st >= need) || 10;
+          const kx = every(sx, nf * 2.1), ky = every(sy, nf * 1.25);
+          const tl = Math.max(3, Math.min(7, Math.min(sx, sy) * .35)) + lw * .5;
+          dash(false); c.lineWidth = Math.max(1, lw * .6); c.beginPath();
+          for (let i = -N; i <= N; i++) {
+            if (!i) continue;
+            const big = i % 5 === 0 ? 1.6 : 1;
+            c.moveTo(cx + i * sx, cy - tl * big); c.lineTo(cx + i * sx, cy + tl * big);
+            c.moveTo(cx - tl * big, cy - i * sy); c.lineTo(cx + tl * big, cy - i * sy);
+          }
+          c.stroke(); c.lineWidth = lw;
+          c.font = `600 ${nf}px system-ui, sans-serif`;
+          c.textAlign = "center"; c.textBaseline = "top";
+          const fs = Math.max(12, Math.min(22, Math.min(w, h) * .05));
+          const nearO = (i, st) => i < 0 && -i * st < fs * 1.5;   // «O» harfi bilan ustma-ust tushmasin
+          for (let i = -N; i <= N; i++) if (i && i % kx === 0 && !nearO(i, sx)) c.fillText(i < 0 ? "−" + -i : String(i), cx + i * sx, cy + tl * 1.6 + 2);
+          c.textAlign = "right"; c.textBaseline = "middle";
+          for (let i = -N; i <= N; i++) if (i && i % ky === 0 && !nearO(i, sy)) c.fillText(i < 0 ? "−" + -i : String(i), cx - tl * 1.6 - 3, cy - i * sy);
+          c.font = `italic 700 ${fs}px system-ui, sans-serif`;
+          c.textAlign = "right"; c.textBaseline = "bottom"; c.fillText("x", x + w - 2, cy - tl * 1.8);
+          c.textAlign = "left"; c.textBaseline = "top"; c.fillText("y", cx + tl * 1.8 + 2, y);
+          c.textAlign = "right"; c.textBaseline = "top"; c.fillText("O", cx - 4, cy + 3);
+          c.textAlign = "start"; c.textBaseline = "alphabetic";
         }
         break;
       }
