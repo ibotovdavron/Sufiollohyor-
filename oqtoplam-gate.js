@@ -4,7 +4,7 @@
 (() => {
   "use strict";
   const ds = (document.currentScript && document.currentScript.dataset) || {};
-  const NAME = ds.key || "oqtoplam", BIN = ds.bin || "oqtoplam-data.bin?v=1", JS = ds.js || "oqtoplam.js?v=3";
+  const NAME = ds.key || "oqtoplam", BIN = ds.bin || "oqtoplam-data.bin?v=1", JS = ds.js || "oqtoplam.js?v=4";
   const WHAT = ds.what || "Oq to‘plam misollari va javoblari";
   const app = document.getElementById("oqApp"), gate = document.getElementById("oqGate");
   const show = (ic, title, text, btn) => {

@@ -212,13 +212,32 @@
   const base = document.createElement("canvas"), bg = base.getContext("2d");
   const COLORS = ["#ffffff", "#111827", "#facc15", "#ef4444", "#38bdf8", "#22c55e", "#f97316", "#a855f7"];
   const SIZES = [2, 4, 7, 12];
-  const T = { tool: "pen", color: "#ffffff", size: 4, bgMode: store.get("oq_bg", "dark") };
+  const T = { tool: "pen", color: "#ffffff", size: 4, bgMode: store.get("oq_bg", "dark"), shape: store.get("oq_shape", "cube") };
   const boards = new Map();                       // misol -> { objs, redo, extra }
   let B = { objs: [], redo: [], extra: 0 };
   let W = 0, H = 0, DPR = 1, cur = null;
   const U = () => W / 1000;                        // 1 doska birligi = W/1000 piksel
   const light = () => ["white", "grid", "lines"].includes(T.bgMode);
 
+  const BS = window.BoardShapes;
+  if (BS) {
+    $("oqBar").querySelectorAll(".oq-t[data-tool], .oq-t[data-act]").forEach((b) => { const d = BS.ICONS[b.dataset.tool || b.dataset.act]; if (d) b.innerHTML = BS.svg(d); });
+    const el = $("oqBar").querySelector('[data-tool="ellipse"]');
+    el.insertAdjacentHTML("afterend", `<button type="button" class="oq-t oq-shp-btn" data-tool="shape" data-act="shapes" title="Geometrik shakllar (G)" aria-haspopup="true" aria-expanded="false"></button>`);
+    $("oqBar").insertAdjacentHTML("beforeend", `<div class="oq-shp-pop" id="oqShpPop" hidden>${BS.LIST.map(([g, arr]) =>
+      `<div class="oq-shp-g"><b>${g === "2D" ? "Tekis shakllar" : "Fazoviy jismlar"}</b><div class="oq-shp-grid">${arr.map(([k, n]) =>
+        `<button type="button" class="oq-shp" data-shape="${k}" title="${n}"><span></span><em>${n}</em></button>`).join("")}</div></div>`).join("")}
+      <small>Doskada barmoq yoki sichqoncha bilan tortib chizing. Ko‘rinmas qirralar shtrix bilan chiqadi.</small></div>`);
+    const col = getComputedStyle($("oqBar")).color || "#fff";
+    $("oqShpPop").querySelectorAll(".oq-shp").forEach((b) => b.firstChild.appendChild(BS.icon(b.dataset.shape, col, 34)));
+  }
+  const shpBtn = $("oqBar").querySelector(".oq-shp-btn"), shpPop = $("oqShpPop");
+  function shpIcon() { if (!shpBtn) return; shpBtn.innerHTML = ""; shpBtn.appendChild(BS.icon(T.shape, getComputedStyle(shpBtn).color || "#fff", 24)); shpBtn.title = "Geometrik shakllar — " + BS.NAME[T.shape] + " (G)"; }
+  function shpOpen(on) { if (!shpPop) return; shpPop.hidden = !on; shpBtn.setAttribute("aria-expanded", on); if (on) shpPop.querySelectorAll(".oq-shp").forEach((b) => b.classList.toggle("on", b.dataset.shape === T.shape)); }
+  if (shpPop) {
+    shpPop.addEventListener("click", (e) => { const b = e.target.closest(".oq-shp"); if (!b) return; T.shape = b.dataset.shape; store.set("oq_shape", T.shape); shpIcon(); setTool("shape"); shpOpen(false); });
+    document.addEventListener("pointerdown", (e) => { if (!shpPop.hidden && !e.target.closest(".oq-shp-pop, .oq-shp-btn")) shpOpen(false); });
+  }
   $("oqColors").innerHTML = COLORS.map((c) => `<button type="button" class="oq-c" data-c="${c}" style="background:${c}" title="${c}"></button>`).join("");
   $("oqSizes").innerHTML = SIZES.map((s) => `<button type="button" class="oq-s" data-s="${s}" title="Qalinlik ${s}"><i style="width:${s + 3}px;height:${s + 3}px"></i></button>`).join("");
   function setColor(c) { T.color = c; $("oqColors").querySelectorAll(".oq-c").forEach((b) => b.classList.toggle("on", b.dataset.c === c)); }
@@ -234,8 +253,9 @@
   $("oqBg").addEventListener("change", (e) => setBg(e.target.value));
   $("oqBar").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.tool) setTool(b.dataset.tool);
     const a = b.dataset.act;
+    if (a === "shapes") { shpOpen(shpPop.hidden); return; }
+    if (b.dataset.tool) setTool(b.dataset.tool);
     if (a === "undo") undo();
     if (a === "redo") redo();
     if (a === "clear" && B.objs.length && confirm("Doskani butunlay tozalaymizmi?")) { B.redo = B.objs.slice().reverse(); B.objs = []; rebuild(); }
@@ -291,6 +311,9 @@
           c.stroke();
         }
       } else if (o.t === "rect") { c.strokeRect(Math.min(x1, x2) * u, Math.min(y1, y2) * u, Math.abs(x2 - x1) * u, Math.abs(y2 - y1) * u); }
+      else if (o.t === "shape" && window.BoardShapes) {
+        window.BoardShapes.draw(c, o.k, Math.min(x1, x2) * u, Math.min(y1, y2) * u, Math.abs(x2 - x1) * u, Math.abs(y2 - y1) * u, o.w * u);
+      }
       else if (o.t === "ellipse") {
         c.ellipse((x1 + x2) / 2 * u, (y1 + y2) / 2 * u, Math.abs(x2 - x1) / 2 * u, Math.abs(y2 - y1) / 2 * u, 0, 0, 7); c.stroke();
       }
@@ -312,7 +335,7 @@
     e.preventDefault(); cv.setPointerCapture(e.pointerId); activeId = e.pointerId;
     const p = pt(e), t = T.tool;
     if (t === "pen" || t === "marker" || t === "erase") cur = { t, c: T.color, w: t === "erase" ? T.size * 5 + 10 : t === "marker" ? T.size * 3 + 8 : T.size, p: [p] };
-    else cur = { t, c: T.color, w: T.size, a: p, b: p };
+    else cur = { t, c: T.color, w: T.size, a: p, b: p, ...(t === "shape" ? { k: T.shape } : {}) };
     show();
   });
   cv.addEventListener("pointermove", (e) => {
@@ -323,7 +346,7 @@
     } else {
       let p = pt(e);
       if (e.shiftKey && (cur.t === "line" || cur.t === "arrow")) { const dx = p[0] - cur.a[0], dy = p[1] - cur.a[1]; p = Math.abs(dx) > Math.abs(dy) ? [p[0], cur.a[1]] : [cur.a[0], p[1]]; }
-      if (e.shiftKey && (cur.t === "rect" || cur.t === "ellipse")) { const d = Math.max(Math.abs(p[0] - cur.a[0]), Math.abs(p[1] - cur.a[1])); p = [cur.a[0] + Math.sign(p[0] - cur.a[0]) * d, cur.a[1] + Math.sign(p[1] - cur.a[1]) * d]; }
+      if ((e.shiftKey && (cur.t === "rect" || cur.t === "ellipse" || cur.t === "shape")) || (cur.t === "shape" && window.BoardShapes.SQUARE.has(cur.k))) { const d = Math.max(Math.abs(p[0] - cur.a[0]), Math.abs(p[1] - cur.a[1])); p = [cur.a[0] + Math.sign(p[0] - cur.a[0]) * d, cur.a[1] + Math.sign(p[1] - cur.a[1]) * d]; }
       cur.b = p;
     }
     show();
@@ -395,9 +418,10 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "ArrowRight") { e.preventDefault(); next(); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
-    else if (/^[1-5]$/.test(e.key)) choose(+e.key - 1);
+    else if (/^[1-6]$/.test(e.key)) choose(+e.key - 1);
     else if (e.key === "Enter") check();
     else if (e.key === "Escape" && board.classList.contains("fs")) toggleFull();
+    else if (e.key.toLowerCase() === "g" && shpPop) shpOpen(shpPop.hidden);
     else {
       const m = { p: "pen", m: "marker", e: "erase", l: "line", a: "arrow", r: "rect", o: "ellipse", t: "text" }[e.key.toLowerCase()];
       if (m) setTool(m); else if (e.key.toLowerCase() === "f") toggleFull();
@@ -405,6 +429,7 @@
   });
 
   /* boshlash */
+  if (shpBtn) shpIcon();
   setTool("pen"); setSize(4); setColor("#ffffff"); setBg(T.bgMode);
   let si = 0, ii = 0;
   const h = decodeURIComponent(location.hash.slice(1)).match(/^([\w.-]+)\/(\d+)$/);
