@@ -2,13 +2,14 @@
 <html lang="uz">
 <head>
   <meta charset="utf-8">
+  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#020b09">
   <meta name="description" content="Oq to‘plam (1996–2003) — mavzular bo‘yicha barcha misollar, javob variantlari, tekshirish va onlayn dars uchun katta elektron doska.">
   <title>Oq to‘plam — misollar va doska | So‘fi Ollohyor</title>
   <link rel="stylesheet" href="style.css?v=16">
   <script>try{var t=localStorage.getItem("sofi_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="oqtoplam.css?v=2">
+  <link rel="stylesheet" href="oqtoplam.css?v=3">
 </head>
 <body>
 
@@ -24,7 +25,9 @@
   </div>
 </header>
 
-<main class="oq" id="oqApp">
+<section class="oq-gate" id="oqGate"><div class="oq-gate-card"><em>📗</em><h2>Tekshirilmoqda…</h2></div></section>
+
+<main class="oq" id="oqApp" hidden>
   <aside class="oq-side" id="oqSide">
     <div class="oq-side-head">
       <b>📗 Oq to‘plam</b>
@@ -116,7 +119,9 @@
   </section>
 </main>
 
-<script defer src="oqtoplam-data.js?v=2"></script>
-<script defer src="oqtoplam.js?v=2"></script>
+<script src="lib/supabase.js"></script>
+<script src="config.js"></script>
+<script src="kirish.js?v=1"></script>
+<script src="oqtoplam-gate.js?v=1"></script>
 </body>
 </html>

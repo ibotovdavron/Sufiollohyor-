@@ -136,3 +136,13 @@
 .oq-board-strip .oq-img { padding: 6px 10px; }
 .oq-board-strip .oq-img img { max-height: 24vh; width: auto; }
 .oq-opts.lt { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+/* ---------- Faqat o‘qituvchilar: kirish oynasi ---------- */
+.oq[hidden], .oq-gate[hidden] { display: none !important; }
+.oq-gate { min-height: 70vh; display: grid; place-items: center; padding: 24px 16px; }
+.oq-gate-card { max-width: 460px; text-align: center; padding: 32px 24px; border-radius: 18px;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); }
+.oq-gate-card em { font-style: normal; font-size: 46px; display: block; margin-bottom: 8px; }
+.oq-gate-card h2 { margin: 0 0 10px; }
+.oq-gate-card p { opacity: .85; line-height: 1.5; margin: 0 0 18px; }
+.oq-gate-card .oq-btn { display: inline-block; text-decoration: none; }
