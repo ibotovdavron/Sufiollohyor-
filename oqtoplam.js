@@ -123,10 +123,11 @@
     $("oqCode").textContent = "(" + it.c + ")";
     $("oqTags").innerHTML = (it.x ? "<span>📌 Yechimi bor</span>" : "") + (it.s ? "<span>★ Murakkab</span>" : "") + (it.k ? "" : "<span>Kalit yo‘q</span>");
     $("oqPre").hidden = !it.p; $("oqPre").innerHTML = it.p ? fmt(it.p) : "";
-    $("oqText").innerHTML = fmt(it.t) || "<i>(matn yo‘q)</i>";
+    $("oqText").innerHTML = imgHTML(it, I) || fmt(it.t) || "<i>(matn yo‘q)</i>";
     $("oqRaw").textContent = (it.t || "") + (it.o ? "\n\n" + it.o.map((o, i) => LET[i] + ") " + o.replace(/\n/g, " ⁄ ")).join("   ") : "");
     $("oqRaw").hidden = true; $("oqText").hidden = false; $("oqRawBtn").classList.remove("on");
-    $("oqOpts").innerHTML = it.o ? it.o.map((o, i) => `<button type="button" class="oq-opt" data-i="${i}"><b>${LET[i]}</b><span>${fmt(o)}</span></button>`).join("")
+    $("oqOpts").classList.toggle("lt", !!(it.im && it.o));
+    $("oqOpts").innerHTML = it.o ? it.o.map((o, i) => `<button type="button" class="oq-opt" data-i="${i}" title="${esc(LET[i] + ") " + o.replace(/\n/g, " "))}"><b>${LET[i]}</b>${it.im ? "" : `<span>${fmt(o)}</span>`}</button>`).join("")
       : `<div class="oq-verdict na">Bu misolda javob variantlari yo‘q — javobni doskada ishlang.</div>`;
     $("oqCheck").disabled = true;
     $("oqShow").hidden = !it.k;
@@ -136,6 +137,10 @@
     const r = res[itemKey()];
     verdict(r === "ok" ? ["ok", "✔ Oldin to‘g‘ri yechilgan"] : r === "no" ? ["no", "✖ Oldin xato belgilangan — qayta urinib ko‘ring"] : ["", ""]);
     renderStrip();
+  }
+  function imgHTML(it, i) {
+    if (!it.im) return "";
+    return `<div class="oq-img"><img src="oq-img/${secs[S].id}_${i}.webp" width="${it.im[0]}" height="${it.im[1]}" alt="(${esc(it.c)}) misol — kitobdan" draggable="false"></div>`;
   }
   function verdict([cls, txt]) { const v = $("oqVerdict"); v.className = "oq-verdict " + cls; v.textContent = txt; }
   $("oqRawBtn").addEventListener("click", () => {
@@ -186,8 +191,12 @@
   function renderStrip() {
     const it = secs[S].items[I];
     const k = revealed && it.k ? LET.indexOf(it.k) : -1;
+    if (it.im) {
+      $("oqStrip").innerHTML = imgHTML(it, I) + (chosen >= 0 || k >= 0 ? `<div class="oq-strip-opts">${chosen >= 0 ? `<span>Tanlangan: <b>${LET[chosen]}</b></span>` : ""}${k >= 0 ? `<span class="ok">To‘g‘ri javob: <b>${it.k}</b></span>` : ""}</div>` : "");
+      return;
+    }
     $("oqStrip").innerHTML = `<b>(${esc(it.c)})</b> ${fmt(it.t)}` + (it.o ? `<div class="oq-strip-opts">${it.o.map((o, i) =>
-      `<span class="${i === k ? "ok" : ""}"><b>${LET[i]})</b>${fmt(o)}${i === chosen && k < 0 ? " ◀" : ""}</span>`).join("")}</div>` : "");
+      `<span class="${i === k ? "ok" : ""}"><b>${LET[i]}${it.im ? "" : ")"}</b>${it.im ? "" : fmt(o)}${i === chosen && k < 0 ? " ◀" : ""}</span>`).join("")}</div>` : "");
   }
 
   /* =================== ELEKTRON DOSKA =================== */

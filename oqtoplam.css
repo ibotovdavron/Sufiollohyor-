@@ -126,3 +126,13 @@
   .oq-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .oq-canvas-wrap { height: 64vh; min-height: 380px; }
 }
+
+/* Kitobdan qirqilgan misol rasmi */
+.oq-img { display: inline-block; max-width: 100%; padding: 12px 16px; border-radius: 12px; background: #fff; box-shadow: 0 2px 14px rgba(0, 0, 0, .35); line-height: 0; }
+.oq-img img { display: block; max-width: 100%; height: auto; user-select: none; }
+.oq-text:has(.oq-img) { line-height: 0; }
+.oq-opt:not(:has(span)) { justify-content: center; min-height: 52px; }
+.oq-opt:not(:has(span)) b { width: 40px; height: 40px; font-size: 19px; }
+.oq-board-strip .oq-img { padding: 6px 10px; }
+.oq-board-strip .oq-img img { max-height: 24vh; width: auto; }
+.oq-opts.lt { grid-template-columns: repeat(5, minmax(0, 1fr)); }
