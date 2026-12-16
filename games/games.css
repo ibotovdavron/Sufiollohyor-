@@ -391,3 +391,18 @@ body.g-playing .ch-fab { bottom: 100px; right: 12px; width: 48px; height: 48px; 
 body.g-playing > main, body.g-playing > footer, body.g-playing > .bottom-nav,
 body.lb-open > main, body.lb-open > footer, body.lb-open > .bottom-nav, body.lb-open > header,
 body.sn-open > main, body.sn-open > footer, body.sn-open > .bottom-nav, body.sn-open > header { display: none !important; }
+
+/* 14-o‘yin: Qiziqarli matematika kartasi */
+.qm-card-g { grid-column: 1 / -1; position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr minmax(220px, .7fr); gap: 10px;
+  border-radius: 24px; border: 1px solid rgba(96, 165, 250, .35); background: radial-gradient(circle at 85% 30%, rgba(59, 130, 246, .25), transparent 55%), linear-gradient(150deg, #0b1630, #061a14); }
+.qm-card-g .g-num { color: #93c5fd; }
+.qm-card-body { padding: 44px 28px 26px; display: flex; flex-direction: column; gap: 10px; }
+.qm-card-body h2 { margin: 0; font-size: clamp(26px, 4vw, 40px); color: #fff; }
+.qm-card-body h2 span { background: linear-gradient(90deg, #93c5fd, #a78bfa 50%, #f9a8d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.qm-card-body p { margin: 0; color: #d6e2f5; line-height: 1.55; }
+.qm-card-g .g-feats span { border-color: rgba(147, 197, 253, .4); color: #bfdbfe; }
+.qm-card-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.qm-card-btns .btn.g-start { background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #fff; text-decoration: none; }
+.qm-card-r { display: grid; place-items: center; padding: 18px 18px 18px 0; }
+.qm-card-r svg { width: min(100%, 300px); aspect-ratio: 1; border-radius: 16px; box-shadow: 0 14px 40px rgba(0, 0, 0, .45); transform: rotate(-3deg); }
+@media (max-width: 760px) { .qm-card-g { grid-template-columns: 1fr; } .qm-card-body { padding: 40px 18px 8px; } .qm-card-r { padding: 0 18px 22px; } }
