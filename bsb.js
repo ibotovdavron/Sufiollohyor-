@@ -32,7 +32,7 @@
     }
     app.innerHTML = `<div class="hs-load">⏳ Yuklanmoqda…</div>`;
     const key = await crypto.subtle.importKey("raw", Uint8Array.from(atob(r.data.k), (ch) => ch.charCodeAt(0)), "AES-GCM", false, ["decrypt"]);
-    const res = await fetch("bsb-data.bin?v=2");
+    const res = await fetch("bsb-data.bin?v=3");
     if (!res.ok) throw new Error("HTTP " + res.status);
     const buf = new Uint8Array(await res.arrayBuffer());
     const gz = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12));
