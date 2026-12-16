@@ -181,3 +181,13 @@
 .qm-prn-prev img { width: 100%; border-radius: 6px; background: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
 .qm-prn-prev figcaption { font-size: 13px; text-align: center; }
 .qm-prn-prev .btn { padding: 6px 8px; font-size: 13px; }
+
+/* o‘qituvchi sahifasi (sirli.html) — kirish tekshiruvi */
+.oq[hidden], .oq-gate[hidden] { display: none !important; }
+.oq-gate { min-height: 70vh; display: grid; place-items: center; padding: 24px 16px; }
+.oq-gate-card { max-width: 460px; text-align: center; padding: 32px 24px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
+.oq-gate-card em { font-style: normal; font-size: 46px; display: block; margin-bottom: 8px; }
+.oq-gate-card h2 { margin: 0 0 10px; }
+.oq-gate-card p { color: var(--muted); line-height: 1.55; }
+.oq-btn { display: inline-block; margin-top: 8px; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--white); font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+.oq-btn.main { background: var(--green); color: #02140d; border-color: transparent; }

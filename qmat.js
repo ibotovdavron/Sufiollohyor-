@@ -32,17 +32,9 @@
 
   /* ---------- rasmlar (koordinatalar −10…10) ---------- */
   const F = (c, p, t) => ({ c, p, t: t || "poly" });
-  const PICS = [
-    { id: "uy", name: "Uycha", f: [
-      F("kulrang", [[3, 4], [3, 8], [5, 8], [5, 4]]),
-      F("sariq", [[-6, -7], [6, -7], [6, 1], [-6, 1]]),
-      F("qizil", [[-8, 1], [0, 8], [8, 1]]),
-      F("jigarrang", [[-1, -7], [-1, -2], [2, -2], [2, -7]]),
-      F("havorang", [[-5, -4], [-5, -1], [-2, -1], [-2, -4]]),
-      F("havorang", [[3, -4], [3, -1], [5, -1], [5, -4]]),
-      F("yashil", [[-10, -7], [10, -7], [10, -9], [-10, -9]]),
-      F("sariq", [[-9, 7], [-8, 6], [-7, 6], [-6, 7], [-6, 8], [-7, 9], [-8, 9], [-9, 8]])
-    ] },
+  /* Ochiq qism: faqat «Ko‘zgu» uchun simmetrik rasmlar. «Sirli rasm» rasmlari o‘qituvchilar uchun shifrlangan (sirli-data.bin). */
+  const TD = window.OQ_DATA && window.OQ_DATA.qmat;
+  const PUB = [
     { id: "raketa", name: "Raketa", sym: "y", f: [
       F("qizil", [[-2, -5], [-5, -8], [-5, -3], [-2, 0]]),
       F("qizil", [[2, -5], [5, -8], [5, -3], [2, 0]]),
@@ -73,17 +65,6 @@
       F("qizil", [[-3, -2], [-3, -1], [-2, -1], [-2, -2]]),
       F("qizil", [[2, -2], [2, -1], [3, -1], [3, -2]])
     ] },
-    { id: "kema", name: "Yelkanli kema", f: [
-      F("havorang", [[-10, -7], [10, -7], [10, -10], [-10, -10]]),
-      F("jigarrang", [[-8, -3], [8, -3], [5, -7], [-5, -7]]),
-      F("qora", [[0, -3], [0, 9], [1, 9], [1, -3]]),
-      F("oq", [[-1, -1], [-1, 8], [-7, -1]]),
-      F("qizil", [[2, 0], [2, 8], [7, 0]]),
-      F("qizil", [[1, 9], [4, 8], [1, 7]]),
-      F("sariq", [[-9, 8], [-8, 9], [-7, 8], [-8, 7]]),
-      F("oq", [[-4, -5], [-4, -4], [-3, -4], [-3, -5]]),
-      F("oq", [[3, -5], [3, -4], [4, -4], [4, -5]])
-    ] },
     { id: "mushuk", name: "Mushukcha", sym: "y", f: [
       F("to‘q sariq", [[-6, -4], [-7, 1], [-6, 7], [-3, 4], [3, 4], [6, 7], [7, 1], [6, -4], [3, -6], [-3, -6]]),
       F("pushti", [[-6, 5], [-6, 3], [-4, 4]]),
@@ -98,6 +79,7 @@
       F("qora", [[3, -3], [9, -4]], "line")
     ] }
   ];
+  const PICS = TD ? TD.pics : PUB;
   const mx = (fig) => F(fig.c, fig.p.map(([x, y]) => [-x, y]), fig.t);
   const kapQ1 = [F("binafsha", [[0, 1], [3, 8], [8, 9], [9, 5], [5, 1]]), F("sariq", [[5, 5], [6, 7], [7, 5]]), F("qora", [[0, 0], [0, 6], [1, 5], [1, 0]]), F("qora", [[1, 5], [2, 8], [3, 10]], "line")];
   const kapQ4 = [F("pushti", [[0, -1], [5, -1], [8, -5], [5, -8], [1, -6]]), F("sariq", [[3, -4], [4, -6], [5, -4]]), F("qora", [[0, 0], [1, 0], [1, -5], [0, -6]])];
@@ -260,9 +242,9 @@
       const grid = H(`<div class="qm-gal"></div>`);
       PICS.forEach((p, i) => {
         const s = store["r_" + p.id] || 0;
-        const c = H(`<button class="qm-gi" type="button"><div class="qm-gi-art"></div><b>${s ? p.name : "Sirli rasm " + (i + 1)}</b><span class="st">${starStr(s)}</span></button>`);
+        const c = H(`<button class="qm-gi" type="button"><div class="qm-gi-art"></div><b>${s || TD ? p.name : "Sirli rasm " + (i + 1)}</b><span class="st">${starStr(s)}</span></button>`);
         const art = c.querySelector(".qm-gi-art");
-        if (s) art.appendChild(miniSvg(p.f)); else art.innerHTML = `<span class="qm-q">?</span>`;
+        if (s || TD) art.appendChild(miniSvg(p.f)); else art.innerHTML = `<span class="qm-q">?</span>`;
         c.onclick = () => g1(i);
         grid.appendChild(c);
       });
@@ -298,7 +280,7 @@
   }
 
   /* ================= 2. KO‘ZGU (simmetriya) ================= */
-  const MIR = PICS.filter((p) => p.sym).concat([{ id: "kapalak", name: "Kapalak", sym: "y", f: [].concat(QPICS[0].q[2], QPICS[0].q[3], QPICS[0].q[1], QPICS[0].q[4]) }]);
+  const MIR = PUB.filter((p) => p.sym).concat([{ id: "kapalak", name: "Kapalak", sym: "y", f: [].concat(QPICS[0].q[2], QPICS[0].q[3], QPICS[0].q[1], QPICS[0].q[4]) }]);
   function g2(idx) {
     if (idx == null) {
       shell("🪞 Ko‘zgu", "Rasmning faqat yarmi bor. Simmetriya o‘qiga nisbatan qolgan yarmini chizing!");
@@ -390,7 +372,7 @@
         c.onclick = () => g3(i);
         grid.appendChild(c);
       });
-      app.appendChild(printBtn("q", 0));
+      if (TD) app.appendChild(printBtn("q", 0));
       app.appendChild(grid);
       return;
     }
@@ -458,7 +440,7 @@
     }
     wrap.querySelector("[data-h]").onclick = () => { if (P) { hints++; upd(); P.hint(); } };
     wrap.querySelector("[data-b]").onclick = () => g3();
-    wrap.querySelector(".qm-tools").appendChild(printBtn("q", idx));
+    if (TD) wrap.querySelector(".qm-tools").appendChild(printBtn("q", idx));
     upd(); open(1);
   }
 
@@ -900,7 +882,7 @@
   const printBtn = (kind, sel) => { const b = H(`<button class="btn qm-prn-btn" type="button">🖨 JPG varaqlar (chop etish uchun)</button>`); b.onclick = () => printDialog(kind, sel); return b; };
 
   /* ================= MENYU ================= */
-  const GAMES = [
+  const ALL = [
     { k: "rasm", e: "🖼️", t: "Sirli rasm", d: "Koordinatalar bo‘yicha nuqtalarni belgilang, tutashtiring va bo‘yang — sirli rasm paydo bo‘ladi.", n: PICS.length, pre: "r_", ids: PICS.map((p) => p.id), run: g1 },
     { k: "kozgu", e: "🪞", t: "Ko‘zgu", d: "Rasmning yarmi berilgan. Ox yoki Oy o‘qiga nisbatan simmetrik nuqtalarni topib, rasmni tugating.", n: MIR.length, pre: "m_", ids: MIR.map((p) => p.id), run: g2 },
     { k: "chorak", e: "🧩", t: "To‘rt chorak", d: "Har bir chorakni alohida chizing, keyin bo‘laklarni kesib, to‘g‘ri joyiga yopishtiring. Jamoa bo‘lib o‘ynang!", n: QPICS.length, pre: "q_", ids: QPICS.map((p) => p.id), run: g3 },
@@ -908,16 +890,17 @@
     { k: "ovchi", e: "📍", t: "Koordinata ovchisi", d: "Nuqtaning koordinatasini tez o‘qing va berilgan nuqtani taxtadan toping. Rekord qo‘ying!", rec: true, run: g5 },
     { k: "boya", e: "🎨", t: "Misol bilan bo‘ya", d: "Har bir katakdagi misolni yeching va mos rang bilan bo‘yang — piksel rasm ochiladi.", n: ARTS.length * 3, run: g6 }
   ];
+  const GAMES = TD ? ALL.filter((g) => g.k === "rasm" || g.k === "chorak") : ALL.filter((g) => g.k !== "rasm");
   function menu() {
     app.innerHTML = "";
-    app.appendChild(H(`<section class="qm-hero"><span class="eyebrow">🧮 Interaktiv o‘yinlar</span><h1>Qiziqarli <span class="green">matematika</span></h1><p>Koordinata tekisligi, simmetriya, funksiyalar va misollar orqali rasm chizing. 6 xil o‘yin — bitta joyda!</p></section>`));
+    app.appendChild(H(`${TD ? `<section class="qm-hero"><span class="eyebrow">🧑‍🏫 Faqat o‘qituvchilar uchun</span><h1>Sirli <span class="green">rasmlar</span></h1><p>${PICS.length} ta sirli rasm: elektron doskada birga o‘ynang yoki JPG varaqlarni chop etib tarqating — 4 o‘quvchi bittadan chorak chizadi, birlashtirganda bitta rasm chiqadi. Javob varaqlari ham bor.</p></section>` : `<section class="qm-hero"><span class="eyebrow">🧮 Interaktiv o‘yinlar</span><h1>Qiziqarli <span class="green">matematika</span></h1><p>Koordinata tekisligi, simmetriya, funksiyalar va misollar orqali rasm chizing. ${GAMES.length} xil o‘yin — bitta joyda!</p></section>`}`));
     const grid = H(`<div class="qm-menu"></div>`);
     GAMES.forEach((g, i) => {
       let prog = "";
       if (g.rec) prog = `Rekord: ${Math.max(store.c_q1 || 0, store.c_all || 0)} ball`;
       else if (g.k === "boya") { let s = 0; Object.keys(LVL6).forEach((lk) => ARTS.forEach((_, j) => { if (store["p_" + lk + j]) s++; })); prog = `Ochilgan rasmlar: ${s} / ${g.n}`; }
       else { const s = g.ids.filter((id) => store[g.pre + id]).length; prog = `Ochilgan rasmlar: ${s} / ${g.n}`; }
-      const c = H(`<button class="qm-card" type="button" data-g="${g.k}"><span class="qm-card-n">${i + 1}-o‘yin</span><span class="qm-card-e">${g.e}</span><b>${g.t}</b><span class="qm-card-d">${g.d}</span><span class="qm-card-p">${prog}</span></button>`);
+      const c = H(`<button class="qm-card" type="button" data-g="${g.k}"><span class="qm-card-n">${TD ? "" : i + 1 + "-o‘yin"}</span><span class="qm-card-e">${g.e}</span><b>${g.t}</b><span class="qm-card-d">${g.d}</span><span class="qm-card-p">${prog}</span></button>`);
       c.onclick = () => go(g.k);
       grid.appendChild(c);
     });
