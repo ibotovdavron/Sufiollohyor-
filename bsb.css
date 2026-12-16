@@ -1,0 +1,39 @@
+/* BSB va CSB sahifasi */
+.bs { display: grid; gap: 16px; padding-top: 18px; padding-bottom: 90px; max-width: 980px; }
+.bs-gate { text-align: center; }
+.bs-gate em { font-style: normal; font-size: 46px; display: block; margin-bottom: 6px; }
+.bs-hero { display: flex; gap: 16px; align-items: center; }
+.bs-hero > span { font-size: 44px; }
+.bs-pick h3 { margin: 14px 0 8px; font-size: 15px; color: var(--green); letter-spacing: .02em; }
+.bs-pick h3:first-child { margin-top: 0; }
+.bs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.bs-chips .hs-chip:disabled { opacity: .45; cursor: not-allowed; }
+.bs-chips .hs-chip small { font-size: 11px; opacity: .8; }
+.bs-num { min-width: 86px; }
+.bs-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14px; color: var(--white); cursor: pointer; }
+.bs-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); }
+.bs-list { display: grid; gap: 12px; }
+.bs-list > h3 { margin: 4px 0 0; color: var(--white); font-size: 18px; }
+.bs-doc { padding: 16px 18px; }
+.bs-doc-h { display: flex; gap: 14px; align-items: center; }
+.bs-doc-h b { display: block; color: var(--white); font-size: 16px; }
+.bs-doc-h small { color: var(--muted, #9fb3ab); font-size: 13px; }
+.bs-kind { flex: none; display: grid; place-items: center; width: 64px; height: 44px; border-radius: 12px; font-weight: 800; font-size: 14px;
+  background: color-mix(in srgb, var(--green) 18%, var(--bg)); border: 1px solid var(--green); color: var(--green); }
+.bs-kind.csb { background: rgba(250, 204, 21, .14); border-color: #facc15; color: #facc15; }
+.bs-doc-a { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bs-doc-a .hs-btn { margin-top: 14px; padding: 11px; font-size: 15px; }
+.bs-all { margin-top: 4px; }
+.bs-prev { margin-top: 14px; }
+.bs-sheet { padding: 22px 26px; border-radius: 12px; background: #fdfdfb; color: #1a1f1d; font-family: "Times New Roman", Georgia, serif; font-size: 16px; line-height: 1.5; }
+.bs-sheet .bs-c { text-align: center; }
+.bs-sheet ol { padding-left: 22px; }
+.bs-sheet li { margin: 10px 0; }
+.bs-sheet i { color: #55615d; font-size: 14px; }
+.bs-opts { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 4px; }
+.bs-ans { margin-top: 4px; padding: 4px 10px; border-left: 3px solid #16a34a; background: #eaf7ef; color: #14532d; font-family: system-ui, sans-serif; font-size: 14px; }
+@media (max-width: 560px) {
+  .bs-hero > span { font-size: 34px; }
+  .bs-num { min-width: 0; }
+  .bs-sheet { padding: 16px; font-size: 15px; }
+}

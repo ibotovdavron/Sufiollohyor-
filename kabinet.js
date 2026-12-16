@@ -32,6 +32,7 @@
         <span class="kb-ico">🧑‍🏫</span>
         <div><h1>O‘qituvchi kabineti</h1><p class="hs-sub">Salom, <b>${esc(prof.full_name || "ustoz")}</b>! Sinf oching, kodni o‘quvchilarga bering — ular Hisobim sahifasida kod bilan qo‘shiladi.</p></div>
       </section>
+      <section class="hs-card hs-acts"><a class="hs-btn" href="bsb.html">📝 BSB va CSB (Word)</a></section>
       ${flash ? `<div class="hs-ok">${esc(flash)}</div>` : ""}
       ${list.length ? `<div class="kb-grid">${list.map((k) => `
         <button type="button" class="kb-class" data-id="${k.id}">
