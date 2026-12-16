@@ -406,3 +406,4 @@ body.sn-open > main, body.sn-open > footer, body.sn-open > .bottom-nav, body.sn-
 .qm-card-r { display: grid; place-items: center; padding: 18px 18px 18px 0; }
 .qm-card-r svg { width: min(100%, 300px); aspect-ratio: 1; border-radius: 16px; box-shadow: 0 14px 40px rgba(0, 0, 0, .45); transform: rotate(-3deg); }
 @media (max-width: 760px) { .qm-card-g { grid-template-columns: 1fr; } .qm-card-body { padding: 40px 18px 8px; } .qm-card-r { padding: 0 18px 22px; } }
+.qm-card-g[hidden] { display: none; }
