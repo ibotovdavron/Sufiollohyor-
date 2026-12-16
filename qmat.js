@@ -32,54 +32,10 @@
 
   /* ---------- rasmlar (koordinatalar −10…10) ---------- */
   const F = (c, p, t) => ({ c, p, t: t || "poly" });
-  /* Ochiq qism: faqat «Ko‘zgu» uchun simmetrik rasmlar. «Sirli rasm» rasmlari o‘qituvchilar uchun shifrlangan (sirli-data.bin). */
+  /* Butun «Qiziqarli matematika» faqat o‘qituvchilar uchun: rasmlar sirli-data.bin da shifrlangan,
+     oqtoplam-gate.js uni tasdiqlangan o‘qituvchi uchun ochib, window.OQ_DATA ga qo‘yadi. */
   const TD = window.OQ_DATA && window.OQ_DATA.qmat;
-  const PUB = [
-    { id: "raketa", name: "Raketa", sym: "y", f: [
-      F("qizil", [[-2, -5], [-5, -8], [-5, -3], [-2, 0]]),
-      F("qizil", [[2, -5], [5, -8], [5, -3], [2, 0]]),
-      F("to‘q sariq", [[-2, -5], [-1, -9], [0, -7], [1, -9], [2, -5]]),
-      F("kumush", [[-2, -5], [-2, 4], [0, 8], [2, 4], [2, -5]]),
-      F("havorang", [[-1, 1], [-1, 3], [1, 3], [1, 1]]),
-      F("qizil", [[-2, 4], [0, 8], [2, 4]]),
-      F("sariq", [[-8, 7], [-7, 8], [-6, 7], [-7, 6]]),
-      F("sariq", [[6, 7], [7, 8], [8, 7], [7, 6]])
-    ] },
-    { id: "baliq", name: "Baliq", sym: "x", f: [
-      F("sariq", [[-2, 3], [0, 8], [3, 4]]),
-      F("sariq", [[-2, -3], [0, -8], [3, -4]]),
-      F("qizil", [[-6, 0], [-10, 4], [-9, 0], [-10, -4]]),
-      F("to‘q sariq", [[-6, 0], [-3, 4], [2, 5], [6, 2], [7, 0], [6, -2], [2, -5], [-3, -4]]),
-      F("qora", [[3, 1], [3, 2], [4, 2], [4, 1]]),
-      F("qizil", [[-1, 3], [0, 0], [-1, -3]], "line"),
-      F("havorang", [[7, 5], [8, 6], [9, 5], [8, 4]]),
-      F("havorang", [[8, 8], [9, 9], [10, 8], [9, 7]])
-    ] },
-    { id: "daraxt", name: "Archa", sym: "y", f: [
-      F("oq", [[-10, -9], [10, -9], [10, -10], [-10, -10]]),
-      F("jigarrang", [[-1, -9], [-1, -2], [1, -2], [1, -9]]),
-      F("to‘q yashil", [[-7, -3], [0, 3], [7, -3]]),
-      F("yashil", [[-6, 0], [0, 6], [6, 0]]),
-      F("to‘q yashil", [[-4, 4], [0, 9], [4, 4]]),
-      F("sariq", [[0, 10], [1, 9], [0, 8], [-1, 9]]),
-      F("qizil", [[-3, -2], [-3, -1], [-2, -1], [-2, -2]]),
-      F("qizil", [[2, -2], [2, -1], [3, -1], [3, -2]])
-    ] },
-    { id: "mushuk", name: "Mushukcha", sym: "y", f: [
-      F("to‘q sariq", [[-6, -4], [-7, 1], [-6, 7], [-3, 4], [3, 4], [6, 7], [7, 1], [6, -4], [3, -6], [-3, -6]]),
-      F("pushti", [[-6, 5], [-6, 3], [-4, 4]]),
-      F("pushti", [[6, 5], [6, 3], [4, 4]]),
-      F("yashil", [[-4, 0], [-3, 2], [-2, 0], [-3, -1]]),
-      F("yashil", [[2, 0], [3, 2], [4, 0], [3, -1]]),
-      F("pushti", [[-1, -1], [1, -1], [0, -2]]),
-      F("qora", [[-2, -3], [-1, -4], [0, -3], [1, -4], [2, -3]], "line"),
-      F("qora", [[-3, -2], [-9, -1]], "line"),
-      F("qora", [[-3, -3], [-9, -4]], "line"),
-      F("qora", [[3, -2], [9, -1]], "line"),
-      F("qora", [[3, -3], [9, -4]], "line")
-    ] }
-  ];
-  const PICS = TD ? TD.pics : PUB;
+  const PICS = TD ? TD.pics : [];
   const mx = (fig) => F(fig.c, fig.p.map(([x, y]) => [-x, y]), fig.t);
   const kapQ1 = [F("binafsha", [[0, 1], [3, 8], [8, 9], [9, 5], [5, 1]]), F("sariq", [[5, 5], [6, 7], [7, 5]]), F("qora", [[0, 0], [0, 6], [1, 5], [1, 0]]), F("qora", [[1, 5], [2, 8], [3, 10]], "line")];
   const kapQ4 = [F("pushti", [[0, -1], [5, -1], [8, -5], [5, -8], [1, -6]]), F("sariq", [[3, -4], [4, -6], [5, -4]]), F("qora", [[0, 0], [1, 0], [1, -5], [0, -6]])];
@@ -90,6 +46,13 @@
     { id: "kapalak", name: "Kapalak", q: { 1: kapQ1, 2: kapQ1.map(mx), 3: kapQ4.map(mx), 4: kapQ4 } },
     { id: "gul", name: "Gul", q: { 1: gulQ1, 2: recol(gulQ1, "qizil", "to‘q sariq").map(mx), 3: recol(gulQ4, "pushti", "binafsha").map(mx), 4: gulQ4 } }
   ];
+  /* To‘rt chorak: har bir sirli rasm ham 4 bo‘lakka bo‘linadi — har bir chorakda shu chorakka tushgan nuqtalar chiziladi */
+  const inQ = (q, [x, y]) => (q === 1 ? x >= 0 && y >= 0 : q === 2 ? x <= 0 && y >= 0 : q === 3 ? x <= 0 && y <= 0 : x >= 0 && y <= 0);
+  const CH = QPICS.concat(PICS.map((p) => ({ id: "s_" + p.id, name: p.name, src: p, q: [1, 2, 3, 4].reduce((o, q) => {
+    o[q] = p.f.map((f, li) => ({ c: f.c, t: f.t, li, full: f, p: f.p.filter((v) => inQ(q, v)) })).filter((f) => f.p.length);
+    return o;
+  }, {}) })));
+  const pieceFigs = (pic, q) => (pic.src ? pic.src.f : pic.q[q]);
   const QR = { 1: { x0: 0, x1: 10, y0: 0, y1: 10 }, 2: { x0: -10, x1: 0, y0: 0, y1: 10 }, 3: { x0: -10, x1: 0, y0: -10, y1: 0 }, 4: { x0: 0, x1: 10, y0: -10, y1: 0 } };
   const QN = { 1: "I", 2: "II", 3: "III", 4: "IV" };
   const QS = { 1: "(+; +)", 2: "(−; +)", 3: "(−; −)", 4: "(+; −)" };
@@ -119,6 +82,11 @@
     }
     const L = {};
     ["fill", "line", "dot", "top"].forEach((k) => { L[k] = S("g", { class: "ly-" + k }, svg); });
+    if (opt.clip) {
+      const cid = "qbc" + Math.random().toString(36).slice(2, 8);
+      S("rect", { x: R.x0, y: -R.y1, width: R.x1 - R.x0, height: R.y1 - R.y0 }, S("clipPath", { id: cid }, S("defs", {}, svg)));
+      L.fill.setAttribute("clip-path", `url(#${cid})`); L.line.setAttribute("clip-path", `url(#${cid})`);
+    }
     const hov = S("g", { class: "hov", style: "display:none" }, svg);
     const hc = S("circle", { r: 0.28 }, hov);
     const ht = S("text", { class: "hov-t" }, hov);
@@ -201,13 +169,13 @@
   /* ---------- nuqtalarni ketma-ket belgilash (1- va 3-o‘yin) ---------- */
   function Plotter(B, figs, list, st, ev) {
     const base = st.base || 0;
-    list.innerHTML = figs.map((f, i) => `<div class="qf" data-i="${i}"><div class="qf-h"><i style="background:${COL[f.c]}"></i><b>${LET[base + i]}-${f.t === "line" ? "chiziq" : "shakl"}</b><span>${f.c}</span></div><div class="qf-p">${f.p.map((p, j) => `<span data-j="${j}">${pt(p)}</span>`).join("")}</div></div>`).join("");
+    list.innerHTML = figs.map((f, i) => `<div class="qf" data-i="${i}"><div class="qf-h"><i style="background:${COL[f.c]}"></i><b>${LET[f.li != null ? f.li : base + i]}-${f.t === "line" ? "chiziq" : "shakl"}</b><span>${f.c}</span></div><div class="qf-p">${f.p.map((p, j) => `<span data-j="${j}">${pt(p)}</span>`).join("")}</div></div>`).join("");
     function draw() {
       B.clear("fill", "line", "dot");
-      for (let i = 0; i < Math.min(st.fi, figs.length); i++) B.fig(figs[i]);
+      for (let i = 0; i < Math.min(st.fi, figs.length); i++) B.fig(figs[i].full || figs[i]);
       if (st.fi < figs.length && st.pi > 0) {
         const f = figs[st.fi], done = f.p.slice(0, st.pi);
-        if (done.length > 1) S("polyline", { points: B.P(done), class: "cur-line" }, B.L.line);
+        if (done.length > 1 && !f.full) S("polyline", { points: B.P(done), class: "cur-line" }, B.L.line);
         done.forEach(([x, y]) => B.dot(x, y, "dt"));
       }
       list.querySelectorAll(".qf").forEach((el) => {
@@ -280,7 +248,7 @@
   }
 
   /* ================= 2. KO‘ZGU (simmetriya) ================= */
-  const MIR = PUB.filter((p) => p.sym).concat([{ id: "kapalak", name: "Kapalak", sym: "y", f: [].concat(QPICS[0].q[2], QPICS[0].q[3], QPICS[0].q[1], QPICS[0].q[4]) }]);
+  const MIR = PICS.filter((p) => p.sym).concat([{ id: "kapalak", name: "Kapalak", sym: "y", f: [].concat(QPICS[0].q[2], QPICS[0].q[3], QPICS[0].q[1], QPICS[0].q[4]) }]);
   function g2(idx) {
     if (idx == null) {
       shell("🪞 Ko‘zgu", "Rasmning faqat yarmi bor. Simmetriya o‘qiga nisbatan qolgan yarmini chizing!");
@@ -364,19 +332,19 @@
     if (idx == null) {
       shell("🧩 To‘rt chorak", "Rasm 4 bo‘lakka bo‘lingan. Har bir chorakni chizing, keyin bo‘laklarni to‘g‘ri joyiga yopishtiring. 4 kishi bo‘lib o‘ynash mumkin!");
       const grid = H(`<div class="qm-gal"></div>`);
-      QPICS.forEach((p, i) => {
+      CH.forEach((p, i) => {
         const s = store["q_" + p.id] || 0;
-        const c = H(`<button class="qm-gi" type="button"><div class="qm-gi-art"></div><b>${s ? p.name : "Sirli rasm " + (i + 1)}</b><small>4 bo‘lak</small><span class="st">${starStr(s)}</span></button>`);
+        const c = H(`<button class="qm-gi" type="button"><div class="qm-gi-art"></div><b>${p.name}</b><small>4 bo‘lak</small><span class="st">${starStr(s)}</span></button>`);
         const art = c.querySelector(".qm-gi-art");
-        if (s) art.appendChild(miniSvg([].concat(p.q[1], p.q[2], p.q[3], p.q[4]))); else art.innerHTML = `<span class="qm-q">🧩</span>`;
+        art.appendChild(miniSvg(p.src ? p.src.f : [].concat(p.q[1], p.q[2], p.q[3], p.q[4])));
         c.onclick = () => g3(i);
         grid.appendChild(c);
       });
-      if (TD) app.appendChild(printBtn("q", 0));
+      app.appendChild(printBtn("q", 0));
       app.appendChild(grid);
       return;
     }
-    const pic = QPICS[idx];
+    const pic = CH[idx];
     const state = { 1: { fi: 0, pi: 0 }, 2: { fi: 0, pi: 0 }, 3: { fi: 0, pi: 0 }, 4: { fi: 0, pi: 0 } };
     let base = 0;
     [1, 2, 3, 4].forEach((q) => { state[q].base = base; base += pic.q[q].length; });
@@ -396,27 +364,30 @@
     function open(q) {
       cur = q; tabsDraw();
       bd.innerHTML = "";
-      const B = Board(bd, QR[q]);
+      const B = Board(bd, QR[q], { clip: true });
+      const full = () => { if (pic.src) { B.clear("fill"); pic.src.f.forEach((f) => B.fig(f)); } };
       say(msg, doneQ(q) ? `✅ ${QN[q]} chorak tayyor. Boshqa chorakni tanlang.` : `${QN[q]} chorak: barcha nuqtalarda x ${q === 1 || q === 4 ? "musbat" : "manfiy"}, y ${q <= 2 ? "musbat" : "manfiy"}.`);
       P = Plotter(B, pic.q[q], list, state[q], {
         ok() { const f = pic.q[q][state[q].fi]; say(msg, `✅ To‘g‘ri!${f ? ` Keyingisi: <b>${pt(f.p[state[q].pi])}</b>` : ""}`, "good"); },
         bad(c, t) { mist++; upd(); say(msg, `Siz <b>${pt(c)}</b> ni bosdingiz. Kerakli nuqta: <b>${pt(t)}</b>.`, "bad"); },
         done() {
-          tabsDraw();
+          tabsDraw(); full();
           const left = [1, 2, 3, 4].filter((x) => !doneQ(x));
           if (!left.length) setTimeout(assemble, 600);
           else { say(msg, `🎉 ${QN[q]} chorak tayyor! Endi ${QN[left[0]]} chorak.`, "good"); setTimeout(() => { if (cur === q) open(left[0]); }, 900); }
         }
       });
+      if (doneQ(q)) full();
     }
     function assemble() {
+      if (!document.body.contains(wrap)) return;
       tabs.remove();
       wrap.innerHTML = `<div class="qm-asm"><div class="qm-msg">✂️ Bo‘laklar kesildi! Bo‘lakni tanlang va uni to‘g‘ri chorakka qo‘ying.</div><div class="qm-slots">${[2, 1, 3, 4].map((q) => `<button type="button" class="qm-slot" data-s="${q}"><span>${QN[q]}</span></button>`).join("")}</div><div class="qm-tray"></div></div>`;
       const m2 = wrap.querySelector(".qm-msg"), tray = wrap.querySelector(".qm-tray");
       let sel = null, placed = 0;
       shuffle([1, 2, 3, 4]).forEach((q, i) => {
         const b = H(`<button type="button" class="qm-piece" data-p="${q}"><small>${LET[i]}-bo‘lak</small></button>`);
-        b.prepend(miniSvg(pic.q[q], QR[q]));
+        b.prepend(miniSvg(pieceFigs(pic, q), QR[q]));
         b.onclick = () => { tray.querySelectorAll(".qm-piece").forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); sel = b; say(m2, "Endi bu bo‘lak qaysi chorakka tegishli — o‘sha joyni bosing."); };
         tray.appendChild(b);
       });
@@ -425,7 +396,7 @@
           if (!sel || s.classList.contains("full")) return;
           const q = +sel.dataset.p;
           if (q === +s.dataset.s) {
-            s.innerHTML = ""; s.appendChild(miniSvg(pic.q[q], QR[q])); s.classList.add("full");
+            s.innerHTML = ""; s.appendChild(miniSvg(pieceFigs(pic, q), QR[q])); s.classList.add("full");
             sel.remove(); sel = null; placed++;
             say(m2, "✅ To‘g‘ri joyga yopishtirildi!", "good");
             if (placed === 4) {
@@ -440,8 +411,8 @@
     }
     wrap.querySelector("[data-h]").onclick = () => { if (P) { hints++; upd(); P.hint(); } };
     wrap.querySelector("[data-b]").onclick = () => g3();
-    if (TD) wrap.querySelector(".qm-tools").appendChild(printBtn("q", idx));
-    upd(); open(1);
+    wrap.querySelector(".qm-tools").appendChild(printBtn("q", idx));
+    upd(); open([1, 2, 3, 4].find((q) => !doneQ(q)) || 1);
   }
 
   /* ================= 4. FUNKSIYA RASSOMI ================= */
@@ -843,8 +814,10 @@
       [1, 2, 3, 4].forEach((q) => out.push({ name: `${QN[q]} chorak`, file: `sirli-rasm-${i + 1}-${q}-chorak.jpg`, c: makeSheet({ title: nm, badge: `${QN[q]} chorak ${QS[q]}`, note: NOTE_Q(q), figs: p.f, R: QR[q], cut: true }) }));
       out.push({ name: "To‘liq varaq", file: `sirli-rasm-${i + 1}-toliq.jpg`, c: makeSheet({ title: nm, badge: "Yakka ish", note: "Har bir shakl nuqtalarini tartib bilan belgilang, tutashtiring (oxirgi nuqtani birinchisi bilan; «chiziq» yopilmaydi) va ko‘rsatilgan rangga bo‘yang. Qanday rasm chiqdi?", figs: p.f, R: { x0: -10, x1: 10, y0: -10, y1: 10 } }) });
       out.push({ name: "Javob (o‘qituvchi)", file: `sirli-rasm-${i + 1}-javob.jpg`, c: makeSheet({ title: `${nm} — javob`, badge: p.name, note: "O‘qituvchi uchun: tayyor rasm.", figs: p.f, answer: true, R: { x0: -10, x1: 10, y0: -10, y1: 10 } }) });
+    } else if (CH[i].src) {
+      return buildSheets("r", PICS.indexOf(CH[i].src));
     } else {
-      const p = QPICS[i], nm = `To‘rt chorak: sirli rasm ${i + 1}`;
+      const p = CH[i], nm = `To‘rt chorak: ${p.name}`;
       let base = 0;
       [1, 2, 3, 4].forEach((q) => { out.push({ name: `${QN[q]} chorak`, file: `tort-chorak-${i + 1}-${q}-chorak.jpg`, c: makeSheet({ title: nm, badge: `${QN[q]} chorak ${QS[q]}`, note: NOTE_Q(q), figs: p.q[q], base, R: QR[q], cut: true }) }); base += p.q[q].length; });
       const all = [].concat(p.q[1], p.q[2], p.q[3], p.q[4]);
@@ -857,8 +830,8 @@
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); res();
   }, "image/jpeg", 0.92));
   function printDialog(kind, sel) {
-    const list = kind === "r" ? PICS : QPICS;
-    const ov = H(`<div class="qm-ov" role="dialog" aria-modal="true"><div class="qm-win qm-prn"><h2>🖨 Chop etish uchun JPG varaqlar</h2><p class="qm-prn-d">Har bir rasm uchun <b>4 ta chorak varag‘i</b> (4 o‘quvchiga bittadan — chizib, bo‘yab, qirqib birlashtirsa bitta rasm chiqadi)${kind === "r" ? ", <b>to‘liq varaq</b> (yakka ish uchun)" : ""} va <b>javob varag‘i</b> (o‘qituvchi uchun).</p><div class="qm-prn-pick">${list.map((p, i) => `<button type="button" data-i="${i}">${kind === "r" ? "Sirli rasm" : "Rasm"} ${i + 1}</button>`).join("")}</div><div class="qm-prn-prev"></div><div class="qm-win-btns"><button class="btn" data-all type="button">⬇ Hammasini yuklab olish</button><button class="btn ghost" data-x type="button">Yopish</button></div></div></div>`);
+    const list = kind === "r" ? PICS : CH;
+    const ov = H(`<div class="qm-ov" role="dialog" aria-modal="true"><div class="qm-win qm-prn"><h2>🖨 Chop etish uchun JPG varaqlar</h2><p class="qm-prn-d">Har bir rasm uchun <b>4 ta chorak varag‘i</b> (4 o‘quvchiga bittadan — chizib, bo‘yab, qirqib birlashtirsa bitta rasm chiqadi)${kind === "r" ? ", <b>to‘liq varaq</b> (yakka ish uchun)" : ""} va <b>javob varag‘i</b> (o‘qituvchi uchun).</p><div class="qm-prn-pick">${list.map((p, i) => `<button type="button" data-i="${i}">${i + 1}. ${esc(p.name)}</button>`).join("")}</div><div class="qm-prn-prev"></div><div class="qm-win-btns"><button class="btn" data-all type="button">⬇ Hammasini yuklab olish</button><button class="btn ghost" data-x type="button">Yopish</button></div></div></div>`);
     document.body.appendChild(ov);
     const prev = ov.querySelector(".qm-prn-prev");
     let sheets = [];
@@ -885,22 +858,22 @@
   const ALL = [
     { k: "rasm", e: "🖼️", t: "Sirli rasm", d: "Koordinatalar bo‘yicha nuqtalarni belgilang, tutashtiring va bo‘yang — sirli rasm paydo bo‘ladi.", n: PICS.length, pre: "r_", ids: PICS.map((p) => p.id), run: g1 },
     { k: "kozgu", e: "🪞", t: "Ko‘zgu", d: "Rasmning yarmi berilgan. Ox yoki Oy o‘qiga nisbatan simmetrik nuqtalarni topib, rasmni tugating.", n: MIR.length, pre: "m_", ids: MIR.map((p) => p.id), run: g2 },
-    { k: "chorak", e: "🧩", t: "To‘rt chorak", d: "Har bir chorakni alohida chizing, keyin bo‘laklarni kesib, to‘g‘ri joyiga yopishtiring. Jamoa bo‘lib o‘ynang!", n: QPICS.length, pre: "q_", ids: QPICS.map((p) => p.id), run: g3 },
+    { k: "chorak", e: "🧩", t: "To‘rt chorak", d: "Har bir chorakni alohida chizing, keyin bo‘laklarni kesib, to‘g‘ri joyiga yopishtiring. Jamoa bo‘lib o‘ynang! JPG varaqlar ham bor.", n: CH.length, pre: "q_", ids: CH.map((p) => p.id), run: g3 },
     { k: "funksiya", e: "📈", t: "Funksiya rassomi", d: "y = kx + b, |x| va parabola formulalarini yozib, chiziqlar orqali rasm chizing.", n: LV.length, pre: "f_", ids: LV.map((_, i) => i), run: g4 },
     { k: "ovchi", e: "📍", t: "Koordinata ovchisi", d: "Nuqtaning koordinatasini tez o‘qing va berilgan nuqtani taxtadan toping. Rekord qo‘ying!", rec: true, run: g5 },
     { k: "boya", e: "🎨", t: "Misol bilan bo‘ya", d: "Har bir katakdagi misolni yeching va mos rang bilan bo‘yang — piksel rasm ochiladi.", n: ARTS.length * 3, run: g6 }
   ];
-  const GAMES = TD ? ALL.filter((g) => g.k === "rasm" || g.k === "chorak") : ALL.filter((g) => g.k !== "rasm");
+  const GAMES = ALL;
   function menu() {
     app.innerHTML = "";
-    app.appendChild(H(`${TD ? `<section class="qm-hero"><span class="eyebrow">🧑‍🏫 Faqat o‘qituvchilar uchun</span><h1>Sirli <span class="green">rasmlar</span></h1><p>${PICS.length} ta sirli rasm: elektron doskada birga o‘ynang yoki JPG varaqlarni chop etib tarqating — 4 o‘quvchi bittadan chorak chizadi, birlashtirganda bitta rasm chiqadi. Javob varaqlari ham bor.</p></section>` : `<section class="qm-hero"><span class="eyebrow">🧮 Interaktiv o‘yinlar</span><h1>Qiziqarli <span class="green">matematika</span></h1><p>Koordinata tekisligi, simmetriya, funksiyalar va misollar orqali rasm chizing. ${GAMES.length} xil o‘yin — bitta joyda!</p></section>`}`));
+    app.appendChild(H(`<section class="qm-hero"><span class="eyebrow">🧑‍🏫 Faqat o‘qituvchilar uchun</span><h1>Qiziqarli <span class="green">matematika</span></h1><p>${GAMES.length} xil interaktiv o‘yin va ${PICS.length} ta sirli rasm. Elektron doskada sinf bilan o‘ynang yoki JPG varaqlarni chop etib tarqating — 4 o‘quvchi bittadan chorak chizadi, birlashtirganda bitta rasm chiqadi. Javob varaqlari ham bor.</p></section>`));
     const grid = H(`<div class="qm-menu"></div>`);
     GAMES.forEach((g, i) => {
       let prog = "";
       if (g.rec) prog = `Rekord: ${Math.max(store.c_q1 || 0, store.c_all || 0)} ball`;
       else if (g.k === "boya") { let s = 0; Object.keys(LVL6).forEach((lk) => ARTS.forEach((_, j) => { if (store["p_" + lk + j]) s++; })); prog = `Ochilgan rasmlar: ${s} / ${g.n}`; }
       else { const s = g.ids.filter((id) => store[g.pre + id]).length; prog = `Ochilgan rasmlar: ${s} / ${g.n}`; }
-      const c = H(`<button class="qm-card" type="button" data-g="${g.k}"><span class="qm-card-n">${TD ? "" : i + 1 + "-o‘yin"}</span><span class="qm-card-e">${g.e}</span><b>${g.t}</b><span class="qm-card-d">${g.d}</span><span class="qm-card-p">${prog}</span></button>`);
+      const c = H(`<button class="qm-card" type="button" data-g="${g.k}"><span class="qm-card-n">${i + 1}-o‘yin</span><span class="qm-card-e">${g.e}</span><b>${g.t}</b><span class="qm-card-d">${g.d}</span><span class="qm-card-p">${prog}</span></button>`);
       c.onclick = () => go(g.k);
       grid.appendChild(c);
     });
@@ -918,7 +891,8 @@
     if (g) g.run(); else menu();
     window.scrollTo(0, 0);
   }
+  if (!TD) { app.innerHTML = `<p class="qm-msg bad">Bu bo‘lim faqat o‘qituvchilar uchun.</p>`; return; }
   window.addEventListener("popstate", route);
-  window.QMAT = { parseFn, PICS, QPICS, LV, ARTS, buildSheets };
+  window.QMAT = { parseFn, PICS, QPICS, CH, LV, ARTS, buildSheets };
   route();
 })();
