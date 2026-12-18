@@ -433,6 +433,8 @@
         const isApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
         if (!isApp || LITE) return;
         if (cn && (cn.saveData || /(^|-)2g|3g/.test(cn.effectiveType || ""))) return;
+        // Mobil internetda 23 MB yuklanmaydi (trafik va tezlik) — faqat Wi-Fi'da
+        if (cn && cn.type && cn.type !== "wifi" && cn.type !== "ethernet") return;
         navigator.serviceWorker.ready.then((reg) => setTimeout(() => {
           // Katta 3D modellar faqat Wi-Fi'da
           if (reg.active) reg.active.postMessage({ t: "warm", heavy: !!cn && cn.type === "wifi" });
