@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "uz.sufiollohyor.app",
+      "sha256_cert_fingerprints": [
+        "91:FA:0E:C2:A0:1A:46:71:64:A5:DE:9C:39:E1:31:6B:10:EE:EE:04:02:8C:95:57:C0:EE:28:5E:32:3F:BB:B9"
+      ]
+    }
+  }
+]
