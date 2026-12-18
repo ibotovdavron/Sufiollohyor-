@@ -19,12 +19,14 @@ learning center administration.
 
 ## 4. Content rating (IARC so‘rovnomasi)
 - Category: **Reference, News, or Educational**
-- Violence: **Yes → Fantasy/cartoon violence** (Snayper jangi: robotlar lazer bilan “o‘chadi”, qon va real odamlar yo‘q)
+- Violence: **Yes**
+  - Snayper jangi: robotlar lazer bilan “o‘chadi” — **fantasy/cartoon violence**
+  - **Ovchi 3D:** realistik ko‘rinishdagi hayvonlarni miltiq bilan ovlash (qon yo‘q, odamlarga qarshi emas) — so‘rovnomada **"realistic violence towards animals / hunting"** savoliga **Yes** deb halol javob bering
 - Fear / sexual content / profanity / drugs / gambling: **No**
 - **Users can interact or exchange information?** — **Yes** (o‘yinlar ichidagi chat va onlayn o‘yinlar)
 - Shares user location: **No**
 - Digital purchases: **No**
-- Kutilgan natija: **7+ / Everyone 10+** (multfilmga xos yengil zo‘ravonlik; chat sababli “Users Interact” belgisi qo‘shiladi)
+- Kutilgan natija: Ovchi o‘yini sababli **12+ (PEGI 12 / Teen)** chiqishi mumkin; chat sababli “Users Interact” belgisi qo‘shiladi. Agar reyting past (7+) bo‘lishi muhim bo‘lsa, Ovchi o‘yinini ilovada yashirish mumkin — menga ayting.
 
 ## 5. Target audience and content
 - Maqsadli yosh guruhlari: **9–12**, **13–15**, **16–17**, **18+** (o‘quvchilar, ota-onalar, ustozlar)

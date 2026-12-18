@@ -7,7 +7,7 @@ So‘fi Ollohyor
 
 ## Qisqa tavsif (80 belgigacha)
 ```
-O‘quv markazi: kurslar, reyting, 3D bilim o‘yinlari va kimyo laboratoriyasi
+Kurslar, milliy sertifikat mashqi, 3D bilim o‘yinlari va kimyo laboratoriyasi
 ```
 
 ## To‘liq tavsif (4000 belgigacha)
@@ -15,33 +15,40 @@ O‘quv markazi: kurslar, reyting, 3D bilim o‘yinlari va kimyo laboratoriyasi
 So‘fi Ollohyor o‘quv markazining rasmiy ilovasi — o‘quvchilar, ota-onalar va ustozlar uchun.
 
 📚 KURSLAR VA DARSLAR
-• Matematika, informatika, ingliz tili va boshqa fanlar bo‘yicha kurslar
+• Matematika, ona tili, ingliz tili, rus tili, kimyo, biologiya, fizika, tarix, geografiya, informatika
 • 5–11-sinflar uchun amaliy darslar: tushuntirish, jonli tajribalar va hayotiy misollar
-• Dars jadvali va kursga onlayn ariza
+• "Nega? Nimaga? Qanday?" to‘garagi, musobaqalar, jadidlar haqida sahifa
+
+📝 IMTIHONGA TAYYORGARLIK
+• Matematika va ona tili milliy sertifikat imtihon simulyatori
+• TIMSS va PISA xalqaro baholash mashq testlari
+• Natijalar, xatolar tahlili va sertifikat
 
 🏆 REYTING VA YULDUZLAR
 • O‘quvchilar reytingi va yutuqlar
-• Bilim o‘yinlarida yig‘ilgan yulduzlar
-• Sovg‘alar do‘koni
+• Bilim o‘yinlari va vazifalarda yig‘ilgan yulduzlar, sovg‘alar do‘koni
 
 🎮 BILIM O‘YINLARI
-• Sirli quti, Bilimlar poygasi, Bilmasvoyga o‘rgat, Matematika Master
-• Zakovat — jamoaviy intellektual o‘yin
-• Shaxmat 3D va Shashka — do‘st bilan, Elo reyting bilan
-• Mening fermam 3D — savollarga javob berib hayvonlarni boqing
-• Arxitektor 3D — o‘z uyingizni loyihalang va quring
-• Do‘stlar bilan onlayn o‘ynash yoki mehmon sifatida sinab ko‘rish
+• Sirli quti, Bilimlar poygasi, Bilmasvoyga o‘rgat, Matematika Master marafoni
+• Zakovat — jamoaviy intellektual o‘yin (elektron doskada ham)
+• Shaxmat 3D va Shashka — do‘st yoki bot bilan, Elo reyting
+• Mening fermam 3D, Arxitektor 3D (AR bilan), Bilim labirinti 3D, Ovchi 3D, Snayper jangi
+• Har bir o‘yinda savollar sinf mavzulariga mos
 
-⚗️ KIMYO LABORATORIYASI 3D
-• 50 dan ortiq reaktiv va 44 ta reaksiya: ko‘pik, gaz, cho‘kma, rang o‘zgarishi, alanga
-• 32 ta qadamma-qadam tajriba va kashfiyotlar daftari
-• Mendeleyev jadvali — 118 element va ularning 3D atom modellari
-• Barcha tajribalar xavfsiz — virtual laboratoriyada
+⚗️ KIMYO LABORATORIYASI
+• 3D laboratoriya: 50 dan ortiq reaktiv, 44 ta reaksiya, 32 ta qadamma-qadam tajriba
+• Mendeleyev jadvali — 118 element va 3D atom modellari
+• Virtual laboratoriya: idish va moddalarni sudrab qo‘yib, reaksiyani jonli kuzating
+
+👨‍👩‍👧 OTA-ONALAR VA USTOZLAR
+• Ota-onalar farzandining vazifalari va yulduzlarini kuzatadi
+• O‘qituvchi kabineti: sinf ochish, vazifa berish, yulduz berish
+• Ustozlar uchun BSB/CSB (Word), sirli rasmlar va chop etish uchun varaqlar
 
 ✅ XAVFSIZ VA QULAY
 • Reklama yo‘q
-• Joylashuv, kamera va mikrofon so‘ralmaydi
-• Internet sekin bo‘lsa ham tez ochiladi
+• Joylashuv so‘ralmaydi; kamera faqat AR va imtihon nazorati yoqilganda, ruxsatingiz bilan ishlaydi
+• Internet sekin bo‘lsa ham tez ochiladi, ko‘p bo‘limlar internetsiz ham ishlaydi
 
 Manzil: Oltinsoy tumani, 68-maktab binosi
 Telefon: +998 99 061 64 72
@@ -66,7 +73,7 @@ Ta’lim · O‘quv o‘yinlari · Matematika · Kimyo · Maktab
 
 **Title:** So‘fi Ollohyor
 
-**Short description:** Learning center: courses, rankings, 3D learning games and a chemistry lab
+**Short description:** Learning center: courses, national exam practice, 3D learning games, chemistry lab
 
 **Full description:**
 ```
@@ -78,5 +85,7 @@ The official app of So‘fi Ollohyor learning center (Oltinsoy, Uzbekistan) for 
   My Farm 3D, Architect 3D (design and build your own house)
 • 3D Chemistry Lab: 50+ reagents, 44 reactions, 32 guided experiments,
   the full periodic table with 118 elements and 3D atom models
-• No ads. No location, camera or microphone access.
+• National certificate exam simulators (math, Uzbek language), TIMSS and PISA practice
+• Teacher cabinet and parent view of homework and stars
+• No ads. No location access. Camera is used only for AR and exam proctoring, with permission.
 ```
