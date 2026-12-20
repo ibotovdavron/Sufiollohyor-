@@ -1,5 +1,10 @@
 # Play Market sahifasi uchun matnlar (nusxalab qo‘yish uchun)
 
+## Dasturchi (kompaniya) nomi
+```
+2oo4
+```
+
 ## Ilova nomi (30 belgigacha)
 ```
 So‘fi Ollohyor

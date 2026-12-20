@@ -45,7 +45,7 @@ Bu fayl bo‘lmasa, ilova tepasida manzil satri ko‘rinib turadi.
 3. Rasmlar (`play-market/rasmlar/` papkasida tayyor):
    - Ikonka 512×512 — `icon-512.png`
    - Bosh rasm (feature graphic) 1024×500 — `feature-graphic.png`
-   - Telefon skrinshotlari (kamida 2 ta) — `screen-*.png`
+   - Telefon skrinshotlari (8 ta, 1080×1920, yozuvli) — `screen-1…8-*.png`
 4. **App content** bo‘limidagi shakllar — `GOOGLE-SHAKLLARI.md` dagi javoblar bilan to‘ldiring:
    - Privacy policy: `https://sufiollohyor.uz/maxfiylik.html`
    - Ads: **No** (reklama yo‘q)
