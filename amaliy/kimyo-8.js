@@ -241,11 +241,11 @@
       [["Sulfat ioniga reaktiv:", ["BaCl₂", "AgNO₃", "NaOH", "HCl"], "Ba²⁺."], ["Kons. H₂SO₄ shakarni:", ["Ko‘mirlashtiradi", "Eritadi", "Muzlatadi", "O‘zgartirmaydi"], "Suvni tortib oladi."], ["Cu + kons. H₂SO₄ da gaz:", ["SO₂", "H₂", "O₂", "H₂S"], "Oksidlovchi xossa."]]],
 
     ["tezlik8", "Kimyoviy reaksiyalarning tezligi", "v = Δc/Δt, omillar",
-      "Sutni muzlatkichda saqlaymiz — sovuqda achish reaksiyasi sekinlashadi. Kukun shakar bo‘lak shakardan tez eriydi.",
+      "Sutni muzlatgichda saqlaymiz — sovuqda achish reaksiyasi sekinlashadi. Kukun shakar bo‘lak shakardan tez eriydi.",
       "<p><b>Reaksiya tezligi</b> — vaqt birligida modda konsentratsiyasining o‘zgarishi: v = Δc / Δt (mol/(L·s)).</p><p><b>Tezlikka ta’sir etuvchi omillar:</b></p><ul><li><b>moddalar tabiati</b> — K suv bilan shiddatli, Fe sekin;</li><li><b>konsentratsiya</b> — ortsa tezlik ortadi (to‘qnashuvlar ko‘payadi);</li><li><b>harorat</b> — har 10 °C ga oshirilsa tezlik 2–4 marta ortadi (Vant-Goff);</li><li><b>sirt yuzasi</b> — maydalansa tezlashadi (un changi portlashi mumkin);</li><li><b>katalizator</b> — tezlatadi, o‘zi sarflanmaydi (MnO₂, fermentlar); ingibitor — sekinlatadi.</li></ul>",
       "T, c, sirt ↑ va katalizator → tezlik ↑.",
       [["Konsentratsiya 10 s da 0,8 dan 0,3 mol/L gacha kamaydi. v = ?", ["Δc = 0,5 mol/L", "v = 0,5/10"], "0,05 mol/(L·s)"], ["Harorat 20 dan 40 °C ga ko‘tarildi, γ = 2. Tezlik necha marta ortadi?", ["Ikki marta 10 °C", "2² = 4"], "4 marta"]],
-      [["Katalizator —", ["reaksiyani tezlatadi, sarflanmaydi", "mahsulot", "sekinlatadi", "erituvchi"], "Masalan, MnO₂."], ["Sirt yuzasi ortsa tezlik:", ["Ortadi", "Kamayadi", "O‘zgarmaydi", "Nolga teng"], "Ko‘proq to‘qnashuv."], ["Oziq-ovqatni muzlatkichda saqlash —", ["haroratni pasaytirish", "katalizator", "konsentratsiyani oshirish", "sirtni oshirish"], "Sekinlashtirish."]]],
+      [["Katalizator —", ["reaksiyani tezlatadi, sarflanmaydi", "mahsulot", "sekinlatadi", "erituvchi"], "Masalan, MnO₂."], ["Sirt yuzasi ortsa tezlik:", ["Ortadi", "Kamayadi", "O‘zgarmaydi", "Nolga teng"], "Ko‘proq to‘qnashuv."], ["Oziq-ovqatni muzlatgichda saqlash —", ["haroratni pasaytirish", "katalizator", "konsentratsiyani oshirish", "sirtni oshirish"], "Sekinlashtirish."]]],
 
     ["muvozanat8", "Kimyoviy muvozanat", "qaytar reaksiya, Le-Shatelye",
       "Ammiak sintezida mahsulot hech qachon 100% chiqmaydi — reaksiya ikki tomonga boradi. Sanoatda muvozanatni foydali tomonga “surish” kerak.",

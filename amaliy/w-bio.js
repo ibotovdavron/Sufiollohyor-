@@ -160,7 +160,7 @@
       label(c, 270, 302, `×${mag}`, "#e2e8f0", "rgba(15,23,42,.8)", 12);
     });
     const magBtns = () => [40, 100, 400].map((m) => `×${m}`);
-    const magSeg = buttons(magBtns(), (i) => { mag = [40, 100, 400][i]; if (mag < SPEC[key].min) out.innerHTML = `⚠️ Bu ob’ektni ko‘rish uchun kamida <b>×${SPEC[key].min}</b> kerak.`; else info(); }, [40, 100, 400].indexOf(mag));
+    const magSeg = buttons(magBtns(), (i) => { mag = [40, 100, 400][i]; if (mag < SPEC[key].min) out.innerHTML = `⚠️ Bu obyektni ko‘rish uchun kamida <b>×${SPEC[key].min}</b> kerak.`; else info(); }, [40, 100, 400].indexOf(mag));
     controls.append(
       buttons(keys.map((k) => SPEC[k].name), (i) => { key = keys[i]; if (mag < SPEC[key].min) { mag = SPEC[key].min; magSeg.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", [40, 100, 400][j] === mag)); } focus = 20 + Math.random() * 60; fs.set(focus); info(); }, keys.indexOf(key)),
       magSeg,

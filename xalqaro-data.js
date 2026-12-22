@@ -120,7 +120,7 @@ window.XB_TESTS = [
       { q: "Nima uchun yozda och rangli kiyim kiyish tavsiya etiladi?", o: ["Och rang quyosh nurini ko‘proq qaytaradi, shuning uchun kamroq isiydi", "Och rangli kiyim og‘irroq bo‘ladi", "Och rang terlashni to‘xtatadi", "Och rangli mato havoni o‘tkazmaydi"] },
       { q: "Olim yangi gipotezasini tekshirish uchun eng to‘g‘ri yo‘lni tanlang.", o: ["Tajriba o‘tkazib, natijalarni o‘lchab, gipoteza bilan solishtirish", "Do‘stlaridan fikr so‘rash", "Gipotezani kitobga yozib qo‘yish", "Faqat Internetdagi fikrlarni o‘qish"] },
       { q: "Yer osti suvlari ifloslanishining asosiy sabablaridan biri qaysi?", o: ["O‘g‘itlar va kimyoviy moddalarning tuproqqa haddan ortiq tushishi", "Yomg‘ir suvining tozaligi", "Daraxt ekish", "Tog‘larda qor yog‘ishi"] },
-      { q: "Muzlatgichdan olingan sovuq shisha idish sirtida tomchilar paydo bo‘ladi. Bunga sabab nima?", o: ["Havodagi suv bug‘i sovuq sirtga tegib suyuqlikka aylanadi (kondensatsiya)", "Idish ichidagi suv shishadan sizib chiqadi", "Shisha erib boshlaydi", "Muzlatgichdagi gaz suvga aylanadi"] },
+      { q: "Muzlatgichdan olingan sovuq shisha idish sirtida tomchilar paydo bo‘ladi. Bunga sabab nima?", o: ["Havodagi suv bug‘i sovuq sirtga tegib suyuqlikka aylanadi (kondensatsiya)", "Idish ichidagi suv shishadan sizib chiqadi", "Shisha eriy boshlaydi", "Muzlatgichdagi gaz suvga aylanadi"] },
     ],
   },
 ];

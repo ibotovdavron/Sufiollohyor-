@@ -21,7 +21,7 @@
       [["Klipni ikkiga bo‘lish:", ["Split", "Trim", "Fade", "Export"], "Cut."], ["O‘chirib bo‘shliqni yopish:", ["Ripple delete", "Delete", "Undo", "Crop"], "Ripple."], ["Montajdan oldingi reja:", ["Raskadrovka (storyboard)", "Eksport", "Kodek", "Render"], "Storyboard."]],
       [{ type: "timeline" }]),
 
-    T("titr-effekt", "Matnli slayd va titr yaratish. Izoh va subtitr qoʻshish. Animatsiya va effektlar qoʻshish.", "Titrlar, subtitrlar, keyframe",
+    T("titr-effekt", "Matnli slayd va titr yaratish. Izoh va subtitr qo‘shish. Animatsiya va effektlar qo‘shish.", "Titrlar, subtitrlar, keyframe",
       "Video boshidagi nom, intervyudagi odam ismi, pastdagi subtitrlar — matn videoni tushunarli va professional qiladi.",
       "<ul><li><b>Titr/sarlavha</b> — boshlang‘ich nom, yakuniy titrlar (mualliflar);</li><li><b>Pastki uchdan bir (lower third)</b> — gapirayotgan odam ismi va lavozimi;</li><li><b>Subtitrlar</b> — nutq matni; SRT fayl (vaqt kodlari bilan) yoki avtomatik (SI); kirish imkoniyati va ovozsiz ko‘ruvchilar uchun muhim;</li><li><b>Izohlar (annotation)</b> — strelka, ramka, yozuv.</li></ul><p><b>Effektlar va animatsiya</b>: rang korreksiyasi, sekinlashtirish, zoom, xiralik; <b>keyframe</b> (kalit kadr) — boshlanish va tugash holatini belgilab, oraliqni dastur o‘zi animatsiya qiladi (masalan, matn chapdan uchib kirishi).</p>",
       "Subtitr — kirish imkoniyati; keyframe — animatsiya asosi.",
@@ -29,7 +29,7 @@
       [["Gapiruvchi ismi pastda:", ["Lower third", "Fade", "Crop", "LUT"], "Lower third."], ["Subtitr fayl formati:", ["SRT", "MP3", "PNG", "DOCX"], "SubRip."], ["Animatsiyada holat belgilanadigan kadr:", ["Keyframe", "Frame rate", "Bitrate", "Codec"], "Key."]],
       [{ type: "slides" }]),
 
-    T("kadr-ovoz", "Videoklipdan tasvir hosil qilish. Videoklipga ovozli ma’lumot qoʻshish va oʻchirish.", "Freeze frame, snapshot; audio treklar",
+    T("kadr-ovoz", "Videoklipdan tasvir hosil qilish. Videoklipga ovozli ma’lumot qo‘shish va o‘chirish.", "Freeze frame, snapshot; audio treklar",
       "Video muqovasi uchun eng yaxshi kadrni rasmga olish, shovqinli ovozni o‘chirib musiqa qo‘yish — montajdagi kundalik ishlar.",
       "<p><b>Videodan tasvir</b>: <b>Snapshot / Export frame</b> — joriy kadrni PNG/JPG qilib saqlash (muqova, prevyu); <b>Freeze frame</b> — kadrni bir necha soniya to‘xtatib qo‘yish.</p><p><b>Audio bilan ishlash</b>:</p><ul><li><b>Detach audio</b> — video va ovozni ajratish;</li><li>Ovozni o‘chirish (mute) yoki trekni o‘chirish;</li><li>Musiqa, ovozli izoh (voice-over), effekt tovushlari — alohida treklarda;</li><li><b>Balans</b>: nutq −6 dB atrofida, musiqa −20…−25 dB;</li><li><b>Fade in/out</b>, shovqinni kamaytirish.</li></ul><p>Musiqa — litsenziyasi ruxsat bergan bo‘lsin.</p>",
       "Ovoz va tasvirni ajratib, alohida boshqaring.",
@@ -37,7 +37,7 @@
       [["Kadrni to‘xtatib turish:", ["Freeze frame", "Split", "Fade", "Mute"], "Freeze."], ["Ovozni videodan ajratish:", ["Detach audio", "Crop", "Zoom", "Render"], "Detach."], ["Nutq va musiqa balansi:", ["Nutq balandroq", "Musiqa balandroq", "Teng", "Musiqa yo‘q"], "Speech first."]],
       [{ type: "audio" }]),
 
-    T("tezlik-eksport", "Videoklip tezligini oʻzgartirish. Videoklipni turli fayl formatlarida eksport qilish.", "Slow-mo, timelapse; kodek, bitreyt",
+    T("tezlik-eksport", "Videoklip tezligini o‘zgartirish. Videoklipni turli fayl formatlarida eksport qilish.", "Slow-mo, timelapse; kodek, bitreyt",
       "Futboldagi golni sekinlashtirish, gul ochilishini tezlashtirish — tezlik effektlari. Oxirida esa to‘g‘ri formatda eksport — sifat va hajm muvozanati.",
       "<p><b>Tezlik</b>: 50% — sekin (slow motion, yaxshisi 60 fps da olingan klipdan), 200–1000% — tez (timelapse), teskari (reverse), <b>speed ramp</b> — silliq o‘zgarish. Tezlik o‘zgarsa ovoz balandligi ham o‘zgaradi (pitch) — kerak bo‘lsa saqlash.</p><p><b>Eksport</b>:</p><ul><li><b>Konteyner/format</b>: MP4 (universal), MOV, WEBM (veb), AVI, GIF (ovozsiz qisqa);</li><li><b>Kodek</b>: H.264 (moslik), H.265/HEVC (2 baravar kichik), ProRes (montaj uchun);</li><li><b>Ruxsat</b>: 720p, 1080p, 4K; <b>bitreyt</b> (Mbit/s) — sifat va hajmni belgilaydi;</li><li>Platformaga mos shablon: YouTube 1080p, Telegram, Instagram.</li></ul>",
       "Hajm ≈ bitreyt × davomiylik.",
@@ -69,7 +69,7 @@
       [["Baland va past farqini kamaytiradi:", ["Compressor", "Normalize", "Reverb", "Fade"], "Dynamics."], ["Chastotalarni sozlash:", ["Ekvalayzer", "Limiter", "Gain", "Trim"], "EQ."], ["Signal maksimumdan oshib buzilishi:", ["Clipping", "Fading", "Panning", "Looping"], "Clip."]],
       [{ type: "audio" }]),
 
-    T("audio-tezlik-reverb", "Audioklipning tezligini va ovoz balandligini sozlash. Reverberatsiya effektini qoʻshish yoki uni sozlash.", "Speed, Tempo, Pitch; Reverb",
+    T("audio-tezlik-reverb", "Audioklipning tezligini va ovoz balandligini sozlash. Reverberatsiya effektini qo‘shish yoki uni sozlash.", "Speed, Tempo, Pitch; Reverb",
       "Audiokitobni 1,5× tezlikda tinglaymiz, ovozni “katta zalda” gapirilgandek qilamiz — tezlik va reverberatsiya effektlari.",
       "<ul><li><b>Change Speed</b> — tezlik va balandlik (pitch) birga o‘zgaradi (tez — ingichka, “chipmunk”);</li><li><b>Change Tempo</b> — tezlik o‘zgaradi, pitch saqlanadi;</li><li><b>Change Pitch</b> — ohang balandligi o‘zgaradi, tezlik saqlanadi;</li><li><b>Envelope (konvert)</b> — vaqt bo‘yicha balandlikni nuqtalar bilan boshqarish.</li></ul><p><b>Reverberatsiya (reverb)</b> — xonadagi tovush aks-sadolarining yig‘indisi. Parametrlar: <b>xona o‘lchami</b>, <b>reverb vaqti</b> (decay), <b>pre-delay</b>, <b>wet/dry</b> (effekt/asl nisbati). Kichik xona — “quruq”, katta zal/sobor — uzoq so‘nish. <b>Echo</b> — aniq takrorlanuvchi aks-sado.</p>",
       "Tempo — pitchsiz; Speed — pitch bilan; reverb — “xona”.",
@@ -85,7 +85,7 @@
       [["Yo‘qotishsiz siqilgan format:", ["FLAC", "MP3", "AAC", "OGG"], "Lossless."], ["Nutq uchun yetarli bitreyt:", ["64 kbit/s", "1411 kbit/s", "320 kbit/s", "8 kbit/s"], "Voice."], ["Qo‘shiq nomi, ijrochi saqlanadigan joy:", ["ID3 teglar", "Kodek", "Bitreyt", "Kanal"], "Tags."]],
       [{ type: "fileSize", kind: 1 }]),
 
-    T("texnologiya-turmush", "Texnologiya va bizning turmush tarzimiz. Uch oʻlchamli printer. Toʻrtinchi va beshinchi avlod uyali aloqasi.", "3D bosma, 4G/5G ta’siri",
+    T("texnologiya-turmush", "Texnologiya va bizning turmush tarzimiz. Uch o‘lchamli printer. To‘rtinchi va beshinchi avlod uyali aloqasi.", "3D bosma, 4G/5G ta’siri",
       "3D printerda protez, uy, hatto ovqat chop etilmoqda. 5G esa uzoqdan jarrohlik va uchuvchisiz avtomobillarni mumkin qilmoqda.",
       "<p><b>3D printer</b> — raqamli modeldan qatlam-qatlam buyum yasaydi (additiv texnologiya). Bosqichlar: CAD model → STL fayl → <b>slicer</b> (qatlamlarga bo‘lish, G-kod) → chop etish. Materiallar: PLA plastik, qatron, metall kukuni, beton.</p><p>Qo‘llanilishi: <b>tibbiyot</b> (protez, implant, organ maketlari), prototiplash, ehtiyot qismlar, arxitektura, ta’lim, uy qurilishi. + individual, chiqindisiz, tez prototip; − sekin, qimmat materiallar, intellektual mulk (qurol, nusxa) muammolari.</p><p><b>4G (LTE)</b> — mobil video, strim. <b>5G</b> — 10–20 Gbit/s gacha, kechikish ~1 ms, ko‘p qurilma: aqlli shahar, IoT, masofaviy jarrohlik, avtonom transport, VR. Kamchilik: qisqa masofa — ko‘p minoralar, qimmat infratuzilma.</p>",
       "3D bosma — qatlam-qatlam; 5G — tezlik + past kechikish.",
@@ -93,7 +93,7 @@
       [["3D printer fayl formati:", ["STL", "MP3", "DOCX", "CSV"], "Mesh."], ["Modelni qatlamlarga bo‘luvchi dastur:", ["Slicer", "Kodek", "Drayver", "Brauzer"], "Slicer."], ["5G ning asosiy afzalligi:", ["Past kechikish va yuqori tezlik", "Uzoq masofa", "Arzon minoralar", "Faqat ovoz"], "Low latency."]],
       [{ type: "sorter", cats: ["🖨 3D bosma", "📶 5G"], items: [["Individual protez", 0], ["Masofaviy jarrohlik", 1], ["Ehtiyot qism prototipi", 0], ["Uchuvchisiz avtomobil aloqasi", 1], ["Beton uy qurilishi", 0], ["Aqlli shahar sensorlari", 1]] }]),
 
-    T("si-ar-bulut", "Sunʼiy intellekt. Boyitilgan reallik. Biometrik axborot. Bulutli texnologiyalar.", "AI, AR, biometrika, cloud",
+    T("si-ar-bulut", "Sun’iy intellekt. Boyitilgan reallik. Biometrik axborot. Bulutli texnologiyalar.", "AI, AR, biometrika, cloud",
       "Telefoningiz yuzingizni taniydi (biometrika), kamera orqali xonaga mebel “qo‘yasiz” (AR), surat bulutga saqlanadi, chat-bot savolga javob beradi (SI). Bularning hammasi bugungi kun.",
       "<p><b>Sun’iy intellekt (SI)</b> — inson aqliga xos vazifalarni bajaruvchi tizimlar: nutq va tasvirni tanish, tarjima, tavsiya, generativ SI (matn, rasm). <b>Mashinali o‘qitish</b> — ma’lumotlardan o‘rganish. Xavf: noto‘g‘ri/yolg‘on javob, xolislik muammosi, maxfiylik.</p><p><b>Boyitilgan (to‘ldirilgan) reallik (AR)</b> — haqiqiy dunyo ustiga raqamli obyektlar (navigatsiya strelkalari, mebel, o‘yinlar). VR dan farqi — haqiqiy muhit ko‘rinib turadi.</p><p><b>Biometrik axborot</b> — barmoq izi, yuz, ko‘z qorachig‘i, ovoz, imzo. + unutilmaydi, o‘g‘irlash qiyin; − o‘zgartirib bo‘lmaydi (sizib chiqsa — umrbod), qimmat, xato tanish.</p><p><b>Bulutli texnologiyalar</b> — internet orqali saqlash va hisoblash (Google Drive, iCloud, AWS): + har joydan kirish, zaxira, hamkorlik; − internetga bog‘liqlik, maxfiylik, obuna narxi.</p>",
       "SI — o‘rganadi; AR — real dunyoni boyitadi; biometrika — tana kalit.",
@@ -117,7 +117,7 @@
       [["QR dagi 3 ta katta kvadrat:", ["Joylashuv belgilari", "Ma’lumot", "Logotip", "Bezak"], "Finder patterns."], ["QR orqali firibgarlik:", ["Quishing", "Vishing", "Pharming", "Spam"], "QR phishing."], ["Aqlli soatdagi qadam sanagich:", ["Akselerometr", "GPS", "Mikrofon", "Kamera"], "Accelerometer."]],
       [{ type: "checkDigit", title: "🔎 Kodlardagi xatoni tuzatish g‘oyasi: nazorat raqami va paritet" }]),
 
-    T("uhd-vr", "Ultra yuqori aniqlik darajasidagi televideniye. Koʻrish qobiliyatini yaxshilash. Virtual reallik.", "4K/8K, ko‘rishga yordam, VR",
+    T("uhd-vr", "Ultra yuqori aniqlik darajasidagi televideniye. Ko‘rish qobiliyatini yaxshilash. Virtual reallik.", "4K/8K, ko‘rishga yordam, VR",
       "8K televizorda har bir barg ko‘rinadi, VR shlemda esa qadimiy Samarqandni “kezish” mumkin. Texnologiya ko‘zi zaif odamlarga ham yordam bermoqda.",
       "<p><b>UHD</b>: 4K (3840×2160 ≈ 8,3 mln piksel), 8K (7680×4320 ≈ 33 mln). + aniqlik, katta ekranda ham tiniq; − katta hajm va tezlik talab, kontent kam, qimmat. HDR — yorqinlik diapazoni.</p><p><b>Ko‘rishni yaxshilash texnologiyalari</b>: ekran o‘quvchilar (TalkBack, VoiceOver), kattalashtirgich, yuqori kontrast rejimi, Brayl displeylari, “aqlli ko‘zoynak” (SI atrofni ovoz bilan tasvirlaydi), lazer korreksiyasi va retina implantlari.</p><p><b>Virtual reallik (VR)</b> — to‘liq sun’iy 3D muhit: shlem (HMD), kontrollerlar, harakat sensorlari. Qo‘llanilishi: ta’lim (virtual laboratoriya, ekskursiya), uchuvchi/jarroh simulyatori, o‘yin, reabilitatsiya, arxitektura. − bosh aylanishi, qimmat, real dunyodan uzilish.</p>",
       "VR — to‘liq virtual; AR — real + virtual.",
@@ -135,7 +135,7 @@
       [["Internet-do‘kon modeli:", ["B2C", "B2B", "C2C", "G2G"], "Business-to-consumer."], ["Onlayn to‘lovdagi qo‘shimcha himoya:", ["3-D Secure / SMS kod", "Ochiq Wi‑Fi", "Parolni yozib qo‘yish", "HTTP"], "2FA."], ["Internet-banking kamchiligi:", ["Phishing xavfi", "24/7", "Tezlik", "Qulaylik"], "Risk."]],
       [{ type: "password", mode: "url" }]),
 
-    T("pul-otkazma", "Elektron pul oʻtkazmalari. Zaxiralarni avtomatik boshqarish", "EFT, POS, ombor avtomatlashtirish",
+    T("pul-otkazma", "Elektron pul o‘tkazmalari. Zaxiralarni avtomatik boshqarish", "EFT, POS, ombor avtomatlashtirish",
       "Maosh kartaga o‘zi tushadi, do‘kondagi oxirgi sut sotilganda tizim yetkazib beruvchiga o‘zi buyurtma yuboradi — avtomatlashtirilgan moliya va ombor.",
       "<p><b>Elektron pul o‘tkazmasi (EFT)</b> — banklararo elektron to‘lov: maosh, karta orqali xarid (POS), P2P (kartadan kartaga), SWIFT xalqaro o‘tkazmalar. Jarayon: karta o‘qiladi → bank tekshiradi (mablag‘, PIN) → tasdiq → hisobdan yechish va o‘tkazish.</p><p><b>Zaxiralarni (ombor) avtomatik boshqarish</b>:</p><ol><li>Har bir sotuvda shtrix-kod skaner → baza qoldiqni kamaytiradi;</li><li>Qoldiq <b>qayta buyurtma darajasi</b>dan pastga tushsa;</li><li>Tizim yetkazib beruvchiga avtomatik buyurtma yuboradi;</li><li>Tovar kelganda qoldiq oshadi.</li></ol><p>+ hech qachon tugamaydi, ortiqcha zaxira yo‘q, vaqt tejaladi; − tizim xatosi, internetga bog‘liqlik.</p>",
       "Qoldiq < qayta buyurtma darajasi → avtomatik buyurtma.",
@@ -241,7 +241,7 @@
       [["Yevropa ma’lumotlar himoyasi reglamenti:", ["GDPR", "HTTP", "ISO", "SWIFT"], "GDPR."], ["Faqat kerakli ma’lumotni yig‘ish:", ["Minimal hajm", "Maksimal yig‘ish", "Ochiqlik", "Saqlash"], "Minimization."], ["Sub’ekt huquqi:", ["O‘z ma’lumotini o‘chirishni talab qilish", "Boshqalarnikini ko‘rish", "Bazani sotish", "Parolni bilish"], "Erasure."]],
       [{ type: "sorter", cats: ["✅ Qonunga mos", "❌ Qonun buzilishi"], items: [["Roziligi bilan ro‘yxatdan o‘tkazish", 0], ["Bazani boshqa kompaniyaga sotish", 1], ["Faqat kerakli maydonlar", 0], ["Keraksiz ma’lumotni yillab saqlash", 1], ["Shifrlangan saqlash", 0], ["Pasportlarni ochiq papkada saqlash", 1]] }]),
 
-    T("sputnik", "Sun’iy yoʻldosh aloqa tizimlari", "GEO, LEO, GPS, TV, internet",
+    T("sputnik", "Sun’iy yo‘ldosh aloqa tizimlari", "GEO, LEO, GPS, TV, internet",
       "Navigatorda yo‘l, sun’iy yo‘ldosh televideniyesi, chekka qishloqdagi internet, ob-havo prognozi — Yer orbitasida aylanayotgan minglab yo‘ldoshlar tufayli.",
       "<p><b>Orbitalar:</b></p><ul><li><b>GEO</b> (geostatsionar, ~36 000 km) — Yerga nisbatan qo‘zg‘almas: TV, ob-havo; 3 ta yo‘ldosh deyarli butun Yerni qoplaydi; kechikish ~0,25 s;</li><li><b>MEO</b> (~20 000 km) — <b>GPS, GLONASS, Galileo</b> navigatsiya;</li><li><b>LEO</b> (500–2000 km) — Starlink internet, kuzatuv; kechikish kichik, lekin ko‘p yo‘ldosh kerak.</li></ul><p><b>GPS</b>: qabul qiluvchi kamida <b>4 ta</b> yo‘ldosh signali vaqtidan masofani hisoblab, joylashuvni (trilateratsiya) aniqlaydi.</p><p>+ chekka hududlarni qoplash, global, tabiiy ofatda ham ishlaydi; − kechikish (GEO), ob-havo ta’siri, qimmat, kosmik chiqindi.</p>",
       "GEO — TV; MEO — GPS; LEO — internet.",
@@ -321,7 +321,7 @@
       [["Disk nosozligidan himoya:", ["RAID", "VPN", "NAT", "CSS"], "Redundancy."], ["Elektr uzilishiga qarshi:", ["UPS", "Router", "Hub", "Skaner"], "Power."], ["Tanlash mezoni emas:", ["Qurilma rangi", "Unumdorlik", "Narx", "Moslik"], "Irrelevant."]],
       [{ type: "sheet", data: [["Qurilma", "Soni", "Narx", "Jami"], ["Server", 1, 25000000, "=B2*C2"], ["Ishchi PK", 4, 7000000, "=B3*C3"], ["Shtrix skaner", 2, 900000, "=B4*C4"], ["UPS", 1, 3500000, "=B5*C5"], ["", "", "Hammasi:", "=SUM(D2:D5)"]], cols: 4, rows: 6, select: "D6" }]),
 
-    T("sinov-strategiya", "Ishlab chiqish va sinovdan oʻtkazish. Qora quti va oq quti strategiyasi sinovlari", "Black box, white box, test rejasi",
+    T("sinov-strategiya", "Ishlab chiqish va sinovdan o‘tkazish. Qora quti va oq quti strategiyasi sinovlari", "Black box, white box, test rejasi",
       "Dasturni ikki xil sinash mumkin: ichiga qaramay (foydalanuvchi kabi) yoki kodini bilib, har bir yo‘lni tekshirib. Ikkalasi birgalikda xatolarni ko‘proq topadi.",
       "<p><b>Ishlab chiqish</b>: ma’lumot tuzilmalarini yaratish, kod yozish (modullar bo‘yicha), validatsiya, interfeys.</p><p><b>Qora quti (black box) sinovi</b> — ichki kod ko‘rilmaydi; kiritish → kutilgan chiqish solishtiriladi. Normal, chegaraviy, noto‘g‘ri ma’lumotlar; foydalanuvchi talablari bo‘yicha. Tester dasturchi bo‘lishi shart emas.</p><p><b>Oq quti (white box) sinovi</b> — kod tuzilishi ma’lum; har bir tarmoq (if), sikl, yo‘l kamida bir marta bajariladimi; dasturchi o‘tkazadi.</p><p><b>Sinov darajalari</b>: modul (unit), integratsiya, tizim, qabul (foydalanuvchi). <b>Test rejasi</b>: test №, maqsad, ma’lumot, tur, kutilgan va haqiqiy natija.</p>",
       "Qora quti — nima qiladi? Oq quti — qanday qiladi?",
@@ -337,7 +337,7 @@
       [["Tashqi foydalanuvchilar sinovi:", ["Beta", "Alfa", "Unit", "Oq quti"], "Beta."], ["Alfa sinov qayerda?", ["Kompaniya ichida", "Do‘konda", "Internetda hammaga", "Mijoz uyida"], "In-house."], ["Beta sinovning foydasi:", ["Real sharoitdagi fikr", "To‘liq nazorat", "Xato yo‘q", "Maxfiylik"], "Real world."]],
       [{ type: "sorter", cats: ["🏢 Alfa", "🌍 Beta"], items: [["Kompaniya testerlari", 0], ["Ochiq sinov versiyasi", 1], ["Nazorat ostidagi laboratoriya", 0], ["Foydalanuvchilar fikr formasi", 1], ["Hali to‘liq bo‘lmagan funksiyalar", 0], ["Real qurilmalar xilma-xilligi", 1]] }]),
 
-    T("installyatsiya", "Installyatsiya va hujjatlashtirish. Tahlil va texnik xizmat koʻrsatish", "O‘rnatish, o‘qitish, hujjat, xizmat turlari",
+    T("installyatsiya", "Installyatsiya va hujjatlashtirish. Tahlil va texnik xizmat ko‘rsatish", "O‘rnatish, o‘qitish, hujjat, xizmat turlari",
       "Tizim tayyor — endi uni o‘rnatish, xodimlarni o‘qitish, qo‘llanma yozish va yillar davomida ishlab turishini ta’minlash kerak.",
       "<p><b>Installyatsiya (joriy etish)</b>: apparat va dasturni o‘rnatish, eski ma’lumotlarni yangi tizimga <b>ko‘chirish</b>, xodimlarni <b>o‘qitish</b>, joriy etish usuli (direct, parallel, pilot, phased).</p><p><b>Hujjatlashtirish</b>: <b>texnik</b> (dasturchilar uchun: algoritm, kod, ma’lumot tuzilmasi, test natijalari) va <b>foydalanuvchi</b> (qo‘llanma, FAQ, xato xabarlari).</p><p><b>Baholash (tahlil)</b>: maqsadlarga erishildimi, samaradorlik, foydalanuvchilar fikri, cheklovlar, yaxshilash takliflari.</p><p><b>Texnik xizmat turlari</b>: <b>tuzatuvchi</b> (xatolarni tuzatish), <b>moslashtiruvchi</b> (yangi OT, qonunlarga moslash), <b>takomillashtiruvchi</b> (yangi funksiyalar, tezlik), <b>profilaktik</b> (kelajakdagi muammolar oldini olish).</p>",
       "O‘rnat → o‘qit → hujjatla → bahola → xizmat qil.",
@@ -355,7 +355,7 @@
       [["Kattalashtirganda sifat yo‘qolmaydi:", ["Vektor", "Rastr", "JPEG", "BMP"], "Vector."], ["Vektor format:", ["SVG", "PNG", "JPG", "GIF"], "SVG."], ["Bepul vektor muharrir:", ["Inkscape", "Photoshop", "GIMP", "Paint"], "Inkscape."]],
       [{ type: "htmlLive", code: "<p style=\"font-family:Arial\">Chapda — vektor (SVG), o‘ngda — kichik rastr rasm kattalashtirilgan:</p>\n<div style=\"display:flex;gap:20px;align-items:center\">\n  <svg width=\"160\" height=\"160\" viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4\" fill=\"#16a34a\"/><text x=\"5\" y=\"6.2\" font-size=\"3\" text-anchor=\"middle\" fill=\"white\">A</text></svg>\n  <canvas id=\"c\" width=\"10\" height=\"10\" style=\"width:160px;height:160px;image-rendering:pixelated\"></canvas>\n</div>\n<script>\n  const x = document.getElementById('c').getContext('2d');\n  x.fillStyle = '#16a34a'; x.beginPath(); x.arc(5, 5, 4, 0, 7); x.fill();\n  x.fillStyle = 'white'; x.font = '4px Arial'; x.fillText('A', 3.6, 6.4);\n</script>", note: "Ikkalasi ham 10×10 birlik. Vektor tiniq, rastr esa “kvadratchalar”ga bo‘lindi." }]),
 
-    T("guruh-transform", "Guruhlash va biriktirish. Elementni burchak boʻylab aylantirish va joylashtirish. Transformatsiya uskunalari. Tanlash uskunalari.", "Group, align, rotate, scale, select",
+    T("guruh-transform", "Guruhlash va biriktirish. Elementni burchak bo‘ylab aylantirish va joylashtirish. Transformatsiya uskunalari. Tanlash uskunalari.", "Group, align, rotate, scale, select",
       "Logotip 20 ta shakldan iborat. Uni bitta obyekt qilib surish, aylantirish va markazga qo‘yish uchun guruhlash va transformatsiya uskunalari kerak.",
       "<p><b>Tanlash uskunalari</b>: strelka (obyektni tanlash), tugun tanlash (node — egri nuqtalarini tahrirlash), Shift bilan bir nechtasini, ramka bilan sudrab tanlash.</p><p><b>Guruhlash (Ctrl + G)</b> — bir nechta obyektni bitta qilib boshqarish; ajratish (Ctrl + Shift + G). <b>Biriktirish (combine/union)</b> — shakllarni birlashtirib yangi shakl hosil qilish (Union, Difference, Intersection).</p><p><b>Transformatsiya</b>: <b>siljitish</b>, <b>masshtablash</b> (Shift — proporsional), <b>aylantirish</b> (aniq burchak, aylanish markazi), <b>og‘dirish (skew)</b>, <b>akslantirish</b>.</p><p><b>Joylashtirish (Align &amp; Distribute)</b>: chapga, markazga, teng oraliq; qatlamlar tartibi (oldinga/orqaga).</p>",
       "Guruhla → transformatsiya → tekisla.",
@@ -363,7 +363,7 @@
       [["Guruhlash:", ["Ctrl + G", "Ctrl + C", "Ctrl + D", "Ctrl + P"], "Group."], ["Shakldan boshqasini ayirish:", ["Difference", "Union", "Group", "Clone"], "Subtract."], ["Egri nuqtalarini tahrirlash:", ["Tugun uskunasi", "Strelka", "Lupa", "Pipetka"], "Node tool."]],
       [{ type: "turtle" }]),
 
-    T("rastr-tahrir", "Tasvirni saqlash va hajmini kichraytirish. Matn uchun maydon yaratish. Rastrli tasvirlar. Qizil koʻzni olib tashlash.", "Export, compress, text box, red-eye",
+    T("rastr-tahrir", "Tasvirni saqlash va hajmini kichraytirish. Matn uchun maydon yaratish. Rastrli tasvirlar. Qizil ko‘zni olib tashlash.", "Export, compress, text box, red-eye",
       "Fotodan banner yasash: ustiga yozuv qo‘shish, qizil ko‘zni tuzatish va saytga mos kichik hajmda saqlash.",
       "<p><b>Saqlash va hajm</b>: ish fayli (PSD/XCF/SVG — qatlamli) va eksport (JPG sifat 70–85%, PNG, WEBP). Hajmni kamaytirish: <b>o‘lchamni kichraytirish</b> (piksel), <b>JPEG sifatini pasaytirish</b>, ranglar sonini kamaytirish (PNG-8), metama’lumotni olib tashlash, WEBP.</p><p><b>Matn maydoni</b>: Text uskunasi → maydonni chizish → shrift, o‘lcham, rang, tekislash; vektorda matn egri chiziq bo‘ylab ham joylashadi.</p><p><b>Rastr tahriri</b>: retush, klonlash (shtamp), qatlamlar va niqoblar.</p><p><b>Qizil ko‘z</b> — chaqmoq yorug‘ligi ko‘z tubidan qaytishi. Tuzatish: Red Eye Removal uskunasi — ko‘z qorachig‘ini belgilab, qizilni qoraytiradi.</p>",
       "Ish fayli — qatlamli; veb uchun — kichik JPG/WEBP.",
@@ -403,7 +403,7 @@
       [["Element ichiga HTML yozish:", ["innerHTML", "console.log", "alert", "prompt"], "innerHTML."], ["ID bo‘yicha topish:", ["getElementById", "getElementsByTag", "findId", "selectId"], "By id."], ["Sahifa obyektlar daraxti:", ["DOM", "CSS", "HTTP", "JSON"], "Document Object Model."]],
       [{ type: "htmlLive", code: "<h2 id=\"sarlavha\">Salom!</h2>\n<p id=\"natija\">...</p>\n<button onclick=\"bos()\">Bosing</button>\n<ul id=\"royxat\"></ul>\n<script>\n  function bos() {\n    document.getElementById('natija').textContent = 'Siz tugmani bosdingiz: ' + new Date().toLocaleTimeString();\n    document.getElementById('sarlavha').style.color = 'crimson';\n    const li = document.createElement('li');\n    li.textContent = 'Yangi element #' + (document.querySelectorAll('#royxat li').length + 1);\n    document.getElementById('royxat').append(li);\n    console.log('Tugma bosildi');\n  }\n</script>" }]),
 
-    T("ozgaruvchi-js", "Oʻzgaruvchilar bilan ishlash. Maʼlumot turlari.", "let, const, var; number, string, boolean, array, object",
+    T("ozgaruvchi-js", "O‘zgaruvchilar bilan ishlash. Ma’lumot turlari.", "let, const, var; number, string, boolean, array, object",
       "Har qanday dastur ma’lumot bilan ishlaydi. JavaScript’da ma’lumotlar o‘zgaruvchilarda saqlanadi va har birining turi bor.",
       "<p><b>E’lon qilish</b>:</p><ul><li><code>let</code> — o‘zgaradigan qiymat;</li><li><code>const</code> — o‘zgarmas (doimiy);</li><li><code>var</code> — eski usul (tavsiya etilmaydi).</li></ul><p><b>Ma’lumot turlari</b>: <b>number</b> (12, 3.14), <b>string</b> (\"Salom\", 'Aziza', `shablon ${x}`), <b>boolean</b> (true/false), <b>undefined</b>, <b>null</b>, <b>object</b> ({ism: \"Ali\", yosh: 17}), <b>array</b> ([1, 2, 3]).</p><p><code>typeof</code> — turini bilish. Tur o‘zgartirish: <code>Number(\"12\")</code>, <code>String(5)</code>, <code>parseInt</code>. Diqqat: <code>\"5\" + 2 = \"52\"</code>, lekin <code>\"5\" * 2 = 10</code>!</p><p>Nomlash: camelCase (<code>umumiyBall</code>), ma’noli nomlar.</p>",
       "let — o‘zgaruvchan, const — doimiy; turlarni aralashtirishda ehtiyot bo‘ling.",

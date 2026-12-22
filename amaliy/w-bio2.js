@@ -173,7 +173,7 @@
     function draw() {
       const E = ECO[ek]; area.innerHTML = "";
       const row = h("div", { class: "bio-chain" }, ...chain.map((i, k) => h("span", {}, (k ? "→ " : "") + E.org[i][0] + " " + E.org[i][1])));
-      if (!chain.length) row.append(h("span", { class: "muted" }, "Zanjirni <b>produtsent</b>dan (o‘simlikdan) boshlang…"));
+      if (!chain.length) row.append(h("span", { class: "muted" }, "Zanjirni produtsentdan (o‘simlikdan) boshlang…"));
       area.append(row);
       const cards = h("div", { class: "bio-cards" });
       E.org.forEach(([em, n], i) => cards.append(h("button", { type: "button", class: "ks-bin" + (chain.includes(i) ? " used" : ""), onclick: () => pick(i) }, em + " " + n)));

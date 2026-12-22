@@ -5,7 +5,7 @@
   const T = (...a) => a;
 
   Y("9", "informatika", "I chorak", [
-    T("komp-tizim", "Kompyuter qurilmalari va dasturiy taʼminot. Kompyuter tizimining asosiy komponentlari", "Apparat + dastur, protsessor, xotira",
+    T("komp-tizim", "Kompyuter qurilmalari va dasturiy ta’minot. Kompyuter tizimining asosiy komponentlari", "Apparat + dastur, protsessor, xotira",
       "Kompyuter — bu temir (apparat) va “jon” (dasturlar) birligi. Biri ikkinchisisiz ishlamaydi: eng kuchli protsessor ham dasturisiz shunchaki metall.",
       "<p><b>Kompyuter tizimi</b> = <b>apparat ta’minoti</b> (hardware) + <b>dasturiy ta’minot</b> (software).</p><p><b>Asosiy komponentlar:</b></p><ul><li><b>Markaziy protsessor (CPU)</b> — buyruqlarni bajaradi; tezligi GGs da (3,5 GHz), yadrolar soni;</li><li><b>Tezkor xotira (RAM)</b> — ishlayotgan dasturlar uchun, o‘chganda tozalanadi;</li><li><b>Doimiy xotira (ROM/BIOS)</b> — yoqilish dasturi;</li><li><b>Tashqi xotira</b> — HDD/SSD: fayllar saqlanadi;</li><li><b>Ona plata</b> — barcha qismlarni bog‘laydi;</li><li><b>Kiritish/chiqarish qurilmalari</b>.</li></ul><p><b>Dasturiy ta’minot</b>: <b>tizimli</b> (operatsion tizim, drayverlar, utilitalar) va <b>amaliy</b> (Word, brauzer, o‘yinlar).</p>",
       "Apparat — tana, dastur — jon.",
@@ -29,7 +29,7 @@
       [["Ob-havo modellashtirish:", ["Superkompyuter", "Smartfon", "Aqlli soat", "Planshet"], "HPC."], ["Ko‘p foydalanuvchiga xizmat:", ["Server", "Noutbuk", "Planshet", "Kalkulyator"], "Server."], ["Aqlli soat:", ["Taqiladigan qurilma", "Server", "Meynfreym", "Desktop"], "Wearable."]],
       [{ type: "sorter", cats: ["🏢 Katta (server/super)", "💼 Shaxsiy", "⌚ Mobil/taqiladigan", "🔧 O‘rnatilgan"], items: [["Bank serveri", 0], ["Noutbuk", 1], ["Aqlli soat", 2], ["Avtomobil ECU bloki", 3], ["Superkompyuter", 0], ["Stol kompyuteri", 1], ["Smartfon", 2], ["Kir yuvish mashinasi", 3]] }]),
 
-    T("yangi-tex", "Yangi texnologiyalarning taʼsiri", "Sun’iy intellekt, IoT, bulut — afzallik va xavf",
+    T("yangi-tex", "Yangi texnologiyalarning ta’siri", "Sun’iy intellekt, IoT, bulut — afzallik va xavf",
       "Sun’iy intellekt rasm chizadi, robot zavodda ishlaydi, uydagi qurilmalar internetga ulangan. Texnologiya hayotni osonlashtiradi, lekin yangi muammolar ham keltiradi.",
       "<p><b>Yangi texnologiyalar:</b> sun’iy intellekt (SI), narsalar interneti (<b>IoT</b>), bulutli hisoblash, robototexnika, 5G, virtual/to‘ldirilgan reallik, 3D bosma.</p><p><b>Ijobiy ta’sir:</b> tibbiyotda tez tashxis, masofaviy ta’lim, avtomatlashtirish, yangi kasblar, tez aloqa.</p><p><b>Salbiy ta’sir va xavflar:</b> ayrim kasblarning yo‘qolishi, shaxsiy ma’lumotlar xavfsizligi, ekranga qaramlik, raqamli tengsizlik, soxta (deepfake) kontent.</p><p>Xulosa: texnologiyani <b>ongli va mas’uliyatli</b> ishlatish kerak.</p>",
       "Har bir texnologiyaning foydasi ham, xavfi ham bor.",
@@ -37,7 +37,7 @@
       [["Internetga ulangan maishiy qurilmalar:", ["IoT", "LAN", "CPU", "GUI"], "Internet of Things."], ["Soxta video/ovoz:", ["Deepfake", "Backup", "Firewall", "Cookie"], "Deepfake."], ["Texnologiyaning salbiy ta’siri:", ["Ekranga qaramlik", "Tez aloqa", "Masofaviy ta’lim", "Tez tashxis"], "Risk."]],
       [{ type: "sorter", cats: ["👍 Ijobiy", "⚠️ Salbiy"], items: [["Masofaviy ta’lim", 0], ["Ma’lumot o‘g‘irlanishi", 1], ["Tibbiy tez tashxis", 0], ["Ekranga qaramlik", 1], ["Avtomatlashtirish", 0], ["Deepfake", 1]] }]),
 
-    T("kiritish", "Kiritish qurilmalari va ularning qoʻllanishi", "Klaviatura, sichqoncha, mikrofon, kamera, sensor",
+    T("kiritish", "Kiritish qurilmalari va ularning qo‘llanishi", "Klaviatura, sichqoncha, mikrofon, kamera, sensor",
       "Kompyuterga ma’lumotni qanday “aytamiz”? Klaviatura, ekranga tegish, ovoz, kamera, hatto barmoq izi orqali.",
       "<ul><li><b>Klaviatura</b> — matn va buyruqlar;</li><li><b>Sichqoncha, sensorli panel (touchpad)</b> — ko‘rsatkichni boshqarish;</li><li><b>Sensorli ekran</b> — barmoq bilan;</li><li><b>Mikrofon</b> — ovoz, ovozli buyruq;</li><li><b>Veb-kamera, raqamli kamera</b> — tasvir/video;</li><li><b>Skaner</b> — qog‘ozdagi hujjat/rasmni raqamlashtirish;</li><li><b>Joystik, geympad</b> — o‘yinlar;</li><li><b>Grafik planshet</b> — dizaynerlar uchun pero;</li><li><b>Sensorlar</b> — harorat, yorug‘lik, harakat.</li></ul><p>Har birining afzallik va kamchiligi bor: masalan, ovozli kiritish tez, lekin shovqinda xato qiladi.</p>",
       "Kiritish — tashqi dunyodan kompyuterga.",
@@ -45,7 +45,7 @@
       [["Qog‘ozdagi matnni raqamlashtiradi:", ["Skaner", "Printer", "Proyektor", "Karnay"], "Scanner."], ["O‘yin uchun kiritish qurilmasi:", ["Geympad", "Monitor", "Printer", "Karnay"], "Gamepad."], ["Ovozli kiritishning kamchiligi:", ["Shovqinda xato", "Juda sekin", "Elektr kerak emas", "Arzon"], "Noise."]],
       [{ type: "typing" }]),
 
-    T("bevosita-kiritish", "Maʼlumotni bevosita kiritishda foydalaniladigan qurilmalar.", "Shtrix-kod, QR, RFID, OMR, biometrik",
+    T("bevosita-kiritish", "Ma’lumotni bevosita kiritishda foydalaniladigan qurilmalar.", "Shtrix-kod, QR, RFID, OMR, biometrik",
       "Do‘kon kassasida mahsulot shtrix-kodi “pip” etib o‘qiladi — kassir hech narsa yozmaydi. Bu bevosita kiritish: tez va xatosiz.",
       "<p><b>Bevosita kiritish</b> — ma’lumot insonsiz, to‘g‘ridan-to‘g‘ri manbadan o‘qiladi.</p><ul><li><b>Shtrix-kod skaneri</b> — mahsulot kodi (EAN-13);</li><li><b>QR-kod</b> — telefon kamerasi bilan (havola, to‘lov);</li><li><b>RFID/NFC</b> — kontaktsiz kartalar, metro kartasi, kitob belgisi;</li><li><b>Magnit chiziq, chipli karta (Chip &amp; PIN)</b> — bank kartalari;</li><li><b>OMR</b> — test varaqasidagi belgilarni o‘qish (DTM varaqasi!);</li><li><b>OCR</b> — skanerlangan matnni taniydi;</li><li><b>Biometrik</b> — barmoq izi, yuz, ko‘z qorachig‘i.</li></ul><p>Afzalligi: tezlik, aniqlik, inson xatosi yo‘q. Kamchiligi: qurilma narxi, kod shikastlansa o‘qilmaydi.</p>",
       "Bevosita — inson yozmaydi, qurilma o‘qiydi.",
@@ -109,7 +109,7 @@
       [["Ulanishni tekshirish buyrug‘i:", ["ping", "copy", "cls", "del"], "Ping."], ["Birinchi oddiy chora:", ["Routerni qayta yoqish", "Kompyuterni sotish", "OT ni qayta o‘rnatish", "Provayderni almashtirish"], "Restart."], ["Netiket qoidasi:", ["Hurmat bilan yozish", "KATTA HARFLAR", "Spam yuborish", "Haqoratlash"], "Etiquette."]],
       [{ type: "expert", title: "🧠 Ekspert tizim: “Kompyuterim nega ishlamayapti?”" }]),
 
-    T("at-bandlik", "Axborot texnologiyasining bandlikka taʼsiri", "Yo‘qolayotgan va yangi kasblar",
+    T("at-bandlik", "Axborot texnologiyasining bandlikka ta’siri", "Yo‘qolayotgan va yangi kasblar",
       "Kassir o‘rnida o‘zi xizmat ko‘rsatish kassasi, zavodda robot. Lekin dasturchi, ma’lumotlar tahlilchisi, SMM menejer kabi minglab yangi kasblar paydo bo‘ldi.",
       "<p><b>AT bandlikka ta’siri:</b></p><ul><li><b>Kamaygan ishlar</b>: oddiy takroriy ishlar — kassir, operator, yig‘uvchi, pochta saralovchi, bank kassiri;</li><li><b>Yangi kasblar</b>: dasturchi, veb-dizayner, kiberxavfsizlik mutaxassisi, data analitik, SI muhandisi, SMM, robototexnik, onlayn o‘qituvchi;</li><li><b>O‘zgargan ishlar</b>: shifokor, o‘qituvchi, buxgalter — kompyuter bilan ishlash talab qilinadi.</li></ul><p>Natija: <b>qayta o‘qish (reskilling)</b> va <b>umrbod ta’lim</b> zarurati. Masofadan ishlash, frilans imkoniyatlari.</p>",
       "Takroriy ish avtomatlashadi — ijodiy va texnik kasblar o‘sadi.",
@@ -117,9 +117,9 @@
       [["AT tufayli paydo bo‘lgan kasb:", ["Data analitik", "Pochtachi", "Telegrafchi", "Kassir"], "New."], ["Qayta o‘qish:", ["Reskilling", "Backup", "Hosting", "Login"], "Reskill."], ["Avtomatlashtirishga eng moyil ish:", ["Takroriy ish", "Ijodiy ish", "Psixolog", "Rahbar"], "Routine."]],
       [{ type: "sorter", cats: ["📉 Kamayayotgan", "📈 O‘sayotgan"], items: [["Telefon operatori", 0], ["Dasturchi", 1], ["Qo‘lda ma’lumot kirituvchi", 0], ["Kiberxavfsizlik mutaxassisi", 1], ["Pochta saralovchi", 0], ["SI muhandisi", 1]] }]),
 
-    T("at-tashkilot", "Axborot texnologiyasi (AT) ning tashkilotlar ish uslubiga taʼsiri. Mikroprotsessorli uy qurilmalari", "Masofaviy ish, onlayn xizmat, aqlli uy",
+    T("at-tashkilot", "Axborot texnologiyasi (AT) ning tashkilotlar ish uslubiga ta’siri. Mikroprotsessorli uy qurilmalari", "Masofaviy ish, onlayn xizmat, aqlli uy",
       "Bank filialiga bormasdan ilovada to‘lov, ofisga bormasdan videokonferensiya, uyda pult o‘rniga telefon — AT ishlash va yashash uslubini butunlay o‘zgartirdi.",
-      "<p><b>Tashkilotlarga ta’sir:</b> masofaviy ish va videoyig‘ilishlar, elektron hujjat aylanishi, onlayn xizmatlar (my.gov.uz), avtomatlashtirilgan hisob, bulutli xizmatlar, mijoz bilan chat-bot.</p><p><b>Mikroprotsessorli uy qurilmalari:</b> kir yuvish mashinasi, muzlatkich, konditsioner, mikroto‘lqinli pech, aqlli televizor, robot-changyutgich, aqlli lampochka va kamera.</p><p><b>Afzalliklari:</b> vaqt tejash, energiya tejash, masofadan boshqarish, xavfsizlik.</p><p><b>Kamchiliklari:</b> qimmat, ta’mirlash qiyin, internet orqali buzib kirish xavfi, kishilar jismoniy faolligining kamayishi.</p>",
+      "<p><b>Tashkilotlarga ta’sir:</b> masofaviy ish va videoyig‘ilishlar, elektron hujjat aylanishi, onlayn xizmatlar (my.gov.uz), avtomatlashtirilgan hisob, bulutli xizmatlar, mijoz bilan chat-bot.</p><p><b>Mikroprotsessorli uy qurilmalari:</b> kir yuvish mashinasi, muzlatgich, konditsioner, mikroto‘lqinli pech, aqlli televizor, robot-changyutgich, aqlli lampochka va kamera.</p><p><b>Afzalliklari:</b> vaqt tejash, energiya tejash, masofadan boshqarish, xavfsizlik.</p><p><b>Kamchiliklari:</b> qimmat, ta’mirlash qiyin, internet orqali buzib kirish xavfi, kishilar jismoniy faolligining kamayishi.</p>",
       "Aqlli qurilma — qulay, lekin xavfsizligini unutmang.",
       [["Robot-changyutgichning afzalligi va kamchiligi.", ["+ vaqt tejaydi", "− qimmat, zinadan tusha olmaydi"], "Afzallik/kamchilik"], ["Davlat xizmatlarini onlayn olish portali?", ["Yagona interaktiv portal"], "my.gov.uz"]],
       [["Mikroprotsessorli qurilma:", ["Kir yuvish mashinasi (avtomat)", "Supurgi", "Choynak (oddiy)", "Qaychi"], "Embedded."], ["Masofaviy ishning vositasi:", ["Videokonferensiya", "Faks", "Telegraf", "Pochta"], "Zoom/Meet."], ["Aqlli uy xavfi:", ["Internet orqali buzib kirish", "Energiya tejash", "Qulaylik", "Masofadan boshqarish"], "Risk."]],
@@ -135,7 +135,7 @@
   ]);
 
   Y("9", "informatika", "II chorak", [
-    T("kommunikatsiya-dastur", "Kommunikatsiya dasturlari qamrovi. Maʼlumotlarni boshqarish dasturlari", "Messenjer, pochta, VoIP; MBBT",
+    T("kommunikatsiya-dastur", "Kommunikatsiya dasturlari qamrovi. Ma’lumotlarni boshqarish dasturlari", "Messenjer, pochta, VoIP; MBBT",
       "Telegram, Zoom, Gmail — muloqot dasturlari. Maktab jurnali, kutubxona katalogi, do‘kon ombori esa ma’lumotlarni boshqarish dasturlarida yuritiladi.",
       "<p><b>Kommunikatsiya dasturlari:</b></p><ul><li>Elektron pochta (Gmail, Outlook);</li><li>Messenjerlar (Telegram, WhatsApp);</li><li><b>VoIP</b> — internet orqali qo‘ng‘iroq (IP-telefoniya);</li><li>Videokonferensiya (Zoom, Meet);</li><li>Ijtimoiy tarmoqlar, forumlar, bloglar.</li></ul><p><b>Ma’lumotlarni boshqarish dasturlari (MBBT)</b>: Access, MySQL, PostgreSQL, Excel jadvallari. Vazifasi: ma’lumot saqlash, qidirish, saralash, hisobot, bir necha foydalanuvchining birgalikda ishlashi.</p><p>Misollar: elektron jurnal, bank hisoblari, aviachiptalar, kutubxona, ombor hisobi.</p>",
       "Muloqot — messenjer/VoIP; hisob-kitob — MBBT.",
@@ -143,7 +143,7 @@
       [["Internet orqali ovozli qo‘ng‘iroq:", ["VoIP", "SMTP", "FTP", "OCR"], "VoIP."], ["MBBT misoli:", ["MySQL", "Paint", "Telegram", "Chrome"], "DBMS."], ["Videoyig‘ilish dasturi:", ["Zoom", "Excel", "Notepad", "Audacity"], "Video."]],
       [{ type: "sorter", cats: ["💬 Kommunikatsiya", "🗃 Ma’lumotlarni boshqarish"], items: [["Telegram", 0], ["MySQL", 1], ["Zoom", 0], ["Access", 1], ["Gmail", 0], ["Elektron jurnal bazasi", 1]] }]),
 
-    T("olchov-dastur", "Oʻlchov dasturlari. Boshqaruv dasturlaridagi mikroprotsessorlar", "Sensor → ADC → MP; o‘lchov vs boshqaruv",
+    T("olchov-dastur", "O‘lchov dasturlari. Boshqaruv dasturlaridagi mikroprotsessorlar", "Sensor → ADC → MP; o‘lchov vs boshqaruv",
       "Ob-havo stansiyasi haroratni yozib boradi — bu o‘lchov. Issiqxona esa harorat ko‘tarilsa derazani o‘zi ochadi — bu boshqaruv. Ikkalasining yuragi — mikroprotsessor.",
       "<p><b>O‘lchov tizimi</b>: sensor ma’lumotni o‘qiydi → <b>ADC</b> (analog-raqamli o‘zgartirgich) → kompyuter qiymatlarni <b>saqlaydi, grafik chizadi, tahlil qiladi</b>. Harakat qilmaydi. Misollar: ob-havo stansiyasi, ilmiy tajriba, bemor monitoringi.</p><p><b>Boshqaruv tizimi</b>: sensor → ADC → <b>mikroprotsessor qiymatni oldindan berilgan chegara bilan solishtiradi</b> → aktuatorga buyruq (DAC orqali) → jarayon o‘zgaradi → yana o‘lchanadi (<b>teskari aloqa</b>, uzluksiz sikl). Misollar: issiqxona, konditsioner, svetofor, avtopilot, kir yuvish mashinasi.</p>",
       "O‘lchov — yozib oladi; boshqaruv — qaror qiladi va harakat qiladi.",
@@ -151,7 +151,7 @@
       [["Analog signalni raqamga aylantiradi:", ["ADC", "DAC", "CPU", "NIC"], "Analog→Digital."], ["Boshqaruv tizimining belgisi:", ["Teskari aloqa va aktuator", "Faqat saqlash", "Faqat grafik", "Printer"], "Feedback."], ["Ob-havo stansiyasi:", ["O‘lchov tizimi", "Boshqaruv", "Ekspert", "MBBT"], "Logging."]],
       [{ type: "sensor" }]),
 
-    T("modellash-dastur", "Modellashtirish dasturlari. Boshqaruv, taʼlim, sog‘liqni saqlash, savdo va autentifikatsiyada kompyuter tizimlari", "Simulyator, POS, EHR, biometriya",
+    T("modellash-dastur", "Modellashtirish dasturlari. Boshqaruv, ta’lim, sog‘liqni saqlash, savdo va autentifikatsiyada kompyuter tizimlari", "Simulyator, POS, EHR, biometriya",
       "Uchuvchilar haqiqiy samolyotdan oldin simulyatorda mashq qiladi. Shifoxona elektron kartasi, do‘kon kassasi, telefonni yuz bilan ochish — hammasi kompyuter tizimlari.",
       "<p><b>Modellashtirish/simulyatsiya</b>: uchish va haydash simulyatorlari, ob-havo modeli, ko‘prik yuklamasi, epidemiya tarqalishi. Afzallik: xavfsiz, arzon, vaqtni tezlatish mumkin; kamchilik: model haqiqatni to‘liq aks ettirmaydi.</p><ul><li><b>Ta’lim</b>: LMS (onlayn kurslar), elektron test, virtual laboratoriya;</li><li><b>Sog‘liqni saqlash</b>: elektron tibbiy karta, ekspert tashxis tizimlari, tomograf;</li><li><b>Savdo</b>: POS kassa + shtrix-kod, avtomatik ombor hisobi, internet-do‘kon;</li><li><b>Autentifikatsiya</b> (shaxsni tasdiqlash): parol, PIN, karta, <b>biometrika</b> (barmoq, yuz, ko‘z), ikki bosqichli tekshiruv.</li></ul>",
       "Simulyatsiya — xavfsiz mashq; autentifikatsiya — “siz kimsiz?”.",
@@ -183,7 +183,7 @@
       [["Foydalanuvchi hujjatida bo‘ladi:", ["O‘rnatish bo‘yicha ko‘rsatma", "Dastur kodi", "Algoritm sxemasi", "Ma’lumot tuzilmasi"], "User guide."], ["Texnik hujjatda bo‘ladi:", ["Fayl tuzilmalari", "FAQ", "Ekran rasmlari", "Chop etish ko‘rsatmasi"], "Technical."], ["Xatolarni tuzatish va moslash:", ["Texnik xizmat", "Tahlil", "Pilot", "Import"], "Maintenance."]],
       [{ type: "sorter", cats: ["🛠 Texnik hujjat", "📘 Foydalanuvchi qo‘llanmasi"], items: [["Algoritmlar", 0], ["Qanday saqlash kerak", 1], ["Dastur kodi izohlari", 0], ["Xato xabarlari va yechimi", 1], ["Ma’lumotlar tuzilmasi", 0], ["Tez-tez beriladigan savollar", 1]] }]),
 
-    T("xavfsizlik-9", "Xavfsizlik muammolari. Elektron xavfsizlik. Maʼlumotlar xavfsizligi", "Tahdidlar va himoya",
+    T("xavfsizlik-9", "Xavfsizlik muammolari. Elektron xavfsizlik. Ma’lumotlar xavfsizligi", "Tahdidlar va himoya",
       "Har kuni millionlab hujumlar: parol o‘g‘irlash, soxta saytlar, shantaj viruslari. Elektron xavfsizlik — har bir internet foydalanuvchisining burchi.",
       "<p><b>Tahdidlar:</b> <b>xakerlik</b> (ruxsatsiz kirish), <b>phishing</b> (soxta xat/sayt), <b>pharming</b> (soxta saytga yo‘naltirish), <b>smishing/vishing</b> (SMS/qo‘ng‘iroq orqali), <b>viruslar</b>, <b>troyan</b>, <b>chuvalchang</b>, <b>josus dastur</b>, <b>ransomware</b> (shifrlab pul talab qiladi), kardlash (karta firibgarligi).</p><p><b>Himoya:</b></p><ul><li>Kuchli va har xil parollar, ikki bosqichli tekshiruv;</li><li>Antivirus, fayervol, yangilanishlar;</li><li>HTTPS, shubhali havolalarni ochmaslik;</li><li>Shifrlash, zaxira nusxa;</li><li>Shaxsiy ma’lumotni kam tarqatish.</li></ul>",
       "Kuchli parol + 2FA + yangilanish + zaxira.",
@@ -199,7 +199,7 @@
       [["Brauzer–server aloqasini shifrlaydi:", ["TLS", "FTP", "DNS", "DHCP"], "TLS."], ["Shubhali faylni ajratib qo‘yish:", ["Karantin", "Formatlash", "Arxiv", "Defragmentatsiya"], "Quarantine."], ["Antivirus bazasini…", ["muntazam yangilash kerak", "o‘chirish kerak", "yangilamaslik kerak", "chop etish kerak"], "Update."]],
       [{ type: "cipher" }]),
 
-    T("auditoriya-huquq", "Auditoriyani huquqiy, maʼnaviy, axloqiy va madaniy jihatdan baho berish", "Mos kontent, hurmat, qonun",
+    T("auditoriya-huquq", "Auditoriyani huquqiy, ma’naviy, axloqiy va madaniy jihatdan baho berish", "Mos kontent, hurmat, qonun",
       "Bir xil hazil bir guruhda kulgi, boshqasida haqorat bo‘lishi mumkin. Raqamli mahsulot yaratishda auditoriyaning madaniyati, yoshi va qonunlarni hisobga olish shart.",
       "<p><b>Auditoriyani baholash jihatlari:</b></p><ul><li><b>Huquqiy</b> — mualliflik huquqi, shaxsiy ma’lumotlar, reklama qonunlari, yosh cheklovlari;</li><li><b>Ma’naviy</b> — qadriyatlar, oila, milliy an’analar hurmati;</li><li><b>Axloqiy</b> — haqoratsiz, kamsitishsiz, yolg‘onsiz, zo‘ravonliksiz;</li><li><b>Madaniy</b> — din, til, urf-odat, ranglar va ramzlar ma’nosi (bir madaniyatda oq — to‘y, boshqasida — aza).</li></ul><p>Kontentni ko‘rib chiqish savollari: “Bu kimnidir xafa qiladimi?”, “Ruxsat olinganmi?”, “Yoshiga mosmi?”, “Haqiqatmi?”</p>",
       "Qonuniy, hurmatli, rost va yoshga mos.",
@@ -257,7 +257,7 @@
       [["Obyektlarni bitta qilish:", ["Группировать", "Выровнять", "Обрезать", "Повернуть"], "Group."], ["Obyektni boshqalar ustiga chiqarish:", ["На передний план", "На задний план", "За текстом", "В тексте"], "Bring forward."], ["Rasmlar hajmini kamaytirish:", ["Сжать рисунки", "Обрезать", "Группировать", "Повернуть"], "Compress."]],
       [{ type: "imageEdit" }]),
 
-    T("tasvir-nisbat", "Tasvirni aniq joylashtirish. Tasvirning tomonlar nisbatini oʻzgartirish", "Aniq o‘lcham, aspect ratio",
+    T("tasvir-nisbat", "Tasvirni aniq joylashtirish. Tasvirning tomonlar nisbatini o‘zgartirish", "Aniq o‘lcham, aspect ratio",
       "Pasport surati 3×4 sm, ijtimoiy tarmoq avatari 1:1, video muqovasi 16:9 — har bir joy o‘z nisbatini talab qiladi. Nisbat buzilsa, odam yuzi cho‘zilib ketadi.",
       "<p><b>Tomonlar nisbati (aspect ratio)</b> — eni : bo‘yi. 1920×1080 → 16:9; 1080×1080 → 1:1; 4000×3000 → 4:3.</p><p><b>Nisbatni saqlab o‘lchamini o‘zgartirish</b>: “Сохранить пропорции” ✔ yoki burchak tutqichi. Yangi eni = eski eni × k, yangi bo‘yi = eski bo‘yi × k.</p><p><b>Nisbatni o‘zgartirish</b> — cho‘zish (buzilish) yoki to‘g‘riroq usul — <b>qirqish (crop)</b> kerakli nisbatga.</p><p><b>Aniq joylash</b>: Размер и положение oynasida santimetrda eni/bo‘yi, sahifa chetidan masofa.</p>",
       "Nisbat = eni : bo‘yi; o‘zgartirish kerak bo‘lsa — qirqing, cho‘zmang.",
@@ -313,7 +313,7 @@
       [["Word shablon kengaytmasi:", [".dotx", ".docx", ".pdf", ".txt"], "Template."], ["Brend qoidalari to‘plami:", ["Brendbuk", "Log fayl", "Lug‘at", "Arxiv"], "Brand book."], ["Brend elementi emas:", ["Xodimlar maoshi", "Logotip", "Ranglar", "Shrift"], "Not visual."]],
       [{ type: "htmlLive", code: "<style>\n  :root { --brand: #00a86b; --dark: #0b2b22; }\n  body { font-family: Arial; color: var(--dark); }\n  .blanka { border-top: 8px solid var(--brand); padding: 14px; }\n  .logo { font-weight: 900; color: var(--brand); font-size: 20px; }\n  .footer { border-top: 1px solid #ccc; margin-top: 30px; padding-top: 6px; font-size: 12px; color: #555; }\n</style>\n<div class=\"blanka\">\n  <div class=\"logo\">🌿 SO‘FI OLLOHYOR o‘quv markazi</div>\n  <h2>Rasmiy xat</h2>\n  <p>Hurmatli ota-onalar! ...</p>\n  <div class=\"footer\">Oltinsoy tumani · sufiollohyor.uz</div>\n</div>", note: "--brand rangini o‘zgartiring — butun blanka brend rangiga o‘tadi. Brend ranglari bitta joyda saqlanadi!" }]),
 
-    T("izchillik", "Sahifa/slayd izchilligini taʼminlash", "Master slayd, stillar, bir xillik",
+    T("izchillik", "Sahifa/slayd izchilligini ta’minlash", "Master slayd, stillar, bir xillik",
       "Har bir slaydda sarlavha boshqa joyda, shrift har xil bo‘lsa, taqdimot tartibsiz ko‘rinadi. Izchillik — professionallik belgisi.",
       "<p><b>Izchillik (consistency)</b> — barcha sahifa/slaydlarda bir xil uslub: shrift, o‘lcham, ranglar, joylashuv, raqamlash.</p><p><b>Vositalar:</b></p><ul><li>Word: <b>Stillar</b> (Заголовок 1, Обычный), <b>Тема</b>;</li><li>PowerPoint: <b>Образец слайдов (Slide Master)</b> — bitta joyda o‘zgartirilsa, barcha slaydlar o‘zgaradi; logotipni master’ga qo‘yish;</li><li>Maketlar (Layouts), dizayn mavzulari;</li><li>Format bo‘yicha namuna (🖌 Формат по образцу).</li></ul><p>Tekshirish: barcha sarlavhalar bir joydami? Bir xil shriftmi? Raqamlash ketma-ketmi?</p>",
       "Slide Master — bitta o‘zgarish, hamma slaydda.",
@@ -387,7 +387,7 @@
       [["Yuqoridagi sonlar yig‘indisi:", ["=SUM(ABOVE)", "=SUM(LEFT)", "=AVERAGE(BELOW)", "=MAX()"], "Above."], ["Har betda sarlavha:", ["Повторить строки заголовков", "Объединить", "Разделить", "Сортировка"], "Repeat header."], ["Kataklarni bitta qilish:", ["Объединить ячейки", "Разделить", "Выровнять", "Удалить"], "Merge."]],
       [{ type: "sheet", data: [["Familiya", "Matem", "Inform"], ["Karimova", 5, 5], ["Aliyev", 4, 5], ["Bobojonov", 3, 4], ["O‘rtacha", "=AVERAGE(B2:B4)", "=AVERAGE(C2:C4)"]], cols: 3, rows: 5 }]),
 
-    T("mail-merge-9", "Maʼlumot manbasi bilan hujjatni birlashtirib, pochta orqali yuborish", "Слияние: shablon + manba → xatlar/email",
+    T("mail-merge-9", "Ma’lumot manbasi bilan hujjatni birlashtirib, pochta orqali yuborish", "Слияние: shablon + manba → xatlar/email",
       "Bitruvchilarning 100 nafar ota-onasiga shaxsiy taklifnoma: ism, sinf, sana har birida o‘ziniki. Mail merge bilan buni 5 daqiqada qilasiz va hatto email bilan yuborasiz.",
       "<p><b>Birlashtirish (Mail Merge)</b> bosqichlari (Рассылки):</p><ol><li><b>Начать слияние</b> — tur: xat, konvert, yorliq, email;</li><li><b>Выбрать получателей</b> — manba: Excel jadvali, Access, Outlook kontaktlari;</li><li><b>Вставить поле слияния</b> — «Ism», «Sinf», «Email»;</li><li><b>Правила</b> — shart: IF «Ball» &gt; 85 “Tabriklaymiz!”;</li><li><b>Просмотр результатов</b> — har bir yozuvni ko‘rish;</li><li><b>Найти и объединить</b> → yangi hujjat, chop etish yoki <b>email orqali yuborish</b> (mavzu va «Email» maydoni tanlanadi).</li></ol>",
       "Shablon + manba + maydonlar → birlashtirish.",
@@ -395,7 +395,7 @@
       [["Ma’lumot manbai bo‘la oladi:", ["Excel jadvali", "Rasm", "MP3", "Video"], "Data source."], ["Shartli matn:", ["Правила (IF)", "Стиль", "Колонтитул", "Сноска"], "Rules."], ["Birlashtirish natijasi:", ["Har yozuv uchun alohida hujjat", "Bitta umumiy xat", "Jadval", "Diagramma"], "Merged."]],
       [{ type: "mailMerge" }]),
 
-    T("mb-tuzilma-9", "Ma’lumotlar bazasi tuzilmasini yaratish. Maʼlumotlarni boshqarish va taqdim etish", "Jadval, kalit, so‘rov, forma, hisobot",
+    T("mb-tuzilma-9", "Ma’lumotlar bazasi tuzilmasini yaratish. Ma’lumotlarni boshqarish va taqdim etish", "Jadval, kalit, so‘rov, forma, hisobot",
       "Maktab olimpiadasi natijalarini bazada yuritsangiz, “eng yaxshi 10 ta”, “sinflar bo‘yicha o‘rtacha” kabi hisobotlar bir bosishda tayyor bo‘ladi.",
       "<p><b>Baza tuzilmasi:</b> jadval(lar), maydonlar va turlari, <b>birlamchi kalit</b>, validatsiya qoidalari, kerak bo‘lsa bog‘lanishlar.</p><p><b>Boshqarish:</b></p><ul><li><b>Saralash</b> (o‘sish/kamayish);</li><li><b>Qidirish/so‘rov</b>: bir yoki bir necha shart (AND/OR), wildcard (*), hisoblanuvchi maydon (O‘rtacha: ([Matem]+[Inform])/2);</li><li><b>Agregat funksiyalar</b>: SUM, AVG, COUNT, MAX, MIN.</li></ul><p><b>Taqdim etish:</b> <b>forma</b> (kiritish), <b>hisobot (report)</b> — chiroyli chop etiladigan natija: guruhlash, jami, sarlavha.</p>",
       "Jadval → so‘rov → hisobot.",
@@ -419,7 +419,7 @@
       [["Manba o‘zgarsa avtomatik yangilanadi:", ["Bog‘langan", "Joylangan", "Rasm", "Matn"], "Linked."], ["Taqdimot ichida mustaqil saqlanadi:", ["Joylangan", "Bog‘langan", "Havola", "Yorliq"], "Embedded."], ["Bog‘lanish uzilishi sababi:", ["Excel fayl ko‘chirilgan", "Shrift o‘zgargan", "Slayd o‘chirildi", "Animatsiya"], "Path."]],
       [{ type: "chartMaker" }]),
 
-    T("mb-model", "Maʼlumotlar modelini yaratish. Nisbiy va absolyut murojaat.", "A1 vs $A$1, F4, model",
+    T("mb-model", "Ma’lumotlar modelini yaratish. Nisbiy va absolyut murojaat.", "A1 vs $A$1, F4, model",
       "Narxlar jadvalida valyuta kursi bitta katakda turadi. Formulani pastga tortganda bu katak “qochmasligi” kerak — buning uchun $ belgisi bor.",
       "<p><b>Nisbiy murojaat</b> (A1) — formula nusxalanganda manzil siljiydi: =B2*C2 → =B3*C3.</p><p><b>Absolyut murojaat</b> ($A$1) — siljimaydi. Masalan, kurs E1 da: <code>=B2*$E$1</code> → <code>=B3*$E$1</code>.</p><p><b>Aralash</b>: <code>$A1</code> (ustun qotgan), <code>A$1</code> (qator qotgan) — ko‘paytirish jadvali uchun.</p><p><b>F4</b> tugmasi — turlar orasida almashtiradi.</p><p><b>Ma’lumotlar modeli</b>: kirish qiymatlari (o‘zgaruvchilar), doimiylar ($ bilan), hisoblash formulalari, chiqish. “Agar … bo‘lsa?” savollariga javob beradi.</p>",
       "$ — “qotirish” belgisi; F4 — tez almashtirish.",
@@ -435,7 +435,7 @@
       [["Shartli sanash:", ["COUNTIF", "COUNT", "SUM", "IF"], "Countif."], ["=ROUND(3,456;1)", ["3,5", "3,4", "3", "3,46"], "1 xona."], ["Jadvaldan qidirib olish:", ["VLOOKUP", "SUM", "MAX", "ROUND"], "Lookup."]],
       [{ type: "sheet", data: [["Ism", "Ball", "Natija"], ["Aziza", 92, "=IF(B2>=60;\"o‘tdi\";\"o‘tmadi\")"], ["Bekzod", 55, "=IF(B3>=60;\"o‘tdi\";\"o‘tmadi\")"], ["Dilnoza", 78, "=IF(B4>=60;\"o‘tdi\";\"o‘tmadi\")"], ["Jasur", 47, "=IF(B5>=60;\"o‘tdi\";\"o‘tmadi\")"], ["O‘tmaganlar:", "=COUNTIF(B2:B5;\"<60\")", "=ROUND(AVERAGE(B2:B5);1)"]], cols: 3, rows: 6, select: "B6" }]),
 
-    T("model-sinov", "Maʼlumotlar modelini sinovdan oʻtkazish. Maʼlumotlarni boshqarish", "Test rejasi, saralash, filtr",
+    T("model-sinov", "Ma’lumotlar modelini sinovdan o‘tkazish. Ma’lumotlarni boshqarish", "Test rejasi, saralash, filtr",
       "Model to‘g‘ri hisoblayotganiga ishonch hosil qilish uchun uni oldindan javobi ma’lum ma’lumotlar bilan sinaymiz. Keyin esa saralash va filtr bilan boshqaramiz.",
       "<p><b>Test rejasi jadvali</b>: test № → maqsad → kiritilgan ma’lumot (normal / chegaraviy / noto‘g‘ri) → kutilgan natija → haqiqiy natija → harakat.</p><p>Misol: chegirma modeli — xarid ≥ 500 000 bo‘lsa 10%. Test: 499 999 (chegirmasiz), 500 000 (10%), −100 (xato).</p><p><b>Ma’lumotlarni boshqarish:</b></p><ul><li><b>Saralash</b> — bir yoki bir necha daraja (avval sinf, keyin ball);</li><li><b>Filtr (Автофильтр)</b> — shartga mos qatorlar; <b>maxsus filtr</b> — murakkab shartlar;</li><li><b>Yashirish/ko‘rsatish</b>, <b>qotirish</b> (Закрепить области).</li></ul>",
       "Kutilgan natija oldindan hisoblanadi — keyin solishtiriladi.",
@@ -443,7 +443,7 @@
       [["Chegaraviy test (≥ 500 000):", ["500 000", "1 000 000", "100", "−5"], "Boundary."], ["Shartga mos qatorlarni ko‘rsatish:", ["Filtr", "Saralash", "Formatlash", "Diagramma"], "Filter."], ["Sarlavha qatorini qotirish:", ["Закрепить области", "Скрыть", "Группировать", "Объединить"], "Freeze."]],
       [{ type: "sheet", data: [["Xarid", "Chegirma", "To‘lov"], [499999, "=IF(A2>=500000;0.1;0)", "=A2*(1-B2)"], [500000, "=IF(A3>=500000;0.1;0)", "=A3*(1-B3)"], [750000, "=IF(A4>=500000;0.1;0)", "=A4*(1-B4)"]], cols: 3, rows: 5, hint: "Test rejasi: 499 999 → chegirma 0; 500 000 → 0,1. A ustuniga −100 yozib ko‘ring — model buni qabul qiladimi?" }]),
 
-    T("taqdim-etish-9", "Maʼlumotlarni taqdim etish", "Hisobot, diagramma, jadval, infografika",
+    T("taqdim-etish-9", "Ma’lumotlarni taqdim etish", "Hisobot, diagramma, jadval, infografika",
       "Bir xil ma’lumot: 50 betlik jadval yoki bitta aniq infografika. Taqdim etish usuli xulosani tushunish tezligini belgilaydi.",
       "<p><b>Taqdim etish usullari:</b> jadval (aniq raqamlar), diagramma (taqqoslash, trend), <b>infografika</b> (rasm + raqam + matn), hisobot (rasmiy hujjat), taqdimot, dashboard (bir ekranda asosiy ko‘rsatkichlar).</p><p><b>Yaxshi taqdimot qoidalari:</b></p><ul><li>Auditoriyaga mos tafsilot darajasi;</li><li>Asosiy xulosa birinchi o‘rinda;</li><li>Aniq sarlavha, birliklar, manba;</li><li>Ortiqcha bezaksiz, rang orqali muhimni ajratish;</li><li>Halollik: shkalani buzmaslik, ma’lumotni yashirmaslik.</li></ul>",
       "Avval xulosa, keyin dalil; rost va aniq.",

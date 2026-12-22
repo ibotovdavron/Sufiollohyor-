@@ -65,7 +65,7 @@
       return { q: `<span class="ex">${a}<sup>${n}</sup> + ${b}<sup>${m}</sup></span> sonining oxirgi raqamini toping.`, ...mc(num(d), [num((d + 2) % 10), num((d + 5) % 10), num((d + 7) % 10)]),
         sol: `Oxirgi raqamlar 4 tadan davriy takrorlanadi: ${modpow(a, n, 10)} + ${modpow(b, m, 10)} → ${d}.` }; },
     // 6. Murakkab ildizlar
-    () => { const x = ri(3, 12), y = ri(1, x - 1); if (Math.sqrt(x) % 1 === 0 && Math.sqrt(y) % 1 === 0) return CLOSED[5]();
+    () => { const x = ri(3, 12), y = ri(1, x - 1); if (Math.sqrt(y) % 1 === 0 || x === 3 * y) return CLOSED[5]();
       return { q: `Hisoblang: <span class="ex">√(${x + y} + 2√${x * y}) − √(${x + y} − 2√${x * y})</span>`, ...mc(`2√${y}`, [`2√${x}`, `√${x + y}`, `${2 * y}`]),
         sol: `${x + y} ± 2√${x * y} = (√${x} ± √${y})² → (√${x} + √${y}) − (√${x} − √${y}) = 2√${y}.` }; },
     // 7. Ichma-ich kub ildizlar: ∛(A + B√c) + ∛(A − B√c)
@@ -213,7 +213,7 @@
   // ===================================================================
   const OPEN = [
     // 36. Parametrli kasr tenglama
-    () => { const r = ri(2, 4), m = ri(1, 3), N = 10; const roots = (a) => { const D = (a + 1) ** 2 - 4 * m; if (D < 0) return []; const s = Math.sqrt(D); return [...new Set([((a + 1) - s) / 2, ((a + 1) + s) / 2].map((v) => Math.round(v * 1e9) / 1e9))].filter((x) => Math.abs(x - r) > 1e-9); };
+    () => { const r = ri(2, 4), m0 = ri(1, 3), m = m0 === 1 || m0 % r === 0 ? m0 : 1, N = 10; /* a) javobi bor bo‘lsin */ const roots = (a) => { const D = (a + 1) ** 2 - 4 * m; if (D < 0) return []; const s = Math.sqrt(D); return [...new Set([((a + 1) - s) / 2, ((a + 1) + s) / 2].map((v) => Math.round(v * 1e9) / 1e9))].filter((x) => Math.abs(x - r) > 1e-9); };
       let one = 0, two = 0; for (let a = 1; a <= 200; a++) { const k = roots(a).length; if (k === 1) one += a; if (k === 2 && a < N) two++; }
       return { q: `<span class="ex">(${P([1, "x²"])} − (a + 1)x + ${m})/(x − ${r}) = 0</span> parametrli tenglama berilgan.`, parts: [{ q: "Tenglama bitta haqiqiy yechimga ega bo‘ladigan a ning natural qiymatlari yig‘indisini (yagona bo‘lsa, o‘zini) toping.", a: one }, { q: `Tenglama turli ikkita haqiqiy yechimga ega bo‘ladigan a ning ${N} dan kichik natural qiymatlari sonini toping.`, a: two }],
         sol: `x ≠ ${r}. Surat: x² − (a + 1)x + ${m} = 0. Bitta yechim: D = 0 yoki ildizlardan biri ${r} ga teng; natural a lar bo‘yicha tekshirib: a) ${one}, b) ${two}.` }; },
@@ -221,20 +221,20 @@
     () => { const t1 = ri(-2, 3), t2 = ri(t1 + 1, 5), s = t1 + t2, pr = t1 * t2;
       return { q: `<span class="ex">log₂²x ${s >= 0 ? "−" : "+"} ${Math.abs(s) === 1 ? "" : Math.abs(s)}log₂x ${pr >= 0 ? "+" : "−"} ${Math.abs(pr)} = 0</span> tenglama berilgan.`.replace(" − 0log₂x", "").replace(" + 0 =", " ="),
         parts: [{ q: "Tenglama ildizlari ko‘paytmasini toping.", a: 2 ** s }, { q: "Tenglama ildizlari yig‘indisini toping.", a: 2 ** t1 + 2 ** t2 }],
-        sol: `t = log₂x: t² − ${s}t + ${pr} = 0 → t = ${t1}, ${t2} → x = ${num(2 ** t1)}, ${num(2 ** t2)}.` }; },
+        sol: `t = log₂x: ${P([1, "t²"], [-s, "t"], [pr, ""])} = 0 → t = ${t1}, ${t2} → x = ${num(2 ** t1)}, ${num(2 ** t2)}.` }; },
     // 38. Trigonometrik tenglama oraliqda
     () => { const T = pick([
         ["2sin²x − 3sinx + 1 = 0", "[0; 2π]", 3, 270, "sinx = 1 yoki 1/2 → 90°, 30°, 150°"],
         ["2cos²x − cosx − 1 = 0", "[0; 2π]", 4, 720, "cosx = 1 yoki −1/2 → 0°, 360°, 120°, 240°"],
-        ["2sin²x + sinx − 1 = 0", "[0; 2π)", 3, 540, "sinx = 1/2 yoki −1 → 30°, 150°, 270°"],
+        ["2sin²x + sinx − 1 = 0", "[0; 2π)", 3, 450, "sinx = 1/2 yoki −1 → 30°, 150°, 270°"],
         ["cos2x + cosx = 0", "[0; π]", 2, 240, "2cos²x + cosx − 1 = 0 → cosx = 1/2 yoki −1 → 60°, 180°"],
-        ["sin2x = cosx", "[0; π]", 3, 300, "cosx(2sinx − 1) = 0 → 90°, 30°, 150°"],
-        ["cos2x = sinx", "[0; 2π]", 3, 540, "1 − 2sin²x = sinx → sinx = 1/2 yoki −1 → 30°, 150°, 270°"]]);
+        ["sin2x = cosx", "[0; π]", 3, 270, "cosx(2sinx − 1) = 0 → 90°, 30°, 150°"],
+        ["cos2x = sinx", "[0; 2π]", 3, 450, "1 − 2sin²x = sinx → sinx = 1/2 yoki −1 → 30°, 150°, 270°"]]);
       return { q: `<span class="ex">${T[0]}</span> tenglamaning <span class="ex">${T[1]}</span> oraliqdagi ildizlari:`, parts: [{ q: "Ildizlar sonini toping.", a: T[2] }, { q: "Ildizlar yig‘indisini gradusda toping.", a: T[3] }], sol: T[4] + "." }; },
     // 39. Irratsional tenglama
     () => { for (;;) { const x0 = ri(2, 12), b = ri(-3, x0 - 1), a = (x0 - b) ** 2 - x0, x1 = 2 * b + 1 - x0; if (x1 - b >= 0 || x1 + a < 0 && false) continue;
         return { q: `<span class="ex">√(${P([1, "x"], [a, ""])}) = ${P([1, "x"], [-b, ""])}</span> tenglama berilgan.`, parts: [{ q: "Tenglama ildizini toping.", a: x0 }, { q: "Kvadratga oshirilgandan keyin hosil bo‘lgan tenglamaning chet ildizini toping.", a: x1 }],
-          sol: `x + ${a} = (x − ${b})² → x² − ${2 * b + 1}x + ${b * b - a} = 0 → x = ${x0} yoki x = ${x1}; x = ${x1} da o‘ng tomon manfiy — chet ildiz.` }; } },
+          sol: `${P([1, "x"], [a, ""])} = (${XM(b)})² → ${P([1, "x²"], [-(2 * b + 1), "x"], [b * b - a, ""])} = 0 → x = ${x0} yoki x = ${x1}; x = ${x1} da o‘ng tomon manfiy — chet ildiz.` }; } },
     // 40. Geometrik progressiya
     () => { const b1 = ri(1, 5) * pick([1, -1]), q = pick([2, 3, -2]), A = b1 * (1 + q * q), B = b1 * q * (1 + q * q), S5 = (b1 * (q ** 5 - 1)) / (q - 1);
       return { q: `Geometrik progressiyada <span class="ex">b₁ + b₃ = ${A}</span>, <span class="ex">b₂ + b₄ = ${B}</span>.`, parts: [{ q: "Progressiya maxrajini toping.", a: q }, { q: "Dastlabki 5 ta hadi yig‘indisini toping.", a: S5 }],

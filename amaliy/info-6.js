@@ -92,7 +92,7 @@
       [["Grafik nimani yaxshi ko‘rsatadi?", ["Vaqt bo‘yicha o‘zgarishni", "Foizlarni", "Matnni", "Rasmni"], "O‘zgarish."], ["Chiziq pastga tushsa…", ["kamayish", "o‘sish", "o‘zgarmas", "xato"], "Kamayish."], ["Grafik qo‘shish yorlig‘i:", ["Вставка", "Главная", "Данные", "Вид"], "Insert."]],
       [{ type: "chartMaker", chart: 1, data: [["2020", 128], ["2021", 134], ["2022", 139], ["2023", 145], ["2024", 150], ["2025", 154]], name: "Mening bo‘yim (sm)", xLabel: "Yil", yLabel: "Bo‘y, sm", max: 180 }]],
 
-    ["excel-amaliy-6", "Elektron jadval: amaliy mashgʻulot", "Oilaviy xarajatlar jadvali",
+    ["excel-amaliy-6", "Elektron jadval: amaliy mashg‘ulot", "Oilaviy xarajatlar jadvali",
       "Oila byudjetini rejalash — moliyaviy savodxonlikning boshlanishi. Excel’da xarajatlarni yozib borsangiz, pul qayerga ketayotganini aniq ko‘rasiz.",
       "<p><b>Topshiriq</b>: bir haftalik xarajatlar jadvali.</p><ol><li>Ustunlar: <b>Kun</b>, <b>Oziq-ovqat</b>, <b>Transport</b>, <b>Boshqa</b>, <b>Jami</b>;</li><li>Jami: <code>=SUM(B2:D2)</code> va pastga nusxalash;</li><li>Haftalik jami: <code>=SUM(E2:E8)</code>;</li><li>O‘rtacha kunlik: <code>=AVERAGE(E2:E8)</code>;</li><li>Eng katta xarajat: <code>=MAX(E2:E8)</code>;</li><li>Diagramma qo‘shing va xulosa yozing.</li></ol><p>Formatlash: sarlavhani qalin qiling, pul formatini (so‘m) tanlang, chegaralar (Границы) qo‘ying.</p>",
       "SUM — yig‘indi, AVERAGE — o‘rtacha, MAX/MIN — eng katta/kichik.",

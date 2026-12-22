@@ -158,7 +158,7 @@
       [["Ruxsatsiz ulanishlarni bloklaydi:", ["Fayervol", "Switch", "Monitor", "Hub"], "Firewall."], ["Zamonaviy Wi‑Fi shifrlash:", ["WPA3", "WEP", "Ochiq", "HTTP"], "WPA3."], ["Tarmoqni haddan tashqari yuklash hujumi:", ["DoS", "Backup", "DHCP", "DNS"], "Denial of service."]],
       [{ type: "password" }]],
 
-    ["maktab-tarmoq", "Amaliy mashgʻulot: maktab kompyuter tarmog‘ini loyihalash", "To‘liq loyiha: sxema, qurilma, xavfsizlik",
+    ["maktab-tarmoq", "Amaliy mashg‘ulot: maktab kompyuter tarmog‘ini loyihalash", "To‘liq loyiha: sxema, qurilma, xavfsizlik",
       "Endi siz tarmoq muhandisisiz! Maktabingiz uchun haqiqiy loyiha tuzing: kompyuter xonasi, o‘qituvchilar xonasi, kutubxona va Wi‑Fi.",
       "<p><b>Topshiriq:</b> 3 qavatli maktab.</p><ul><li>Kompyuter xonasi: 16 kompyuter + proyektor + printer;</li><li>O‘qituvchilar xonasi: 6 noutbuk (Wi‑Fi) + printer;</li><li>Kutubxona: 4 kompyuter;</li><li>Yo‘laklarda Wi‑Fi (faqat o‘qituvchilar uchun parol bilan).</li></ul><p><b>Loyihada ko‘rsatiladi:</b></p><ol><li>Topologiya (yulduz: har xonada switch, markazda asosiy switch + router);</li><li>Qurilmalar ro‘yxati va soni;</li><li>Kabel uzunligi taxmini;</li><li>IP rejasi (DHCP), foydalanuvchi guruhlari;</li><li>Xavfsizlik: fayervol, kontent filtri, WPA2;</li><li>Smeta va ish rejasi (Gantt).</li></ol>",
       "Har xonada switch, markazda router — ierarxik yulduz.",

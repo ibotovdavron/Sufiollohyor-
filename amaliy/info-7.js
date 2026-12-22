@@ -142,7 +142,7 @@
       [["Haqiqiy jarayonning soddalashtirilgan tasviri:", ["Model", "Diagramma", "Fayl", "Jadval"], "Model."], ["“Agar … bo‘lsa?” tahlili nima qiladi?", ["Kirishni o‘zgartirib natijani ko‘radi", "Faylni saqlaydi", "Chop etadi", "Formatlaydi"], "What-if."], ["Model haqiqatni…", ["soddalashtirib aks ettiradi", "to‘liq aks ettiradi", "o‘zgartiradi", "inkor qiladi"], "Simplified."]],
       [{ type: "sheet", data: [["Ko‘rsatkich", "Qiymat"], ["Velosiped narxi", 1200000], ["Oylik jamg‘arma", 100000], ["Kerakli oylar", "=ROUNDUP(B2/B3;0)"], ["1 yilda jami", "=B3*12"]], cols: 2, rows: 5, select: "B4", hint: "B3 (oylik jamg‘arma) ni o‘zgartiring: 150000, 80000 … va B4 qanday o‘zgarishini kuzating." }]],
 
-    ["malumot-forma", "Ma’lumotlarni toʻplash shaklini tuzish", "So‘rovnoma, savol turlari, Google Forms",
+    ["malumot-forma", "Ma’lumotlarni to‘plash shaklini tuzish", "So‘rovnoma, savol turlari, Google Forms",
       "Maktab oshxonasi menyusini yaxshilash uchun o‘quvchilar fikrini bilish kerak. Yaxshi tuzilgan so‘rovnoma aniq va qayta ishlashga qulay ma’lumot beradi.",
       "<p><b>Ma’lumot to‘plash shakli (forma)</b> — savollar va javob maydonlari to‘plami: qog‘oz anketa, Google Forms, Excel jadvali.</p><p><b>Savol turlari:</b></p><ul><li><b>Yopiq</b> (variantli): “Ha / Yo‘q”, “1–5 baho” — hisoblash oson;</li><li><b>Ochiq</b>: “Fikringizni yozing” — boy, lekin qayta ishlash qiyin;</li><li><b>Ko‘p tanlovli</b>, <b>ochiladigan ro‘yxat</b>, <b>sana</b>, <b>son</b>.</li></ul><p><b>Yaxshi forma:</b> qisqa, tushunarli, bir savolda bitta narsa so‘raladi, javob variantlari to‘liq, majburiy maydonlar belgilangan (*), validatsiya (masalan, yosh 6–18).</p>",
       "Yopiq savol — hisoblash uchun, ochiq — fikr uchun.",
@@ -198,7 +198,7 @@
       [["Avtomatik raqamlovchi tur:", ["Счетчик", "Числовой", "Текст", "Дата"], "AutoNumber."], ["Telefon raqami turi:", ["Matn", "Son", "Valyuta", "Mantiqiy"], "Text."], ["Jadval tuzilmasi qaysi rejimda yaratiladi?", ["Конструктор", "Режим таблицы", "Форма", "Отчет"], "Design view."]],
       [{ type: "dbQuery", table: "kitoblar", field: 3, op: "<", value: "1950" }]],
 
-    ["forma-royxat", "Ochiladigan ro‘yxatni yaratish. Maʼlumot kiritish formasini yaratish (Form).", "Подстановка, Form",
+    ["forma-royxat", "Ochiladigan ro‘yxatni yaratish. Ma’lumot kiritish formasini yaratish (Form).", "Подстановка, Form",
       "Sinf nomini har kim har xil yozadi: “7a”, “7-A”, “7 A”. Ochiladigan ro‘yxat bunga chek qo‘yadi. Forma esa ma’lumot kiritishni oddiy foydalanuvchi uchun qulay qiladi.",
       "<p><b>Ochiladigan ro‘yxat</b> (Access: Мастер подстановок; Excel: Данные → Проверка данных → Список): foydalanuvchi faqat tayyor variantlardan tanlaydi. Natija — <b>bir xil va xatosiz</b> ma’lumot.</p><p><b>Forma (Form)</b> — bitta yozuvni chiroyli oynada kiritish/ko‘rish vositasi.</p><ul><li>Создание → <b>Форма</b> (avtomatik) yoki Мастер форм;</li><li>Maydonlar yorliqlari, navigatsiya tugmalari, yangi yozuv (*);</li><li>Dizayn: logotip, ranglar, tugmalar.</li></ul><p>Forma jadval bilan bog‘langan: formada kiritilgan yozuv jadvalga tushadi.</p>",
       "Ro‘yxatdan tanlash = bir xil ma’lumot.",
@@ -214,7 +214,7 @@
       [["Ma’lumot yo‘qolishiga qarshi asosiy chora:", ["Zaxira nusxa", "Rangli shrift", "Katta monitor", "Tez internet"], "Backup."], ["O‘quvchi faqat ko‘ra oladi — bu…", ["Kirish huquqi", "Validatsiya", "So‘rov", "Forma"], "Access rights."], ["Takroriy ID qabul qilinsa —", ["kalit maydon xato sozlangan", "hammasi to‘g‘ri", "forma kerak", "diagramma kerak"], "PK."]],
       [{ type: "password" }]],
 
-    ["mb-matnga", "Maʼlumotlarni matn bilan ishlash dasturiga yuborish.", "Eksport, Word, ommaviy xat",
+    ["mb-matnga", "Ma’lumotlarni matn bilan ishlash dasturiga yuborish.", "Eksport, Word, ommaviy xat",
       "Bazadagi 30 ta o‘quvchiga shaxsiy taklifnoma yozish kerak. Har birini qo‘lda yozish o‘rniga ma’lumotlar Word’ga yuboriladi va xatlar avtomatik tayyorlanadi.",
       "<p><b>Eksport</b> — ma’lumotni boshqa dastur formatiga chiqarish.</p><p>Access: <b>Внешние данные → Экспорт → Word (RTF)</b> — jadval yoki hisobot Word hujjatiga aylanadi.</p><p><b>Ommaviy xat (Слияние, Mail Merge)</b>:</p><ol><li>Word’da asosiy hujjat (shablon) yoziladi;</li><li>Рассылки → Выбрать получателей → bazani tanlash;</li><li>“Вставить поле слияния”: «Ism», «Sinf»;</li><li>Просмотр результатов → Найти и объединить.</li></ol><p>Natija: har bir yozuv uchun alohida shaxsiy xat.</p>",
       "Shablon + baza = ko‘p shaxsiy xat.",
@@ -222,7 +222,7 @@
       [["Boshqa dastur formatiga chiqarish:", ["Eksport", "Import", "Saralash", "Filtr"], "Export."], ["Word’dagi ommaviy xat vositasi:", ["Рассылки (Слияние)", "Вставка", "Ссылки", "Рецензирование"], "Mailings."], ["«Ism» — bu…", ["Birlashtirish maydoni", "Sarlavha", "Rasm", "Izoh"], "Merge field."]],
       [{ type: "mailMerge" }]],
 
-    ["mb-jadvalga", "Maʼlumotlarni jadval bilan ishlash dasturiga yuborish.", "Excel’ga eksport, CSV, tahlil",
+    ["mb-jadvalga", "Ma’lumotlarni jadval bilan ishlash dasturiga yuborish.", "Excel’ga eksport, CSV, tahlil",
       "Bazadagi ballarni o‘rtacha hisoblash, diagramma chizish uchun Excel qulayroq. Ma’lumotlar bazadan elektron jadvalga bir necha bosishda o‘tadi.",
       "<p><b>Access → Excel</b>: Внешние данные → Экспорт → <b>Excel</b>. Jadval yoki so‘rov natijasi .xlsx faylga chiqadi.</p><p><b>CSV</b> (Comma-Separated Values) — universal matn formati: har qator — yozuv, qiymatlar vergul/nuqta-vergul bilan ajratiladi. Deyarli barcha dasturlar uni o‘qiydi.</p><div class='wi-codeblock'>ID;Ism;Sinf;Ball<br>1;Aziza;7;92<br>2;Bekzod;8;75</div><p>Excel’da keyin: saralash, filtr, formulalar (AVERAGE, MAX), shartli formatlash, diagramma.</p><p><b>Import</b> — teskari jarayon: Excel yoki CSV’dan bazaga.</p>",
       "CSV — dasturlar orasidagi universal “ko‘prik”.",

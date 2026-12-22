@@ -886,7 +886,7 @@ window.OQ_SKELETON = [
 "secCode": "2.2",
 "sec": "Hosila",
 "code": "2.2.10",
-"title": "Hosilaning mexanik maʼnosi",
+"title": "Hosilaning mexanik ma’nosi",
 "p1": 210,
 "p2": 211,
 "id": "hosilaning-mexanik-manosi"

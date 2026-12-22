@@ -29,7 +29,7 @@
       [["f(x) = x² + 1, f(−2) =", ["5", "3", "−3", "4"], "4+1."], ["Kardiogramma — qaysi usul?", ["Grafik", "Jadval", "Formula", "So‘z"], "Graph."], ["Funksiya emas:", ["x = y²", "y = x²", "y = |x|", "y = 2x"], "Two y."]],
       [{ type: "sheet", data: [["x", "f(x)"], [-3, "=IF(A2<=0;2*A2-1;A2^2)"], [-1, "=IF(A3<=0;2*A3-1;A3^2)"], [1, "=IF(A4<=0;2*A4-1;A4^2)"], [3, "=IF(A5<=0;2*A5-1;A5^2)"]], cols: 2, rows: 5, hint: "Bo‘lakli funksiya: x ≤ 0 da 2x − 1, x > 0 da x². x qiymatlarini o‘zgartiring." }]),
 
-    T("aniqlanish-qiymat", "Funksiyaning aniqlanish sohasi va qiymatlar toʻplami.", "D(f), E(f)",
+    T("aniqlanish-qiymat", "Funksiyaning aniqlanish sohasi va qiymatlar to‘plami.", "D(f), E(f)",
       "Ildiz ostida manfiy son, nolga bo‘lish, logarifm ostida nol — funksiya bunday x larda “ishlamaydi”. Aniqlanish sohasini topish — har bir tahlilning birinchi qadami.",
       "<p><b>D(f)</b> — aniqlanish sohasi. Cheklovlar: maxraj ≠ 0; juft ildiz ostida ≥ 0; logarifm ostida &gt; 0; tg x da x ≠ π/2 + πk.</p><p><b>E(f)</b> — qiymatlar to‘plami: barcha mumkin y lar. Topish usullari: grafik; funksiyaning chegaralari (|sin x| ≤ 1, x² ≥ 0, aˣ &gt; 0); teskari funksiya.</p><p>Misollar: y = √(x − 2): D = [2; +∞), E = [0; +∞); y = 3 − 2sin x: E = [1; 5]; y = x² + 2x + 5 = (x + 1)² + 4: E = [4; +∞).</p>",
       "D — x lar, E — y lar.",
@@ -129,7 +129,7 @@
   ]);
 
   Y("10", "algebra", "III chorak", [
-    T("korsatkichli-funksiya", "Koʻrsatkichli funksiya va uning xossalari, grafigi.", "y = aˣ, a > 0, a ≠ 1",
+    T("korsatkichli-funksiya", "Ko‘rsatkichli funksiya va uning xossalari, grafigi.", "y = aˣ, a > 0, a ≠ 1",
       "Bank foizlari, aholining o‘sishi, radioaktiv parchalanish, virus tarqalishi — ko‘rsatkichli funksiya bilan tavsiflanadi.",
       "<p><b>y = aˣ</b> (a &gt; 0, a ≠ 1):</p><ul><li>D = (−∞; +∞), <b>E = (0; +∞)</b> — doim musbat;</li><li>Grafik doim <b>(0; 1)</b> dan o‘tadi;</li><li>a &gt; 1 — o‘suvchi; 0 &lt; a &lt; 1 — kamayuvchi;</li><li>Ox — gorizontal asimptota.</li></ul><p><b>Darajalar xossalari</b>: aˣ·aʸ = aˣ⁺ʸ; aˣ/aʸ = aˣ⁻ʸ; (aˣ)ʸ = aˣʸ; a⁻ˣ = 1/aˣ; a^(m/n) = ⁿ√(aᵐ).</p><p><b>e ≈ 2,718</b> — tabiiy o‘sish asosi.</p>",
       "a > 1 — o‘sadi, 0 < a < 1 — kamayadi; (0; 1) dan o‘tadi.",
@@ -137,7 +137,7 @@
       [["y = 3ˣ, x = 0 da:", ["1", "0", "3", "1/3"], "a⁰."], ["y = 0,5ˣ:", ["Kamayuvchi", "O‘suvchi", "O‘zgarmas", "Davriy"], "a<1."], ["8^(2/3) =", ["4", "16/3", "2", "64"], "∛64."]],
       [{ type: "fgraph", kind: "exp" }]),
 
-    T("korsatkichli-tenglama", "Koʻrsatkichli tenglamalar", "aᶠ⁽ˣ⁾ = aᵍ⁽ˣ⁾ → f(x) = g(x)",
+    T("korsatkichli-tenglama", "Ko‘rsatkichli tenglamalar", "aᶠ⁽ˣ⁾ = aᵍ⁽ˣ⁾ → f(x) = g(x)",
       "“Pul necha yilda 2 baravar bo‘ladi?”, “Dori miqdori qachon 1/8 ga tushadi?” — ko‘rsatkichli tenglamalar.",
       "<p><b>Asosiy usul</b> — bir xil asosga keltirish: aᶠ⁽ˣ⁾ = aᵍ⁽ˣ⁾ ⟺ f(x) = g(x).</p><p>Misollar: 2ˣ = 32 = 2⁵ → x = 5; 9ˣ = 27 → 3²ˣ = 3³ → x = 3/2.</p><p><b>Boshqa usullar</b>:</p><ul><li>Umumiy ko‘paytuvchini chiqarish: 2ˣ⁺¹ + 2ˣ = 12 → 2ˣ·3 = 12 → x = 2;</li><li>Yangi o‘zgaruvchi: 4ˣ − 3·2ˣ − 4 = 0 → t = 2ˣ &gt; 0: t² − 3t − 4 = 0 → t = 4 → x = 2;</li><li>Logarifmlash: 3ˣ = 7 → x = log₃7.</li></ul>",
       "Bir xil asos → ko‘rsatkichlarni tenglashtir.",
@@ -145,7 +145,7 @@
       [["2ˣ = 1/8", ["−3", "3", "1/3", "−1/3"], "2⁻³."], ["3ˣ = −9", ["Yechim yo‘q", "−2", "2", "−3"], "Positive."], ["4ˣ = 8", ["3/2", "2", "1/2", "3"], "2²ˣ=2³."]],
       [{ type: "fgraph", kind: "exp" }]),
 
-    T("korsatkichli-tengsizlik", "Koʻrsatkichli tengsizliklar", "a > 1 — belgi saqlanadi; 0 < a < 1 — almashadi",
+    T("korsatkichli-tengsizlik", "Ko‘rsatkichli tengsizliklar", "a > 1 — belgi saqlanadi; 0 < a < 1 — almashadi",
       "Investitsiya qachon 10 mln dan oshadi? 5·1,2ˣ > 10 — ko‘rsatkichli tengsizlik.",
       "<p>aᶠ⁽ˣ⁾ &gt; aᵍ⁽ˣ⁾ yechish:</p><ul><li><b>a &gt; 1</b>: f(x) &gt; g(x) — <b>tengsizlik belgisi saqlanadi</b>;</li><li><b>0 &lt; a &lt; 1</b>: f(x) &lt; g(x) — <b>belgi teskarisiga almashadi</b>.</li></ul><p>Misollar: 2ˣ &gt; 16 → x &gt; 4; (1/3)ˣ ≥ 9 → (1/3)ˣ ≥ (1/3)⁻² → x ≤ −2.</p><p>Yangi o‘zgaruvchi: 4ˣ − 5·2ˣ + 4 &lt; 0 → t = 2ˣ: 1 &lt; t &lt; 4 → 0 &lt; x &lt; 2.</p>",
       "Asos < 1 — belgini almashtiring.",
@@ -177,7 +177,7 @@
       [["log₂x = 5", ["32", "10", "25", "2,5"], "2⁵."], ["log₅(x + 2) = 0", ["−1", "0", "1", "−2"], "x+2=1."], ["lg(x − 3) da ODZ:", ["x > 3", "x ≥ 3", "x ≠ 3", "x > 0"], "Positive."]],
       [{ type: "fgraph", kind: "log" }]),
 
-    T("kl-sistema", "Koʻrsatkichli va logarifmik tenglamalar sistemasi", "Almashtirish va logarifmlash",
+    T("kl-sistema", "Ko‘rsatkichli va logarifmik tenglamalar sistemasi", "Almashtirish va logarifmlash",
       "Sistemada ko‘rsatkichli va logarifmik tenglamalar aralashib kelishi mumkin. Ularni oddiy algebraik sistemaga keltirish kerak.",
       "<p>Misol 1: {2ˣ·3ʸ = 12; 2ʸ·3ˣ = 18} → ko‘paytirsak 6ˣ⁺ʸ = 216 → x + y = 3; bo‘lsak (3/2)ˣ⁻ʸ = 3/2 → x − y = 1 → x = 2, y = 1.</p><p>Misol 2: {lg x + lg y = 2; x − y = 15} → xy = 100, x = y + 15 → y² + 15y − 100 = 0 → y = 5 (y &gt; 0) → x = 20.</p><p>Misol 3: {2ˣ + 2ʸ = 6; x + y = 3} → u = 2ˣ, v = 2ʸ: u + v = 6, uv = 8.</p>",
       "Ko‘paytirish/bo‘lish yoki logarifmlash bilan algebraga keltiring.",
@@ -193,7 +193,7 @@
       [["log₂x > 3", ["x > 8", "x > 6", "0 < x < 8", "x > 3"], "a>1."], ["log₀,₅x > 1", ["0 < x < 0,5", "x > 0,5", "x < 0,5", "x > 2"], "Flip + domain."], ["ln x < 0", ["0 < x < 1", "x < 1", "x > 1", "x < 0"], "Domain."]],
       [{ type: "fgraph", kind: "log" }]),
 
-    T("kl-tatbiq", "Koʻrsatkichli va logarifmik funksiyalar tatbigʻi", "Foiz, o‘sish, yemirilish, shkalalar",
+    T("kl-tatbiq", "Ko‘rsatkichli va logarifmik funksiyalar tatbig‘i", "Foiz, o‘sish, yemirilish, shkalalar",
       "Murakkab foiz, aholining o‘sishi, uglerod-14 bilan qazilmalar yoshini aniqlash, tovush desibellari — hammasi aˣ va logₐx.",
       "<ul><li><b>Murakkab foiz</b>: S = S₀(1 + r)ⁿ; ikki baravar bo‘lish vaqti n = log₍₁₊ᵣ₎2 (≈ 72/foiz — “72 qoidasi”);</li><li><b>Radioaktiv yemirilish</b>: m = m₀·(1/2)^(t/T), T — yarim yemirilish davri;</li><li><b>Aholi o‘sishi</b>: N = N₀eʳᵗ;</li><li><b>Desibel</b>: L = 10·lg(I/I₀); <b>pH</b> = −lg[H⁺]; <b>Rixter</b> shkalasi.</li></ul>",
       "O‘sish — aˣ; “necha marta/qancha vaqt” — log.",
@@ -235,7 +235,7 @@
   ]);
 
   Y("10", "algebra", "IV chorak", [
-    T("eng-sodda-trig", "sinx=a, cosx=a, tgx=a, ctgx=a koʻrinishdagi tenglamalar.", "Umumiy yechimlar formulalari",
+    T("eng-sodda-trig", "sinx=a, cosx=a, tgx=a, ctgx=a ko‘rinishdagi tenglamalar.", "Umumiy yechimlar formulalari",
       "Mayatnik qachon muvozanat holatdan o‘tadi? sin(ωt) = 0 → t = πk/ω. Eng sodda trigonometrik tenglamalar — davriy jarayonlarda “qachon?” savoliga javob.",
       "<div class='fb'>sin x = a (|a| ≤ 1): x = (−1)ᵏ arcsin a + πk<br>cos x = a (|a| ≤ 1): x = ± arccos a + 2πk<br>tg x = a: x = arctg a + πk<br>ctg x = a: x = arcctg a + πk&nbsp; (k ∈ Z)</div><p><b>Xususiy holatlar</b>: sin x = 0 → x = πk; sin x = 1 → x = π/2 + 2πk; sin x = −1 → x = −π/2 + 2πk; cos x = 0 → x = π/2 + πk; cos x = 1 → x = 2πk; cos x = −1 → x = π + 2πk.</p><p>|a| &gt; 1 bo‘lsa sin x = a, cos x = a — yechim yo‘q.</p>",
       "Davrni (+2πk yoki +πk) unutmang.",
@@ -267,7 +267,7 @@
       [["“A yoki B”:", ["A + B", "A·B", "Ā", "A − B"], "Union."], ["Zar: “1 tushdi” va “6 tushdi” —", ["Birgalikda emas", "Bog‘liqsiz", "Bir xil", "Muqarrar"], "Mutually exclusive."], ["Ā + A =", ["Muqarrar hodisa", "Mumkin emas", "A", "Ā"], "Complement."]],
       [{ type: "venn" }]),
 
-    T("ehtimollik-tarif", "Ehtimollik taʼriflari", "Klassik, statistik, geometrik",
+    T("ehtimollik-tarif", "Ehtimollik ta’riflari", "Klassik, statistik, geometrik",
       "Ehtimollikni uch xil usulda o‘lchash mumkin: sanash (klassik), tajriba (statistik) yoki uzunlik/yuza nisbati (geometrik).",
       "<ul><li><b>Klassik</b>: P(A) = m/n — teng imkoniyatli chekli natijalar;</li><li><b>Statistik</b>: P(A) ≈ m/n — ko‘p tajribadagi nisbiy chastota;</li><li><b>Geometrik</b>: P(A) = (A sohasining o‘lchovi)/(butun soha o‘lchovi) — uzunlik, yuza, hajm nisbati.</li></ul><p>Geometrik misol: avtobus har 15 daqiqada keladi. 5 daqiqadan ko‘p kutish ehtimoli = 10/15 = 2/3.</p><p>Misol: kvadratga tasodifiy nuqta, ichki chizilgan doiraga tushish = π/4 ≈ 0,785 (Monte-Karlo usuli bilan π ni topish!).</p><p>Xossalar: 0 ≤ P ≤ 1, P(Ā) = 1 − P(A), birgalikda bo‘lmaganlar uchun P(A + B) = P(A) + P(B).</p>",
       "Sanash, tajriba yoki o‘lchov nisbati.",

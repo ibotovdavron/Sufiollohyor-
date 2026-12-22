@@ -53,7 +53,7 @@
       [["Butun son emas:", ["0,7", "−12", "0", "45"], "Fraction."], ["Eng katta manfiy butun son:", ["−1", "0", "−100", "Yo‘q"], "−1."], ["Natural sonlar Z ning…", ["qismi", "to‘ldiruvchisi", "kesishmasi emas", "teskarisi"], "Subset."]],
       [{ type: "sorter", cats: ["✅ Butun son", "❌ Butun emas"], items: [["−7", 0], ["3,5", 1], ["0", 0], ["½", 1], ["128", 0], ["−0,1", 1], ["−1000", 0]] }]),
 
-    T("koordinata-togri", "Musbat va manfiy sonlarning koordinata toʻgʻri chizigʻida joylashuvi", "Son o‘qi: sanoq boshi, birlik kesma, yo‘nalish",
+    T("koordinata-togri", "Musbat va manfiy sonlarning koordinata to‘g‘ri chizig‘ida joylashuvi", "Son o‘qi: sanoq boshi, birlik kesma, yo‘nalish",
       "Termometr — tik turgan son o‘qi: noldan yuqorisi issiq, pasti sovuq. Son o‘qi har qanday sonning “manzili”ni ko‘rsatadi.",
       "<p><b>Koordinata to‘g‘ri chizig‘i (son o‘qi)</b> uch narsa bilan beriladi: <b>sanoq boshi</b> O (0), <b>birlik kesma</b>, <b>musbat yo‘nalish</b> (o‘ngga →).</p><p>Musbat sonlar — 0 dan o‘ngda, manfiy — chapda. Nuqtaning koordinatasi: A(3), B(−2,5).</p><p>O‘ngdagi son har doim katta. Ikki nuqta orasidagi masofa: |a − b|. Masalan, A(3) va B(−2) orasi: |3 − (−2)| = 5.</p>",
       "O‘ngdagi son katta; masofa = |a − b|.",
@@ -77,7 +77,7 @@
       [["−4 va −9 dan kattasi:", ["−4", "−9", "Teng", "Aniqlab bo‘lmaydi"], "|−4| < |−9|."], ["0 ? −5", [">", "<", "=", "≤"], "Zero bigger."], ["Eng kichik:", ["−20", "−2", "0", "−19"], "Leftmost."]],
       [{ type: "numberLine", a: -9, b: 5 }]),
 
-    T("butun-qoshish", "Butun sonlarni qoʻshish", "Ishoralari bir xil / har xil",
+    T("butun-qoshish", "Butun sonlarni qo‘shish", "Ishoralari bir xil / har xil",
       "Futbolda gol farqi: 3 ta urildi (+3), 5 ta o‘tkazildi (−5). Jami: +3 + (−5) = −2. Butun sonlarni qo‘shish hayotdagi hisob-kitobning asosi.",
       "<p><b>Bir xil ishorali</b> sonlarni qo‘shish: modullar qo‘shiladi, umumiy ishora qo‘yiladi: (−4) + (−6) = −10.</p><p><b>Har xil ishorali</b>: kattasidan kichigi (modullar) ayiriladi, <b>moduli katta</b>ning ishorasi qo‘yiladi: (−9) + 4 = −5; 9 + (−4) = 5.</p><p>Qarama-qarshi sonlar yig‘indisi 0: 7 + (−7) = 0. Son o‘qida: musbat qo‘shsak — o‘ngga, manfiy — chapga.</p>",
       "Bir xil ishora — qo‘sh; har xil — ayir va kattaning ishorasini qo‘y.",
@@ -93,7 +93,7 @@
       [["4 − 9", ["−5", "5", "13", "−13"], "4+(−9)."], ["−3 − (−3)", ["0", "−6", "6", "9"], "Opposite."], ["−5 − 7", ["−12", "2", "−2", "12"], "Add negatives."]],
       [{ type: "numberLine", a: -6, b: -11 }]),
 
-    T("butun-kopaytirish", "Butun sonlarni koʻpaytirish", "Ishoralar qoidasi",
+    T("butun-kopaytirish", "Butun sonlarni ko‘paytirish", "Ishoralar qoidasi",
       "Har kuni 3° soviyapti (−3). 4 kundan keyin? (−3)·4 = −12. Kecha-chi, 2 kun oldin? (−3)·(−2) = +6 — iliqroq edi!",
       "<p>Modullar ko‘paytiriladi, ishora qoida bo‘yicha:</p><table><tr><td>(+)·(+) = +</td><td>(−)·(−) = +</td></tr><tr><td>(+)·(−) = −</td><td>(−)·(+) = −</td></tr></table><p>Ko‘paytmada manfiy ko‘paytuvchilar soni <b>juft</b> bo‘lsa — natija musbat, <b>toq</b> bo‘lsa — manfiy. Nolga ko‘paytma 0. (−1)·a = −a.</p><p>Xossalar: o‘rin almashtirish, guruhlash, taqsimot: a(b + c) = ab + ac.</p>",
       "Bir xil ishora → +, har xil → −.",
@@ -101,7 +101,7 @@
       [["(−7)·(−4)", ["28", "−28", "11", "−11"], "Same."], ["(−6)·5", ["−30", "30", "−1", "1"], "Different."], ["(−1)·(−1)·(−1)", ["−1", "1", "3", "−3"], "Odd."]],
       [{ type: "orderOps", examples: ["(−3) × 4 + 10", "(−2) × (−5) − 7", "12 − 3 × (−4)", "(−6) × (−2) × (−1)"] }]),
 
-    T("butun-bolish", "Butun sonlarni boʻlish", "Ishoralar qoidasi, nolga bo‘lib bo‘lmaydi",
+    T("butun-bolish", "Butun sonlarni bo‘lish", "Ishoralar qoidasi, nolga bo‘lib bo‘lmaydi",
       "5 kunda harorat 15° tushdi (−15). Kuniga qancha? (−15) : 5 = −3. Bo‘lishda ham ko‘paytirishdagi ishora qoidasi ishlaydi.",
       "<p>Modullar bo‘linadi, ishora ko‘paytirishdagidek: bir xil — <b>+</b>, har xil — <b>−</b>.</p><ul><li>(−24) : (−6) = 4;</li><li>(−24) : 6 = −4;</li><li>24 : (−6) = −4.</li></ul><p>0 : a = 0 (a ≠ 0). <b>Nolga bo‘lish mumkin emas!</b></p><p>Tekshiruv: bo‘linma × bo‘luvchi = bo‘linuvchi: (−4)·6 = −24 ✓.</p>",
       "Nolga bo‘lish — ma’nosiz.",
@@ -109,7 +109,7 @@
       [["(−56) : 8", ["−7", "7", "−48", "64"], "Different."], ["(−45) : (−9)", ["5", "−5", "36", "−36"], "Same."], ["0 : (−5)", ["0", "−5", "Mumkin emas", "5"], "Zero."]],
       [{ type: "orderOps", examples: ["(−48) : 6 + 10", "(−36) : (−4) − 12", "60 : (−5) × 2", "(−100) : (−4) : 5"] }]),
 
-    T("tort-amal", "Toʻrt amalga doir masalalar", "Amallar tartibi, hayotiy masalalar",
+    T("tort-amal", "To‘rt amalga doir masalalar", "Amallar tartibi, hayotiy masalalar",
       "Do‘kondor kunlik foyda-zararni hisoblaydi, ob-havo stansiyasi o‘rtacha haroratni topadi. Butun sonlar bilan to‘rt amal — haqiqiy masalalar kaliti.",
       "<p><b>Amallar tartibi</b>: 1) qavslar; 2) ko‘paytirish va bo‘lish (chapdan o‘ngga); 3) qo‘shish va ayirish.</p><p><b>O‘rtacha arifmetik</b> = yig‘indi : sonlar soni. Haftalik harorat: −3, −5, 0, 2, −1, −4, −3 → (−14) : 7 = −2°C.</p><p>Masala yechish: shartni o‘qish → ma’lumotlarni ishora bilan yozish (foyda +, zarar −) → ifoda tuzish → hisoblash → javobni tekshirish.</p>",
       "Qavs → ×, : → +, −.",
@@ -125,7 +125,7 @@
       [["Ratsional son:", ["−3/7", "√2 emas", "π emas", "Hammasi"], "m/n."], ["Z va Q bog‘lanishi:", ["Z ⊂ Q", "Q ⊂ Z", "Teng", "Kesishmaydi"], "Subset."], ["1/8 =", ["0,125", "0,8", "0,18", "1,8"], "1:8."]],
       [{ type: "sorter", cats: ["N (natural)", "Z (butun, natural emas)", "Q (ratsional, butun emas)"], items: [["5", 0], ["−3", 1], ["0,5", 2], ["0", 1], ["−2/3", 2], ["100", 0], ["−7", 1], ["1,25", 2]] }]),
 
-    T("ratsional-qoshish", "Ratsional sonlarni qoʻshish", "Kasrlar va o‘nli kasrlar ishora bilan",
+    T("ratsional-qoshish", "Ratsional sonlarni qo‘shish", "Kasrlar va o‘nli kasrlar ishora bilan",
       "Hisobda −12,5 ming qarz, 7,3 ming tushdi. Qolgan? Ratsional sonlarni qo‘shish butun sonlardagi qoidalar bilan, faqat kasrlar ustida.",
       "<p>Qoidalar butun sonlardagidek: bir xil ishora — modullar qo‘shiladi; har xil — kattasidan kichigi ayiriladi, moduli kattaning ishorasi.</p><p><b>Oddiy kasrlar</b>: avval umumiy maxraj: −3/4 + 1/6 = −9/12 + 2/12 = −7/12.</p><p><b>O‘nli kasrlar</b>: vergulni vergul ostiga: −12,5 + 7,3 = −5,2.</p><p><b>Aralash sonlar</b>: butun va kasr qismlarini alohida (ishoraga ehtiyot): −2⅓ + (−1½) = −(2 + 1 + 1/3 + 1/2) = −3⅚.</p>",
       "Kasr — umumiy maxraj; ishora — butun sonlar qoidasi.",
@@ -141,7 +141,7 @@
       [["0,3 − 0,8", ["−0,5", "0,5", "1,1", "−1,1"], "Negative."], ["−1/3 − 1/3", ["−2/3", "0", "2/3", "−1/9"], "Same."], ["−1,2 − (−1,2)", ["0", "−2,4", "2,4", "1,44"], "Zero."]],
       [{ type: "fracAdd", mode: "mixed" }]),
 
-    T("ratsional-qa", "Ratsional sonlarni qoʻshish va ayirish", "Aralash misollar, guruhlash",
+    T("ratsional-qa", "Ratsional sonlarni qo‘shish va ayirish", "Aralash misollar, guruhlash",
       "Ko‘p qo‘shiluvchili ifodada qulay guruhlash vaqtni tejaydi: musbatlarni alohida, manfiylarni alohida qo‘shamiz.",
       "<p><b>Qulay usul</b>: barcha ayirishlarni qo‘shishga aylantiring, keyin musbatlar va manfiylarni alohida yig‘ing:</p><p>3,5 − 7 + 1,5 − 4 = (3,5 + 1,5) + (−7 − 4) = 5 − 11 = −6.</p><p><b>Qavslarni ochish</b>: qavs oldida “+” — ishoralar o‘zgarmaydi; “−” — qavs ichidagi barcha ishoralar teskarisiga: 5 − (2 − 7) = 5 − 2 + 7 = 10.</p><p>Qarama-qarshi sonlarni darhol yo‘qotish: −2/3 + 5 + 2/3 = 5.</p>",
       "Musbatlarni va manfiylarni alohida yig‘ing.",
@@ -215,7 +215,7 @@
       [["a(b + c) =", ["ab + ac", "ab + c", "a + bc", "abc"], "Distributive."], ["99·7 =", ["693", "700", "707", "63"], "(100−1)·7."], ["(a + b) + c = a + (b + c) —", ["Guruhlash", "O‘rin almashtirish", "Taqsimot", "Ayirish"], "Associative."]],
       [{ type: "orderOps", examples: ["25 × 37 × 4", "37 × 64 + 37 × 36", "98 × 15", "4,7 × 6 + 4,7 × 4"] }]),
 
-    T("daraja", "Natural koʻrsatkichli daraja", "aⁿ = a·a·…·a",
+    T("daraja", "Natural ko‘rsatkichli daraja", "aⁿ = a·a·…·a",
       "Bakteriya har soatda ikkiga bo‘linadi: 10 soatdan keyin 2¹⁰ = 1024 ta! Daraja — ko‘p marta takrorlangan ko‘paytirishning qisqa yozuvi.",
       "<p><b>Daraja</b>: aⁿ = a·a·…·a (n marta). a — <b>asos</b>, n — <b>ko‘rsatkich</b>. a¹ = a.</p><p>Kvadrat (a²), kub (a³). 10ⁿ = 1 va n ta nol.</p><p><b>Ishora</b>: manfiy son <b>juft</b> darajada — musbat: (−2)⁴ = 16; <b>toq</b> darajada — manfiy: (−2)³ = −8.</p><p>Diqqat: −2⁴ = −(2⁴) = −16, lekin (−2)⁴ = 16.</p><p>Amallar tartibida daraja ko‘paytirishdan oldin bajariladi: 3·2² = 3·4 = 12.</p>",
       "Juft daraja — musbat; −aⁿ va (−a)ⁿ farqlanadi.",
@@ -223,7 +223,7 @@
       [["(−1)⁷", ["−1", "1", "7", "−7"], "Odd."], ["−3²", ["−9", "9", "6", "−6"], "Precedence."], ["10⁴", ["10 000", "1000", "40", "100 000"], "4 zeros."]],
       [{ type: "sheet", data: [["Soat", "Bakteriya"], [0, 1], [1, "=B2*2"], [2, "=B3*2"], [3, "=B4*2"], [4, "=B5*2"]], cols: 2, rows: 6, chart: { col: "B", label: "A", from: 2, to: 6 }, hint: "Har soatda 2 baravar: 2ⁿ o‘sish." }]),
 
-    T("daraja-xossa", "Natural koʻrsatkichli darajaning xossalari", "aᵐ·aⁿ, aᵐ:aⁿ, (aᵐ)ⁿ, (ab)ⁿ",
+    T("daraja-xossa", "Natural ko‘rsatkichli darajaning xossalari", "aᵐ·aⁿ, aᵐ:aⁿ, (aᵐ)ⁿ, (ab)ⁿ",
       "2²⁰ : 2¹⁷ ni hisoblash uchun 2²⁰ ni topish shart emas — xossa bilan bir zumda 2³ = 8.",
       "<ul><li>aᵐ · aⁿ = a<sup>m+n</sup> — asoslar bir xil bo‘lsa, ko‘rsatkichlar qo‘shiladi;</li><li>aᵐ : aⁿ = a<sup>m−n</sup> (a ≠ 0, m &gt; n);</li><li>(aᵐ)ⁿ = a<sup>mn</sup>;</li><li>(ab)ⁿ = aⁿbⁿ;</li><li>(a/b)ⁿ = aⁿ/bⁿ;</li><li>a⁰ = 1 (a ≠ 0).</li></ul><p>Xato: aᵐ + aⁿ ≠ a<sup>m+n</sup> (2² + 2³ = 12 ≠ 32)!</p>",
       "Ko‘paytirishda qo‘sh, bo‘lishda ayir, darajada ko‘paytir.",
@@ -239,7 +239,7 @@
       [["Birhad emas:", ["a + b", "3x²", "−y", "7"], "Sum."], ["5a·2a² =", ["10a³", "7a³", "10a²", "7a²"], "Multiply."], ["xy²z³ darajasi:", ["6", "3", "5", "1"], "1+2+3."]],
       [{ type: "sorter", cats: ["✅ Birhad", "❌ Birhad emas"], items: [["3x²y", 0], ["a + 1", 1], ["−7", 0], ["x/y", 1], ["½ab", 0], ["2x − y", 1]] }]),
 
-    T("birhad-amal", "Birhadlarni koʻpaytirish va boʻlish", "Koeffitsiyentlar va darajalar",
+    T("birhad-amal", "Birhadlarni ko‘paytirish va bo‘lish", "Koeffitsiyentlar va darajalar",
       "Kub hajmi (2a)³ = 8a³ — tomon 2 baravar oshsa, hajm 8 baravar oshadi! Birhadlarni ko‘paytirish bunday xulosalarga olib keladi.",
       "<p><b>Ko‘paytirish</b>: koeffitsiyentlar ko‘paytiriladi, bir xil harflar darajalari qo‘shiladi: (−3a²b)·(4ab³) = −12a³b⁴.</p><p><b>Darajaga oshirish</b>: (−2x²y)³ = −8x⁶y³ (har bir ko‘paytuvchi darajaga).</p><p><b>Bo‘lish</b>: koeffitsiyentlar bo‘linadi, darajalar ayiriladi: 12x⁵y³ : 4x²y = 3x³y².</p><p>Natija birhad bo‘lishi uchun bo‘luvchidagi har bir harf darajasi bo‘linuvchidagidan katta bo‘lmasligi kerak.</p>",
       "Sonlarni ko‘paytir, darajalarni qo‘sh.",
@@ -247,7 +247,7 @@
       [["3x²·4x³", ["12x⁵", "7x⁵", "12x⁶", "7x⁶"], "Mult."], ["(3a)²", ["9a²", "3a²", "6a", "9a"], "Each factor."], ["10a⁴ : 5a", ["2a³", "5a³", "2a⁴", "2a⁵"], "Divide."]],
       [{ type: "solid", kind: "cube", title: "🧊 Kub: tomon a → hajm a³. Tomonni 2 baravar oshiring — hajm necha baravar?" }]),
 
-    T("kophad", "Koʻphadlar", "Birhadlar yig‘indisi, standart shakl, daraja",
+    T("kophad", "Ko‘phadlar", "Birhadlar yig‘indisi, standart shakl, daraja",
       "Har qanday murakkab formula — masalan, raketa yo‘li yoki foyda funksiyasi — ko‘phad ko‘rinishida yoziladi.",
       "<p><b>Ko‘phad</b> — birhadlar yig‘indisi: 3x² − 5x + 2; a + b; 4xy − y² + 1. Har bir birhad — ko‘phadning <b>hadi</b>.</p><p>Ikki hadli — <b>ikkihad</b> (binom), uch hadli — <b>uchhad</b>.</p><p><b>Standart shakl</b>: har bir had standart shaklda va o‘xshash hadlar ixchamlangan; odatda darajasi kamayib boruvchi tartibda.</p><p><b>Ko‘phad darajasi</b> — hadlari darajalarining eng kattasi: 3x² − 5x + 2 → 2.</p>",
       "Ko‘phad darajasi = eng katta hadning darajasi.",
@@ -255,7 +255,7 @@
       [["Uchhad:", ["x² + x + 1", "x + 1", "5x", "x³"], "3 terms."], ["x⁴ − 2x + 1 darajasi:", ["4", "1", "2", "3"], "Highest."], ["3x − 5 + x ni ixchamlasak:", ["4x − 5", "3x − 4", "4x + 5", "−2x"], "Combine."]],
       [{ type: "likeTerms", examples: ["2x + 5x − 3 + 7", "3x + 2y + 4x − y", "5a − 2b − 3a + 4b", "x + x + x − 2"] }]),
 
-    T("oxshash-had", "Oʻxshash hadlar va ularni ixchamlash", "Koeffitsiyentlarni qo‘shish",
+    T("oxshash-had", "O‘xshash hadlar va ularni ixchamlash", "Koeffitsiyentlarni qo‘shish",
       "3 ta olma + 5 ta olma = 8 ta olma, lekin 3 olma + 5 nok — ixchamlab bo‘lmaydi. O‘xshash hadlar ham shunday.",
       "<p><b>O‘xshash hadlar</b> — harfiy qismi (harflar va darajalari) bir xil hadlar: 5x²y va −3x²y; 4a va a. Ammo 2x² va 2x — o‘xshash emas!</p><p><b>Ixchamlash</b>: koeffitsiyentlar qo‘shiladi, harfiy qism o‘zgarmaydi: 5x²y − 3x²y = 2x²y.</p><p>Qadam: o‘xshash hadlarni bir xil belgi bilan ajrating (chiziq, rang) → guruhlang → koeffitsiyentlarni qo‘shing.</p><p>7a + 3b − 2a + 5 − b = 5a + 2b + 5.</p>",
       "Faqat harfiy qismi bir xil hadlar qo‘shiladi.",
@@ -263,7 +263,7 @@
       [["5a − 7a", ["−2a", "2a", "12a", "−2"], "Coeffs."], ["O‘xshash:", ["3xy va −xy", "x² va x", "a va b", "2x va 2"], "Same letters."], ["x + x² ixchamlanadimi?", ["Yo‘q", "Ha: x³", "Ha: 2x²", "Ha: 2x"], "Different."]],
       [{ type: "likeTerms", examples: ["4x − 3 + 2x + 5", "7a + 3b − 2a − b", "5y − 2 + y − 4", "6m − 2n − 4m + 3n"] }]),
 
-    T("kophad-qa", "Koʻphadlarni qoʻshish va ayirish", "Qavslarni ochib, o‘xshashlarni ixchamlash",
+    T("kophad-qa", "Ko‘phadlarni qo‘shish va ayirish", "Qavslarni ochib, o‘xshashlarni ixchamlash",
       "Ikki do‘kon savdosi formulalarini qo‘shib, umumiy savdo formulasini topamiz — ko‘phadlarni qo‘shish.",
       "<p><b>Qo‘shish</b>: (3x² − 2x + 1) + (x² + 5x − 4) = 3x² − 2x + 1 + x² + 5x − 4 = 4x² + 3x − 3.</p><p><b>Ayirish</b>: ikkinchi ko‘phad oldidagi “−” uning barcha hadlari ishorasini o‘zgartiradi: (3x² − 2x + 1) − (x² + 5x − 4) = 3x² − 2x + 1 − x² − 5x + 4 = 2x² − 7x + 5.</p><p>Ustun usuli: o‘xshash hadlarni bir-birining ostiga yozib qo‘shish.</p>",
       "Ayirishda ikkinchi ko‘phadning barcha ishoralari teskari.",
@@ -271,7 +271,7 @@
       [["(2x + 3) + (x − 5)", ["3x − 2", "3x + 8", "x − 2", "3x − 8"], "Combine."], ["(4a − 1) − (a + 2)", ["3a − 3", "3a + 1", "5a − 3", "3a − 1"], "Flip signs."], ["(x² + x) − (x² − x)", ["2x", "0", "2x²", "x"], "Cancel x²."]],
       [{ type: "likeTerms", title: "🧮 Qavslarni ochgandan keyingi ifodani ixchamlang", examples: ["5a − 3b − 2a + 7b", "x + 4 + 3x − 1", "6y − 2 − y − 3", "2m + n − m + n"] }]),
 
-    T("kophad-kop", "Koʻphadlarni koʻpaytirish", "Birhad × ko‘phad, ko‘phad × ko‘phad",
+    T("kophad-kop", "Ko‘phadlarni ko‘paytirish", "Birhad × ko‘phad, ko‘phad × ko‘phad",
       "Bog‘ uchastkasi (a + 3) m ga (a − 2) m. Yuzasi? Ko‘phadlarni ko‘paytirib bitta formula olamiz.",
       "<p><b>Birhadni ko‘phadga</b>: har bir hadga ko‘paytiriladi: −2x(3x² − x + 4) = −6x³ + 2x² − 8x.</p><p><b>Ko‘phadni ko‘phadga</b>: birinchisining har bir hadi ikkinchisining har bir hadiga: (a + 3)(a − 2) = a² − 2a + 3a − 6 = a² + a − 6.</p><p>Hadlar soni: (2 had)·(3 had) → ixchamlashdan oldin 6 ta had.</p><p>Geometrik ma’no: to‘rtburchak yuzasini bo‘laklarga ajratish (area model).</p>",
       "Har bir hadni har bir hadga ko‘paytiring.",
@@ -279,7 +279,7 @@
       [["x(x + 5)", ["x² + 5x", "x² + 5", "2x + 5", "x + 5x"], "Distribute."], ["(x + 2)(x + 3)", ["x² + 5x + 6", "x² + 6", "x² + 5x + 5", "2x + 5"], "FOIL."], ["(a − 1)(a + 1)", ["a² − 1", "a² + 1", "a² − 2a − 1", "2a"], "Difference."]],
       [{ type: "binomSquare" }]),
 
-    T("kophad-bol", "Koʻphadlarni boʻlish", "Birhadga bo‘lish, burchak usuli",
+    T("kophad-bol", "Ko‘phadlarni bo‘lish", "Birhadga bo‘lish, burchak usuli",
       "Ko‘paytirishning teskarisi — bo‘lish. (6x² + 9x) : 3x = 2x + 3: maydoni va bir tomoni ma’lum to‘rtburchakning ikkinchi tomonini topamiz.",
       "<p><b>Ko‘phadni birhadga</b>: har bir hadni alohida bo‘lish: (12a³ − 8a² + 4a) : 4a = 3a² − 2a + 1.</p><p><b>Ko‘phadni ko‘phadga (burchak usuli)</b>: sonlarni bo‘lishga o‘xshash:</p><div class='wi-codeblock'>(x² + 5x + 6) : (x + 2)<br>x² : x = x → x(x + 2) = x² + 2x → qoldiq 3x + 6<br>3x : x = 3 → 3(x + 2) = 3x + 6 → qoldiq 0<br>Javob: x + 3</div><p>Tekshiruv: bo‘linma × bo‘luvchi + qoldiq = bo‘linuvchi.</p>",
       "Har hadni bo‘ling; tekshiruv — ko‘paytirish.",
@@ -287,7 +287,7 @@
       [["(8a² + 4a) : 4a", ["2a + 1", "2a", "8a + 1", "2a + 4"], "Each term."], ["(x² + 3x) : x", ["x + 3", "x + 3x", "x² + 3", "3x"], "Divide."], ["(x² + 7x + 10) : (x + 5)", ["x + 2", "x + 5", "x − 2", "x + 10"], "Factor."]],
       [{ type: "binomSquare" }]),
 
-    T("kopaytuvchiga-7", "Koʻphadni koʻpaytuvchilarga ajratish", "Qavsdan chiqarish, guruhlash",
+    T("kopaytuvchiga-7", "Ko‘phadni ko‘paytuvchilarga ajratish", "Qavsdan chiqarish, guruhlash",
       "Ko‘paytuvchilarga ajratish — ko‘paytirishning teskarisi. U kasrlarni qisqartirish va tenglamalarni yechishning kaliti.",
       "<p><b>1. Umumiy ko‘paytuvchini qavsdan chiqarish</b>: 6x²y − 9xy² = 3xy(2x − 3y). Koeffitsiyentlarning EKUB i va har bir harfning eng kichik darajasi olinadi.</p><p><b>2. Guruhlash usuli</b>: ax + ay + bx + by = a(x + y) + b(x + y) = (x + y)(a + b).</p><p>Qavs ichidagi ko‘phad ham ko‘paytuvchi bo‘la oladi: 3(a − b) + x(a − b) = (a − b)(3 + x).</p><p>Tekshiruv: qavslarni qayta ochish.</p>",
       "Avval umumiy ko‘paytuvchi, keyin guruhlash.",
@@ -353,7 +353,7 @@
       [["Katta tomon qarshisida:", ["Katta burchak", "Kichik burchak", "To‘g‘ri burchak", "Teng burchak"], "Opposite."], ["Uchburchak bo‘ladi:", ["5, 6, 10", "1, 2, 3", "2, 2, 5", "3, 4, 8"], "10 < 11."], ["∠A = 80°, ∠B = 60°. Eng uzun tomon:", ["BC", "AC", "AB", "Teng"], "Opposite A."]],
       [{ type: "triangle", mode: "angles" }]),
 
-    T("yigindi-kvadrat", "Yigʻindining kvadrati va ayirmaning kvadrati", "(a ± b)² = a² ± 2ab + b²",
+    T("yigindi-kvadrat", "Yig‘indining kvadrati va ayirmaning kvadrati", "(a ± b)² = a² ± 2ab + b²",
       "51² ni og‘zaki hisoblash: (50 + 1)² = 2500 + 100 + 1 = 2601. Qisqa ko‘paytirish formulalari tez hisoblash va soddalashtirish quroli.",
       "<div class='fb'>(a + b)² = a² + 2ab + b²<br>(a − b)² = a² − 2ab + b²</div><p>“Birinchisining kvadrati, plus (minus) ikkilangan ko‘paytma, plus ikkinchisining kvadrati”.</p><p>Misollar: (x + 3)² = x² + 6x + 9; (2a − 5b)² = 4a² − 20ab + 25b².</p><p>Teskari: x² − 10x + 25 = (x − 5)² — to‘liq kvadratni tanish.</p><p>Xato: (a + b)² ≠ a² + b²!</p>",
       "O‘rtadagi had — 2ab ni unutmang.",
@@ -369,7 +369,7 @@
       [["x² − 9", ["(x − 3)(x + 3)", "(x − 9)(x + 1)", "(x − 3)²", "Ajralmaydi"], "Difference."], ["21·19", ["399", "400", "401", "380"], "20²−1."], ["a² + 4 ajraladimi?", ["Yo‘q", "(a+2)²", "(a−2)(a+2)", "(a+4)(a−1)"], "Sum of squares."]],
       [{ type: "binomSquare", mode: 1 }]),
 
-    T("kub-formula", "Yigʻindining kubi. Ayirmaning kubi", "(a ± b)³",
+    T("kub-formula", "Yig‘indining kubi. Ayirmaning kubi", "(a ± b)³",
       "Kubik idishning qirrasi 1 sm oshsa hajmi qanchaga oshadi? (a + 1)³ − a³ = 3a² + 3a + 1. Kub formulalari hajm hisobida kerak.",
       "<div class='fb'>(a + b)³ = a³ + 3a²b + 3ab² + b³<br>(a − b)³ = a³ − 3a²b + 3ab² − b³</div><p>Koeffitsiyentlar 1, 3, 3, 1 — Paskal uchburchagining 3-qatori. Ayirma kubida ishoralar navbatlashadi: +, −, +, −.</p><p>Misol: (x + 2)³ = x³ + 6x² + 12x + 8; 11³ = (10 + 1)³ = 1000 + 300 + 30 + 1 = 1331.</p>",
       "1, 3, 3, 1; ayirmada ishoralar almashadi.",
@@ -377,7 +377,7 @@
       [["(a + b)³ koeffitsiyentlari:", ["1, 3, 3, 1", "1, 2, 1", "1, 3, 1", "1, 4, 6, 4, 1"], "Pascal."], ["(x − 2)³ dagi ozod had:", ["−8", "8", "−6", "6"], "(−2)³."], ["11³", ["1331", "1210", "1111", "1321"], "Binomial."]],
       [{ type: "pascal" }]),
 
-    T("kublar-yigindi", "Kublar yigʻindisi va ayirmasi", "a³ ± b³ = (a ± b)(a² ∓ ab + b²)",
+    T("kublar-yigindi", "Kublar yig‘indisi va ayirmasi", "a³ ± b³ = (a ± b)(a² ∓ ab + b²)",
       "x³ + 8 ni ko‘paytuvchilarga ajratish kerak bo‘ladi kasrlarni qisqartirishda. Kublar yig‘indisi va ayirmasi formulalari aynan shu uchun.",
       "<div class='fb'>a³ + b³ = (a + b)(a² − ab + b²)<br>a³ − b³ = (a − b)(a² + ab + b²)</div><p>Ikkinchi qavs — <b>“to‘liqmas kvadrat”</b> (o‘rtadagi had ab, 2ab emas).</p><p>Misollar: x³ + 27 = (x + 3)(x² − 3x + 9); 8a³ − 1 = (2a − 1)(4a² + 2a + 1).</p><p>Kublar: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000.</p>",
       "Ishora: birinchi qavsda — xuddi o‘zi, ikkinchida — teskari.",
@@ -385,7 +385,7 @@
       [["x³ + 1", ["(x + 1)(x² − x + 1)", "(x + 1)³", "(x − 1)(x² + x + 1)", "(x + 1)(x² + 1)"], "Sum of cubes."], ["a³ − b³ ikkinchi qavsi:", ["a² + ab + b²", "a² − ab + b²", "a² − 2ab + b²", "a² + b²"], "Incomplete."], ["125 =", ["5³", "25²", "11²", "4³"], "Cube."]],
       [{ type: "matcher", pairs: [["(a + b)²", "a² + 2ab + b²"], ["a² − b²", "(a − b)(a + b)"], ["a³ + b³", "(a + b)(a² − ab + b²)"], ["a³ − b³", "(a − b)(a² + ab + b²)"], ["(a − b)²", "a² − 2ab + b²"]] }]),
 
-    T("ajratish-usul", "Koʻpaytuvchilarga ajratish usullari", "Qavsdan chiqarish, guruhlash, formulalar, kombinatsiya",
+    T("ajratish-usul", "Ko‘paytuvchilarga ajratish usullari", "Qavsdan chiqarish, guruhlash, formulalar, kombinatsiya",
       "Murakkab ko‘phadni ko‘paytuvchilarga ajratish — jumboq yechishga o‘xshaydi: avval umumiy ko‘paytuvchi, keyin formula, so‘ng guruhlash.",
       "<p><b>Usullar</b>:</p><ol><li>Umumiy ko‘paytuvchini qavsdan chiqarish;</li><li>Guruhlash;</li><li>Qisqa ko‘paytirish formulalari (kvadratlar ayirmasi, to‘liq kvadrat, kublar);</li><li>Usullarni ketma-ket qo‘llash.</li></ol><p>Misol: 3x³ − 12x = 3x(x² − 4) = 3x(x − 2)(x + 2).</p><p>Misol: x² − 2xy + y² − 9 = (x − y)² − 3² = (x − y − 3)(x − y + 3).</p><p>Har doim oxirigacha ajrating va tekshiring.</p>",
       "Avval umumiy ko‘paytuvchi, keyin formula.",
@@ -393,7 +393,7 @@
       [["5x² − 5", ["5(x − 1)(x + 1)", "5(x − 1)²", "5x(x − 1)", "(5x − 5)(x + 1)"], "Two steps."], ["a² − 6a + 9", ["(a − 3)²", "(a + 3)²", "(a − 3)(a + 3)", "(a − 9)(a + 1)"], "Square."], ["Birinchi qadam:", ["Umumiy ko‘paytuvchi", "Guruhlash", "Kvadrat", "Kub"], "Common factor."]],
       [{ type: "binomSquare" }]),
 
-    T("qkf-tatbiq", "Qisqa koʻpaytirish formulalarining tatbiqi", "Tez hisob, ifodalarni soddalashtirish, isbot",
+    T("qkf-tatbiq", "Qisqa ko‘paytirish formulalarining tatbiqi", "Tez hisob, ifodalarni soddalashtirish, isbot",
       "QKF bilan 998·1002, 49², 102² ni og‘zaki hisoblaysiz, murakkab ifodalarni bir qatorga qisqartirasiz va ayniyatlarni isbotlaysiz.",
       "<p><b>Og‘zaki hisob</b>: 998·1002 = 1000² − 2² = 999 996; 49² = (50 − 1)² = 2401.</p><p><b>Soddalashtirish</b>: (a + 3)² − (a − 3)² = 12a; (x + 2)(x − 2) − (x − 1)² = 2x − 5.</p><p><b>Isbot</b>: ketma-ket ikki toq son kvadratlari ayirmasi 8 ga bo‘linadi: (2n + 1)² − (2n − 1)² = 8n.</p><p><b>Eng kichik qiymat</b>: x² − 6x + 10 = (x − 3)² + 1 ≥ 1.</p>",
       "To‘liq kvadratga keltirish — eng kichik qiymat topish.",
@@ -417,7 +417,7 @@
       [["1/(2x) va 1/(3x) umumiy maxraj:", ["6x", "5x", "6x²", "x"], "LCM."], ["x/(a + b) ni a² − b² maxrajga keltirish qo‘shimcha ko‘paytuvchisi:", ["a − b", "a + b", "a² − b²", "1"], "Ratio."], ["Maxrajlarni avval…", ["ko‘paytuvchilarga ajratish", "qo‘shish", "o‘chirish", "kvadratga oshirish"], "Factor."]],
       [{ type: "fracAdd", mode: "simple" }]),
 
-    T("kasr-qa", "Algebraik kasrlarni qoʻshish va ayirish", "Bir xil va har xil maxrajli",
+    T("kasr-qa", "Algebraik kasrlarni qo‘shish va ayirish", "Bir xil va har xil maxrajli",
       "Ikki ishchi birgalikda ishlash tezligi: 1/a + 1/b = (a + b)/(ab). Kasrlarni qo‘shish ish va harakat masalalarida tez-tez kerak bo‘ladi.",
       "<p><b>Bir xil maxraj</b>: suratlar qo‘shiladi/ayriladi: (2x)/(x − 3) − 6/(x − 3) = (2x − 6)/(x − 3) = 2.</p><p><b>Har xil maxraj</b>: umumiy maxrajga keltirib, so‘ng qo‘shish: 1/x + 1/y = (y + x)/(xy).</p><p>Ayirishda suratdagi qavslarga ehtiyot bo‘ling: a/(a − b) − b/(a − b) = (a − b)/(a − b) = 1.</p><p>Natijani har doim qisqartirib qo‘ying.</p>",
       "Umumiy maxraj → suratlar → qisqartirish.",
@@ -425,7 +425,7 @@
       [["1/a + 1/a", ["2/a", "1/(2a)", "2/(2a)", "1/a²"], "Same denominator."], ["1/x − 1/(2x)", ["1/(2x)", "0", "1/x", "−1/(2x)"], "2/2x−1/2x."], ["x/(x + 1) + 1/(x + 1)", ["1", "x", "x + 1", "2"], "Same."]],
       [{ type: "fracAdd", mode: "simple" }]),
 
-    T("kasr-kb", "Algebraik kasrlarni koʻpaytirish va boʻlish", "a/b · c/d, a/b : c/d",
+    T("kasr-kb", "Algebraik kasrlarni ko‘paytirish va bo‘lish", "a/b · c/d, a/b : c/d",
       "Kasrlarni ko‘paytirish qo‘shishdan ham osonroq — umumiy maxraj kerak emas. Faqat oldin qisqartirishni unutmang.",
       "<p><b>Ko‘paytirish</b>: (a/b)·(c/d) = (ac)/(bd). Oldin ko‘paytuvchilarga ajratib, qisqartirish qulay: (x² − 1)/(2x) · (4x²)/(x + 1) = 2x(x − 1).</p><p><b>Bo‘lish</b>: ikkinchi kasr <b>teskarisiga</b> ko‘paytiriladi: (a/b) : (c/d) = (a/b)·(d/c).</p><p><b>Darajaga oshirish</b>: (a/b)ⁿ = aⁿ/bⁿ: (2x/y)³ = 8x³/y³.</p>",
       "Bo‘lish = teskarisiga ko‘paytirish.",
@@ -527,7 +527,7 @@
       "Oshxonada 3 xil salat va 4 xil asosiy taom bor. Nechta xil tushlik? 3·4 = 12. Kombinatorika — “nechta usul bor?” savoliga javob beruvchi fan.",
       "<p><b>Yig‘indi qoidasi</b>: agar A ni m usulda, B ni n usulda tanlash mumkin va ular <b>birgalikda bo‘lmasa</b> (yoki A, yoki B) — jami <b>m + n</b> usul.</p><p><b>Ko‘paytma qoidasi</b>: agar A ni m usulda, <b>keyin</b> B ni n usulda tanlash mumkin bo‘lsa (A va B) — jami <b>m · n</b> usul.</p><p>Misollar: 5 ta ko‘ylak va 3 ta shim → 15 xil kiyinish; 4 xonali PIN kod (0–9) → 10⁴ = 10 000; avtomobil raqami: harflar va raqamlar.</p><p><b>Daraxt sxemasi</b> — barcha variantlarni ko‘rgazmali sanash.</p>",
       "“Yoki” — qo‘shamiz, “va” — ko‘paytiramiz.",
-      [["3 xil non va 4 xil ichimlik. Nonuшта to‘plamlari?", ["3 · 4"], "12"], ["1, 2, 3, 4 raqamlaridan (takrorlanib) nechta ikki xonali son?", ["4 · 4"], "16"]],
+      [["3 xil non va 4 xil ichimlik. Nonushta to‘plamlari?", ["3 · 4"], "12"], ["1, 2, 3, 4 raqamlaridan (takrorlanib) nechta ikki xonali son?", ["4 · 4"], "16"]],
       [["5 ko‘ylak, 2 shim — kiyinish usullari:", ["10", "7", "25", "32"], "5·2."], ["Kitob: 3 ta roman YOKI 4 ta she’riyat:", ["7", "12", "1", "34"], "Sum."], ["3 xonali PIN (0–9):", ["1000", "999", "30", "720"], "10³."]],
       [{ type: "combi" }]),
 

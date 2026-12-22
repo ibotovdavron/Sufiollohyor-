@@ -123,7 +123,7 @@
       "<p><b>Maqsad:</b> bir tur o‘simlik organlarining o‘zgaruvchanligini kuzatish va variatsion qator tuzish.</p><p><b>Ish tartibi:</b></p><ol><li>Bitta daraxtdan (tut, terak, akatsiya) yoki bir xil o‘tdan 30–50 ta barg yig‘ing.</li><li>Gerbariy tayyorlang: barglarni gazeta orasida press ostida 5–7 kun quriting, qog‘ozga yopishtirib yorliq qo‘ying (tur, joy, sana, yig‘uvchi).</li><li>Har bir barg uzunligini (mm) o‘lchang.</li><li>Variatsion qator tuzing: uzunlik oraliqlari va har biridagi barglar soni.</li><li>Variatsion egri chiziq (grafik) chizing — eng ko‘p barglar o‘rtacha qiymat atrofida.</li><li>O‘rtacha qiymat: M = Σ(v·p) : n.</li></ol><p><b>Xulosa:</b> modifikatsion o‘zgaruvchanlik — reaksiya normasi doirasida; o‘rtacha ko‘p, chetki kam.</p>",
       "Variatsion qator · M = Σ(v·p) : n",
       [["Barglar: 5 sm — 2 ta, 6 sm — 5 ta, 7 sm — 3 ta. O‘rtacha uzunlik?", ["Σ(v·p) = 10 + 30 + 21 = 61", "n = 10", "61 : 10"], "6,1 sm"]],
-      [["Gerbariyni quritish:", ["Press ostida 5–7 kun", "Quyoshda 1 soat", "Suvda", "Muzlatkichda"], "Yassi."], ["Variatsion egri chiziqda eng ko‘p:", ["O‘rtacha qiymatlar", "Eng kichiklar", "Eng kattalar", "Teng"], "Normal taqsimot."], ["Bir daraxt barglari farqi:", ["Modifikatsion o‘zgaruvchanlik", "Mutatsiya", "Duragaylash", "Klonlash"], "Muhit."]],
+      [["Gerbariyni quritish:", ["Press ostida 5–7 kun", "Quyoshda 1 soat", "Suvda", "Muzlatgichda"], "Yassi."], ["Variatsion egri chiziqda eng ko‘p:", ["O‘rtacha qiymatlar", "Eng kichiklar", "Eng kattalar", "Teng"], "Normal taqsimot."], ["Bir daraxt barglari farqi:", ["Modifikatsion o‘zgaruvchanlik", "Mutatsiya", "Duragaylash", "Klonlash"], "Muhit."]],
       [{ type: "growth", title: "🌱 Sharoitga qarab o‘sish farqi — o‘zgaruvchanlik" }]],
   ]);
 

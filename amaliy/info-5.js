@@ -134,7 +134,7 @@
       [["⭐ = 4. ⭐⭐⭐ = ?", ["12", "3", "7", "4"], "3·4."], ["Kalit 🚗 = 10. 50 ta mashina — nechta belgi?", ["5", "10", "50", "500"], "50:10."], ["Piktogrammada albatta bo‘lishi kerak:", ["Kalit (izoh)", "Formula", "Havola", "Rang"], "Kalit."]],
       [{ type: "chartMaker", data: [["Dush", 6], ["Sesh", 10], ["Chor", 4], ["Pay", 8]], name: "O‘qilgan kitoblar", yLabel: "Kitob" }]],
 
-    ["excel-kirish", "Jadvallar yaratishda Microsoft Excel dasturidan foydalanish. Grafika. Diagramma va unga maʼlumotlar kiritish", "Katak, ustun, qator, ma’lumot kiritish",
+    ["excel-kirish", "Jadvallar yaratishda Microsoft Excel dasturidan foydalanish. Grafika. Diagramma va unga ma’lumotlar kiritish", "Katak, ustun, qator, ma’lumot kiritish",
       "Do‘kondagi savdo, oilaviy byudjet, sinf jurnali — hammasi Excel jadvallarida yuritiladi. U hisoblarni avtomatik bajaradi va diagrammani bir bosishda chizadi.",
       "<p><b>Microsoft Excel</b> — elektron jadval dasturi. Ish maydoni kataklarga bo‘lingan:</p><ul><li><b>Ustunlar</b> harflar bilan: A, B, C…;</li><li><b>Qatorlar</b> raqamlar bilan: 1, 2, 3…;</li><li><b>Katak manzili</b>: ustun + qator, masalan <b>B3</b>.</li></ul><p>Ma’lumot kiritish: katakni bosing → yozing → <b>Enter</b>. Matn chapga, sonlar o‘ngga tekislanadi.</p><p><b>Diagramma</b>: ma’lumotli kataklarni belgilang → <b>Вставка → Диаграмма</b> → turini tanlang.</p>",
       "Katak manzili = ustun harfi + qator raqami.",
@@ -142,7 +142,7 @@
       [["Excel ustunlari qanday belgilanadi?", ["Harflar bilan", "Raqamlar bilan", "Ranglar bilan", "Belgilar bilan"], "A, B, C…"], ["B2 katak qayerda?", ["B ustun, 2-qator", "2-ustun, B qator", "B qator", "2-varaq"], "Ustun+qator."], ["Sonlar katakda qanday tekislanadi?", ["O‘ngga", "Chapga", "Markazga", "Pastga"], "Sonlar o‘ngga."]],
       [{ type: "sheet", data: [["Kun", "Harorat"], ["Dush", 12], ["Sesh", 15], ["Chor", 9], ["Pay", 18]], chart: { col: "B", label: "A", from: 2, to: 5 }, rows: 6, cols: 3, hint: "Kataklarni bosib, qiymatlarni o‘zgartiring — diagramma darhol o‘zgaradi." }]],
 
-    ["diagramma-tur", "Diagramma turini tanlash. Diagrammaga x-oʻqi, y-oʻqi hamda diagramma nomini joylash", "Turlar, o‘qlar, sarlavha",
+    ["diagramma-tur", "Diagramma turini tanlash. Diagrammaga x-o‘qi, y-o‘qi hamda diagramma nomini joylash", "Turlar, o‘qlar, sarlavha",
       "Bir xil ma’lumotni turli diagrammalarda ko‘rsatish mumkin, lekin har biri boshqa narsani yaxshi ko‘rsatadi. To‘g‘ri tanlangan diagramma — aniq xulosa.",
       "<ul><li><b>Ustunli (гистограмма)</b> — toifalarni solishtirish (sinflar, mevalar);</li><li><b>Chiziqli (график)</b> — vaqt bo‘yicha o‘zgarish (harorat, bo‘y o‘sishi);</li><li><b>Doiraviy (круговая)</b> — butunning qismlari (foizlar).</li></ul><p><b>Diagramma elementlari:</b></p><ul><li><b>Sarlavha</b> — nima haqida;</li><li><b>X o‘qi</b> (gorizontal) — toifalar yoki vaqt;</li><li><b>Y o‘qi</b> (vertikal) — qiymatlar;</li><li><b>Afsona (legenda)</b> — ranglar izohi.</li></ul><p>Excel: diagrammani bosing → “+” belgisi → Названия осей, Название диаграммы.</p>",
       "Solishtirish — ustun, o‘zgarish — chiziq, qism — doira.",
@@ -158,7 +158,7 @@
       [["Diagrammani o‘qishni nimadan boshlash kerak?", ["Sarlavha va o‘qlardan", "Ranglardan", "Eng kichik ustundan", "Legendadan"], "Avval mavzu."], ["Ustunlar tobora balandlashsa…", ["qiymatlar o‘syapti", "kamayyapti", "o‘zgarmayapti", "xato"], "O‘sish."], ["30 va 10 farqi necha marta?", ["3 marta", "20 marta", "2 marta", "10 marta"], "30:10."]],
       [{ type: "chartMaker", data: [["Dush", 22], ["Sesh", 18], ["Chor", 15], ["Pay", 12], ["Juma", 6]], name: "Kutubxonaga tashriflar", yLabel: "O‘quvchilar" }]],
 
-    ["ustun-rang", "Ustunli diagramma ustunlari rangini oʻzgartirish", "Format, to‘ldirish, chegara",
+    ["ustun-rang", "Ustunli diagramma ustunlari rangini o‘zgartirish", "Format, to‘ldirish, chegara",
       "Rang — diagrammaning “tili”. Muhim ustunni qizil qilsangiz, hamma darhol unga qaraydi. Ranglarni to‘g‘ri tanlash — yaxshi taqdimotning siri.",
       "<p>Excel’da ustun rangini o‘zgartirish:</p><ol><li>Ustunni bosing (hamma ustunlar tanlanadi), yana bir marta bossangiz — faqat bittasi;</li><li><b>O‘ng tugma → Формат точки данных</b> yoki <b>Заливка</b>;</li><li>Rangni tanlang; gradient yoki naqsh ham qo‘yish mumkin.</li></ol><p><b>Конструктор → Стили</b> — tayyor rang sxemalari.</p><p>Maslahatlar: 1) ranglar ko‘p bo‘lmasin (3–5 ta); 2) eng muhim qiymatni ajratib ko‘rsating; 3) yorqin fonda to‘q rang, to‘q fonda och rang.</p>",
       "Bir bosish — hamma ustun, ikkinchi bosish — bitta ustun.",
@@ -174,7 +174,7 @@
       [["Shart qaysi blokda yoziladi?", ["Romb", "Oval", "To‘rtburchak", "Parallelogramm"], "◇ — ha/yo‘q."], ["Yarim aylanish necha gradus?", ["180°", "90°", "360°", "45°"], "Yarim."], ["Boshlash/tugash bloki:", ["Oval", "Romb", "Kvadrat", "Strelka"], "⬭."]],
       [{ type: "trace", algo: "even", n: 7 }]],
 
-    ["sprayt-harakat", "Spraytlarni oldinga va turli yoʻnalishlarga harakatlantirish", "Scratch: sprayt, qadam, yo‘nalish",
+    ["sprayt-harakat", "Spraytlarni oldinga va turli yo‘nalishlarga harakatlantirish", "Scratch: sprayt, qadam, yo‘nalish",
       "Multfilm qahramoni qanday yuradi? Dasturchi unga “10 qadam yur”, “90° buril” degan buyruqlar beradi. Scratch’da siz ham o‘z qahramoningizni harakatlantirasiz.",
       "<p><b>Scratch</b> — bloklardan dastur tuziladigan vizual dasturlash muhiti. <b>Sprayt</b> — sahnadagi qahramon (masalan, mushuk).</p><p><b>Harakat (Движение)</b> bloklari:</p><ul><li><code>10 qadam yur</code> — qaragan tomoniga suriladi;</li><li><code>↻ 15° buril</code> / <code>↺ 15° buril</code>;</li><li><code>90° yo‘nalishga qara</code> — 90 o‘ng, −90 chap, 0 tepaga, 180 pastga;</li><li><code>x: 0 y: 0 ga bor</code> — sahna markazi.</li></ul><p>Dastur <b>🟢 bayroq bosilganda</b> bloki bilan boshlanadi. Sahna: x −240…240, y −180…180.</p>",
       "Yo‘nalish: 90 — o‘ng, −90 — chap, 0 — tepa, 180 — past.",
@@ -182,7 +182,7 @@
       [["Scratch’da qahramon nima deyiladi?", ["Sprayt", "Fon", "Blok", "Skript"], "Sprite."], ["Chapga qarash yo‘nalishi:", ["−90", "90", "0", "180"], "−90."], ["Sahna markazi koordinatasi:", ["(0; 0)", "(240; 180)", "(100; 100)", "(−240; 0)"], "Markaz."]],
       [{ type: "turtle", n: 4, len: 90, ang: 90 }]],
 
-    ["robot-labirint", "Dasturlashni boshlash. Robotni labirint boʻylab harakatlantirish", "Buyruqlar ketma-ketligi, xato topish",
+    ["robot-labirint", "Dasturlashni boshlash. Robotni labirint bo‘ylab harakatlantirish", "Buyruqlar ketma-ketligi, xato topish",
       "Avtomatik changyutgich-robot xonani qanday aylanib chiqadi? Uning ichida “oldinga yur, devorga yetsang buril” degan dastur ishlaydi. Keling, o‘zimiz robotni boshqaramiz!",
       "<p><b>Dastur</b> — kompyuter (robot) bajaradigan buyruqlar ketma-ketligi. Robot faqat bilgan buyruqlarini tushunadi:</p><ul><li>⬆ <b>Oldinga</b> — bir katak;</li><li>↶ <b>Chapga buril</b>, ↷ <b>O‘ngga buril</b> — joyida 90°.</li></ul><p>Buyruqlar <b>tartibi</b> muhim: “buril, keyin yur” va “yur, keyin buril” — har xil natija.</p><p>Robot devorga urilsa — dasturda <b>xato (bag)</b> bor. Xatoni topib tuzatish — <b>debaglash</b>.</p><p><b>Takrorlash</b> — bir xil buyruqlarni “3 marta” deb qisqa yozish.</p>",
       "Robot aynan yozilgan narsani bajaradi — tartib muhim.",
@@ -214,7 +214,7 @@
       [["@ belgisidan keyin nima yoziladi?", ["Pochta serveri (domen)", "Parol", "Ism", "Mavzu"], "Domen."], ["Yuborilgan xatlar papkasi:", ["Sent (Yuborilganlar)", "Inbox", "Spam", "Drafts"], "Sent."], ["To‘g‘ri manzil:", ["ali@mail.uz", "ali.mail.uz", "ali@", "@mail.uz"], "nom@domen."]],
       [{ type: "email" }]],
 
-    ["email-javob", "Qabul qiluvchining manzilini kiritish. Xatni oʻqish va unga javob qaytarish.", "To, CC, Reply, Reply All",
+    ["email-javob", "Qabul qiluvchining manzilini kiritish. Xatni o‘qish va unga javob qaytarish.", "To, CC, Reply, Reply All",
       "Xatni noto‘g‘ri manzilga yuborsangiz, u yo yetib bormaydi, yo begona odamga borib qoladi. Manzilni to‘g‘ri yozish va xatga to‘g‘ri javob berish — muhim ko‘nikma.",
       "<p><b>Manzil maydonlari:</b></p><ul><li><b>Kimga (To)</b> — asosiy qabul qiluvchi;</li><li><b>Nusxa (CC)</b> — xabardor bo‘lishi kerak bo‘lganlar;</li><li><b>Yashirin nusxa (BCC)</b> — boshqalar bu manzilni ko‘rmaydi.</li></ul><p>Bir nechta manzil vergul bilan yoziladi. Avval yozishgan odamlar <b>Kontaktlar</b>da saqlanadi — ismini yozsangiz, manzil o‘zi chiqadi.</p><p><b>Xatni o‘qish</b>: Kiruvchilar → xatni bosing. O‘qilmagan xat <b>qalin</b> ko‘rinadi.</p><p><b>Javob (Reply)</b> — faqat jo‘natuvchiga; <b>Hammaga javob (Reply All)</b> — xatdagi barchaga. Javobda mavzu oldiga <b>Re:</b> qo‘shiladi.</p>",
       "Reply — bittaga, Reply All — hammaga.",

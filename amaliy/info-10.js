@@ -5,7 +5,7 @@
   const T = (...a) => a;
 
   Y("10", "informatika", "I chorak", [
-    T("malumot-axborot", "Maʼlumot, axborot va bilimlar bazasi. Maʼlumot manbasi. Bevosita va bilvosita manbalardan maʼlumot toʻplashning afzallik hamda kamchiliklari. Axborotning sifati", "Data → information → knowledge",
+    T("malumot-axborot", "Ma’lumot, axborot va bilimlar bazasi. Ma’lumot manbasi. Bevosita va bilvosita manbalardan ma’lumot to‘plashning afzallik hamda kamchiliklari. Axborotning sifati", "Data → information → knowledge",
       "“38,5” — bu shunchaki son. “Bemorning harorati 38,5°C” — axborot. “38 dan yuqori harorat — isitma belgisi, shifokorga boring” — bilim. Kompyuter tizimlari aynan shu zanjir bo‘ylab ishlaydi.",
       "<p><b>Ma’lumot (data)</b> — kontekstsiz xom faktlar: 38,5; “Aziza”; 12.05. <b>Axborot</b> — ma’no berilgan, qayta ishlangan ma’lumot. <b>Bilim</b> — axborotni qo‘llash, xulosa chiqarish qobiliyati; <b>bilimlar bazasi</b> — ekspert tizimlarda qoidalar to‘plami.</p><p><b>Manbalar:</b></p><ul><li><b>Bevosita (birlamchi)</b> — o‘zingiz yig‘asiz: so‘rovnoma, intervyu, kuzatish, sensor. + aniq, dolzarb, maqsadga mos; − qimmat, vaqt talab qiladi, kichik hajm;</li><li><b>Bilvosita (ikkilamchi)</b> — boshqalar yig‘gan: statistika, internet, kitob. + tez, arzon, katta hajm; − eskirgan, ortiqcha yoki noaniq bo‘lishi, maqsadga to‘liq mos kelmasligi mumkin.</li></ul><p><b>Axborot sifati</b>: aniqlik, dolzarblik, to‘liqlik, tegishlilik, darajasi (tafsilot), ishonchlilik, narxi.</p>",
       "Ma’lumot + kontekst = axborot; axborot + qo‘llash = bilim.",
@@ -21,7 +21,7 @@
       [["Bitta kalitli shifrlash:", ["Simmetrik", "Asimmetrik", "Xesh", "Kod berish"], "Symmetric."], ["Asimmetrik algoritm:", ["RSA", "AES", "Sezar", "RLE"], "RSA."], ["Kod berishning kamchiligi:", ["Ma’no aniqligi yo‘qoladi", "Xotira tejaladi", "Tez kiritish", "Kam xato"], "Precision."]],
       [{ type: "cipher" }, { type: "binary" }]),
 
-    T("togrilik", "Ma’lumotlarning toʻgʻriligini tekshirish.", "Validatsiya turlari: diapazon, format, tur, uzunlik, mavjudlik, nazorat raqami",
+    T("togrilik", "Ma’lumotlarning to‘g‘riligini tekshirish.", "Validatsiya turlari: diapazon, format, tur, uzunlik, mavjudlik, nazorat raqami",
       "Ma’lumotlar bazasiga noto‘g‘ri yozuv tushsa — noto‘g‘ri hisob, noto‘g‘ri qaror. “Axlat kirsa — axlat chiqadi” (GIGO). Tekshiruv kirishdayoq bo‘lishi kerak.",
       "<p><b>Validatsiya tekshiruvlari:</b></p><ul><li><b>Diapazon</b> — 1 ≤ oy ≤ 12;</li><li><b>Uzunlik</b> — parol 8–20 belgi, telefon 9 raqam;</li><li><b>Tur</b> — faqat son/matn;</li><li><b>Belgi</b> (character) — ismda raqam bo‘lmasin;</li><li><b>Format</b> — DD.MM.YYYY, AA1234567 (pasport);</li><li><b>Mavjudlik</b> — majburiy maydon bo‘sh emas;</li><li><b>Ro‘yxat bo‘yicha (lookup)</b>;</li><li><b>Mantiqiy muvofiqlik</b> — tug‘ilgan sana bugundan oldin;</li><li><b>Nazorat raqami</b> — ISBN, karta raqami (Luhn).</li></ul><p><b>Test ma’lumotlari</b>: normal, chegaraviy (chegarada qabul), chegaradan tashqari (rad), noto‘g‘ri tur.</p>",
       "GIGO: noto‘g‘ri kirish — noto‘g‘ri natija.",
@@ -53,7 +53,7 @@
       [["Qurilma bilan OT ni bog‘laydi:", ["Drayver", "Brauzer", "Word", "Antivirus"], "Driver."], ["Yoqilishda apparatni tekshirish:", ["POST (BIOS)", "DNS", "FTP", "GUI"], "Power-on self test."], ["Utilita:", ["Arxivator", "Excel", "O‘yin", "Paint"], "Utility."]],
       [{ type: "matcher", pairs: [["Drayver", "Qurilmani OT ga tanitadi"], ["BIOS/UEFI", "Yoqilishda OT ni yuklaydi"], ["Antivirus", "Zararli dasturlarni topadi"], ["Arxivator", "Fayllarni siqadi"], ["Defragmentator", "HDD dagi bo‘laklarni tartiblaydi"]] }]),
 
-    T("amaliy-dt-foto", "Amaliy dasturiy ta`minot. Fotosuratni tahrirlash dasturiy taʼminoti", "Photoshop, GIMP, qatlamlar",
+    T("amaliy-dt-foto", "Amaliy dasturiy ta`minot. Fotosuratni tahrirlash dasturiy ta’minoti", "Photoshop, GIMP, qatlamlar",
       "Pasport surati fonini oqartirish, eski fotoni tiklash, banner yasash — fotosurat muharrirlari bilan. Professional dastur ham, bepul analoglari ham bor.",
       "<p><b>Amaliy dasturiy ta’minot</b> — foydalanuvchining aniq vazifasi uchun: matn, jadval, grafika, o‘yin, brauzer.</p><p><b>Foto muharrirlari</b>: <b>Adobe Photoshop</b> (professional), <b>GIMP</b> (bepul), Photopea (onlayn), mobil: Snapseed, Lightroom.</p><p><b>Asosiy imkoniyatlar:</b> qirqish/o‘lcham, yorqinlik-kontrast, rang balansi, <b>qatlamlar (layers)</b>, <b>niqob</b>, belgilash uskunalari (lasso, sehrli tayoqcha), retush (shtamp, tiklovchi mo‘yqalam), filtrlar, matn qo‘shish, “qizil ko‘z”ni olib tashlash.</p><p>Formatlar: PSD/XCF (qatlamlar bilan ish fayli), JPG/PNG (natija).</p>",
       "Ish fayli — PSD (qatlamli), natija — JPG/PNG.",
@@ -61,7 +61,7 @@
       [["Bepul foto muharrir:", ["GIMP", "Photoshop", "Lightroom", "Illustrator"], "Free."], ["Rasmni ustma-ust qismlarga ajratadi:", ["Qatlamlar", "Filtrlar", "Kanallar", "Pikseller"], "Layers."], ["Bir xil rangli sohani belgilash:", ["Sehrli tayoqcha", "Lasso", "Lupa", "Pipetka"], "Magic wand."]],
       [{ type: "imageEdit" }]),
 
-    T("video-veb-dt", "Video tahrirlash dasturiy taʼminoti. Veb sahifa ishlab chiqish dasturiy taʼminoti", "Premiere, CapCut, DaVinci; VS Code, CMS",
+    T("video-veb-dt", "Video tahrirlash dasturiy ta’minoti. Veb sahifa ishlab chiqish dasturiy ta’minoti", "Premiere, CapCut, DaVinci; VS Code, CMS",
       "Bloger video montaj qiladi, dasturchi sayt yozadi. Ikkalasiga ham maxsus vositalar kerak.",
       "<p><b>Video muharrirlar</b>: Adobe Premiere Pro, <b>DaVinci Resolve</b> (bepul), CapCut, Shotcut. Imkoniyatlar: vaqt shkalasi, kesish/birlashtirish, o‘tishlar, titr, rang korreksiyasi, audio treklar, eksport (MP4, kodek, o‘lcham, bitreyt).</p><p><b>Veb ishlab chiqish vositalari:</b></p><ul><li><b>Kod muharrirlari</b>: VS Code, Sublime — rangli sintaksis, avto-to‘ldirish;</li><li><b>WYSIWYG</b> (ko‘rganingni olasan) muharrirlar — kod yozmasdan;</li><li><b>CMS</b> (WordPress, Tilda) — tayyor dvijok, sayt boshqaruvi;</li><li>Brauzer <b>dasturchi vositalari</b> (F12), Git, hosting.</li></ul>",
       "Kod muharriri — moslashuvchan; CMS — tez.",
@@ -87,7 +87,7 @@
 
     T("sensorlar-10", "Sensorlar. Harakat va bosim sensorlari, Namlik, harorat va yorug‘lik sensorlari", "Sensor turlari va qo‘llanilishi",
       "Avtomatik eshik sizni sezib ochiladi, telefon ekrani yorug‘likka moslashadi, aqlli issiqxona namlikni ushlab turadi — hammasi sensorlar tufayli.",
-      "<p><b>Sensor</b> — fizik kattalikni o‘lchab, elektr signalga aylantiruvchi qurilma. Signal analog → <b>ADC</b> → raqam.</p><ul><li><b>Harakat (infraqizil, PIR)</b> — signalizatsiya, avtomatik chiroq/eshik;</li><li><b>Bosim</b> — avtomobil shinalari, tarozi, sensorli ekran, ob-havo;</li><li><b>Namlik</b> — issiqxona, muzey, quritgich;</li><li><b>Harorat</b> — konditsioner, inkubator, muzlatkich;</li><li><b>Yorug‘lik</b> — ko‘cha chiroqlari, telefon ekrani;</li><li>Boshqalar: gaz/tutun, pH, ovoz, masofa (ultratovush), GPS, akselerometr.</li></ul><p><b>Sensor qaror qabul qilmaydi</b> — u faqat o‘lchaydi; qarorni mikroprotsessor qiladi.</p>",
+      "<p><b>Sensor</b> — fizik kattalikni o‘lchab, elektr signalga aylantiruvchi qurilma. Signal analog → <b>ADC</b> → raqam.</p><ul><li><b>Harakat (infraqizil, PIR)</b> — signalizatsiya, avtomatik chiroq/eshik;</li><li><b>Bosim</b> — avtomobil shinalari, tarozi, sensorli ekran, ob-havo;</li><li><b>Namlik</b> — issiqxona, muzey, quritgich;</li><li><b>Harorat</b> — konditsioner, inkubator, muzlatgich;</li><li><b>Yorug‘lik</b> — ko‘cha chiroqlari, telefon ekrani;</li><li>Boshqalar: gaz/tutun, pH, ovoz, masofa (ultratovush), GPS, akselerometr.</li></ul><p><b>Sensor qaror qabul qilmaydi</b> — u faqat o‘lchaydi; qarorni mikroprotsessor qiladi.</p>",
       "Sensor o‘lchaydi, mikroprotsessor qaror qiladi.",
       [["Ko‘cha chiroqlari qorong‘ida yoqilishi uchun?", ["Yorug‘lik sensori"], "Yorug‘lik < chegara → yoqish"], ["Shinalarda havo kamligini aniqlash?", ["Bosim sensori"], "Bosim sensori"]],
       [["Signalizatsiyadagi sensor:", ["Harakat (PIR)", "pH", "Namlik", "Bosim"], "Motion."], ["Analog signalni raqamga:", ["ADC", "DAC", "GPU", "SSD"], "Converter."], ["Sensor o‘zi qaror qabul qiladimi?", ["Yo‘q, faqat o‘lchaydi", "Ha", "Ba’zan", "Faqat kechasi"], "Measures only."]],
@@ -125,7 +125,7 @@
       [["Raqamli tengsizlik:", ["AKT ga ega va ega bo‘lmaganlar farqi", "Kompyuterlar tezligi farqi", "Shriftlar farqi", "Valyuta farqi"], "Divide."], ["Iqtisodiy sabab:", ["Internet va qurilma narxi", "Tog‘lar", "Yosh", "Til"], "Cost."], ["Yechimlardan biri:", ["Raqamli savodxonlik kurslari", "Internetni o‘chirish", "Narxni oshirish", "Kompyuterlarni yig‘ish"], "Training."]],
       [{ type: "chartMaker", data: [["Shahar", 86], ["Qishloq", 58], ["Yoshlar", 92], ["Keksalar", 35]], name: "Internetdan foydalanish, % (taxminiy)", yLabel: "%", max: 100 }]),
 
-    T("samarali-tex", "Samarasi yuqori va past boʻlgan texnologiyalar. Turli davlatlardagi holatlarni o‘rganish", "Tez o‘zlashtirish, AKT indekslari",
+    T("samarali-tex", "Samarasi yuqori va past bo‘lgan texnologiyalar. Turli davlatlardagi holatlarni o‘rganish", "Tez o‘zlashtirish, AKT indekslari",
       "Ba’zi texnologiyalar (mobil to‘lov) Afrikada Yevropadan ham tezroq tarqaldi. Nega bir joyda samarali bo‘lgan texnologiya boshqasida ishlamaydi?",
       "<p><b>Samaradorlikni belgilovchi omillar:</b> infratuzilma, narx, ehtiyoj, madaniyat, ta’lim, davlat siyosati, xavfsizlik.</p><p><b>Misollar:</b></p><ul><li><b>Keniya — M-Pesa</b>: banklar kam joyda oddiy telefonlar orqali pul o‘tkazish — juda samarali;</li><li><b>Estoniya</b> — elektron hukumat: deyarli barcha xizmatlar onlayn, raqamli ID;</li><li><b>Janubiy Koreya</b> — eng tez internet, raqamli ta’lim;</li><li><b>O‘zbekiston</b> — my.gov.uz, Click/Payme, “Bir million dasturchi” loyihasi;</li><li><b>Past samarali holatlar</b>: elektr yo‘q joyga murakkab uskunalar, o‘qitilmagan xodimlarga qimmat tizim.</li></ul><p>Xulosa: texnologiya <b>mahalliy sharoitga mos</b> bo‘lsa samarali bo‘ladi.</p>",
       "Mahalliy ehtiyoj va sharoitga mos texnologiya — samarali.",
@@ -175,7 +175,7 @@
       [["Internet orqali qo‘ng‘iroq:", ["VoIP", "SMS", "Faks", "2G ovoz"], "VoIP."], ["Past kechikish va IoT uchun:", ["5G", "2G", "3G", "1G"], "5G."], ["Mobil tarmoq minorasi:", ["Tayanch stansiya", "Router", "Hub", "Server"], "Base station."]],
       [{ type: "chartMaker", chart: 1, data: [["2G", 0.1], ["3G", 2], ["4G", 50], ["5G", 1000]], name: "Mobil internet tezligi (Mbit/s, taxminiy)", max: 1000 }]),
 
-    T("videokonferensiya", "Video va veb konferensiya. Videokonferensiyaning jamiyatga taʼsiri", "Zoom, Meet; jihozlar; ta’siri",
+    T("videokonferensiya", "Video va veb konferensiya. Videokonferensiyaning jamiyatga ta’siri", "Zoom, Meet; jihozlar; ta’siri",
       "Pandemiya davrida darslar, yig‘ilishlar, hatto to‘ylar ham videokonferensiyada o‘tdi. Bugun u ish va ta’limning odatiy qismi.",
       "<p><b>Videokonferensiya</b> — ikki va undan ortiq joydagi odamlarning video va ovoz orqali real vaqtda muloqoti. <b>Veb-konferensiya</b> — brauzer orqali, ekran ulashish, chat, so‘rovnoma, yozib olish bilan (vebinar).</p><p><b>Kerakli jihozlar</b>: kamera, mikrofon, karnay/quloqchin, ekran, tez internet; dastur (Zoom, Google Meet, Teams).</p><p><b>Jamiyatga ta’siri:</b> + yo‘l va vaqt tejash, ekologiya, masofaviy ta’lim va tibbiyot, global hamkorlik; − internetga bog‘liqlik, “Zoom charchog‘i”, jonli muloqot kamayishi, xavfsizlik (begona ulanishi), vaqt mintaqalari.</p>",
       "Kamera + mikrofon + internet + dastur.",
@@ -215,7 +215,7 @@
       [["Kredit firibgarligini aniqlash qaysi soha?", ["Moliya", "Geologiya", "Tibbiyot", "Sport"], "Finance."], ["Ekspert tizim javobi ko‘pincha:", ["Ehtimollik bilan", "Doim 100%", "Javobsiz", "Faqat ha/yo‘q"], "Probability."], ["Yakuniy qaror kimda?", ["Mutaxassisda", "Kompyuterda", "Printerda", "Hech kimda"], "Human."]],
       [{ type: "expert" }]),
 
-    T("qayta-ishlash", "Maʼlumotlarni qayta ishlash tizimlari", "Paket (batch) va tranzaksiya (online) ishlov",
+    T("qayta-ishlash", "Ma’lumotlarni qayta ishlash tizimlari", "Paket (batch) va tranzaksiya (online) ishlov",
       "Oylik maoshlar oy oxirida bir yo‘la hisoblanadi, aviachipta esa siz sotib olgan zahoti band qilinadi. Bu ikki xil qayta ishlash usuli.",
       "<p><b>Paketli (batch) ishlov berish</b> — ma’lumotlar to‘planadi va keyin bir yo‘la, odatda tunda qayta ishlanadi. Inson aralashuvi kam. Misollar: maosh hisoblash, kommunal to‘lov kvitansiyalari, bank ko‘chirmalari.</p><ul><li>+ samarali, kompyuter bo‘sh paytda ishlaydi; − natija darhol emas.</li></ul><p><b>Onlayn tranzaksion ishlov</b> — har bir tranzaksiya darhol qayta ishlanadi: chipta bron, bankomat, internet-do‘kon. Bir vaqtda ikki kishi oxirgi chiptani olmasligi uchun yozuv <b>bloklanadi</b>.</p><p><b>Master fayl</b> va <b>tranzaksiya fayli</b>: batch’da tranzaksiyalar saralanib, master faylni yangilaydi.</p>",
       "Batch — keyin bir yo‘la; onlayn — darhol.",
@@ -321,7 +321,7 @@
       [["Ochiladigan ro‘yxat turi:", ["Список", "Дата", "Длина", "Время"], "List."], ["Kiritishni butunlay taqiqlovchi xabar:", ["Останов", "Предупреждение", "Сообщение", "Подсказка"], "Stop."], ["Mavjud xatolarni topish:", ["Обвести неверные данные", "Сортировка", "Фильтр", "Найти"], "Circle invalid."]],
       [{ type: "validate" }]),
 
-    T("ej-validatsiya", "Elektron jadvalga qoʻllanadigan validatsiya", "Amaliy: forma-jadval",
+    T("ej-validatsiya", "Elektron jadvalga qo‘llanadigan validatsiya", "Amaliy: forma-jadval",
       "Maktab olimpiadasiga ro‘yxatdan o‘tish jadvalini yaratamiz: har bir ustun o‘z qoidasiga ega bo‘ladi va noto‘g‘ri yozuv kiritib bo‘lmaydi.",
       "<p><b>Amaliy topshiriq — “Olimpiada ro‘yxati”:</b></p><table><tr><th>Ustun</th><th>Qoida</th></tr><tr><td>ID</td><td>Butun son, noyob (COUNTIF formulasi)</td></tr><tr><td>Ism</td><td>Uzunlik 2–40</td></tr><tr><td>Sinf</td><td>Ro‘yxat: 9-A, 9-B, 10-A, 10-B, 11-A</td></tr><tr><td>Fan</td><td>Ro‘yxat (alohida varaqdagi nomlangan diapazon)</td></tr><tr><td>Tug‘ilgan sana</td><td>Sana: 01.01.2007 – 31.12.2012</td></tr><tr><td>Telefon</td><td>Uzunlik = 9</td></tr></table><p>Har bir qoidaga <b>kiritish maslahati</b> va <b>xato xabari</b> yozing. So‘ng sinov ma’lumotlari (normal, chegaraviy, noto‘g‘ri) bilan tekshiring.</p>",
       "Har bir ustunga — qoida, maslahat va xato xabari.",
@@ -329,7 +329,7 @@
       [["Ro‘yxat manbai boshqa varaqda bo‘lsa:", ["Nomlangan diapazon ishlatiladi", "Ishlamaydi", "Faqat qo‘lda", "Makros kerak"], "Named range."], ["Telefon 9 raqam qoidasi:", ["Длина текста = 9", "Целое между 1 и 9", "Список", "Дата"], "Length."], ["Validatsiya sinovida chegaraviy qiymat:", ["Qabul qilinishi kerak", "Rad etilishi kerak", "Tekshirilmaydi", "Xato"], "Boundary in."]],
       [{ type: "validate" }]),
 
-    T("kiritish-tekshirish", "Maʼlumotlar kiritilishini tekshirish", "Verifikatsiya + validatsiya amalda",
+    T("kiritish-tekshirish", "Ma’lumotlar kiritilishini tekshirish", "Verifikatsiya + validatsiya amalda",
       "Ma’lumotlar kiritildi. Endi ularning to‘g‘riligini tekshirish vaqti: Excel vositalari va inson ko‘zi birgalikda.",
       "<p><b>Tekshirish usullari Excel’da:</b></p><ul><li><b>Обвести неверные данные</b> — validatsiya qoidalarini buzgan kataklar;</li><li><b>Shartli formatlash</b> bilan takrorlar (Повторяющиеся значения), bo‘sh kataklar;</li><li><b>COUNTIF</b> bilan takror ID lar, <b>COUNTBLANK</b> bilan bo‘shlar;</li><li><b>Saralash</b> — g‘alati qiymatlar (eng katta/kichik) ko‘rinib qoladi;</li><li><b>Nazorat yig‘indisi</b> — qog‘ozdagi jami bilan solishtirish;</li><li><b>Ikki marta kiritish</b> — ikkinchi varaqqa kiritib, =A2=Varaq2!A2 bilan solishtirish;</li><li><b>Vizual</b> — asl hujjat bilan.</li></ul>",
       "Avtomatik vositalar + nazorat yig‘indi + ko‘z.",
@@ -337,7 +337,7 @@
       [["Bo‘sh kataklar soni:", ["COUNTBLANK", "COUNT", "COUNTA", "SUM"], "Blank."], ["Takrorlarni ajratish:", ["Shartli formatlash", "Diagramma", "Sahifa maketi", "Chop etish"], "Duplicates."], ["Qog‘ozdagi jami bilan solishtirish:", ["Nazorat yig‘indisi", "Paritet", "Xesh", "Shifr"], "Control total."]],
       [{ type: "sheet", data: [["ID", "Ism", "Ball"], [1, "Aziza", 92], [2, "Bekzod", 74], [2, "Dilnoza", 188], [4, "", 61], ["Takror ID:", "=COUNTIF(A2:A5;2)", "=MAX(C2:C5)"]], cols: 3, rows: 6, hint: "Xatolarni toping: takroriy ID (2), bo‘sh ism, 188 ball (diapazondan tashqari). MAX va COUNTIF yordam beradi." }]),
 
-    T("filtr-saralash", "Maʼlumotlarni filtrlash va saralash", "Avtofiltr, maxsus filtr, ko‘p darajali saralash",
+    T("filtr-saralash", "Ma’lumotlarni filtrlash va saralash", "Avtofiltr, maxsus filtr, ko‘p darajali saralash",
       "1000 qatorli ro‘yxatdan “Oltinsoyda yashovchi, 10-sinf, bali 80+” o‘quvchilarni topish — filtr bilan 10 soniya.",
       "<p><b>Saralash</b> (Данные → Сортировка): o‘sish/kamayish; <b>ko‘p darajali</b> (avval sinf, keyin ball kamayish); maxsus tartib (Dush, Sesh…), rang bo‘yicha.</p><p><b>Avtofiltr</b> (Ctrl + Shift + L): ustun sarlavhasidagi ▼ → qiymatlarni belgilash, <b>son filtrlari</b> (больше, топ 10, выше среднего), <b>matn filtrlari</b> (начинается с, содержит), sana filtrlari, rang.</p><p><b>Maxsus filtr (Расширенный)</b>: shartlar jadvali alohida yoziladi; bir qatordagi shartlar — VA, turli qatorlardagi — YOKI; natijani boshqa joyga nusxalash.</p><p><b>SUBTOTAL</b> — faqat ko‘rinayotgan qatorlar yig‘indisi.</p>",
       "Bir qatorda — VA, turli qatorda — YOKI (maxsus filtr).",
@@ -353,7 +353,7 @@
       [["Jamlovchi jadvalda hisoblanadigan qism:", ["Значения", "Строки", "Столбцы", "Фильтры"], "Values."], ["Interaktiv filtr tugmalari:", ["Srezlar (slicers)", "Legenda", "Setka", "Sarlavha"], "Slicers."], ["Manba o‘zgarsa:", ["Обновить bosiladi", "Avtomatik doim", "Qayta yaratiladi", "O‘zgarmaydi"], "Refresh."]],
       [{ type: "sheet", data: [["Sinf", "Fan", "Ball"], ["10-A", "Matem", 88], ["10-A", "Inform", 92], ["10-B", "Matem", 74], ["10-B", "Inform", 81], ["10-A o‘rt:", "=AVERAGE(C2:C3)", "10-B o‘rt: =AVERAGE(C4:C5)"]], cols: 3, rows: 6, hint: "Jamlovchi jadval mohiyati: guruhlab (Sinf) hisoblash (o‘rtacha). Excel buni avtomatik qiladi." }]),
 
-    T("import-eksport-10", "Maʼlumotlarni import va eksport qilish", "CSV, TXT, XML/JSON, veb-dan, PDF",
+    T("import-eksport-10", "Ma’lumotlarni import va eksport qilish", "CSV, TXT, XML/JSON, veb-dan, PDF",
       "Bank ko‘chirmasi CSV’da, sayt jadvali internetda, hisobot PDF’da kerak. Import va eksport turli tizimlar orasida “ko‘prik” vazifasini bajaradi.",
       "<p><b>Import (Данные → Получить данные)</b>: matnli fayl (CSV, TXT) — <b>ajratuvchi</b> (vergul, nuqtali vergul, tab) va <b>kodirovka</b> (UTF-8) tanlanadi; vebdan (jadvalli sahifa); boshqa baza (Access); JSON/XML. <b>Power Query</b> — import paytida tozalash.</p><p><b>Eksport (Сохранить как)</b>: .csv (faqat joriy varaq, formulalarsiz qiymatlar), .txt, <b>.pdf</b> (o‘zgarmas hisobot), .xls, .ods, veb-sahifa.</p><p>Muammolar: o‘nlik ajratuvchi (nuqta/vergul), sana formati (MM/DD vs DD.MM), kirill/lotin kodirovkasi — “krakozyabra” chiqsa UTF-8 ni tanlang.</p>",
       "CSV — universal, lekin formula va format yo‘qoladi.",
@@ -371,7 +371,7 @@
   ]);
 
   Y("10", "informatika", "IV chorak", [
-    T("mb-yaratish-10", "Ma’lumotlar bazasini yaratish. Maʼlumot turlari va katak hajmlari. Uch tomonlama bogʻlanish.", "Maydon turi va o‘lchami, uchta jadval",
+    T("mb-yaratish-10", "Ma’lumotlar bazasini yaratish. Ma’lumot turlari va katak hajmlari. Uch tomonlama bog‘lanish.", "Maydon turi va o‘lchami, uchta jadval",
       "Haqiqiy baza bir nechta jadvaldan iborat: O‘quvchilar, Kitoblar va ularni bog‘lovchi Berilganlar. Har bir maydon to‘g‘ri tur va o‘lchamda bo‘lishi kerak.",
       "<p><b>Maydon turlari va o‘lchami</b>: Короткий текст (ism — 30 belgi; telefon — 13), Числовой (Байт 0–255, Целое, Длинное целое, Действительное), Дата/время, Денежный, Логический, Счетчик, Вложение.</p><p>To‘g‘ri o‘lcham — xotirani tejaydi va validatsiya vazifasini bajaradi (yosh — Байт).</p><p><b>Uch tomonlama bog‘lanish (uchta jadval)</b>: ko‘pga-ko‘p munosabatni ifodalash uchun <b>oraliq (bog‘lovchi) jadval</b>:</p><div class='wi-codeblock'>OQUVCHI (OquvchiID 🔑, Ism, Sinf)<br>KITOB (KitobID 🔑, Nomi, Muallif)<br>BERILGAN (BerishID 🔑, OquvchiID 🗝, KitobID 🗝, Sana, Qaytardi)</div>",
       "Ko‘pga-ko‘p → oraliq jadval orqali ikkita 1:N.",
@@ -379,7 +379,7 @@
       [["0–255 son turi:", ["Байт", "Длинное целое", "Действительное", "Текст"], "Byte."], ["Ko‘pga-ko‘p munosabat uchun:", ["Oraliq jadval", "Bitta jadval", "Ikkita kalit bitta maydonda", "Makros"], "Junction."], ["Oraliq jadvaldagi OquvchiID:", ["Tashqi kalit", "Birlamchi kalit", "Hisoblanuvchi", "Indekssiz matn"], "FK."]],
       [{ type: "relations" }]),
 
-    T("boglanish-turlari", "Birga-bir va birga-ko‘p bogʻlanish. Koʻpga-koʻp bogʻlanish. Bogʻlanishlar yaratish va foydalanish", "1:1, 1:N, M:N; Схема данных",
+    T("boglanish-turlari", "Birga-bir va birga-ko‘p bog‘lanish. Ko‘pga-ko‘p bog‘lanish. Bog‘lanishlar yaratish va foydalanish", "1:1, 1:N, M:N; Схема данных",
       "Har bir o‘quvchining bitta pasporti (1:1), bitta sinfda ko‘p o‘quvchi (1:N), o‘quvchilar va to‘garaklar (M:N). Bog‘lanishlar haqiqiy dunyoni bazada aks ettiradi.",
       "<ul><li><b>Birga-bir (1:1)</b> — bir yozuvga ikkinchi jadvaldan faqat bitta: O‘quvchi — Pasport ma’lumoti;</li><li><b>Birga-ko‘p (1:N)</b> — eng ko‘p uchraydi: Sinf → O‘quvchilar; “1” tomonda birlamchi kalit, “N” tomonda tashqi kalit;</li><li><b>Ko‘pga-ko‘p (M:N)</b> — O‘quvchilar ↔ To‘garaklar; to‘g‘ridan-to‘g‘ri yaratilmaydi, <b>oraliq jadval</b> bilan ikkita 1:N ga ajratiladi.</li></ul><p><b>Access</b>: Работа с базами данных → <b>Схема данных</b> → jadvallarni qo‘shish → kalitni boshqa jadvaldagi maydonga sudrash → <b>Обеспечение целостности данных</b> ✔.</p><p>Bog‘lanishdan foydalanish: bir nechta jadvaldan so‘rov, ichki forma (subform), hisobot.</p>",
       "1:N — “1” da PK, “N” da FK.",
@@ -387,7 +387,7 @@
       [["Eng ko‘p uchraydigan munosabat:", ["1:N", "1:1", "M:N", "0:0"], "One-to-many."], ["M:N qanday amalga oshiriladi?", ["Oraliq jadval bilan", "Bitta maydon bilan", "Rasm bilan", "Imkonsiz"], "Junction."], ["Access’da bog‘lanishlar oynasi:", ["Схема данных", "Конструктор форм", "Мастер отчетов", "Макрос"], "Relationships."]],
       [{ type: "relations" }]),
 
-    T("oddiy-relyatsion", "Oddiy yozuvli va relyatsion maʼlumotlar bazasi oʻrtasidagi farq", "Flat file vs relational",
+    T("oddiy-relyatsion", "Oddiy yozuvli va relyatsion ma’lumotlar bazasi o‘rtasidagi farq", "Flat file vs relational",
       "Bitta katta jadvalda har bir kitob berilishida o‘quvchining ismi, sinfi, telefoni qayta-qayta yoziladi. Telefon o‘zgarsa — 30 joyda o‘zgartirish kerak! Relyatsion baza bu muammoni hal qiladi.",
       "<p><b>Oddiy (flat file) baza</b> — bitta jadval. + oddiy, kichik hajm uchun yetarli; − <b>ma’lumot takrorlanadi (redundancy)</b>, <b>nomuvofiqlik</b> (bir joyda o‘zgartirilib, boshqasida qolib ketadi), xotira isrofi, murakkab so‘rovlar qiyin.</p><p><b>Relyatsion baza</b> — bir nechta bog‘langan jadval (kalitlar orqali). + takror yo‘q, yangilash bir joyda, yaxlitlik, moslashuvchan so‘rovlar, xavfsizlik (jadval bo‘yicha huquq); − loyihalash murakkabroq, ko‘proq bilim talab qiladi.</p><p>Misol: “Berilganlar” flat jadvalida o‘quvchi ma’lumoti har safar takrorlanadi; relyatsion variantda faqat OquvchiID yoziladi.</p>",
       "Relyatsion — takrorsiz, yangilash bir joyda.",
@@ -395,7 +395,7 @@
       [["Flat file kamchiligi:", ["Ma’lumot takrorlanadi", "Kalitlar ko‘p", "Juda xavfsiz", "So‘rovlar oson"], "Redundancy."], ["Relyatsion bazada jadvallar nima orqali bog‘lanadi?", ["Kalitlar", "Ranglar", "Fayl nomi", "Shrift"], "Keys."], ["Bir joyda o‘zgartirib, boshqasida qolsa:", ["Nomuvofiqlik", "Normallik", "Siqish", "Shifr"], "Inconsistency."]],
       [{ type: "relations" }]),
 
-    T("import-relyatsion", "Maʼlumotlarni import qilish. Relyatsion maʼlumotlar bazasini yaratish.", "Excel/CSV → Access, jadvallarga ajratish",
+    T("import-relyatsion", "Ma’lumotlarni import qilish. Relyatsion ma’lumotlar bazasini yaratish.", "Excel/CSV → Access, jadvallarga ajratish",
       "Maktabda barcha ma’lumotlar Excel jadvallarida. Ularni Access’ga import qilib, relyatsion bazaga aylantiramiz.",
       "<p><b>Import (Access)</b>: Внешние данные → Новый источник данных → Из файла → Excel/Текстовый файл. Bosqichlar: varaq tanlash, “Первая строка содержит заголовки”, maydon turlari, kalit tanlash, jadval nomi.</p><p><b>Relyatsion bazaga aylantirish:</b></p><ol><li>Takrorlanuvchi guruhlarni aniqlash (o‘quvchi ma’lumotlari, kitob ma’lumotlari);</li><li>Ularni alohida jadvallarga ajratish, har biriga birlamchi kalit;</li><li>Asosiy jadvalda tashqi kalitlarni qoldirish;</li><li>Схема данных da bog‘lanishlar va yaxlitlik;</li><li>So‘rov bilan tekshirish.</li></ol><p>Importdan oldin manbani tozalang: bo‘sh qatorlar, birlashtirilgan kataklar, aralash turlar.</p>",
       "Import → ajratish → kalit → bog‘lash.",
@@ -411,7 +411,7 @@
       [["Birlamchi kalit:", ["Takrorlanmaydi va bo‘sh emas", "Takrorlanishi mumkin", "Bo‘sh bo‘lishi mumkin", "Faqat matn"], "PK."], ["Bir nechta maydondan iborat kalit:", ["Murakkab", "Tashqi", "Surrogat", "Indeks"], "Composite."], ["Ism yaxshi PK emas, chunki:", ["Takrorlanishi mumkin", "Uzun", "Matn", "Kichik harf"], "Not unique."]],
       [{ type: "relations" }]),
 
-    T("yaxlitlik", "Bogʻlanishlar yaxlitligi. Ma’lumotlar validatsiyasi va verifikatsiyasi", "Referential integrity, kaskad",
+    T("yaxlitlik", "Bog‘lanishlar yaxlitligi. Ma’lumotlar validatsiyasi va verifikatsiyasi", "Referential integrity, kaskad",
       "Bazada “99-sinf” degan sinfga bog‘langan o‘quvchi bor, lekin bunday sinf yo‘q — bu “yetim” yozuv. Bog‘lanishlar yaxlitligi buning oldini oladi.",
       "<p><b>Ma’lumotlar yaxlitligi (referential integrity)</b>: tashqi kalit qiymati albatta bog‘langan jadvalning mavjud birlamchi kalitiga mos bo‘lishi shart.</p><ul><li>Mavjud bo‘lmagan SinfID bilan o‘quvchi qo‘shib bo‘lmaydi;</li><li>O‘quvchilari bor sinfni o‘chirib bo‘lmaydi (yoki <b>каскадное удаление</b> — u bilan birga o‘chadi);</li><li><b>Каскадное обновление</b> — PK o‘zgarsa, FK lar ham avtomatik o‘zgaradi.</li></ul><p><b>Validatsiya Access’da</b>: maydon xossalari — <b>Условие на значение</b> (&gt;=0 And &lt;=100), <b>Сообщение об ошибке</b>, <b>Маска ввода</b> (telefon: (00) 000-00-00), <b>Обязательное поле</b>, <b>Индексированное (совпадения не допускаются)</b>.</p><p><b>Verifikatsiya</b> — ko‘z bilan va ikki marta kiritish.</p>",
       "FK faqat mavjud PK ga ishora qiladi.",
@@ -451,7 +451,7 @@
       [["Chop etish uchun formatlangan:", ["Hisobot", "Forma", "So‘rov", "Jadval"], "Report."], ["Har guruh oxiridagi jami:", ["Guruh yakuni", "Sahifa sarlavhasi", "Detail", "Header"], "Group footer."], ["Tahlil uchun eksport:", ["Excel", "PDF", "JPG", "MP3"], "Spreadsheet."]],
       [{ type: "mailMerge" }]),
 
-    T("normallash", "Formni normallashtirish. Maʼlumotlar bazasini 3NFga normallashtirish.", "1NF, 2NF, 3NF",
+    T("normallash", "Formni normallashtirish. Ma’lumotlar bazasini 3NFga normallashtirish.", "1NF, 2NF, 3NF",
       "Normallashtirish — bazani takrorlanishlardan tozalab, mantiqiy qismlarga ajratish san’ati. Natijada baza ixcham, ishonchli va oson yangilanadigan bo‘ladi.",
       "<p><b>0NF (normallashmagan)</b>: bir katakda bir nechta qiymat (“Fanlar: matem, fizika”), takroriy guruhlar.</p><p><b>1NF</b>: har bir katakda bitta (atomar) qiymat; takroriy guruhlar yo‘q; har jadvalda PK.</p><p><b>2NF</b>: 1NF + kalit bo‘lmagan har bir maydon <b>butun</b> PK ga bog‘liq (murakkab kalitning bir qismigagina bog‘liq maydonlar alohida jadvalga). Misol: (OquvchiID, FanID) → Baho; lekin O‘quvchi ismi faqat OquvchiID ga bog‘liq — ajratamiz.</p><p><b>3NF</b>: 2NF + <b>tranzitiv bog‘liqlik yo‘q</b> — kalit bo‘lmagan maydon boshqa kalit bo‘lmagan maydonga bog‘liq emas. Misol: Sinf → Sinf rahbari; Rahbarni Sinflar jadvaliga ko‘chiramiz.</p><p>Qoida: “Kalitga, butun kalitga va faqat kalitga bog‘liq bo‘lsin”.</p>",
       "“Kalitga, butun kalitga, faqat kalitga”.",
@@ -459,7 +459,7 @@
       [["Har katakda bitta qiymat:", ["1NF", "2NF", "3NF", "0NF"], "Atomic."], ["Tranzitiv bog‘liqlikni yo‘qotish:", ["3NF", "1NF", "2NF", "0NF"], "Transitive."], ["Murakkab kalitning bir qismiga bog‘liqlikni yo‘qotish:", ["2NF", "1NF", "3NF", "BCNF emas"], "Partial."]],
       [{ type: "relations" }, { type: "sorter", cats: ["1NF buzilishi", "2NF buzilishi", "3NF buzilishi"], items: [["Bitta katakda bir nechta telefon", 0], ["(OquvchiID,FanID) jadvalida O‘quvchi ismi", 1], ["O‘quvchilar jadvalida SinfRahbari", 2], ["“Fanlar: matem, fizika”", 0], ["Baholar jadvalida Fan o‘qituvchisi ismi (faqat FanID ga bog‘liq)", 1], ["Kitob jadvalida Nashriyot manzili", 2]] }]),
 
-    T("lugat-fayl", "Ma’lumotlar lugʻati. Maʼlumot turlari. Fayl va ma’lumotlarni boshqarish.", "Data dictionary, fayl tashkil etish",
+    T("lugat-fayl", "Ma’lumotlar lug‘ati. Ma’lumot turlari. Fayl va ma’lumotlarni boshqarish.", "Data dictionary, fayl tashkil etish",
       "Katta loyihada 50 ta jadval, 500 ta maydon. Har birining nomi, turi, qoidasi qayerda yozilgan? Ma’lumotlar lug‘atida.",
       "<p><b>Ma’lumotlar lug‘ati (data dictionary)</b> — bazadagi ma’lumotlar haqidagi ma’lumot (metama’lumot): jadval va maydon nomlari, turlari, o‘lchami, format, kalitlar, validatsiya qoidalari, tavsif, misol.</p><table><tr><th>Maydon</th><th>Tur</th><th>O‘lcham</th><th>Kalit</th><th>Validatsiya</th></tr><tr><td>OquvchiID</td><td>Счетчик</td><td>—</td><td>PK</td><td>—</td></tr><tr><td>Ism</td><td>Текст</td><td>30</td><td></td><td>Обязательное</td></tr><tr><td>Ball</td><td>Число (байт)</td><td>—</td><td></td><td>0–100</td></tr></table><p><b>Fayllarni tashkil etish</b>: <b>ketma-ket</b> (qatorma-qator, faqat boshidan o‘qiladi), <b>indeksli-ketma-ket</b>, <b>to‘g‘ridan-to‘g‘ri (tasodifiy) kirish</b> — xesh yoki indeks orqali darhol.</p>",
       "Lug‘at — ma’lumot haqidagi ma’lumot.",

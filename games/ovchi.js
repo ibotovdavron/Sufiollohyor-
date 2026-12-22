@@ -8,9 +8,9 @@
   const loadScript = (src) => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.head.appendChild(s); });
   let libs = null, testLibs = null;
   const loadTest = () => testLibs || (testLibs = (async () => {
-    if (!window.SofiOvchiBank) await loadScript("games/ovchi-bank.js?v=1");
-    if (!window.SofiOvchiKimyo) { await loadScript("games/ovchi-bank-kimyo.js?v=1"); window.SofiOvchiKimyo = true; }
-    if (!window.SofiOvchiPlan) await loadScript("games/ovchi-plan.js?v=1");
+    if (!window.SofiOvchiBank) await loadScript("games/ovchi-bank.js?v=2");
+    if (!window.SofiOvchiKimyo) { await loadScript("games/ovchi-bank-kimyo.js?v=2"); window.SofiOvchiKimyo = true; }
+    if (!window.SofiOvchiPlan) await loadScript("games/ovchi-plan.js?v=2");
     if (!window.SofiOvchiTest) await loadScript("games/ovchi-test.js?v=3");
   })().catch((e) => { testLibs = null; throw e; }));
   const loadLibs = () => libs || (libs = (async () => {

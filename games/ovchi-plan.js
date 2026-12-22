@@ -4,27 +4,27 @@ window.SofiOvchiPlan = {
 "8": [
 [
 "2026-11-11",
-"Natural ko'rsatkichli darajaning arifmetik ildizi va uning xossalari"
+"Natural ko‘rsatkichli darajaning arifmetik ildizi va uning xossalari"
 ],
 [
 "2026-11-14",
-"Natural ko'rsatkichli darajaning arifmetik ildizi va uning xossalari"
+"Natural ko‘rsatkichli darajaning arifmetik ildizi va uning xossalari"
 ],
 [
 "2026-11-16",
-"Ratsional ko'rsatkichli darajа va uning xossalari"
+"Ratsional ko‘rsatkichli daraja va uning xossalari"
 ],
 [
 "2026-11-18",
-"Ratsional ko'rsatkichli darajа va uning xossalari"
+"Ratsional ko‘rsatkichli daraja va uning xossalari"
 ],
 [
 "2026-11-21",
-"Ratsional ko'rsatkichli daraja qatnashgan algebraik ifodalarni soddalashtirish"
+"Ratsional ko‘rsatkichli daraja qatnashgan algebraik ifodalarni soddalashtirish"
 ],
 [
 "2026-11-23",
-"Ratsional ko'rsatkichli daraja qatnashgan algebraik ifodalarni soddalashtirish"
+"Ratsional ko‘rsatkichli daraja qatnashgan algebraik ifodalarni soddalashtirish"
 ],
 [
 "2026-11-25",
@@ -60,23 +60,23 @@ window.SofiOvchiPlan = {
 ],
 [
 "2026-12-14",
-"Tengsizliklarni qo'shish va ko'paytirish"
+"Tengsizliklarni qo‘shish va ko‘paytirish"
 ],
 [
 "2026-12-16",
-"Tengsizliklarni qo'shish va ko'paytirish"
+"Tengsizliklarni qo‘shish va ko‘paytirish"
 ],
 [
 "2026-12-19",
-"Sonli tengsizliklarni darajaga ko'tarish"
+"Sonli tengsizliklarni darajaga ko‘tarish"
 ],
 [
 "2026-12-21",
-"Sonli tengsizliklarni darajaga ko'tarish"
+"Sonli tengsizliklarni darajaga ko‘tarish"
 ],
 [
 "2026-12-23",
-"Sonli tengsizliklarni darajaga ko'tarish"
+"Sonli tengsizliklarni darajaga ko‘tarish"
 ],
 [
 "2026-12-26",

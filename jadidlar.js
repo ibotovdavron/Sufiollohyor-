@@ -4,7 +4,9 @@
   const L = window.JADIDLAR || [], I = window.JADID_INTRO || {};
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const initials = (n) => n.split(" ").filter((w) => /^\p{Lu}/u.test(w)).slice(0, 2).map((w) => w[0]).join("");
-  const photo = (p, cls) => `<div class="${cls}"><img src="assets/jadidlar/${p.key}.jpg" alt="${esc(p.name)} surati" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="jd-ini">${esc(initials(p.name))}</span></div>`;
+  // surati bor jadidlar; qolganlarida ism bosh harflari chiqadi
+  const HAS = new Set("behbudiy avloniy fitrat cholpon qodiriy ayniy fayzulla".split(" "));
+  const photo = (p, cls) => `<div class="${cls}${HAS.has(p.key) ? "" : " noimg"}">${HAS.has(p.key) ? `<img src="assets/jadidlar/${p.key}.jpg" alt="${esc(p.name)} surati" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">` : ""}<span class="jd-ini">${esc(initials(p.name))}</span></div>`;
 
   document.getElementById("jdWhat").textContent = I.what || "";
   document.getElementById("jdTime").innerHTML = (I.timeline || []).map(([y, t]) => `<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join("");
