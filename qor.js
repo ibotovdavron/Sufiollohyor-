@@ -63,8 +63,8 @@
       <path d="M20 26Q28-4 58 2q22 5 32 22-14-8-20-2l4 5z" fill="${c}"/><rect x="15" y="20" width="66" height="11" rx="5.5" fill="#fff"/><circle cx="90" cy="26" r="7" fill="#fff"/>
       <g class="qr-arm"><rect x="68" y="74" width="12" height="28" rx="6" fill="#e3edf4"/><circle cx="74" cy="103" r="7" fill="${c}"/><circle class="qr-ball" cx="74" cy="113" r="9" fill="#fff" stroke="#bfe3f7" stroke-width="1.5"/></g>
     </g></svg></div>`;
-  // [tomon, balandlik (ekran ulushi), rang]; telefonda dastlabki ikkitasi
-  const SPOTS = [["l", .56, "#ef4444"], ["r", .4, "#22a55b"], ["l", .2, "#3b82f6"]];
+  // 5 ta robot: [tomon, balandlik (ekran ulushi), rang]
+  const SPOTS = [["l", .42, "#ef4444"], ["r", .3, "#22a55b"], ["l", .19, "#3b82f6"], ["r", .52, "#a855f7"], ["l", .64, "#f59e0b"]];
   const bots = SPOTS.map(([side, y, color]) => {
     const el = document.createElement("div");
     el.className = "qr-bot " + side; el.style.top = y * 100 + "%"; el.innerHTML = robot(color);
@@ -89,7 +89,6 @@
     W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
     const n = Math.round(Math.min(100, Math.max(48, W * H / 11000)) * (LITE ? .5 : 1));
     flakes = Array.from({ length: n }, () => newFlake(true));
-    bots[2].el.style.display = W > 700 ? "" : "none";
     if (CALM) draw();
   }
   function crystal(f) {
@@ -150,14 +149,19 @@
   }
   async function scene(id) {
     const ok = () => on && id === run;
-    await wait(1800);
+    let n = 1; await wait(1800);
     while (ok()) {
       if (document.querySelector(".sb:not(.min) .sb-bubble:not([hidden])")) { await wait(1500); continue; } // Aqlvoy gapirayotganda kutamiz
-      const left = W > 700 && Math.random() < .5 ? bots[2] : bots[0], right = bots[1], pair = Math.random() < .5 ? [left, right] : [right, left];
-      set(left, "out", true); set(right, "out", true); await wait(900); if (!ok()) return;
-      await shoot(pair[0], pair[1], ok); if (!ok()) return;
-      await shoot(pair[1], pair[0], ok); if (!ok()) return;
-      set(left, "happy", true); set(right, "happy", true); await wait(1200); if (!ok()) return;
+      // odatda ikkitasi o'ynaydi, har uchinchi sahnada beshalasi chiqadi
+      const all = ++n % 3 === 0, one = (side) => { const l = bots.filter((b) => b.side === side); return l[Math.random() * l.length | 0]; };
+      let a = one("l"), b = one("r"); if (Math.random() < .5) [a, b] = [b, a];
+      const team = all ? bots : [a, b];
+      team.forEach((x) => set(x, "out", true)); await wait(900); if (!ok()) return;
+      for (let k = 0; k < (all ? 4 : 2); k++) {
+        await shoot(a, b, ok); if (!ok()) return;
+        a = b; b = all ? one(a.side === "l" ? "r" : "l") : team.find((x) => x !== a);
+      }
+      team.forEach((x) => set(x, "happy", true)); await wait(1200); if (!ok()) return;
       reset(); await wait(rnd(7000, 12000));
     }
   }
