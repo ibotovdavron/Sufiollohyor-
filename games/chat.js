@@ -32,6 +32,58 @@
   const sentAt = [];
   let histAnswered = {};
 
+  // ---------- Bloklash (shu qurilmada saqlanadi) va shikoyat ----------
+  const BKEY = "sofi_chat_block_v1";
+  let blocked = (() => { try { const v = JSON.parse(localStorage.getItem(BKEY)); return new Set(Array.isArray(v) ? v : []); } catch (e) { return new Set(); } })();
+  const isBlocked = (name) => blocked.has(name);
+  window.SofiChatBlocked = isBlocked; // core.js: bloklangan odamning taklifi ham kelmaydi
+  function setBlock(name, on) {
+    if (on) blocked.add(name); else blocked.delete(name);
+    try { localStorage.setItem(BKEY, JSON.stringify([...blocked])); } catch (e) {}
+    if (on && tab.startsWith("dm:") && nameOf(tab.slice(3)) === name) tab = "all";
+    api.toast(on ? `🚫 ${name} bloklandi. Xabarlari va takliflari endi kelmaydi.` : `✅ ${name} blokdan chiqarildi.`);
+    render();
+  }
+  const REASONS = [["haqorat", "😡 Haqorat, masxara"], ["tahdid", "⚠️ Tahdid, qo‘rqitish"], ["odobsiz", "🔞 Odobsiz gap"], ["shaxsiy", "🔒 Shaxsiy ma’lumot so‘rayapti"], ["boshqa", "❓ Boshqa sabab"]];
+  const REASON_N = Object.fromEntries(REASONS);
+  const sb = () => (window.SofiWelcome && window.SofiWelcome.client()) || null;
+  let rep = null;      // {name, role, text, busy, done}
+  let reports = null;  // ustoz: yangi shikoyatlar ro'yxati
+  async function sendReport(reason) {
+    if (!rep || rep.busy) return;
+    const r = rep, c = sb();
+    if (!c) { api.toast("Internet yo‘q. Shikoyat yuborilmadi.", "bad"); return; }
+    r.busy = true; render();
+    let error = null;
+    try { ({ error } = await c.rpc("chat_report", { p_reporter: me().name, p_reported: r.name, p_role: r.role || null, p_message: r.text || null, p_reason: reason })); } catch (e) { error = e; }
+    r.busy = false;
+    if (error) api.toast("Shikoyat yuborilmadi: " + (/Juda ko/.test(error.message) ? error.message : "internetni tekshiring."), "bad");
+    else r.done = true;
+    render();
+  }
+  async function loadReports() {
+    const c = sb();
+    if (!c || !isTeacher()) return;
+    try {
+      const { data: { session } } = await c.auth.getSession();
+      if (!session) return;
+      const { data, error } = await c.from("chat_reports").select("id, created_at, reporter_name, reported_name, message, reason").eq("status", "new").order("id", { ascending: false }).limit(50);
+      if (!error) { reports = data || []; if (open && !rep) render(); }
+    } catch (e) { /* oflayn */ }
+  }
+  function renderReport() {
+    if (rep.done) return `<div class="ch-empty small"><span>✅</span><p><b>Shikoyat yuborildi.</b><br>Uni ustoz va administrator ko‘rib chiqadi.</p>
+      ${rep.role !== "teacher" && !isBlocked(rep.name) ? `<button class="btn" data-rblock="${esc(rep.name)}">🚫 ${esc(rep.name)}ni bloklash</button>` : ""}<button class="btn secondary" data-rx>Chatga qaytish</button></div>`;
+    return `<div class="ch-rep"><b>🚩 Shikoyat: ${esc(rep.name)}</b>${rep.text ? `<q>${esc(rep.text)}</q>` : ""}<p>Sababini tanlang:</p>
+      ${REASONS.map(([k, t]) => `<button data-rr="${k}" ${rep.busy ? "disabled" : ""}>${t}</button>`).join("")}
+      <button class="x" data-rx>Bekor qilish</button></div>`;
+  }
+  function renderReports() {
+    if (!reports || !reports.length) return `<div class="ch-empty small"><span>👌</span><p>Yangi shikoyat yo‘q.</p></div>`;
+    return reports.map((r) => `<div class="ch-rcard"><b>🚩 ${esc(r.reported_name)}</b><small>${esc(REASON_N[r.reason] || r.reason)} · ${esc(new Date(r.created_at).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }))}</small>
+      ${r.message ? `<q>${esc(r.message)}</q>` : ""}<small>Yubordi: ${esc(r.reporter_name)}</small><button data-rdone="${r.id}">✔ Ko‘rib chiqildi</button></div>`).join("");
+  }
+
   const save = () => store.set("sofi_chat_v1", msgs.slice(-150));
   const clean = (t) => t.replace(badRe, (w) => "*".repeat(w.length));
 
@@ -57,7 +109,7 @@
       if (m.fromCid === me().cid) ids.add(m.to);
       else if (m.to === me().cid) ids.add(m.fromCid);
     });
-    return [...ids];
+    return [...ids].filter((c) => !isBlocked(nameOf(c)));
   }
   function nameOf(cid) {
     const p = api.online.find((x) => x.cid === cid);
@@ -76,14 +128,17 @@
     const threads = dmThreads();
     const tabs = [["all", "💬 Umumiy"], ["people", `👥 Onlayn (${people().length})`], ...threads.map((c) => [`dm:${c}`, `✉️ ${esc(first(nameOf(c)))}`])];
     if (isTeacher()) tabs.push(["watch", "👁️ Nazorat"]);
+    if (isTeacher() && reports) tabs.push(["reports", `🚩 Shikoyatlar${reports.length ? ` (${reports.length})` : ""}`]);
     let body = "";
-    if (tab === "people") body = renderPeople();
+    if (rep) body = renderReport();
+    else if (tab === "reports") body = renderReports();
+    else if (tab === "people") body = renderPeople();
     else body = renderMsgs();
     const muted = mutedUntil > Date.now();
     panel.innerHTML = `${head(tab.startsWith("dm:") ? `✉️ ${esc(nameOf(tab.slice(3)))}` : "Chat")}
       <nav class="ch-tabs">${tabs.map(([id, t]) => `<button class="${tab === id ? "on" : ""}" data-tab="${esc(id)}">${t}</button>`).join("")}</nav>
       <div class="ch-body">${body}</div>
-      ${tab === "people" ? "" : tab === "watch" ? `<p class="ch-note">Bu yerda o‘quvchilarning shaxsiy xabarlari ko‘rinadi (faqat ustozlarga).</p>` : `
+      ${rep || tab === "people" || tab === "reports" ? "" : tab === "watch" ? `<p class="ch-note">Bu yerda o‘quvchilarning shaxsiy xabarlari ko‘rinadi (faqat ustozlarga).</p>` : `
         <div class="ch-quick">${QUICK.map((q) => `<button data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
         <form class="ch-form" ${muted ? "aria-disabled=true" : ""}>
           ${isTeacher() && tab === "all" ? `<label class="ch-ann"><input type="checkbox" id="chAnn"> 📢 E’lon</label>` : ""}
@@ -92,7 +147,7 @@
         </form>
         <p class="ch-note">${isTeacher() ? "Siz ustozsiz: xabarlarni o‘chira olasiz va o‘quvchini vaqtincha jim qila olasiz." : "Hurmat bilan yozing. Ustozlar barcha xabarlarni ko‘ra oladi."}</p>`}`;
     const b = panel.querySelector(".ch-body");
-    b.scrollTop = b.scrollHeight;
+    b.scrollTop = rep || tab === "reports" || tab === "people" ? 0 : b.scrollHeight;
     const input = $("#chInput", panel);
     if (input && document.activeElement !== input && window.matchMedia("(hover: hover)").matches) input.focus();
   }
@@ -100,6 +155,7 @@
     return `<header class="ch-head"><b>${title}</b><button class="ch-x" data-ch-close aria-label="Yopish">✕</button></header>`;
   }
   function visible(m) {
+    if (m.fromCid !== me().cid && isBlocked(m.from) && tab !== "watch") return false;
     if (tab === "all") return !m.to;
     if (tab === "watch") return !!m.to;
     if (tab.startsWith("dm:")) {
@@ -117,20 +173,23 @@
         return `<div class="ch-msg ${mine ? "mine" : ""} ${m.role === "teacher" ? "t" : ""} ${m.ann ? "ann" : ""}" data-id="${esc(m.id)}">
           ${mine ? "" : `<span class="ch-who">${m.role === "teacher" ? "👨‍🏫 " : ""}${esc(m.from)}${tab === "watch" ? ` → ${esc(m.toName)}` : ""}</span>`}
           <span class="ch-text">${esc(m.text)}</span>
-          <span class="ch-meta">${time(m.ts)}${isTeacher() && !mine ? ` · <button data-del="${esc(m.id)}">o‘chirish</button>${m.role !== "teacher" ? ` · <button data-mute="${esc(m.fromCid)}" data-mname="${esc(m.from)}">jim qilish</button>` : ""}` : ""}</span>
+          <span class="ch-meta">${time(m.ts)}${isTeacher() && !mine ? ` · <button data-del="${esc(m.id)}">o‘chirish</button>${m.role !== "teacher" ? ` · <button data-mute="${esc(m.fromCid)}" data-mname="${esc(m.from)}">jim qilish</button>` : ""}` : ""}${mine ? "" : ` · <button data-rep="${esc(m.id)}" aria-label="Shikoyat qilish">🚩 shikoyat</button>${m.role !== "teacher" && tab !== "watch" ? ` · <button data-block="${esc(m.from)}">🚫 bloklash</button>` : ""}`}</span>
         </div>`;
       }).join("") || `<div class="ch-empty small"><span>💬</span><p>${tab === "all" ? "Hali xabar yo‘q. Birinchi bo‘lib salom bering!" : "Suhbatni boshlang."}</p></div>`);
   }
   function renderPeople() {
     const list = people().sort((a, b) => (b.role === "teacher") - (a.role === "teacher") || a.name.localeCompare(b.name));
-    if (!list.length) return `<div class="ch-empty small"><span>🌙</span><p>Hozircha boshqa hech kim onlayn emas.</p></div>`;
-    return list.map((p) => `
+    const bl = blocked.size ? `<div class="ch-bl"><b>🚫 Bloklanganlar</b>${[...blocked].map((n) => `<div><span>${esc(n)}</span><button data-unblock="${esc(n)}">Blokdan chiqarish</button></div>`).join("")}</div>` : "";
+    if (!list.length) return `<div class="ch-empty small"><span>🌙</span><p>Hozircha boshqa hech kim onlayn emas.</p></div>${bl}`;
+    return list.filter((p) => !isBlocked(p.name)).map((p) => `
       <div class="ch-person">
         <span class="ch-av ${p.role === "teacher" ? "t" : ""}">${p.role === "teacher" ? "👨‍🏫" : esc(p.name[0])}</span>
         <span class="ch-pn"><b>${esc(p.name)}</b><small>${p.role === "teacher" ? "Ustoz" : esc(p.cls)} · ${p.status === "playing" ? "🎮 o‘yinda" : "🟢 bo‘sh"}</small></span>
         <button data-dm="${esc(p.cid)}" aria-label="Xabar yozish">✉️</button>
         ${p.status !== "playing" ? `<button data-play="${esc(p.name)}" aria-label="O‘yinga taklif">🎮</button>` : ""}
-      </div>`).join("");
+        <button data-repp="${esc(p.name)}" data-role="${esc(p.role)}" aria-label="Shikoyat qilish" title="Shikoyat qilish">🚩</button>
+        ${p.role !== "teacher" ? `<button data-block="${esc(p.name)}" aria-label="Bloklash" title="Bloklash">🚫</button>` : ""}
+      </div>`).join("") + bl;
   }
 
   function setUnread(n) {
@@ -143,7 +202,9 @@
     open = v ?? !open;
     panel.hidden = !open;
     fab.classList.toggle("on", open);
-    if (open) { setUnread(0); render(); }
+    document.body.classList.toggle("ch-on", open);
+    rep = null;
+    if (open) { setUnread(0); render(); loadReports(); }
   }
 
   // ---------- Yuborish ----------
@@ -177,7 +238,7 @@
       msgs.push(m);
       save();
       if (open) render();
-      if (forMe && (!open || (m.to && tab !== `dm:${m.fromCid}`) || (!m.to && tab !== "all"))) {
+      if (forMe && !isBlocked(m.from) && (!open || (m.to && tab !== `dm:${m.fromCid}`) || (!m.to && tab !== "all"))) {
         setUnread(unread + 1);
         if (m.to) { api.toast(`✉️ ${first(m.from)}: ${m.text.slice(0, 40)}`); api.beep(740, 0.1); }
         if (m.ann) api.toast(`📢 ${m.from}: ${m.text.slice(0, 60)}`, "good");
@@ -213,7 +274,9 @@
   function isFromTeacher(m) {
     return api.online.some((p) => p.cid === m.byCid && p.role === "teacher");
   }
-  api.onPresence(() => { if (open && tab === "people") render(); });
+  api.onPresence(() => { if (open && tab === "people" && !rep) render(); });
+  // Chat ochiq turganda hisob ulansa — «ism tanlang» o'rniga suhbat chiqsin
+  setInterval(() => { if (open && me().name && panel.querySelector("[data-ch-pick]")) { render(); loadReports(); } }, 700);
 
   // ---------- Hodisalar ----------
   fab.onclick = () => toggle();
@@ -222,7 +285,26 @@
     if (t.closest("[data-ch-close]")) return toggle(false);
     if (t.closest("[data-ch-pick]")) { toggle(false); api.askName(); return; }
     const tb = t.closest("[data-tab]");
-    if (tb) { tab = tb.dataset.tab; render(); return; }
+    if (tb) { rep = null; tab = tb.dataset.tab; render(); if (tab === "reports") loadReports(); return; }
+    const rp = t.closest("[data-rep]");
+    if (rp) { const m = msgs.find((x) => x.id === rp.dataset.rep); if (m) { rep = { name: m.from, role: m.role, text: m.text }; render(); } return; }
+    const rpp = t.closest("[data-repp]");
+    if (rpp) { rep = { name: rpp.dataset.repp, role: rpp.dataset.role }; render(); return; }
+    const rr = t.closest("[data-rr]");
+    if (rr) { sendReport(rr.dataset.rr); return; }
+    if (t.closest("[data-rx]")) { rep = null; render(); return; }
+    const rb = t.closest("[data-rblock]");
+    if (rb) { rep = null; setBlock(rb.dataset.rblock, true); return; }
+    const bk = t.closest("[data-block]");
+    if (bk) { if (confirm(`${bk.dataset.block} bloklansinmi? Xabarlari va takliflari sizga kelmaydi.`)) setBlock(bk.dataset.block, true); return; }
+    const ub = t.closest("[data-unblock]");
+    if (ub) { setBlock(ub.dataset.unblock, false); return; }
+    const rd = t.closest("[data-rdone]");
+    if (rd) {
+      const id = Number(rd.dataset.rdone), c = sb(); rd.disabled = true;
+      if (c) c.rpc("chat_report_done", { p_id: id }).then(({ error }) => { if (error) { rd.disabled = false; api.toast("Saqlanmadi: " + error.message, "bad"); } else { reports = reports.filter((x) => x.id !== id); render(); } });
+      return;
+    }
     const q = t.closest("[data-q]");
     if (q) { send(q.dataset.q); return; }
     const dm = t.closest("[data-dm]");

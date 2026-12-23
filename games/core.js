@@ -122,6 +122,11 @@
 
   function onLobbyMsg(m) {
     if (!m) return;
+    // Chatda bloklangan odamning taklif va xabarlari yetib kelmaydi
+    if (m.from && m.toCid && m.toCid === session.cid && window.SofiChatBlocked && window.SofiChatBlocked(m.from)) {
+      if (m.t === "invite") lobby.send({ t: "reply", id: m.id, toCid: m.fromCid, accept: false });
+      return;
+    }
     listeners.msg.forEach((fn) => { try { fn(m); } catch (e) { console.error(e); } });
     if (!session.name) return;
     if (m.t === "invite" && m.toCid === session.cid) receiveInvite(m);

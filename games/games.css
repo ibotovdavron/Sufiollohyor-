@@ -328,6 +328,10 @@ body.g-playing .bottom-nav { display: none; }
 
 /* Chat */
 .ch-fab { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 1050; width: 58px; height: 58px; border-radius: 50%; border: 0; font-size: 26px; background: linear-gradient(135deg, hsl(calc(var(--th) + 3deg) calc(100% * var(--ts)) calc(var(--tl0) + var(--tlk) * 48% + var(--tab))), #0ea5e9); box-shadow: 0 12px 30px hsl(calc(var(--th) + 3deg) calc(100% * var(--ts)) calc(var(--tl0) + var(--tlk) * 48% + var(--tab)) / 0.4); transition: transform 0.2s; }
+/* Aqlvoy robot o'ngda turadi: chat tugmasi chapda, chat ochiq payt robot yashirinadi */
+body:not(.g-playing) .ch-fab { right: auto; left: 14px; }
+body.ch-on #sofiBot { display: none; }
+@media (min-width: 761px) { body:not(.g-playing) .ch-panel { right: auto; left: 14px; } }
 .ch-fab:hover { transform: scale(1.06); }
 .ch-fab.on { transform: rotate(-10deg) scale(0.95); }
 .ch-fab b { position: absolute; top: -2px; right: -2px; min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: 11px; background: #ef4444; color: hsl(0 0% calc(var(--tl0) + var(--tlk) * 100%)); font-size: 12px; animation: gBeat 1.2s infinite; }
@@ -349,6 +353,16 @@ body.g-playing .ch-fab { bottom: 100px; right: 12px; width: 48px; height: 48px; 
 .ch-text { display: block; overflow-wrap: anywhere; line-height: 1.45; }
 .ch-meta { display: block; margin-top: 3px; font-size: 0.65rem; color: hsl(0 0% calc(var(--tl0) + var(--tlk) * 100%) / 0.6); text-align: right; }
 .ch-meta button { border: 0; background: none; padding: 0; color: #fca5a5; font-size: 0.68rem; font-weight: 800; text-decoration: underline; }
+.ch-rep, .ch-rcard { display: grid; gap: 8px; }
+.ch-rep p { margin: 4px 0 0; }
+.ch-rep q, .ch-rcard q { padding: 8px 11px; border-radius: 12px; background: hsl(0 0% calc(var(--tl0) + var(--tlk) * 100%) / 0.1); overflow-wrap: anywhere; font-size: 0.88rem; }
+.ch-rep button, .ch-rcard button, .ch-bl button { padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--white); font: inherit; font-size: 0.88rem; font-weight: 700; text-align: left; }
+.ch-rep button.x { text-align: center; color: var(--muted); }
+.ch-rcard { padding: 12px; border-radius: 14px; border: 1px solid var(--line); gap: 5px; }
+.ch-rcard small { color: var(--muted); }
+.ch-bl { display: grid; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ch-bl div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ch-bl button { padding: 7px 10px; font-size: 0.78rem; }
 .ch-pin { position: sticky; top: -10px; z-index: 1; margin: -10px -12px 4px; padding: 8px 12px; background: rgba(245, 158, 11, 0.22); border-bottom: 1px solid #f59e0b; font-size: 0.85rem; }
 .ch-quick { display: flex; gap: 6px; overflow-x: auto; padding: 6px 10px 0; scrollbar-width: none; }
 .ch-quick::-webkit-scrollbar { display: none; }
@@ -368,7 +382,7 @@ body.g-playing .ch-fab { bottom: 100px; right: 12px; width: 48px; height: 48px; 
 .ch-pn { flex: 1; min-width: 0; }
 .ch-pn b { display: block; font-size: 0.88rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ch-pn small { color: var(--muted); font-size: 0.72rem; }
-.ch-person button { width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line); background: transparent; font-size: 16px; }
+.ch-person button { flex: none; width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line); background: transparent; font-size: 16px; }
 @media (max-width: 560px) {
   .ch-panel { right: 8px; left: 8px; width: auto; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); height: min(70vh, calc(100vh - 140px)); }
   .ch-fab { right: 12px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
