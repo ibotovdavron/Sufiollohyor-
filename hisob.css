@@ -106,6 +106,9 @@ select.hs-in { appearance: auto; }
 .kw-old em { font-style: normal; font-size: 26px; }
 .kw-old span { flex: 1; display: grid; gap: 2px; } .kw-old b { font-size: 15px; } .kw-old small { color: var(--muted); font-size: 12.5px; }
 .kw-old i { font-style: normal; font-size: 26px; color: var(--muted); }
+.kw-test { margin-top: 14px; color: var(--muted); font-size: 13px; }
+.kw-test summary { cursor: pointer; padding: 8px; }
+.kw-test form { display: grid; gap: 8px; margin-top: 6px; }
 .kw-fine { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
 .kw-fine a { color: var(--green); }
 @media (max-width: 380px) { .kw-role small { display: none; } .kw-perks { grid-template-columns: 1fr; } }

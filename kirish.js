@@ -29,6 +29,19 @@
     if (error) { btn.disabled = false; btn.querySelector("b").textContent = "Google bilan davom etish"; err.textContent = "⚠ " + error.message; }
   }
 
+  // Sinov hisobi (Google Play tekshiruvchilari uchun): email + parol. Hisoblar faqat Supabase panelida ochiladi.
+  async function testLogin(form, err) {
+    const c = client();
+    if (!c) { err.textContent = "⚠ Internetga ulaning va qayta urinib ko‘ring"; return; }
+    const btn = form.querySelector("button");
+    btn.disabled = true; err.textContent = "";
+    let error;
+    try { ({ error } = await c.auth.signInWithPassword({ email: form.email.value.trim(), password: form.password.value })); } catch (e) { error = e; }
+    if (!error) { location.replace("hisob.html"); return; }
+    btn.disabled = false;
+    err.textContent = error.code === "invalid_credentials" || /invalid login/i.test(error.message) ? "⚠ Email yoki parol noto‘g‘ri / Wrong email or password" : "⚠ " + error.message;
+  }
+
   function render(el, opts = {}) {
     let pick = ""; try { pick = localStorage.getItem(PICK) || ""; } catch (e) { /* bo'sh */ }
     el.innerHTML = `
@@ -49,6 +62,10 @@
         <div class="kw-perks">${PERKS.map(([ic, t, d]) => `<div><em>${ic}</em><b>${t}</b><small>${d}</small></div>`).join("")}</div>
         <div class="kw-or"><span>Markaz o‘quvchisimisiz?</span></div>
         <button type="button" class="kw-old" id="kwOld"><em>🎓</em><span><b>Eski parol bilan kirish</b><small>Markaz bergan shaxsiy parolingiz</small></span><i>›</i></button>
+        <details class="kw-test"><summary>Sinov hisobi (Test account)</summary>
+          <form id="kwT"><input class="hs-in" name="email" type="email" required autocomplete="username" placeholder="Email" aria-label="Email">
+            <input class="hs-in" name="password" type="password" required autocomplete="current-password" placeholder="Parol / Password" aria-label="Parol">
+            <p class="kw-err" id="kwTe" role="alert"></p><button type="submit" class="hs-btn">Kirish / Sign in</button></form></details>
         <p class="kw-fine">Davom etish orqali <a href="maxfiylik.html">Maxfiylik siyosati</a>ga rozilik bildirasiz. Reklama yo‘q.</p>
       </section>`;
     el.querySelectorAll("[data-kr]").forEach((b) => (b.onclick = () => {
@@ -56,6 +73,7 @@
       try { localStorage.setItem(PICK, b.dataset.kr); } catch (e) { /* bo'sh */ }
     }));
     el.querySelector("#kwG").onclick = (e) => google(e.currentTarget, el.querySelector("#kwE"));
+    el.querySelector("#kwT").onsubmit = (e) => { e.preventDefault(); testLogin(e.currentTarget, el.querySelector("#kwTe")); };
     el.querySelector("#kwOld").onclick = () => opts.onOld && opts.onOld();
   }
 
