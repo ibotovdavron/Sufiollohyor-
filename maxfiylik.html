@@ -20,6 +20,14 @@
     .pp th, .pp td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(255, 255, 255, .1); vertical-align: top; }
     .pp th { color: #7af0c0; }
     .pp a { color: #7af0c0; }
+    @media (max-width: 640px) {
+      .pp table, .pp tbody, .pp tr, .pp td { display: block; }
+      .pp tr:first-child { display: none; }
+      .pp tr { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+      .pp td { padding: 3px 0; border: 0; overflow-wrap: anywhere; }
+      .pp td:first-child { font-weight: 800; color: #7af0c0; }
+      .pp td:nth-child(3) { color: #9fbfb2; }
+    }
   </style>
 </head>
 <body>
@@ -37,7 +45,7 @@
   <article class="pp">
     <span class="section-kicker">HUJJAT</span>
     <h1>🔒 Maxfiylik siyosati</h1>
-    <p class="muted">Kuchga kirgan sana: 2026-yil 4-noyabr · Yangilangan: 2026-yil 13-dekabr · Amal qiladi: sufiollohyor.uz sayti va “So‘fi Ollohyor” Android ilovasi</p>
+    <p class="muted">Kuchga kirgan sana: 2026-yil 4-noyabr · Yangilangan: 2026-yil 23-dekabr · Amal qiladi: sufiollohyor.uz sayti va “So‘fi Ollohyor” Android ilovasi</p>
 
     <div class="box">
       <p><b>Qisqacha:</b> biz faqat o‘quv markazi ishlashi uchun zarur bo‘lgan minimal ma’lumotlarni yig‘amiz. Reklama ko‘rsatmaymiz, foydalanuvchilarni kuzatuvchi (analitika) xizmatlardan foydalanmaymiz, ma’lumotlarni sotmaymiz va uchinchi shaxslarga reklama maqsadida bermaymiz. Ilova joylashuv va kontaktlarga ruxsat so‘ramaydi. Kamera va mikrofon faqat siz tegishli tugmani bosganingizda ishlatiladi (8-bo‘lim).</p>
@@ -50,17 +58,21 @@
     <table>
       <tr><th>Qayerda</th><th>Qanday ma’lumot</th><th>Nima uchun</th></tr>
       <tr><td>Kursga ariza va bog‘lanish shakli</td><td>F.I.Sh., telefon, Telegram (ixtiyoriy), tug‘ilgan sana yoki yosh, jins, viloyat va tuman, maktab, manzil, ota-ona ismi va telefoni, tanlangan kurs, qulay vaqt, izoh</td><td>Arizani ko‘rib chiqish va siz bilan bog‘lanish. Ariza faqat siz “Yuborish” tugmasini bosganingizda va roziligingizni belgilaganingizda yuboriladi.</td></tr>
-      <tr><td>Kirish (o‘quvchi va ustozlar)</td><td>Ro‘yxatdan tanlangan ism, sinf, parol</td><td>Shaxsingizni tasdiqlash. Parollar ochiq holda saqlanmaydi — faqat ularning shifrlangan izi (xesh) tekshiriladi.</td></tr>
+      <tr><td>Google orqali kirish (hisob)</td><td>Google hisobingizdagi email, ism va profil rasmi. O‘zingiz to‘ldiradigan ma’lumotlar: rol (o‘quvchi, ustoz yoki ota-ona), ism, sinf; ustozlar uchun fan, ish joyi va tajriba</td><td>Hisob ochish, sizni tanish va rolingizga mos bo‘limlarni ko‘rsatish. Google parolingiz bizga berilmaydi. Ustoz o‘z sinfidagi o‘quvchining, ota-ona esa bog‘langan farzandining ismi va rasmini ko‘radi; ustozlik so‘rovini administrator ko‘rib chiqadi.</td></tr>
+      <tr><td>Sinflar va vazifalar</td><td>Qaysi sinfga qo‘shilganingiz, bajarilgan vazifalar, yulduzlar, ota-ona va farzand hisoblarining bog‘lanishi</td><td>Ustoz vazifa berishi, ota-ona farzandining vazifalarini ko‘rishi uchun.</td></tr>
+      <tr><td>Markaz ro‘yxati orqali kirish (o‘quvchi va ustozlar)</td><td>Ro‘yxatdan tanlangan ism, sinf, parol</td><td>Shaxsingizni tasdiqlash. Parollar ochiq holda saqlanmaydi — faqat ularning shifrlangan izi (xesh) tekshiriladi.</td></tr>
       <tr><td>Bilim o‘yinlari</td><td>Ism, sinf, yulduzlar, reyting (shaxmat, shashka), ferma va qurilgan uy holati, “yoqdi” belgilari</td><td>O‘yin natijalari va reytinglarni ko‘rsatish. Bu ma’lumotlar sayt ichida boshqa o‘quvchilarga ko‘rinadi (masalan, reyting jadvalida yoki “mehmonga borish” bo‘limida).</td></tr>
-      <tr><td>O‘yinlardagi chat</td><td>Xabar matni va ism</td><td>Ayni paytda onlayn bo‘lganlar bilan yozishish. Xabarlar serverimizda saqlanmaydi; ular faqat qurilmangiz brauzerida vaqtincha turadi. Ustozlar chatni kuzatib boradi.</td></tr>
+      <tr><td>O‘yinlardagi chat</td><td>Xabar matni va ism</td><td>Ayni paytda onlayn bo‘lganlar bilan yozishish. Xabarlar serverimizda saqlanmaydi; ular faqat qurilmangiz brauzerida vaqtincha turadi. Ustozlar chatni, jumladan shaxsiy xabarlarni ham kuzatib boradi.</td></tr>
+      <tr><td>Chatdagi shikoyat va bloklash</td><td>Shikoyat yuborsangiz: sizning va shikoyat qilingan odamning ismi, o‘sha xabar matni, sababi va vaqti. Bloklanganlar ro‘yxati faqat qurilmangizda turadi</td><td>Tartibni saqlash va bolalarni himoya qilish. Shikoyatlar serverda saqlanadi, ularni faqat administrator va tasdiqlangan ustozlar ko‘radi.</td></tr>
+      <tr><td>Musobaqa va turnirlar</td><td>Ism, sinf, natija va ball. Markaz o‘quvchisi bo‘lmaganlar ham ism va sinfini yozib qatnashishi mumkin</td><td>Ishtirokchilar ro‘yxati va natijalarni e’lon qilish. Ular saytda hammaga ko‘rinadi.</td></tr>
       <tr><td>Qurilmangiz xotirasi</td><td>Tajribalar va kashfiyotlar (kimyo laboratoriyasi), sozlamalar (masalan, ovoz yoqilgan/o‘chirilgan), oflayn ishlash uchun sahifalar nusxasi</td><td>Ilova qulay ishlashi uchun. Bu ma’lumotlar faqat qurilmangizda turadi.</td></tr>
     </table>
-    <p><b>“Mehmon” rejimi:</b> markaz o‘quvchisi bo‘lmaganlar faqat ixtiyoriy laqab bilan o‘ynaydi; ularning natijalari serverga yozilmaydi.</p>
     <p><b>To‘lovlar:</b> ilovada bank kartasi yoki to‘lov ma’lumotlari so‘ralmaydi. Kurs to‘lovlari hisobini faqat markaz ma’muriyati yuritadi.</p>
 
     <h2>3. Ma’lumotlar qayerda saqlanadi</h2>
     <ul>
-      <li><b>Supabase</b> — markaz ma’lumotlar bazasi (arizalar, o‘yin natijalari, reytinglar). Ma’lumotlar himoyalangan ulanish (HTTPS) orqali uzatiladi va kirish qoidalari bilan cheklangan.</li>
+      <li><b>Supabase</b> — markaz ma’lumotlar bazasi (hisoblar, arizalar, sinf va vazifalar, o‘yin natijalari, reytinglar, chat shikoyatlari). Ma’lumotlar himoyalangan ulanish (HTTPS) orqali uzatiladi va kirish qoidalari bilan cheklangan.</li>
+      <li><b>Google</b> — hisobga kirish xizmati. Google orqali kirsangiz, Google’ning o‘z maxfiylik qoidalari ham amal qiladi.</li>
       <li><b>GitHub Pages</b> — sayt sahifalari joylashgan xosting.</li>
       <li><b>Telegram / Instagram</b> — sayt faqat havola beradi. Ularni ochsangiz, o‘sha xizmatlarning o‘z maxfiylik qoidalari amal qiladi.</li>
       <li>Sahifalarni yuklash uchun ochiq kutubxonalar (masalan, jsDelivr) ishlatilishi mumkin; ular sahifa so‘rovini (IP manzil) ko‘rishi mumkin, lekin shaxsiy ma’lumotlaringizni olmaydi.</li>
@@ -76,16 +88,16 @@
     </ul>
 
     <h2>5. Saqlash muddati</h2>
-    <p>Arizalar ko‘rib chiqilgandan keyin markaz faoliyati uchun zarur bo‘lgan muddatgacha, o‘yin natijalari esa o‘quv yili davomida saqlanadi. O‘quvchi markazni tark etsa yoki so‘rov yuborsa, uning ma’lumotlari o‘chiriladi.</p>
+    <p>Arizalar ko‘rib chiqilgandan keyin markaz faoliyati uchun zarur bo‘lgan muddatgacha, o‘yin natijalari esa o‘quv yili davomida saqlanadi. Hisob ma’lumotlari hisob o‘chirilgunicha, chat shikoyatlari esa ularni ko‘rib chiqish uchun zarur muddatgacha saqlanadi. O‘quvchi markazni tark etsa yoki so‘rov yuborsa, uning ma’lumotlari o‘chiriladi.</p>
 
-    <h2>6. Sizning huquqlaringiz</h2>
+    <h2 id="ochirish">6. Sizning huquqlaringiz va hisobni o‘chirish</h2>
     <p>Siz (yoki farzandingiz nomidan ota-ona) istalgan vaqtda quyidagilarni so‘rashingiz mumkin:</p>
     <ul>
       <li>qanday ma’lumotlaringiz saqlanayotganini bilish;</li>
       <li>noto‘g‘ri ma’lumotni tuzatish;</li>
-      <li>ma’lumotlaringizni, jumladan o‘yin natijalari va reytingni, butunlay o‘chirish.</li>
+      <li>hisobingizni (email, ism, rasm) va unga bog‘liq ma’lumotlarni, jumladan o‘yin natijalari va reytingni, butunlay o‘chirish.</li>
     </ul>
-    <p>Buning uchun <a href="tel:+998990616472">+998 99 061 64 72</a> raqamiga qo‘ng‘iroq qiling yoki Telegram orqali yozing. So‘rovlar 7 ish kuni ichida bajariladi. Qurilmangizdagi ma’lumotlarni brauzer yoki ilova sozlamalaridan “ma’lumotlarni tozalash” orqali o‘zingiz o‘chirishingiz mumkin.</p>
+    <p>Buning uchun <a href="tel:+998990616472">+998 99 061 64 72</a> raqamiga qo‘ng‘iroq qiling yoki <a href="https://t.me/sufi_ollohyor_uquv_markaz">Telegram</a> orqali yozing: ismingiz va hisobingiz emailini ayting. So‘rovlar 7 ish kuni ichida bajariladi. Qurilmangizdagi ma’lumotlarni brauzer yoki ilova sozlamalaridan “ma’lumotlarni tozalash” orqali o‘zingiz o‘chirishingiz mumkin.</p>
 
     <h2>7. Xavfsizlik</h2>
     <p>Ma’lumotlar faqat himoyalangan HTTPS ulanishi orqali uzatiladi. Parollar shifrlangan ko‘rinishda tekshiriladi. Ma’lumotlar bazasiga yozish maxsus himoyalangan funksiyalar orqali amalga oshiriladi.</p>

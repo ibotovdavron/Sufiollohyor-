@@ -39,21 +39,24 @@ Login va parollar faqat Play Console’da saqlanadi, bu yerga yozilmaydi.
 **Is all of the user data collected by your app encrypted in transit?** → **Yes** (HTTPS)
 
 **Do you provide a way for users to request that their data is deleted?** → **Yes**
-(telefon/Telegram orqali — maxfiylik siyosatining 6-bo‘limi)
+(telefon/Telegram orqali). Hisobni o‘chirish havolasi: `https://sufiollohyor.uz/maxfiylik.html#ochirish`
 
 | Ma’lumot turi (Play nomi) | Yig‘iladimi | Ulashiladimi | Majburiymi | Maqsad |
 |---|---|---|---|---|
-| Personal info → **Name** | Ha | Yo‘q | Ixtiyoriy | App functionality, Account management |
+| Personal info → **Name** | Ha | Yo‘q | Majburiy (hisob uchun) | App functionality, Account management |
+| Personal info → **Email address** (Google orqali kirish) | Ha | Yo‘q | Majburiy (hisob uchun) | App functionality, Account management |
+| Personal info → **User IDs** (hisob raqami) | Ha | Yo‘q | Majburiy (hisob uchun) | App functionality, Account management |
 | Personal info → **Phone number** | Ha (ariza shaklida) | Yo‘q | Ixtiyoriy | App functionality (bog‘lanish uchun) |
 | Personal info → **Other info** (sinf, maktab, tug‘ilgan sana, manzil, ota-ona ismi) | Ha (ariza shaklida) | Yo‘q | Ixtiyoriy | App functionality |
 | App activity → **Other user-generated content** (o‘yin natijalari, ferma, qurilgan uy) | Ha | Yo‘q | Ixtiyoriy | App functionality |
-| Messages → **Other in-app messages** (chat) | Yo‘q — serverda saqlanmaydi | — | — | — |
-| Location, Financial info, Photos, Contacts, Device IDs | **Yo‘q** | — | — | — |
+| Messages → **Other in-app messages** (shikoyat qilingan chat xabari) | Ha — faqat shikoyat yuborilganda | Yo‘q | Ixtiyoriy | App functionality, Fraud prevention, security |
+| Photos → **Photos** (Google profil rasmi havolasi) | Ha | Yo‘q | Ixtiyoriy | Account management |
+| Location, Financial info, Contacts, Device IDs | **Yo‘q** | — | — | — |
 
 “Ulashiladimi” — **Yo‘q**: ma’lumotlar uchinchi shaxslarga berilmaydi (Supabase faqat saqlovchi xizmat — Google qoidasida bu “sharing” hisoblanmaydi).
 
 ### Kamera va mikrofon (2026-dekabrdan)
-- **Photos and videos / Audio** — **Collected: No.** Sabab: imtihon nazorati va AR'da kamera tasviri faqat telefonda qayta ishlanadi, hech qayerga yuborilmaydi (Google qoidasi bo‘yicha bu “collection” emas).
+- **Kamera va ovoz (Videos / Audio)** — **Collected: No.** Sabab: imtihon nazorati va AR'da kamera tasviri faqat telefonda qayta ishlanadi, hech qayerga yuborilmaydi (Google qoidasi bo‘yicha bu “collection” emas).
 - Onlayn doskadagi “Efir” — ustozning kamera va ovozi WebRTC orqali qurilmadan qurilmaga, shifrlangan holda (DTLS-SRTP) o‘tadi, serverda saqlanmaydi. Google qoidasida uchdan-uchga shifrlangan uzatish ham “collection” hisoblanmaydi.
 - Maxfiylik siyosatida 8-bo‘lim (Kamera va mikrofon) qo‘shildi.
 
