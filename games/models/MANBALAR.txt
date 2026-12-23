@@ -5,12 +5,6 @@ Ferma o‘yinidagi 3D modellar
               Ikki marta silliqlangan (Loop subdivision) va ixcham binar shaklga aylantirilgan.
 - sheep.bin — “Farm Animals Pack” (Quaternius), litsenziya: CC0 1.0. Silliqlangan, junga bo‘rtiqlar qo‘shilgan.
 
-Snayper jangi o‘yinidagi modellar
-- robot.glb — “RobotExpressive”, muallif: Tomás Laulhé (Quaternius), litsenziya: CC0 1.0 (jamoat mulki).
-              Don McCurdy tomonidan glTF ga o‘girilgan (three.js misollaridan). Jamoa ranglari o‘yinda beriladi.
-- Snayper miltiq, uylar, panalar, daraxtlar — o‘yin kodida (games/snayper-world.js) chizilgan, tashqi fayl yo‘q.
-- lib/GLTFLoader.js, lib/SkeletonUtils.js — three.js r149 (MIT litsenziya), global THREE uchun moslangan.
-
 Bilim labirinti — darvoza qo'riqchilari
 - olov.bin (Fire_Creature), arvoh.bin (Ghost), maxluq.bin + maxluq.jpg (Monster) — markaz direktori yuborgan 3D modellar,
   ixcham binar shaklga (LBM1) o'girilgan. Harakat (suzish, hilpirash, olov, nafas) o'yin kodida.
@@ -20,20 +14,6 @@ Tovushlar (games/sounds) — Mixkit (mixkit.co), "Mixkit Sound Effects Free Lice
 - nafas.mp3    — "Male sleep breathe" (2236)
 - qichqiriq.mp3 — "Male falling scream" (392)
 
-Snayper jangi — personajlar va qurol (markaz direktori yuborgan modellar)
-- soldier.bin/.jpg (Soldier) — qizil jamoa, lawman.bin/.jpg (Lawman) — ko'k jamoa, launcher.bin/.jpg (Launcher) — qurol.
-  Ixcham LBM1 shaklga o'girilgan, teksturalar 1024 px. Yurish (oyoq/qo'l tebranishi), yiqilish — o'yin kodida.
-
 Bilim labirinti — yangi qo'riqchilar (markaz direktori yuborgan, teksturali)
 - olov2.bin/.jpg (Fire Creature) — oddiy darvoza, ruh.bin/.jpg (Feathered Spirit) — qo'rqinchli darvoza,
   ayiq.bin/.jpg (IceBearCreature) — oddiy darvoza. Harakat (qanot qoqish, olov lipillashi, nafas) shaderda.
-
-OVCHI o'yini:
-- guns/revolver.glb, shotgun.glb, assault-rifle.glb, sniper-rifle.glb — "Ultimate Guns Pack" (Quaternius), CC0 1.0 — https://quaternius.com
-- animals/Wolf.glb, Horse.glb, Horse_White.glb, Bull.glb, Deer.glb, Stag.glb — "Ultimate Animated Animals" (Quaternius), CC0 1.0 — https://quaternius.com
-  (bizon — Bull modeli to'q jigarrangga bo'yalgan; jayron — Deer; bug'u — Stag). Ayiq va yovvoyi cho'chqa — kod bilan yasalgan.
-- ovchi-relief.js — qishloq atrofining haqiqiy relyefi: AWS Terrain Tiles (Terrarium, SRTM asosida, ochiq ma'lumot) —
-  https://registry.opendata.aws/terrain-tiles/ ; o'yinda 1:2 masshtabda.
-- ovchi-village.js, img/ovchi-roads.png — qishloq ko'chalari, uylar joylashuvi, tom ranglari va umumlashtirilgan yer ranglari
-  markaz direktori yuborgan xarita skrinshotidan avtomatik olingan (sun'iy yo'ldosh tasviri: Google Maps / Imagery © Google).
-- ovchi-far.js — ufqdagi tog'lar: qishloq atrofidagi ±12 km hudud relyefi, AWS Terrain Tiles (SRTM, ochiq ma'lumot).

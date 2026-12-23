@@ -8,25 +8,19 @@
 ## 2. Ads — “Does your app contain ads?”
 **No** — ilovada reklama yo‘q.
 
-## 3. App access — “Is any functionality restricted?”
-**All or some functionality is restricted** → *Add instructions*:
-```
-Most features are open. To try the games without an account, open
-Games (O‘yinlar) → any game → "Mehmon sifatida o‘ynash" (Play as guest)
-and type any nickname. Student and teacher accounts are created by the
-learning center administration.
-```
+## 3. App access (Учетные данные)
+**Да** — ikkita sinov hisobi (o‘quvchi va o‘qituvchi): `hisob.html` pastidagi “Sinov hisobi (Test account)”.
+Login va parollar faqat Play Console’da saqlanadi, bu yerga yozilmaydi.
 
 ## 4. Content rating (IARC so‘rovnomasi)
-- Category: **Reference, News, or Educational**
-- Violence: **Yes**
-  - Snayper jangi: robotlar lazer bilan “o‘chadi” — **fantasy/cartoon violence**
-  - **Ovchi 3D:** realistik ko‘rinishdagi hayvonlarni miltiq bilan ovlash (qon yo‘q, odamlarga qarshi emas) — so‘rovnomada **"realistic violence towards animals / hunting"** savoliga **Yes** deb halol javob bering
-- Fear / sexual content / profanity / drugs / gambling: **No**
-- **Users can interact or exchange information?** — **Yes** (o‘yinlar ichidagi chat va onlayn o‘yinlar)
-- Shares user location: **No**
-- Digital purchases: **No**
-- Kutilgan natija: Ovchi o‘yini sababli **12+ (PEGI 12 / Teen)** chiqishi mumkin; chat sababli “Users Interact” belgisi qo‘shiladi. Agar reyting past (7+) bo‘lishi muhim bo‘lsa, Ovchi o‘yinini ilovada yashirish mumkin — menga ayting.
+- Category: **All other app types**
+- Snayper va Ovchi o‘yinlari 2026-yil 23-dekabrda saytdan olib tashlangan. Qaytarilsa, avval shu so‘rovnoma yangilanadi.
+- Violence: o‘yinlarda ko‘rsatilmaydi; tarix darslarida urushlar **matnda eslatiladi**
+- Fear: **Yes** — Bilim labirinti: quvadigan arvohlar, qo‘rqinchli darvozalar
+- Sexual content / profanity / gambling / crude humor: **No**
+- Controlled substances: **Yes** — biologiya darslarida chekish, alkogol va giyohvandlikning zarari haqida
+- Users can interact: **Yes** (chat va onlayn o‘yinlar)
+- Shares user location: **No** · Digital purchases: **No**
 
 ## 5. Target audience and content
 - Maqsadli yosh guruhlari: **9–12**, **13–15**, **16–17**, **18+** (o‘quvchilar, ota-onalar, ustozlar)

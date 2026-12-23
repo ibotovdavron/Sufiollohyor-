@@ -37,7 +37,7 @@ So‘fi Ollohyor o‘quv markazining rasmiy ilovasi — o‘quvchilar, ota-onala
 • Sirli quti, Bilimlar poygasi, Bilmasvoyga o‘rgat, Matematika Master marafoni
 • Zakovat — jamoaviy intellektual o‘yin (elektron doskada ham)
 • Shaxmat 3D va Shashka — do‘st yoki bot bilan, Elo reyting
-• Mening fermam 3D, Arxitektor 3D (AR bilan), Bilim labirinti 3D, Ovchi 3D, Snayper jangi
+• Mening fermam 3D, Arxitektor 3D (AR bilan), Bilim labirinti 3D
 • Har bir o‘yinda savollar sinf mavzulariga mos
 
 ⚗️ KIMYO LABORATORIYASI
