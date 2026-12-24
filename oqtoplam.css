@@ -112,7 +112,8 @@
 .oq-strip-opts b { color: var(--green); margin-right: 4px; }
 .oq-strip-opts .ok b, .oq-strip-opts .ok { color: #22c55e; }
 .oq-board:fullscreen .oq-bar, .oq-board.fs .oq-bar { position: static; }
-.oq-board:fullscreen .oq-canvas-wrap, .oq-board.fs .oq-canvas-wrap { flex: 1; height: auto; min-height: 0; }
+.oq-board:fullscreen .oq-stage, .oq-board.fs .oq-stage { flex: 1; min-height: 0; }
+.oq-board:fullscreen .oq-canvas-wrap, .oq-board.fs .oq-canvas-wrap { height: auto; min-height: 0; }
 
 @media (max-width: 1100px) { .oq-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
@@ -180,3 +181,25 @@
   .oq-shp-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .oq-shp em { font-size: 10.5px; }
 }
+
+/* ---------- Cheksiz doska: yonidagi surish dastagi ---------- */
+.oq-stage { display: flex; align-items: stretch; }
+.oq-stage .oq-canvas-wrap { flex: 1; min-width: 0; overflow: hidden; }
+.oq-rail { flex: none; width: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px 0; overflow: hidden;
+  background: var(--panel); border-left: 1px solid var(--line); user-select: none; -webkit-user-select: none; }
+.oq-mv { flex: none; width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border-radius: 12px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .05); color: var(--white); cursor: pointer; touch-action: none; -webkit-touch-callout: none; }
+.oq-mv svg { pointer-events: none; }
+.oq-mv:hover { background: rgba(255, 255, 255, .12); }
+.oq-mv:active { border-color: var(--green); color: var(--green); }
+.oq-mv.dim { opacity: .4; }
+.oq-lever { flex: 0 1 170px; min-height: 84px; width: 46px; display: grid; place-items: center; padding: 0; border-radius: 23px; border: 1px solid var(--line);
+  background: var(--bg); cursor: grab; touch-action: none; }
+.oq-lever i { display: block; width: 36px; height: 50px; border-radius: 18px; pointer-events: none; transition: transform .18s ease-out;
+  background: repeating-linear-gradient(transparent 0 5px, rgba(2, 20, 13, .55) 5px 7px) center / 16px 19px no-repeat, var(--green); }
+.oq-lever.on { cursor: grabbing; border-color: var(--green); }
+.oq-lever.on i { transition: none; }
+.oq-page { flex: none; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.oq-mv:focus-visible, .oq-lever:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+@media (max-width: 560px) { .oq-rail { width: 50px; } .oq-mv, .oq-lever { width: 42px; } .oq-mv { height: 42px; } }
+@media (max-height: 520px) { .oq-board:fullscreen [data-mv="top"], .oq-board.fs [data-mv="top"], .oq-board:fullscreen .oq-page, .oq-board.fs .oq-page { display: none; } .oq-rail { gap: 5px; padding: 4px 0; } .oq-mv { height: 36px; } .oq-lever { min-height: 60px; } .oq-lever i { height: 32px; } }

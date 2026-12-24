@@ -213,8 +213,8 @@
   const COLORS = ["#ffffff", "#111827", "#facc15", "#ef4444", "#38bdf8", "#22c55e", "#f97316", "#a855f7"];
   const SIZES = [2, 4, 7, 12];
   const T = { tool: "pen", color: "#ffffff", size: 4, bgMode: store.get("oq_bg", "dark"), shape: store.get("oq_shape", "cube") };
-  const boards = new Map();                       // misol -> { objs, redo, extra }
-  let B = { objs: [], redo: [], extra: 0 };
+  const boards = new Map();                       // misol -> { objs, redo, y }
+  let B = { objs: [], redo: [], y: 0 };           // y — doska qancha pastga surilgani (birlikda)
   let W = 0, H = 0, DPR = 1, cur = null;
   const U = () => W / 1000;                        // 1 doska birligi = W/1000 piksel
   const light = () => ["white", "grid", "lines"].includes(T.bgMode);
@@ -242,11 +242,12 @@
   $("oqSizes").innerHTML = SIZES.map((s) => `<button type="button" class="oq-s" data-s="${s}" title="Qalinlik ${s}"><i style="width:${s + 3}px;height:${s + 3}px"></i></button>`).join("");
   function setColor(c) { T.color = c; $("oqColors").querySelectorAll(".oq-c").forEach((b) => b.classList.toggle("on", b.dataset.c === c)); }
   function setSize(s) { T.size = s; $("oqSizes").querySelectorAll(".oq-s").forEach((b) => b.classList.toggle("on", +b.dataset.s === s)); }
-  function setTool(t) { T.tool = t; $("oqBar").querySelectorAll("[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === t)); wrap.style.cursor = t === "text" ? "text" : "crosshair"; }
+  function setTool(t) { T.tool = t; $("oqBar").querySelectorAll("[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === t)); wrap.style.cursor = t === "text" ? "text" : t === "hand" ? "grab" : "crosshair"; }
   function setBg(m) {
-    T.bgMode = m; wrap.dataset.bg = m; $("oqBg").value = m; store.set("oq_bg", m);
+    T.bgMode = m; wrap.dataset.bg = m; wrap.style.backgroundPositionY = light() ? -(B.y * U()) + "px" : ""; $("oqBg").value = m; store.set("oq_bg", m);
     if (light() && T.color === "#ffffff") setColor("#111827");
     if (!light() && T.color === "#111827") setColor("#ffffff");
+    if (W) rebuild();
   }
   $("oqColors").addEventListener("click", (e) => { const b = e.target.closest(".oq-c"); if (b) { setColor(b.dataset.c); if (T.tool === "erase") setTool("pen"); } });
   $("oqSizes").addEventListener("click", (e) => { const b = e.target.closest(".oq-s"); if (b) setSize(+b.dataset.s); });
@@ -258,14 +259,13 @@
     if (b.dataset.tool) setTool(b.dataset.tool);
     if (a === "undo") undo();
     if (a === "redo") redo();
-    if (a === "clear" && B.objs.length && confirm("Doskani butunlay tozalaymizmi?")) { B.redo = B.objs.slice().reverse(); B.objs = []; rebuild(); }
-    if (a === "grow") { B.extra += 420; sizeWrap(); }
+    if (a === "clear" && B.objs.length && confirm("Doskani butunlay tozalaymizmi?")) { B.redo = B.objs.slice().reverse(); B.objs = []; stopMove(); setY(0); rebuild(); }
     if (a === "save") savePng();
     if (a === "full") toggleFull();
   });
 
   /* o‘lcham */
-  function sizeWrap() { wrap.style.height = isFull() ? "" : `calc(72vh + ${B.extra}px)`; resize(); }
+  function sizeWrap() { resize(); }
   function resize() {
     const r = wrap.getBoundingClientRect();
     DPR = Math.min(2.5, window.devicePixelRatio || 1);
@@ -276,11 +276,13 @@
   new ResizeObserver(() => { const r = wrap.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) resize(); }).observe(wrap);
 
   /* chizish */
-  function drawObj(c, o) {
+  function drawObj(c, o, k = DPR, y = B.y) {
     const u = U();
-    c.save(); c.scale(DPR, DPR);
+    c.save(); c.scale(k, k); c.translate(0, -y * u);
     c.lineCap = "round"; c.lineJoin = "round";
-    c.strokeStyle = o.c; c.fillStyle = o.c; c.lineWidth = o.w * u;
+    // oq qalam yorug‘ fonda, qora qalam qorong‘i fonda ko‘rinmay qolmasin
+    const col = light() ? (o.c === "#ffffff" ? "#111827" : o.c) : (o.c === "#111827" ? "#ffffff" : o.c);
+    c.strokeStyle = col; c.fillStyle = col; c.lineWidth = o.w * u;
     if (o.t === "erase") { c.globalCompositeOperation = "destination-out"; c.strokeStyle = "#000"; }
     if (o.t === "marker") c.globalAlpha = 0.35;
     if (o.t === "pen" || o.t === "erase" || o.t === "marker") {
@@ -320,25 +322,119 @@
     }
     c.restore();
   }
-  function rebuild() { bg.clearRect(0, 0, base.width, base.height); B.objs.forEach((o) => drawObj(bg, o)); show(); }
+  /* yozuvning eng yuqori va eng pastki nuqtasi */
+  function span(o) {
+    if (o.sp) return o.sp;
+    let a, b;
+    if (o.p) { a = Infinity; b = -Infinity; for (const q of o.p) { if (q[1] < a) a = q[1]; if (q[1] > b) b = q[1]; } }
+    else if (o.t === "text") { a = o.y; b = o.y + String(o.v).split("\n").length * o.s * 1.25; }
+    else { a = Math.min(o.a[1], o.b[1]); b = Math.max(o.a[1], o.b[1]); }
+    const m = o.w * 2 + 30;
+    return (o.sp = [a - m, b + m]);
+  }
+  const viewH = () => H / U();
+  function rebuild() {
+    const y0 = B.y, y1 = B.y + viewH();
+    bg.clearRect(0, 0, base.width, base.height);
+    B.objs.forEach((o) => { const q = span(o); if (q[1] >= y0 && q[0] <= y1) drawObj(bg, o); });
+    wrap.style.backgroundPositionY = light() ? -(B.y * U()) + "px" : "";
+    railState(); show();
+  }
   function show() { g.clearRect(0, 0, cv.width, cv.height); g.drawImage(base, 0, 0); if (cur) drawObj(g, cur); }
   function commit(o) { B.objs.push(o); B.redo = []; drawObj(bg, o); show(); }
-  function undo() { if (!B.objs.length) return; B.redo.push(B.objs.pop()); rebuild(); }
-  function redo() { if (!B.redo.length) return; B.objs.push(B.redo.pop()); rebuild(); }
+  function undo() { if (!B.objs.length) return; const o = B.objs.pop(); B.redo.push(o); reveal(o); rebuild(); }
+  function redo() { if (!B.redo.length) return; const o = B.redo.pop(); B.objs.push(o); reveal(o); rebuild(); }
 
-  const pt = (e) => { const r = cv.getBoundingClientRect(), u = U(); return [+((e.clientX - r.left) / u).toFixed(1), +((e.clientY - r.top) / u).toFixed(1)]; };
-  let activeId = null;
+  /* ---------- cheksiz doska: pastga va tepaga surish ---------- */
+  const rail = $("oqRail"), lever = $("oqLever"), knob = lever.firstElementChild;
+  let vel = 0, target = null, raf = 0, last = 0;
+  function setY(y) { B.y = Math.max(0, y); }
+  function railState() {
+    const top = B.y < 0.5;
+    rail.querySelectorAll('[data-mv="top"], [data-mv="up"]').forEach((b) => b.classList.toggle("dim", top));
+    const n = Math.floor(B.y / viewH() + 0.5) + 1;
+    $("oqPage").textContent = n + "-bet";
+  }
+  function stopMove() { vel = 0; target = null; }
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (vel) setY(B.y + vel * dt / U());
+    else if (target !== null) {
+      const d = target - B.y;
+      if (Math.abs(d) * U() < 0.7) { setY(target); target = null; } else setY(B.y + d * Math.min(1, dt * 14));
+    }
+    rebuild();
+    raf = vel || target !== null ? requestAnimationFrame(tick) : 0;
+  }
+  function run() { finishText(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  function moveTo(y) {
+    y = Math.max(0, y); vel = 0;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { finishText(); target = null; setY(y); rebuild(); return; }
+    target = y; run();
+  }
+  const step = (dir) => moveTo((target === null ? B.y : target) + dir * viewH() * 0.6);
+  function panBy(px) { finishText(); stopMove(); setY(B.y + px / U()); rebuild(); }
+  function reveal(o) { const [a, b] = span(o); if (b < B.y || a > B.y + viewH()) { stopMove(); setY((a + b) / 2 - viewH() / 2); } }
+
+  /* ▲ ▼: bir bosish — yarim ekrancha, bosib turish — to‘xtovsiz */
+  rail.querySelectorAll('[data-mv="up"], [data-mv="down"]').forEach((b) => {
+    const dir = b.dataset.mv === "up" ? -1 : 1;
+    let tm = 0, held = false;
+    b.addEventListener("pointerdown", (e) => {
+      if (e.button > 0) return;
+      b.setPointerCapture(e.pointerId); held = false; clearTimeout(tm);
+      tm = setTimeout(() => { held = true; target = null; vel = dir * 700; run(); }, 300);
+    });
+    const end = () => { clearTimeout(tm); if (held) stopMove(); };
+    b.addEventListener("pointerup", end); b.addEventListener("pointercancel", end); b.addEventListener("lostpointercapture", end);
+    b.addEventListener("click", () => { if (held) { held = false; return; } step(dir); });
+    b.addEventListener("contextmenu", (e) => e.preventDefault());
+  });
+  rail.querySelector('[data-mv="top"]').addEventListener("click", () => moveTo(0));
+
+  /* dastak: qancha ko‘p tortilsa, doska shuncha tez suriladi; qo‘yib yuborilsa o‘rtaga qaytadi */
+  let ly = null;
+  const pull = (e) => {
+    const max = Math.max(12, (lever.clientHeight - knob.offsetHeight) / 2 - 3);
+    const d = Math.max(-max, Math.min(max, e.clientY - ly));
+    knob.style.transform = `translateY(${d}px)`;
+    const k = Math.abs(d) < 4 ? 0 : Math.pow(Math.abs(d) / max, 1.5);
+    target = null; vel = Math.sign(d) * k * 1700;
+    if (vel) run();
+  };
+  lever.addEventListener("pointerdown", (e) => { if (e.button > 0) return; e.preventDefault(); lever.setPointerCapture(e.pointerId); ly = e.clientY; lever.classList.add("on"); });
+  lever.addEventListener("pointermove", (e) => { if (ly !== null) pull(e); });
+  const drop = () => { if (ly === null) return; ly = null; stopMove(); knob.style.transform = ""; lever.classList.remove("on"); };
+  lever.addEventListener("pointerup", drop); lever.addEventListener("pointercancel", drop); lever.addEventListener("lostpointercapture", drop);
+
+  /* g‘ildirak: doska to‘liq ko‘ringanda uni suradi, eng tepada yuqoriga — sahifaning o‘zini */
+  wrap.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || !e.deltaY || (e.deltaY < 0 && B.y <= 0)) return;
+    if (!isFull() && wrap.getBoundingClientRect().bottom > window.innerHeight + 4) return;
+    e.preventDefault();
+    panBy(e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? H : 1));
+  }, { passive: false });
+
+  const pt = (e) => { const r = cv.getBoundingClientRect(), u = U(); return [+((e.clientX - r.left) / u).toFixed(1), +((e.clientY - r.top) / u + B.y).toFixed(1)]; };
+  let activeId = null, startAt = 0, startTouch = false, pan = null;   // pan — qo‘l yoki ikki barmoq bilan surish
   cv.addEventListener("pointerdown", (e) => {
     if (e.button > 0) return;
     if (T.tool === "text") { e.preventDefault(); startText(e); return; }
-    if (activeId !== null) return;                 // ikkinchi barmoqni e’tiborsiz
+    if (activeId !== null) {                       // ikkinchi barmoq: darrov qo‘yilsa — surish, kech qolsa — e’tiborsiz (kaft)
+      if (cur && startTouch && e.pointerType === "touch" && performance.now() - startAt < 250) { cur = null; pan = { y: lastY }; show(); }
+      return;
+    }
+    stopMove(); startAt = performance.now(); startTouch = e.pointerType === "touch"; lastY = e.clientY;
+    if (T.tool === "hand") { e.preventDefault(); cv.setPointerCapture(e.pointerId); activeId = e.pointerId; pan = { y: e.clientY }; wrap.style.cursor = "grabbing"; return; }
     e.preventDefault(); cv.setPointerCapture(e.pointerId); activeId = e.pointerId;
     const p = pt(e), t = T.tool;
     if (t === "pen" || t === "marker" || t === "erase") cur = { t, c: T.color, w: t === "erase" ? T.size * 5 + 10 : t === "marker" ? T.size * 3 + 8 : T.size, p: [p] };
     else cur = { t, c: T.color, w: T.size, a: p, b: p, ...(t === "shape" ? { k: T.shape } : {}) };
     show();
   });
+  let lastY = 0;
   cv.addEventListener("pointermove", (e) => {
+    if (e.pointerId === activeId) { lastY = e.clientY; if (pan) { const d = pan.y - e.clientY; pan.y = e.clientY; if (d) panBy(d); return; } }
     if (!cur || e.pointerId !== activeId) return;
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
     if (cur.p) {
@@ -354,6 +450,7 @@
   function up(e) {
     if (e.pointerId !== activeId) return;
     activeId = null;
+    if (pan) { pan = null; if (T.tool === "hand") wrap.style.cursor = "grab"; return; }
     if (!cur) return;
     const o = cur; cur = null;
     if (!o.p && Math.hypot(o.b[0] - o.a[0], o.b[1] - o.a[1]) < 2) { show(); return; }
@@ -384,17 +481,22 @@
   /* har misolning o‘z doskasi */
   function saveBoard() { if (secs[S]) boards.set(itemKey(), B); }
   function loadBoard() {
-    finishText();
-    B = boards.get(itemKey()) || { objs: [], redo: [], extra: 0 };
+    finishText(); stopMove();
+    B = boards.get(itemKey()) || { objs: [], redo: [], y: 0 };
     sizeWrap();
   }
 
-  /* saqlash */
+  /* saqlash: tepadan eng pastki yozuvgacha hammasi bitta rasmda */
   function savePng() {
-    const out = document.createElement("canvas"); out.width = cv.width; out.height = cv.height;
-    const o = out.getContext("2d");
+    finishText();
+    const u = U(), end = Math.max(viewH(), ...B.objs.filter((o) => o.t !== "erase").map((o) => span(o)[1]));
+    const h = end * u, k = Math.min(DPR, 16000 / h, Math.sqrt(16e6 / (W * h)));
+    const mk = () => { const c = document.createElement("canvas"); c.width = Math.round(W * k); c.height = Math.round(h * k); return c; };
+    const ink = mk(), ic = ink.getContext("2d");
+    B.objs.forEach((q) => drawObj(ic, q, k, 0));
+    const out = mk(), o = out.getContext("2d");
     o.fillStyle = { dark: "#10161a", green: "#1d4a35" }[T.bgMode] || "#fdfdfb"; o.fillRect(0, 0, out.width, out.height);
-    o.drawImage(base, 0, 0);
+    o.drawImage(ink, 0, 0);
     const a = document.createElement("a");
     a.download = `oq-toplam-${secs[S].items[I].c}.png`; a.href = out.toDataURL("image/png"); a.click();
   }
@@ -418,12 +520,14 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "ArrowRight") { e.preventDefault(); next(); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+    else if (e.key === "PageDown" || (e.key === "ArrowDown" && (isFull() || e.target === lever))) { e.preventDefault(); step(1); }
+    else if (e.key === "PageUp" || (e.key === "ArrowUp" && (isFull() || e.target === lever))) { e.preventDefault(); step(-1); }
     else if (/^[1-6]$/.test(e.key)) choose(+e.key - 1);
     else if (e.key === "Enter") check();
     else if (e.key === "Escape" && board.classList.contains("fs")) toggleFull();
     else if (e.key.toLowerCase() === "g" && shpPop) shpOpen(shpPop.hidden);
     else {
-      const m = { p: "pen", m: "marker", e: "erase", l: "line", a: "arrow", r: "rect", o: "ellipse", t: "text" }[e.key.toLowerCase()];
+      const m = { p: "pen", m: "marker", e: "erase", l: "line", a: "arrow", r: "rect", o: "ellipse", t: "text", h: "hand" }[e.key.toLowerCase()];
       if (m) setTool(m); else if (e.key.toLowerCase() === "f") toggleFull();
     }
   });
