@@ -5,7 +5,7 @@
   const root = document.documentElement, body = document.body, D = window.CENTER_DATA || {};
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const icon = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${(window.DS_ICONS || {})[n] || ""}</svg>`;
-  const paint = (el = document) => el.querySelectorAll("[data-i]").forEach((e) => { e.outerHTML = icon(e.dataset.i, e.className); });
+  const paint = (el = document) => el.querySelectorAll("i[data-i]").forEach((e) => { e.outerHTML = icon(e.dataset.i, e.className); });
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
   // [manzil, ikonka, nom, izoh, qidiruv so'zlari]
@@ -25,6 +25,10 @@
     ["profile.html", "user", "Profil", "Hisob, yulduzlar va natijalar", "profil kirish hisob royxat"],
     ["contact.html", "phone", "Aloqa", "Telefon, Telegram va manzil", "aloqa telefon telegram manzil boglanish"]
   ];
+  // Eski sahifalarda panel alohida .ds qobiqda turadi: sahifaning o‘z uslubiga tegmaydi
+  const skin = root.classList.contains("yangi"), shell = () => { const e = document.createElement("div"); e.className = "ds"; e.style.display = "contents"; return e; };
+  let host = body; if (skin) { const a = shell(); host = shell(); body.prepend(a); body.append(host); host.first = a; }
+  const HOME = skin || store("sofi_yangi") === "1" ? "yangi.html" : "index.html";
   const here = body.dataset.page || location.pathname.split("/").pop() || "index.html";
   const cur = (u) => (u === here ? ' aria-current="page"' : "");
   const link = ([u, ic, t, s], extra = "") => `<a href="${u}"${cur(u)}${extra}><span class="ic">${icon(ic)}</span><span><b>${t}</b><small>${s}</small></span>${icon("chev")}</a>`;
@@ -34,17 +38,17 @@
   top.className = "top";
   top.innerHTML = `<div class="offline" role="status">${icon("off")} Internet yo‘q. Saqlangan sahifalar ishlayveradi.</div>
     <div class="wrap-ds top-in">
-      <a class="logo" href="index.html"><img src="assets/markaz-logo-sm.jpg" alt="" width="42" height="42"><span>So‘fi Ollohyor<small>o‘quv markazi</small></span></a>
+      <a class="logo" href="${HOME}"><img src="assets/markaz-logo-sm.jpg" alt="" width="42" height="42"><span>So‘fi Ollohyor<small>o‘quv markazi</small></span></a>
       <nav aria-label="Asosiy menyu">${[1, 2, 3, 8].map((i) => `<a href="${PAGES[i][0]}"${cur(PAGES[i][0])}>${PAGES[i][2]}</a>`).join("")}<button type="button" data-ds="more" aria-haspopup="dialog">Yana ${icon("down")}</button></nav>
-      <button type="button" class="b quiet icon" data-ds="find" aria-label="Qidirish">${icon("search")}</button>
+      <span class="top-x"></span><button type="button" class="b quiet icon" data-ds="find" aria-label="Qidirish">${icon("search")}</button>
       <button type="button" class="b quiet icon" data-ds="mode"></button>
       <a class="b icon call" href="tel:${esc(D.phone || "+998990616472")}" aria-label="Qo‘ng‘iroq qilish">${icon("phone")}<span>Bog‘lanish</span></a>
     </div>`;
   const dock = document.createElement("nav");
   dock.className = "dock"; dock.setAttribute("aria-label", "Pastki menyu");
   dock.innerHTML = [["index.html", "home", "Asosiy"], ["amaliy.html", "flask", "Darslar"], ["games.html", "game", "O‘yinlar"], ["kurslar.html", "cap", "Kurslar"]]
-    .map(([u, ic, t]) => `<a href="${u}"${cur(u)}><span>${icon(ic)}</span>${t}</a>`).join("") + `<button type="button" data-ds="more" aria-haspopup="dialog"><span>${icon("more")}</span>Yana</button>`;
-  body.prepend(top); body.append(dock);
+    .map(([u, ic, t]) => `<a href="${u === "index.html" ? HOME : u}"${cur(u)}><span>${icon(ic)}</span>${t}</a>`).join("") + `<button type="button" data-ds="more" aria-haspopup="dialog"><span>${icon("more")}</span>Yana</button>`;
+  (host.first || body).prepend(top); host.append(dock);
   const edge = () => top.classList.toggle("on", scrollY > 8);
   addEventListener("scroll", edge, { passive: true }); edge();
 
@@ -52,7 +56,7 @@
   const dark = () => root.dataset.mode === "dark";
   const modeBtn = top.querySelector('[data-ds="mode"]');
   function setMode(m, keep) {
-    root.dataset.mode = m; if (keep) store("sofi_mode", m);
+    root.dataset.mode = m; if (skin) { if (m === "dark") delete root.dataset.theme; else root.dataset.theme = "white"; } if (keep) store("sofi_mode", m);
     modeBtn.innerHTML = icon(dark() ? "sun" : "moon"); modeBtn.setAttribute("aria-label", dark() ? "Yorug‘ rejimga o‘tish" : "Tungi rejimga o‘tish");
     const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = dark() ? "#08110f" : "#f4f7f8";
   }
@@ -61,7 +65,7 @@
   // ---------- Dialog ----------
   function dialog(html, cls = "") {
     const d = document.createElement("dialog"); d.className = cls; d.innerHTML = html;
-    body.append(d); d.showModal();
+    host.append(d); d.showModal();
     d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
     d.addEventListener("close", () => d.remove());
     return d;
@@ -73,7 +77,7 @@
     d.addEventListener("close", () => res(yes));
   });
   function more() {
-    const d = dialog(`<div class="dlg"><div class="dlg-top"><h3>Barcha bo‘limlar</h3><button class="b quiet icon" data-close type="button" aria-label="Yopish">${icon("x")}</button></div><div class="links">${PAGES.slice(4).map((p) => link(p)).join("")}</div></div>`, "sheet");
+    const d = dialog(`<div class="dlg"><div class="dlg-top"><h3>Barcha bo‘limlar</h3><button class="b quiet icon" data-close type="button" aria-label="Yopish">${icon("x")}</button></div><div class="links">${PAGES.slice(4).map((p) => link(p)).join("")}${store("sofi_yangi") === "1" ? `<a href="index.html?yangi=0"><span class="ic">${icon("back")}</span><span><b>Eski ko‘rinishga qaytish</b><small>Yangi dizaynni shu qurilmada o‘chirish</small></span>${icon("chev")}</a>` : ""}</div></div>`, "sheet");
     d.setAttribute("aria-label", "Barcha bo‘limlar");
   }
 
@@ -104,7 +108,7 @@
   addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); find(); } });
 
   // ---------- Xabar ----------
-  const box = document.createElement("div"); box.className = "toasts"; box.setAttribute("role", "status"); body.append(box);
+  const box = document.createElement("div"); box.className = "toasts"; box.setAttribute("role", "status"); host.append(box);
   function toast(text, ic = "ok") {
     const t = document.createElement("div"); t.className = "toast-ds"; t.innerHTML = icon(ic) + `<span>${esc(text)}</span>`;
     box.append(t); while (box.children.length > 3) box.firstChild.remove();

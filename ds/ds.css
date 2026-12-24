@@ -162,3 +162,4 @@ html:has(.ds) { background: var(--bg); scroll-behavior: smooth; scroll-padding-t
 .offline { display: none; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; background: var(--gold-soft); color: var(--gold-text); font-size: .9rem; font-weight: 540; } .is-off .offline { display: flex; }
 
 @media (prefers-reduced-motion: reduce) { html:has(.ds) { scroll-behavior: auto; } .ds *, .ds *::before, .ds *::after, .ds ::backdrop { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+.ds .top-x { display: flex; align-items: center; gap: 8px; } .ds .top-x:empty { display: none; }
