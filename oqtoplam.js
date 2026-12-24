@@ -471,11 +471,11 @@
   }
   function finishText() {
     if (tin.hidden) return;
-    const v = tin.value.trim(); tin.hidden = true;
+    const v = tin.value.trim(); tin.hidden = true; tin.blur();
     if (v && tpos) commit({ t: "text", c: T.color, w: 1, s: tpos.s, x: tpos[0], y: tpos[1], v });
     tpos = null;
   }
-  tin.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); finishText(); } if (e.key === "Escape") { tin.hidden = true; tpos = null; } e.stopPropagation(); });
+  tin.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); finishText(); } if (e.key === "Escape") { tin.hidden = true; tpos = null; tin.blur(); } e.stopPropagation(); });
   tin.addEventListener("blur", finishText);
 
   /* har misolning o‘z doskasi */
