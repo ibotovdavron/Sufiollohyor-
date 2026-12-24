@@ -4,6 +4,8 @@
 .sb-bot { position: relative; width: 112px; height: 134px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .sb-bot canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .4s; }
 .sb.ready .sb-bot canvas { opacity: 1; }
+.sb-still { display: none; position: absolute; left: 0; top: 0; width: 112px; height: 134px; }
+.sb.sleep:not(.ready) .sb-still { display: block; }
 .sb.no3d .sb-bot::before { content: "🤖"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; filter: drop-shadow(0 0 12px #3be3ff); }
 .sb-ping { position: absolute; top: 6px; left: 6px; width: 16px; height: 16px; border-radius: 50%; background: #ff4d6d; border: 2px solid #fff; box-shadow: 0 0 0 0 rgba(255, 77, 109, .6); animation: sbPing 1.6s infinite; }
 @keyframes sbPing { 70% { box-shadow: 0 0 0 12px rgba(255, 77, 109, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); } }
@@ -89,7 +91,7 @@
 .lite .sb-z i:nth-child(n+2) { display: none; }
 .sb.sleep .sb-ping { display: none; }
 @media (max-width: 480px) {
-  .sb-bot canvas { width: 92px; height: 112px; }
+  .sb-bot canvas, .sb-still { width: 92px; height: 112px; }
   .sb.sleep { bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
   .sb.sleep .sb-bot { height: 55px; }
   .sb-z { right: 70px; bottom: 28px; }

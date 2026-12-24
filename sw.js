@@ -1,17 +1,17 @@
 /* So‘fi Ollohyor ilovasi: oflayn ishlash va sekin internetda qotmaslik uchun kesh.
-   - Sahifalar: internetdan olinadi, lekin internet 3,5 soniyada javob bermasa — keshdagi nusxa darhol ko‘rsatiladi
-     (yangisi orqada keshga yoziladi).
+   - Sahifalar: keshdagi nusxa darhol ochiladi, yangisi orqada keshga yoziladi. Sayt yangilanganda (CACHE o‘zgarganda)
+     eski sahifalar keshi butunlay tozalanadi.
    - Versiyali fayllar (?v=…): keshdan beriladi, qayta yuklanmaydi — sayt yangilanganda faqat o‘zgargan fayllar yuklanadi.
    - Versiyasiz rasm/CSS/JS: keshdan tez beriladi va orqada yangilanadi.
    - Oflayn paket: sahifa «warm» xabarini yuborganda offline-list.json dagi barcha fayllar orqa fonda yuklab qo'yiladi
      (sekin-asta, 3 tadan) — keyin ilova internetsiz ham to'liq ishlaydi.
    - Supabase ma'lumotlari (o'qish): internetdan olinadi, 5 soniyada javob bo'lmasa yoki internet yo'q bo'lsa —
      oxirgi saqlangan nusxa ko'rsatiladi. */
-const CACHE = "sofi-v177";          // sahifalar (HTML)
+const CACHE = "sofi-v178";          // sahifalar (HTML)
 const ASSETS = "sofi-assets-v1";    // JS, CSS, rasmlar — sayt yangilanganda o‘chirilmaydi
 const LIB = "sofi-lib-v1";          // o‘zgarmaydigan katta kutubxonalar (three.js, qo‘l tanish modeli)
 const DATA = "sofi-data-v1";        // Supabase'dan o'qilgan ma'lumotlarning oxirgi nusxasi (oflayn uchun)
-const NAV_TIMEOUT = 3500, DATA_TIMEOUT = 5000;
+const DATA_TIMEOUT = 5000;
 const CORE = [
   "./", "index.html", "kurslar.html", "competitions.html", "jadidlar.html", "ranking.html",
   "games.html", "shop.html", "amaliy.html", "contact.html", "sertifikat.html", "onatili-sertifikat.html", "xalqaro.html", "vlab.html", "ar-xona.html", "ar-uy.html", "hisob.html", "kabinet.html", "qmat.html",
@@ -19,7 +19,7 @@ const CORE = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(CORE.map((u) => c.add(u)))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(CORE.map((u) => c.add(new Request(u, { cache: "reload" }))))).then(() => self.skipWaiting()));
 });
 
 // Bir faylning eski versiyalarini (?v=) keshdan tozalash — eng yangisi qoladi
@@ -98,15 +98,13 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // Sahifalar: internet sekin bo‘lsa keshdagi nusxa
+  // Sahifalar: keshdagi nusxa darhol ochiladi (internet kutilmaydi), yangisi orqada olinib, keyingi ochilishda chiqadi
   if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
     const net = fetch(req).then((res) => putSafe(CACHE, req, res));
     e.waitUntil(net.catch(() => {}));
     e.respondWith(
       caches.match(req, { ignoreSearch: true }).then((hit) => {
-        if (!hit) return net.catch(() => caches.match("index.html"));
-        const late = new Promise((r) => setTimeout(() => r(hit), NAV_TIMEOUT));
-        return Promise.race([net.catch(() => hit), late]);
+        return hit || net.catch(() => caches.match("index.html"));
       })
     );
     return;

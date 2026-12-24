@@ -14,12 +14,21 @@
       if (saved === "0") return false;
     } catch (e) {}
     const n = navigator, cn = n.connection;
+    // Telefonlarning hammasi: ko'p yadroli bo'lsa ham arzon videokarta blur va doimiy animatsiyada qotadi
+    if (matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) <= 600) return true;
     return (n.deviceMemory > 0 && n.deviceMemory <= 4) ||
       (n.hardwareConcurrency > 0 && n.hardwareConcurrency <= 4) ||
       !!(cn && cn.saveData) ||
       matchMedia("(prefers-reduced-motion: reduce)").matches;
   })();
   if (LITE) document.documentElement.classList.add("lite");
+  // Telefonda ko'rinmayotgan bo'limlarning animatsiyasi to'xtatiladi (ko'ringanda davom etadi)
+  if (LITE && "IntersectionObserver" in window) {
+    const seen = new WeakSet();
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("anim-off", !e.isIntersecting)), { rootMargin: "80px" });
+    const scan = () => { if (!document.hidden) document.querySelectorAll("main > *, main > * > *, main > * > * > *").forEach((el) => { if (!seen.has(el)) { seen.add(el); io.observe(el); } }); };
+    addEventListener("load", () => { scan(); setInterval(scan, 2500); });
+  }
 
   // Pastki menyu
   const ICONS = {
@@ -683,7 +692,7 @@
   if (/\/games\/|admin-|ar-uy|ar-xona|sertifikat|404/.test(p)) return;
   const go = () => {
     if (document.getElementById("sofiBot")) return;
-    const s = document.createElement("script"); s.src = "yordamchi.js?v=3"; s.defer = true;
+    const s = document.createElement("script"); s.src = "yordamchi.js?v=4"; s.defer = true;
     document.body.appendChild(s);
   };
   if (document.readyState === "complete") setTimeout(go, 700); else addEventListener("load", () => setTimeout(go, 700));
@@ -695,6 +704,6 @@
   if (!["index.html", "competitions.html", "jadidlar.html", "ranking.html", "games.html", "kurslar.html", "shop.html", "amaliy.html", "profile.html", "contact.html"].includes(page)) return;
   const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
   if (md > 114 && md < 1215) return;
-  const go = () => { const s = document.createElement("script"); s.src = "qor.js?v=1"; document.body.appendChild(s); };
+  const go = () => { const s = document.createElement("script"); s.src = "qor.js?v=2"; document.body.appendChild(s); };
   if (document.readyState === "complete") setTimeout(go, 400); else addEventListener("load", () => setTimeout(go, 400));
 })();

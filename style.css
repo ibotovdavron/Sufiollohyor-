@@ -2002,4 +2002,9 @@ img {
 .lite .topbar { background: hsl(calc(var(--th) + 3.2deg) calc(84.6% * var(--ts)) calc(var(--tl0) + var(--tlk) * 2.5%)); }
 .lite .nav-bar { background: hsl(calc(var(--th) + -1.7deg) calc(69.2% * var(--ts)) calc(var(--tl0) + var(--tlk) * 5.1%)); }
 .lite .h-aurora, .lite .orb { display: none !important; }
+/* Ekrandan tashqaridagi bo'limlar animatsiyasi to'xtab turadi (app.js "anim-off" qo'yadi) */
+.lite .anim-off, .lite .anim-off *, .lite .anim-off *::before, .lite .anim-off *::after { animation-play-state: paused !important; }
+/* Mayda uchqunlar va suzuvchi belgilar — telefonda faqat protsessorni band qiladi */
+.lite .ar-sparks, .lite .ar-sparks *, .lite .am-card::before, .lite .am-orb, .lite .am-type, .lite .am-glow-pill, .lite .am-btn.primary::after,
+.lite .ks-sky i, .lite .ks-aurora i, .lite .ks-card-glow { animation: none !important; }
 .lite .h-ring.r3 { filter: none !important; }

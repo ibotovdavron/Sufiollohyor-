@@ -113,7 +113,7 @@
 
   // ===================== Oyna (HTML) =====================
   const css = document.createElement("link");
-  css.rel = "stylesheet"; css.href = "yordamchi.css?v=3";
+  css.rel = "stylesheet"; css.href = "yordamchi.css?v=4";
   document.head.appendChild(css);
 
   const box = document.createElement("div");
@@ -132,7 +132,7 @@
       <div class="sb-nav" hidden><button type="button" class="sb-prev">◀ Oldingi</button><span class="sb-step"></span><button type="button" class="sb-next">Keyingi ▶</button></div>
       <form class="sb-ask"><input type="text" maxlength="160" placeholder="Savolingizni yozing…" aria-label="Savol" enterkeyhint="send"><button type="submit" aria-label="Yuborish">➤</button></form>
     </div>
-    <button type="button" class="sb-bot" aria-label="${NAME} yordamchisini ochish"><canvas></canvas><span class="sb-ping" hidden></span></button>
+    <button type="button" class="sb-bot" aria-label="${NAME} yordamchisini ochish"><img class="sb-still" src="assets/aqlvoy-uxlaydi.webp" alt="" width="92" height="112" loading="lazy"><canvas></canvas><span class="sb-ping" hidden></span></button>
     <span class="sb-z" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>
     <button type="button" class="sb-tab" aria-label="${NAME}ni qaytarish">🤖</button>`;
   document.body.appendChild(box);
@@ -210,16 +210,16 @@
   function close() { bubble.hidden = true; endSpot(); clearInterval(typingTimer); hush(); napLater(15000); }
 
   // ----- Uyqu: ish tugagach robot burchakda faqat boshi ko'rinib uxlab turadi -----
-  let sleeping = false, sleepTimer = 0;
+  let sleeping = false, sleepTimer = 0, sleptAt = 0;
   function sleep() {
     clearTimeout(sleepTimer);
     if (step >= 0 || box.classList.contains("min")) return;
     bubble.hidden = true; endSpot(); clearInterval(typingTimer); hush();
-    sleeping = true; anim = null; box.classList.add("sleep");
+    sleeping = true; sleptAt = performance.now(); anim = null; box.classList.add("sleep");
   }
   function wake(quiet) {
     if (!sleeping) return;
-    sleeping = false; box.classList.remove("sleep");
+    sleeping = false; box.classList.remove("sleep"); need3D(); startLoop();
     if (!quiet) play("wake");
   }
   function napLater(ms) { clearTimeout(sleepTimer); sleepTimer = setTimeout(() => { if (bubble.hidden && step < 0) sleep(); }, ms); }
@@ -328,7 +328,7 @@
 
   // ----- Tugmalar -----
   function hide() { close(); box.classList.add("min"); ls("sofi_bot_min", "1"); stopLoop(); }
-  $(".sb-tab").onclick = () => { box.classList.remove("min"); ls("sofi_bot_min", null); startLoop(); play("jump"); openChat(); };
+  $(".sb-tab").onclick = () => { box.classList.remove("min"); ls("sofi_bot_min", null); need3D(); startLoop(); play("jump"); openChat(); };
   $(".sb-x").onclick = () => { if (step >= 0) endTour(); else close(); };
   $(".sb-bot").onclick = () => {
     $(".sb-ping").hidden = true; ls("sofi_bot_seen", "1");
@@ -470,9 +470,9 @@
     let T;
     try { T = await loadThree(); } catch (e) { box.classList.add("no3d"); return; }
     try {
-      renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: !LITE, powerPreference: "low-power" });
+      renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
     } catch (e) { box.classList.add("no3d"); return; }
-    renderer.setPixelRatio(LITE ? 1 : Math.min(devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, LITE ? 1.5 : 2));
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
     scene = new T.Scene();
@@ -498,6 +498,8 @@
 
   let lastFrame = 0;
   function frame(now) {
+    // Yengil rejim: uxlab bo'lgach oxirgi kadr qoladi, videokarta band bo'lmaydi
+    if (LITE && sleeping && !anim && now - sleptAt > 2500) { running = false; return; }
     raf = requestAnimationFrame(frame);
     const t = clock.elapsedTime;
     const busy = anim || t < talkUntil || t - lastAct < 4;
@@ -546,7 +548,9 @@
     look.y = Math.max(-1, Math.min(1, (e.clientY - (b.top + b.height * 0.3)) / (innerHeight * 0.6)));
   }, { passive: true });
 
-  init3D();
+  // Telefonda uxlab turgan robot — tayyor rasm; 3D (three.js) faqat robot uyg'onganda yuklanadi, sahifa tez ochiladi
+  let asked3D = false;
+  function need3D() { if (!asked3D) { asked3D = true; init3D(); } }
 
   // ===================== Boshlanish =====================
   const tourAt = Number(ls("sofi_bot_tour"));
@@ -567,5 +571,6 @@
     }, 2500);
   }
   else if (!box.classList.contains("min")) sleep(); // saytni ko'rgan foydalanuvchiga robot uxlab turadi
+  if (!LITE || !(sleeping || box.classList.contains("min"))) need3D();
   window.SofiBot = { sleep, wake, play, say, menu, tour: () => startTour(0) };
 })();

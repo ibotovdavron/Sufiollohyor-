@@ -1,5 +1,7 @@
 /* Yangi yil kayfiyati: qor yog'ishi va chekkalarda qor o'ynaydigan robotlar.
    - Faqat asosiy oynalarda (app.js yuklaydi). Mavzu, o'yin yoki oyna ochilsa — yo'qoladi, yopilsa — qaytadi.
+   - Qor va qor to‘plari — kichik elementlar, faqat transform/opacity bilan harakatlanadi (videokartada),
+     har kadrda ekranni qayta chizmaydi: kuchsiz telefonda ham ilova sekinlashmaydi.
    - Bosishga xalaqit bermaydi (pointer-events: none). Mavsum muddati app.js da. */
 (() => {
   "use strict";
@@ -15,12 +17,22 @@
   css.textContent = `
   .qr { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; transition: opacity .35s; }
   .qr.off { opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
-  .qr canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .qr.off * { animation-play-state: paused !important; }
+  .qr-f { position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); opacity: var(--o); background: var(--b) center / contain no-repeat; will-change: transform; animation: qrFall var(--t) linear var(--d) infinite; }
+  .qr-f.dot { border-radius: 50%; background: var(--c); }
+  .qr { --c: #fff; } .qr.white { --c: #6fb4dc; }
+  @keyframes qrFall {
+    0% { transform: translate3d(var(--x0), -20px, 0) rotate(0); }
+    25% { transform: translate3d(var(--x1), 26vh, 0) rotate(90deg); }
+    50% { transform: translate3d(var(--x2), 52vh, 0) rotate(180deg); }
+    75% { transform: translate3d(var(--x3), 78vh, 0) rotate(270deg); }
+    100% { transform: translate3d(var(--x4), 104vh, 0) rotate(360deg); } }
+  .qr-b { position: absolute; left: 0; top: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #9fd0ea; will-change: transform; }
   .qr-bot { position: absolute; width: var(--w); height: calc(var(--w) * 1.3); --w: 84px; transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); }
   .qr-bot.l { left: 0; transform: translateX(-62%) rotate(9deg); }
   .qr-bot.r { right: 0; transform: translateX(62%) rotate(-9deg); }
   .qr-bot.out { transform: none; }
-  .qr-bot svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .35)); }
+  .qr-bot svg { width: 100%; height: 100%; display: block; overflow: visible; }
   .qr-bot.r .qr-flip { transform: scaleX(-1); height: 100%; }
   .qr-arm { transform-origin: 74px 78px; transition: transform .35s ease-in-out; }
   .qr-bot.wind .qr-arm { transform: rotate(-150deg); }
@@ -32,20 +44,18 @@
   .qr-bot.hit .qr-eyes, .qr-bot.happy .qr-eyes { opacity: 0; }
   .qr-bot.hit .qr-body { animation: qrHit .5s; transform-origin: 50px 120px; }
   .qr-bot.happy .qr-body { animation: qrHop .4s 3; }
-  .qr-eyes { animation: qrBlink 4s infinite; transform-origin: 50px 46px; }
+  .qr-bot.out .qr-eyes { animation: qrBlink 4s infinite; } .qr-eyes { transform-origin: 50px 46px; }
   @keyframes qrHit { 25% { transform: rotate(-14deg); } 60% { transform: rotate(7deg); } }
   @keyframes qrHop { 50% { transform: translateY(-7px); } }
   @keyframes qrBlink { 0%, 95%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
   @media (max-width: 700px) { .qr-bot { --w: 58px; } }
-  @media (prefers-reduced-motion: reduce) { .qr-bot, .qr-arm { transition: none; } .qr-bot *, .qr-eyes { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .qr-bot, .qr-arm { transition: none; } .qr-bot *, .qr-f { animation: none !important; } .qr-f { transform: translate3d(var(--x2), var(--y), 0); } }
   @media print { .qr { display: none; } }`;
   document.head.append(css);
 
   const box = document.createElement("div");
   box.className = "qr off"; box.setAttribute("aria-hidden", "true");
-  box.innerHTML = "<canvas></canvas>";
   document.body.append(box);
-  const cv = box.firstChild, g = cv.getContext("2d");
 
   // ---------- Robotlar ----------
   const robot = (c) => `<div class="qr-flip"><svg viewBox="0 0 100 130"><g class="qr-body">
@@ -72,76 +82,55 @@
   });
 
   // ---------- Qor ----------
-  let W = 0, H = 0, flakes = [], balls = [], bits = [], wind = 0, white = false;
-  const newFlake = (any) => {
-    const z = Math.random(); // yaqinlik: 0 — uzoq va mayda, 1 — yaqin va yirik
-    const f = { z, r: 1.2 + z * 2.6, k: z > .55 ? 1 + (Math.random() * 3 | 0) : 0, v: 22 + z * 42 + rnd(0, 14), p: rnd(0, 6.3), a: rnd(0, 6.3), s: rnd(-1, 1), o: .45 + z * .45 };
-    if (f.k) f.r = 4 + z * 4;
-    // tepadan, ba'zilari chap va o'ng chekkadan kiradi
-    const from = Math.random();
-    if (any) { f.x = rnd(0, W); f.y = rnd(0, H); }
-    else if (from < .7) { f.x = rnd(0, W); f.y = -12; f.d = 0; }
-    else { const L = from < .85; f.x = L ? -12 : W + 12; f.y = rnd(-.1, .7) * H; f.d = (L ? 1 : -1) * rnd(14, 40); }
-    f.d = f.d || 0; return f;
+  let W = 0, H = 0;
+  const svg = (k, c) => {
+    const arm = "M0 0V-9" + (k > 0 ? "M-3-8L0-5L3-8" : "") + (k > 1 ? "M-2-5L0-3L2-5" : "");
+    const all = [0, 60, 120, 180, 240, 300].map((a) => `<path d="${arm}" transform="rotate(${a})"/>`).join("");
+    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 20 20" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round">${all}</svg>`)}")`;
   };
+  const kinds = document.createElement("style");
+  kinds.textContent = [0, 1, 2].map((k) => `.qr-f.k${k} { --b: ${svg(k, "#fff")}; } .qr.white .qr-f.k${k} { --b: ${svg(k, "#6fb4dc")}; }`).join("\n");
+  document.head.append(kinds);
   function size() {
-    const d = Math.min(2, devicePixelRatio || 1);
-    W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
-    const n = Math.round(Math.min(100, Math.max(48, W * H / 11000)) * (LITE ? .5 : 1));
-    flakes = Array.from({ length: n }, () => newFlake(true));
-    if (CALM) draw();
-  }
-  function crystal(f) {
-    g.save(); g.translate(f.x, f.y); g.rotate(f.a); g.lineWidth = 1.2; g.beginPath();
-    for (let i = 0; i < 6; i++) {
-      g.rotate(Math.PI / 3); g.moveTo(0, 0); g.lineTo(0, -f.r);
-      if (f.k > 1) { g.moveTo(-f.r * .32, -f.r * .85); g.lineTo(0, -f.r * .55); g.lineTo(f.r * .32, -f.r * .85); }
-      if (f.k > 2) { g.moveTo(-f.r * .22, -f.r * .5); g.lineTo(0, -f.r * .28); g.lineTo(f.r * .22, -f.r * .5); }
+    W = innerWidth; H = innerHeight;
+    box.querySelectorAll(".qr-f").forEach((f) => f.remove());
+    const n = LITE ? 24 : Math.round(Math.min(64, Math.max(30, W * H / 17000))), fr = document.createDocumentFragment();
+    for (let i = 0; i < n; i++) {
+      const f = document.createElement("i"), z = Math.random(), big = z > .5, t = 19 - z * 9 + rnd(0, 3);
+      // tepadan, ba'zilari chap va o'ng chekkadan kiradi
+      const from = Math.random(), x0 = from < .66 ? rnd(0, W) : from < .83 ? rnd(-W * .2, 0) : rnd(W, W * 1.2);
+      const drift = from < .66 ? rnd(-30, 30) : (from < .83 ? 1 : -1) * rnd(W * .2, W * .7), sway = rnd(8, 26);
+      f.className = "qr-f " + (big ? "k" + (Math.random() * 3 | 0) : "dot");
+      const v = { s: (big ? 9 + z * 9 : 3 + z * 6).toFixed(1) + "px", o: (.5 + z * .4).toFixed(2), t: t.toFixed(1) + "s", d: (-rnd(0, t)).toFixed(1) + "s", y: rnd(0, H).toFixed(0) + "px",
+        x0: x0, x1: x0 + drift * .25 + sway, x2: x0 + drift * .5 - sway, x3: x0 + drift * .75 + sway, x4: x0 + drift };
+      for (const k in v) f.style.setProperty("--" + k, typeof v[k] === "number" ? v[k].toFixed(0) + "px" : v[k]);
+      fr.append(f);
     }
-    g.stroke(); g.restore();
+    box.prepend(fr);
   }
-  function draw() {
-    g.clearRect(0, 0, W, H);
-    g.fillStyle = g.strokeStyle = white ? "#6fb4dc" : "#fff";
-    for (const f of flakes) {
-      g.globalAlpha = f.o;
-      if (f.k) crystal(f); else { g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.3); g.fill(); }
+  const dot = (r) => { const b = document.createElement("i"); b.className = "qr-b"; b.style.width = b.style.height = r * 2 + "px"; b.style.margin = `${-r}px 0 0 ${-r}px`; box.append(b); return b; };
+  function burst(x, y) {
+    for (let i = 0; i < (LITE ? 8 : 14); i++) {
+      const b = dot(rnd(1.5, 3.8)), dx = rnd(-70, 70), up = rnd(5, 60);
+      b.animate([{ transform: `translate3d(${x}px,${y}px,0)`, opacity: 1 }, { transform: `translate3d(${x + dx * .6}px,${y - up}px,0)`, opacity: 1, offset: .35 }, { transform: `translate3d(${x + dx}px,${y + 50}px,0)`, opacity: 0 }], { duration: 750, easing: "ease-out" }).onfinish = () => b.remove();
     }
-    g.globalAlpha = 1; g.fillStyle = "#fff"; g.strokeStyle = "#9fd0ea"; g.lineWidth = 1.2;
-    for (const b of balls) { g.beginPath(); g.arc(b.x, b.y, b.r, 0, 6.3); g.fill(); g.stroke(); }
-    if (white) g.fillStyle = "#8cc4e4";
-    for (const b of bits) { g.globalAlpha = Math.max(0, b.t / b.T); g.beginPath(); g.arc(b.x, b.y, b.r, 0, 6.3); g.fill(); }
-    g.globalAlpha = 1;
   }
-  function step(dt, now) {
-    wind = Math.sin(now / 5200) * 16 + Math.sin(now / 1900) * 6;
-    for (let i = 0; i < flakes.length; i++) {
-      const f = flakes[i];
-      f.y += f.v * dt; f.x += (wind * (.4 + f.z) + f.d + Math.sin(now / 900 + f.p) * 12) * dt; f.a += f.s * dt;
-      f.d *= 1 - .25 * dt;
-      if (f.y > H + 14 || f.x < -40 || f.x > W + 40) flakes[i] = newFlake(false);
-    }
-    balls = balls.filter((b) => {
-      b.t += dt; const k = Math.min(1, b.t / b.T);
-      b.x = b.x0 + (b.x1 - b.x0) * k; b.y = b.y0 + (b.y1 - b.y0) * k - Math.sin(Math.PI * k) * b.h;
-      if (Math.random() < .5) bits.push({ x: b.x, y: b.y, vx: 0, vy: 20, r: rnd(.8, 1.8), t: .5, T: .5 });
-      if (k < 1) return true;
-      for (let i = 0; i < 18; i++) bits.push({ x: b.x, y: b.y, vx: rnd(-120, 120), vy: rnd(-150, 40), r: rnd(1.2, 3.8), t: .8, T: .8 });
-      b.done(); return false;
-    });
-    bits = bits.filter((b) => { b.t -= dt; b.vy += 320 * dt; b.x += b.vx * dt; b.y += b.vy * dt; return b.t > 0; });
+  function fly(x0, y0, x1, y1) {
+    const b = dot(W > 700 ? 8 : 6), h = Math.min(120, H * .14), kf = [];
+    for (let i = 0; i <= 12; i++) { const k = i / 12; kf.push({ transform: `translate3d(${x0 + (x1 - x0) * k}px,${y0 + (y1 - y0) * k - Math.sin(Math.PI * k) * h}px,0)` }); }
+    return new Promise((done) => { b.animate(kf, { duration: Math.min(1250, 600 + Math.abs(x1 - x0) / 1.5) }).onfinish = () => { b.remove(); burst(x1, y1); done(); }; });
   }
 
   // ---------- Qor otish sahnasi ----------
-  let on = false, raf = 0, last = 0, run = 0;
+  let on = false, run = 0;
   const set = (b, c, v) => b.el.classList.toggle(c, v);
   const head = (b) => { const r = b.el.getBoundingClientRect(); return [r.left + r.width * (b.side === "l" ? .72 : .28), r.top + r.height * .34]; };
-  const reset = () => { balls = []; bits = []; bots.forEach((b) => ["out", "wind", "throw", "hit", "happy"].forEach((c) => set(b, c, false))); };
+  const reset = () => { box.querySelectorAll(".qr-b").forEach((b) => b.remove()); bots.forEach((b) => ["out", "wind", "throw", "hit", "happy"].forEach((c) => set(b, c, false))); };
   async function shoot(a, b, ok) {
     set(a, "wind", true); await wait(650); if (!ok()) return;
     set(a, "wind", false); set(a, "throw", true);
     const r = a.el.getBoundingClientRect(), [x1, y1] = head(b), x0 = a.side === "l" ? r.right : r.left, y0 = r.top + r.height * .5;
-    await new Promise((done) => balls.push({ x: x0, y: y0, x0, y0, x1, y1, r: W > 700 ? 8 : 6, t: 0, T: Math.min(1.25, .6 + Math.abs(x1 - x0) / 1500), h: Math.min(120, H * .14), done }));
+    await fly(x0, y0, x1, y1);
     if (!ok()) return;
     set(a, "throw", false); set(b, "hit", true); set(a, "happy", true);
     await wait(1100); if (!ok()) return;
@@ -165,12 +154,6 @@
       reset(); await wait(rnd(7000, 12000));
     }
   }
-  function loop(now) {
-    raf = requestAnimationFrame(loop);
-    if (now - last < (LITE ? 45 : 22)) return; // batareyani tejash
-    const dt = Math.min(.06, (now - last) / 1000); last = now;
-    step(dt, now); draw();
-  }
 
   // ---------- Qachon ko'rinadi ----------
   const covered = () => { // ekranni to'liq yopgan oyna (o'yin, modal) bormi
@@ -187,20 +170,19 @@
   const inside = () => PAGE === "amaliy.html" && location.hash.length > 1 && location.hash !== "#start"; // sinf yoki mavzu ichida
   const typing = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
   function check() {
-    white = root.dataset.theme === "white";
+    box.classList.toggle("white", root.dataset.theme === "white");
     const want = !document.hidden && !inside() && !typing() && !covered();
     if (want === on) return;
     on = want; box.classList.toggle("off", !on); run++;
-    cancelAnimationFrame(raf); reset();
+    reset();
     if (!on) return;
-    if (CALM) { draw(); return; } // harakatni kamaytirgan telefonda: qor qimirlamaydi, robotlar chekkadan mo‘ralaydi
-    last = performance.now(); raf = requestAnimationFrame(loop); scene(run);
+    if (!CALM) scene(run); // harakatni kamaytirgan telefonda: qor qimirlamaydi, robotlar chekkadan mo‘ralaydi
   }
   addEventListener("resize", () => { if (innerWidth !== W || Math.abs(innerHeight - H) > 120) size(); });
   addEventListener("hashchange", check);
   document.addEventListener("visibilitychange", check);
   document.addEventListener("click", () => setTimeout(check, 60));
-  setInterval(check, 400);
+  setInterval(check, LITE ? 700 : 400);
   size(); check();
   window.SofiQor = { get on() { return on; } };
 })();

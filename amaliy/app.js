@@ -42,6 +42,7 @@
   function startSky(canvas) {
     const ctx = canvas.getContext("2d");
     const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const STILL = REDUCED || document.documentElement.classList.contains("lite");
     let W_ = 0, H_ = 0, mx = 0, my = 0, last = performance.now();
     const items = [];
     const resize = () => {
@@ -89,9 +90,10 @@
           ctx.restore();
         }
       }
-      requestAnimationFrame(frame);
+      if (!STILL) requestAnimationFrame(frame);
     };
-    if (REDUCED) { frame(performance.now()); visible = false; } else requestAnimationFrame(frame);
+    // Telefonda belgilar bir marta chiziladi va qimirlamaydi — soyali matnni har kadrda chizish sahifani qotirardi
+    if (STILL) { frame(performance.now()); window.addEventListener("resize", () => { if (canvas.isConnected) frame(performance.now()); }); } else requestAnimationFrame(frame);
   }
 
   /* ---------- Raqamlarni sanab chiqish ---------- */
