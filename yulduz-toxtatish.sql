@@ -7,6 +7,19 @@ begin
   if TG_OP = 'INSERT' then
     if coalesce(NEW.stars, 0) > 0 then
       if TG_TABLE_NAME = 'sm_players' then NEW.stars := 0; return NEW; end if;
+      -- Istisno (2026-12-25): tugagan, lekin sovrini hali berilmagan shaxmat turnirining haqiqiy 1-2-3-o‘rinlari
+      if TG_TABLE_NAME = 'teacher_stars' then
+        if to_jsonb(NEW)->>'teacher' = 'Turnir' and exists (
+          select 1 from public.tn_events e
+          join public.tn_matches f on f.event_id = e.id and f.round = e.rounds and f.winner is not null
+          left join public.tn_matches t on t.event_id = e.id and t.round = 99
+          where e.status = 'done' and not e.awarded
+            and (to_jsonb(NEW)->>'student_name', NEW.stars) in (
+              (f.winner, e.prizes[1]),
+              (case when f.winner = f.p1 then f.p2 else f.p1 end, e.prizes[2]),
+              (t.winner, e.prizes[3]))
+        ) then return NEW; end if;
+      end if;
       return null; -- yulduz qo'shadigan yangi yozuv bekor qilinadi
     end if;
     return NEW; -- 0 yoki manfiy (jarima) — ruxsat
