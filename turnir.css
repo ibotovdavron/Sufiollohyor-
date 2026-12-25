@@ -73,3 +73,8 @@
 .tn-toast { position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%); z-index: 3000; padding: 12px 18px; border-radius: 14px; background: #1a1606; border: 1px solid #fde68a; color: #fff; font-weight: 800; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); animation: gRise .3s both; }
 @media (max-width: 640px) { .tn-prizes { grid-template-columns: repeat(2, 1fr); } .tn-ico { font-size: 38px; } }
 @keyframes gRise { from { opacity: 0; transform: translateY(18px); } }
+
+/* Boshlanish vaqti */
+.tn-m .at { display: block; padding: 5px 10px; font-size: 12px; font-weight: 800; color: #fde68a; background: rgba(253, 224, 71, .1); border-top: 1px solid rgba(253, 224, 71, .25); }
+.tn-pl:has(.tm) { flex-wrap: wrap; row-gap: 2px; }
+.tn-pl .tm { order: 9; flex: 0 0 100%; padding-left: 32px; font-size: 12px; font-weight: 800; color: #fde68a; }

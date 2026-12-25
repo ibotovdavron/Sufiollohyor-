@@ -63,6 +63,12 @@
         ${feed ? `<div class="tp-vs small"><b>${esc(feed.p1 || "?")}</b><span>VS</span><b>${esc(feed.p2 || "?")}</b></div><p>Shu o‘yin g‘olibi bilan o‘ynaysiz. O‘yin tugashi bilan shaxmat o‘zi ochiladi.</p>` : `<p>Boshqa o‘yinlar tugashini kuting. Raqib tayyor bo‘lishi bilan shaxmat o‘zi ochiladi.</p>`}
         <div class="tp-dots"><i></i><i></i><i></i></div></div>`);
     }
+    if (T.waiting(ev)) {   // vaqti kelmagan: o‘yin ochilmaydi, vaqti kelganda shu sahifa o‘zi ochadi
+      const mn = Math.max(1, Math.ceil((new Date(ev.start_at) - Date.now()) / 60000));
+      return view(`<div class="tp-card"><span class="tp-big">⏰</span><span class="tp-round">${esc(rn)}</span><h2>O‘yiningiz ${esc(T.when(ev.start_at))} da boshlanadi</h2>
+        <div class="tp-vs"><div class="me"><span>${match.p1 === me ? "⚪" : "⚫"}</span><b>${esc(me)}</b><small>Siz</small></div><span class="v">VS</span><div><span>${match.p1 === me ? "⚫" : "⚪"}</span><b>${esc(opp)}</b><small>${T.isTeacher(opp) ? "👨‍🏫 Ustoz" : "Raqib"}</small></div></div>
+        <p>Boshlanishiga ${mn >= 60 ? Math.floor(mn / 60) + " soat " : ""}${mn % 60 ? mn % 60 + " daqiqa " : ""}qoldi. Vaqtida shu sahifani oching.</p><a class="tp-btn ghost" href="competitions.html#turnir">🗂 Setkani ko‘rish</a></div>`);
+    }
     const key = `${ev.id}-${match.round}-${match.slot}`;
     view(`<div class="tp-card ready"><span class="tp-round">${esc(rn)}</span><h2>Raqibingiz tayyor!</h2>
       <div class="tp-vs"><div class="me"><span>${match.p1 === me ? "⚪" : "⚫"}</span><b>${esc(me)}</b><small>Siz</small></div><span class="v">VS</span><div><span>${match.p1 === me ? "⚫" : "⚪"}</span><b>${esc(opp)}</b><small>${T.isTeacher(opp) ? "👨‍🏫 Ustoz" : "Raqib"}</small></div></div>

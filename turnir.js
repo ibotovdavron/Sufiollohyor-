@@ -21,10 +21,18 @@
     const left = R - r;
     return left === 0 ? "Final" : left === 1 ? "Yarim final" : left === 2 ? "Chorak final" : `1/${2 ** left} final`;
   }
+  /* Vaqtlar doim Toshkent bo‘yicha (UTC+5) */
+  const OY = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+  function when(iso) {
+    const d = new Date(new Date(iso).getTime() + 5 * 3600e3); if (isNaN(d)) return "";
+    return `${d.getUTCDate()}-${OY[d.getUTCMonth()]}, ${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
+  }
+  /** Setka tuzilgan, lekin boshlanish vaqti hali kelmagan */
+  const waiting = (ev) => !!(ev && ev.status === "live" && ev.start_at && new Date(ev.start_at).getTime() > Date.now());
   const isTeacher = (name) => (D().teachers || []).some((t) => t.name === name);
 
   const API = {
-    roundName, isTeacher,
+    roundName, isTeacher, when, waiting,
     async load() {
       const c = db(); if (!c) throw new Error("Internet yoki Supabase ulanmagan");
       const { data: evs, error } = await c.from("tn_events").select("*").order("id", { ascending: false }).limit(1);
@@ -73,7 +81,8 @@
     const u = me(), mine = u && players.some((p) => p.name === u.name);
     const full = players.length >= ev.size;
     const cd = ev.start_at ? countdown(ev.start_at) : null;
-    const status = ev.status === "reg" ? (full ? "🔒 O‘rinlar to‘ldi" : "🟢 Ro‘yxat ochiq") : ev.status === "live" ? "● Turnir ketmoqda" : "🏁 Yakunlandi";
+    const wait = waiting(ev);
+    const status = wait ? "📅 Setka tayyor" : ev.status === "reg" ? (full ? "🔒 O‘rinlar to‘ldi" : "🟢 Ro‘yxat ochiq") : ev.status === "live" ? "● Turnir ketmoqda" : "🏁 Yakunlandi";
     const pod = API.podium(st);
     const myM = u && ev.status === "live" ? API.myMatch(st, u.name) : null;
 
@@ -92,6 +101,7 @@
         </div>
         <div class="tn-when">
           ${ev.status === "reg" ? (ev.start_at ? `<div class="tn-date">📅 Boshlanish: <b>${esc(fmtDate(ev.start_at))}</b></div>${cd ? `<div class="tn-cd">${cd.map(([v, l]) => `<div><b>${String(v).padStart(2, "0")}</b><small>${l}</small></div>`).join("")}</div>` : `<div class="tn-date">⏳ Ustoz boshlashini kuting…</div>`}` : `<div class="tn-date">📅 Boshlanish vaqti tez orada e’lon qilinadi</div>`)
+            : wait ? `<div class="tn-date">📅 Hamma o‘yinlar <b>${esc(when(ev.start_at))}</b> da boshlanadi</div><div class="tn-cd">${(cd || []).map(([v, l]) => `<div><b>${String(v).padStart(2, "0")}</b><small>${l}</small></div>`).join("")}</div>`
             : ev.status === "live" ? `<div class="tn-date">🔥 Turnir boshlandi! O‘yinlar “O‘yinlar” bo‘limidagi Shaxmatda o‘tadi.</div>` : `<div class="tn-date">🏁 Turnir yakunlandi. G‘oliblarga tabriklar!</div>`}
         </div>
         <div class="tn-prizes"><div class="g1"><span>🥇</span><b>150 ⭐</b><small>1-o‘rin</small></div><div class="g2"><span>🥈</span><b>100 ⭐</b><small>2-o‘rin</small></div><div class="g3"><span>🥉</span><b>50 ⭐</b><small>3-o‘rin</small></div><div class="tot"><span>🏆</span><b>300 ⭐</b><small>jami sovrin</small></div></div>
@@ -106,8 +116,8 @@
               : full ? "" : `<button class="tn-btn" data-tn="join" type="button">✍️ Turnirga yozilish</button><p class="tn-hint">Ismingizni ro‘yxatdan tanlang va parolingizni kiriting.</p>`}
           </div>` : ""}
 
-        ${ev.status === "live" && u ? `<div class="tn-play">${myM ? `<a class="tn-btn" href="games.html#turnir">♟ Mening o‘yinimga o‘tish — ${esc(API.roundName(myM.round, ev.rounds))}</a>` : players.some((p) => p.name === u.name) ? `<p>Siz turnirdan chiqdingiz. Qolgan o‘yinlarni kuzating! 👀</p>` : ""}</div>` : ""}
-        ${ev.status === "live" && !u ? `<div class="tn-play"><a class="tn-btn" href="games.html#turnir">♟ O‘yinimga o‘tish</a></div>` : ""}
+        ${ev.status === "live" && u ? `<div class="tn-play">${myM && wait ? `<div class="tn-mine">⏰ <b>${esc(u.name)}</b>, o‘yiningiz ${esc(when(ev.start_at))} da boshlanadi.${(myM.p1 === u.name ? myM.p2 : myM.p1) ? ` Raqibingiz: <b>${esc(myM.p1 === u.name ? myM.p2 : myM.p1)}</b>` : ""}</div>` : myM ? `<a class="tn-btn" href="games.html#turnir">♟ Mening o‘yinimga o‘tish — ${esc(API.roundName(myM.round, ev.rounds))}</a>` : players.some((p) => p.name === u.name) ? `<p>Siz turnirdan chiqdingiz. Qolgan o‘yinlarni kuzating! 👀</p>` : ""}</div>` : ""}
+        ${ev.status === "live" && !u && !wait ? `<div class="tn-play"><a class="tn-btn" href="games.html#turnir">♟ O‘yinimga o‘tish</a></div>` : ""}
 
         ${ev.status !== "reg" && matches.length ? bracketHTML(ev, matches, u && u.name) : ""}
 
@@ -115,7 +125,7 @@
         <div class="tn-list">${players.length ? players.map((p, i) => {
           const t = isTeacher(p.name);
           const out = ev.status !== "reg" && matches.some((m) => m.winner && (m.p1 === p.name || m.p2 === p.name) && m.winner !== p.name && m.round !== 99);
-          return `<div class="tn-pl ${u && p.name === u.name ? "me" : ""} ${out ? "out" : ""}"><span class="n">${i + 1}</span><span class="nm">${esc(p.name)}</span><span class="c ${t ? "t" : ""}">${t ? "👨‍🏫 Ustoz" : esc(p.cls || "")}</span></div>`;
+          return `<div class="tn-pl ${u && p.name === u.name ? "me" : ""} ${out ? "out" : ""}"><span class="n">${i + 1}</span><span class="nm">${esc(p.name)}</span>${wait && API.myMatch(st, p.name) ? `<span class="tm">⏰ ${esc(when(ev.start_at))}</span>` : ""}<span class="c ${t ? "t" : ""}">${t ? "👨‍🏫 Ustoz" : esc(p.cls || "")}</span></div>`;
         }).join("") : `<p class="tn-empty">Hali hech kim yozilmadi — birinchi bo‘ling! 🚀</p>`}</div>
 
         <details class="tn-admin" ${adminOpen ? "open" : ""}><summary>👨‍🏫 Ustoz paneli</summary>
@@ -135,13 +145,13 @@
   }
 
   function bracketHTML(ev, matches, myName) {
-    const R = ev.rounds, cols = [];
+    const R = ev.rounds, cols = [], wait = waiting(ev);
     for (let r = 1; r <= R; r++) cols.push([r, matches.filter((m) => m.round === r)]);
     const third = matches.find((m) => m.round === 99);
     const cell = (m) => {
       const pl = (n) => n ? `<div class="${m.winner === n ? "w" : m.winner ? "l" : ""} ${myName === n ? "me" : ""}">${isTeacher(n) ? "👨‍🏫 " : ""}${esc(n)}</div>` : `<div class="tbd">${m.round === 1 ? "— bo‘sh joy —" : "…"}</div>`;
       const live = !m.winner && m.p1 && m.p2;
-      return `<div class="tn-m ${live ? "live" : ""}">${pl(m.p1)}${pl(m.p2)}${live ? `<span class="lv">● o‘ynalmoqda</span>` : ""}</div>`;
+      return `<div class="tn-m ${live && !wait ? "live" : ""}">${pl(m.p1)}${pl(m.p2)}${live && !wait ? `<span class="lv">● o‘ynalmoqda</span>` : ""}${live && wait ? `<span class="at">⏰ ${esc(when(ev.start_at))}</span>` : ""}</div>`;
     };
     return `<div class="tn-bracket-head">🗂 Turnir setkasi</div><div class="tn-bracket">${cols.map(([r, ms]) => `<div class="tn-col"><h4>${esc(roundName(r, R))}</h4><div class="tn-ms">${ms.map(cell).join("")}</div></div>`).join("")}${third ? `<div class="tn-col third"><h4>🥉 3-o‘rin uchun</h4><div class="tn-ms">${cell(third)}</div></div>` : ""}</div>`;
   }
