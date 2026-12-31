@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020b09">
+  <meta name="description" content="Matematika milliy sertifikat kitoblari: kitobni tanlang, misollarni katta doskada o‘quvchilar bilan yeching. Faqat o‘qituvchilar uchun.">
+  <title>Matematika milliy sertifikat kitoblari | So‘fi Ollohyor</title>
+  <link rel="stylesheet" href="style.css?v=17">
+  <script>try{var t=localStorage.getItem("sofi_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="ms-kitoblar.css?v=1">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topinner">
+    <a class="brand" href="index.html">
+      <img class="brand-image" src="assets/markaz-logo-sm.jpg" alt="Markaz logotipi">
+      <span class="brand-name">SO‘FI OLLOHYOR<small>O‘QUV MARKAZI</small></span>
+    </a>
+    <div class="social">
+      <a href="sertifikat.html">← Milliy sertifikat</a>
+    </div>
+  </div>
+</header>
+
+<main class="mk">
+  <h1>Matematika milliy sertifikat kitoblari</h1>
+  <p class="mk-lead">Kitobni tanlang. Har bir misol kitobdagi rasmi bilan ochiladi, yonida variantlar, javob va dars uchun katta doska turadi. Kitoblar faqat o‘qituvchilarga ochiq.</p>
+  <div class="mk-shelf" id="mkShelf"></div>
+</main>
+
+<script src="ms-kitoblar.js?v=1"></script>
+<script>
+(() => {
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const L = window.MS_KITOBLAR;
+  document.getElementById("mkShelf").innerHTML = L.map((b) => {
+    const cover = `<span class="mk-cover" aria-hidden="true"><i>${b.n}</i><b>${esc(b.nom)}</b><em>${esc(b.qism)}</em></span>`;
+    const text = `<span class="mk-text"><strong>${b.n}-kitob</strong><span>${esc(b.nom)}, ${esc(b.qism)}</span><small>${esc(b.izoh)}</small></span>`;
+    return b.tayyor ? `<a class="mk-book ${b.rang}" href="ms-kitob.html?k=${b.n}">${cover}${text}<span class="mk-go">Kitobni ochish</span></a>`
+      : `<div class="mk-book ${b.rang} off">${cover}${text}</div>`;
+  }).join("") + `<div class="mk-book next"><span class="mk-cover" aria-hidden="true"><i>${L.length + 1}</i></span><span class="mk-text"><strong>${L.length + 1}-kitob</strong><small>Keyinroq qo‘shiladi</small></span></div>`;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* Matematika milliy sertifikat kitoblari — kitob tanlash javoni */
+.mk { max-width: 1080px; margin: 0 auto; padding: clamp(24px, 5vw, 56px) 20px 80px; }
+.mk h1 { margin: 0 0 12px; font-size: clamp(26px, 4.4vw, 42px); line-height: 1.15; color: var(--white); text-wrap: balance; }
+.mk-lead { max-width: 62ch; margin: 0 0 clamp(28px, 5vw, 48px); color: var(--muted); font-size: 17px; line-height: 1.6; }
+.mk-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 36px 32px; align-items: start; }
+.mk-book { display: flex; flex-direction: column; gap: 16px; color: var(--white); text-decoration: none; --a: #12704c; --b: #0a4a33; --c: #fde68a; }
+.mk-book.kok { --a: #1f5fae; --b: #123b72; } .mk-book.qizil { --a: #a4373f; --b: #6d2027; } .mk-book.siyoh { --a: #5b3f9e; --b: #38256a; }
+.mk-cover { position: relative; display: flex; flex-direction: column; aspect-ratio: 3 / 4; padding: 22px 20px 20px 34px; border-radius: 5px 12px 12px 5px; overflow: hidden; color: #fff;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .34) 0 14px, rgba(255, 255, 255, .14) 14px 16px, transparent 16px), linear-gradient(160deg, var(--a), var(--b)); box-shadow: 0 18px 34px rgba(0, 0, 0, .38); transition: transform .2s ease-out; }
+.mk-cover i { font: 700 96px/1 Georgia, serif; color: var(--c); }
+.mk-cover b { margin-top: auto; font-size: 20px; line-height: 1.25; }
+.mk-cover em { margin-top: 8px; font-style: normal; font-size: 15px; color: rgba(255, 255, 255, .86); }
+.mk-text { display: grid; gap: 4px; }
+.mk-text strong { font-size: 20px; } .mk-text span { color: var(--muted); line-height: 1.45; } .mk-text small { color: var(--muted); font-size: 14px; }
+.mk-go { display: grid; place-items: center; min-height: 48px; border-radius: 12px; background: var(--green); color: #02140d; font-weight: 800; }
+a.mk-book:hover .mk-cover { transform: translateY(-6px); }
+a.mk-book:focus-visible { outline: 3px solid var(--green); outline-offset: 6px; border-radius: 12px; }
+.mk-book.off .mk-cover { filter: saturate(.55); }
+.mk-book.next .mk-cover { background: none; box-shadow: none; border: 2px dashed var(--line); align-items: center; justify-content: center; padding: 20px; }
+.mk-book.next .mk-cover i { color: var(--muted); opacity: .6; }
+@media (max-width: 560px) {
+  .mk-shelf { grid-template-columns: 1fr; gap: 28px; }
+  .mk-book { display: grid; grid-template-columns: 124px 1fr; gap: 10px 18px; align-items: center; }
+  .mk-cover { grid-row: span 2; padding: 14px 10px 12px 24px; } .mk-cover i { font-size: 52px; } .mk-cover b { font-size: 13px; } .mk-cover em { font-size: 12px; margin-top: 4px; }
+  .mk-book.off .mk-text, .mk-book.next .mk-text { grid-row: span 2; }
+}
+@media (prefers-reduced-motion: reduce) { .mk-cover { transition: none; } }

@@ -28,6 +28,7 @@
         <p>Haqiqiy milliy sertifikat imtihoni tartibida: 45 ta topshiriq, 150 daqiqa, javoblar varaqasi va 75 ballik natija. Har bir variant raqami — yangi savollar to‘plami.</p>
       </section>
       <a class="ms-orig" href="ms-original.html"><b>🔒 Original savollar — faqat o‘qituvchilar uchun</b><span>2022–2024-yillarda milliy sertifikatda tushgan 9 ta imtihon (405 savol): sana, variant, javob kalitlari va doska</span></a>
+      <a class="ms-orig" href="ms-kitoblar.html"><b>🔒 Matematika milliy sertifikat kitoblari — faqat o‘qituvchilar uchun</b><span>Kitobni tanlang: misollar kitobdagi rasmi bilan, variantlar, javoblar va dars uchun katta doska</span></a>
       <section class="ms-rules">
         <h2>Imtihon tartibi</h2>
         <table class="ms-tab">
