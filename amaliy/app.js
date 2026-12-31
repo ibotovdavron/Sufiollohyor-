@@ -256,6 +256,8 @@
         </div>
       </section>
 
+      ${kitobJavoni()}
+
       <div class="am-xbs rv">
         <a class="am-xb1 timss" href="xalqaro.html#timss"><img src="assets/xb-timss.svg?v=1" alt="TIMSS"><span><small>IEA · barcha sinflar</small><b>TIMSS</b><em>Matematika va tabiiy fanlar</em></span><i>▶ Testni boshlash</i></a>
         <a class="am-xb1 pisa" href="xalqaro.html#pisa"><img src="assets/xb-pisa.svg?v=1" alt="PISA"><span><small>OECD · barcha sinflar</small><b>PISA</b><em>Matematik, o‘qish va tabiiy-ilmiy savodxonlik</em></span><i>▶ Testni boshlash</i></a>
@@ -302,6 +304,17 @@
     tilt(root); reveal(root);
     if (window.AMALIY_CT) window.AMALIY_CT.homeBanner(root);
   }
+
+  /* ---------- Milliy sertifikat kitoblari (ro‘yxat: ms-kitoblar.js — yangi kitob o‘zi qo‘shiladi) ---------- */
+  const kitobJavoni = () => (window.MS_KITOBLAR || []).map((b) => `<section class="am-kitob ${esc(b.rang)} rv" aria-label="${esc(b.nom)}, ${b.n}-kitob">
+        <a class="am-kitob-cov" href="kitob-oqish.html?k=${b.n}" tabindex="-1" aria-hidden="true"><i>${b.n}</i><b>${esc(b.nom)}</b><em>${esc(b.qism)}</em></a>
+        <div class="am-kitob-tx">
+          <h2>${esc(b.nom)}: ${b.n}-kitob</h2>
+          <p>Mavzuni tanlang, betma-bet varaqlang va uyda misol ishlang. Kitob saytga o‘z hisobi bilan kirgan o‘quvchilarga ochiladi.</p>
+          <ul>${[[b.mavzu, "mavzu"], [b.misol, "misol"], [b.bet, "bet"]].filter((x) => x[0]).map(([v, t]) => `<li><b>${v}</b> ${t}</li>`).join("")}</ul>
+          <div class="am-kitob-go"><a class="am-kitob-b" href="kitob-oqish.html?k=${b.n}">Kitobni o‘qish</a>${b.tayyor ? `<a class="am-kitob-b t" href="ms-kitob.html?k=${b.n}">O‘qituvchi: javoblar va doska</a>` : ""}</div>
+        </div>
+      </section>`).join("");
 
   /* ---------- Virtual kimyo laboratoriyasi banneri ---------- */
   const isKim = (s_) => /kimyo/i.test((s_ && (s_.id + " " + s_.name)) || "");
