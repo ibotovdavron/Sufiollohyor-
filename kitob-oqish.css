@@ -37,3 +37,15 @@
 }
 @media (max-width: 420px) { .ko-bar .ko-btn { padding: 0 12px; } #koNum { width: 58px; } }
 @media (prefers-reduced-motion: reduce) { .ko-side { transition: none !important; } }
+.ko[hidden], .ko-gate[hidden] { display: none !important; }
+.ko-gate { min-height: 70vh; display: grid; place-items: center; padding: 24px 16px; color: var(--muted); }
+.ko-gate-card { width: min(460px, 100%); padding: 26px 22px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
+.ko-gate-card h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.25; color: var(--white); }
+.ko-gate-card p { margin: 0 0 16px; line-height: 1.5; }
+.ko-gate-card a.ko-btn { display: grid; place-items: center; text-decoration: none; }
+.ko-gate-card form { display: grid; gap: 10px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.ko-gate-card form b { color: var(--white); }
+.ko-gate-card select, .ko-gate-card input { width: 100%; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--white); font: inherit; font-size: 16px; }
+.ko-gate-card .ko-err { min-height: 1.5em; margin: 0; color: #fca5a5; }
+.ko-gate-card small { line-height: 1.5; }
+.ko-page.wait img { opacity: .35; }

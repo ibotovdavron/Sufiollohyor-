@@ -9,7 +9,7 @@
   <title>Matematika milliy sertifikat kitobi | So‘fi Ollohyor</title>
   <link rel="stylesheet" href="style.css?v=17">
   <script>try{var t=localStorage.getItem("sofi_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="kitob-oqish.css?v=1">
+  <link rel="stylesheet" href="kitob-oqish.css?v=2">
 </head>
 <body>
 
@@ -23,7 +23,9 @@
   </div>
 </header>
 
-<main class="ko">
+<section class="ko-gate" id="koGate"><p>Yuklanmoqda…</p></section>
+
+<main class="ko" id="koApp" hidden>
   <aside class="ko-side" id="koSide" aria-label="Mavzular">
     <div class="ko-side-head"><b id="koName">Kitob</b><button type="button" class="ko-btn ko-x" id="koClose">Yopish</button></div>
     <input type="search" id="koFind" placeholder="Mavzuni qidirish" autocomplete="off" aria-label="Mavzuni qidirish">
@@ -45,7 +47,10 @@
   </section>
 </main>
 
-<script src="ms-kitoblar.js?v=1"></script>
-<script src="kitob-oqish.js?v=1"></script>
+<script src="lib/supabase.js"></script>
+<script src="config.js"></script>
+<script src="kirish.js?v=2"></script>
+<script src="ms-kitoblar.js?v=2"></script>
+<script src="kitob-oqish.js?v=2"></script>
 </body>
 </html>

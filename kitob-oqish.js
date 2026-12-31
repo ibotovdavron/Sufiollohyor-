@@ -8,13 +8,80 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const norm = (s) => s.toLowerCase().replace(/[‘’ʻʼ'`]/g, "");
   $("koName").textContent = `${b.n}-kitob (${b.qism})`;
-  const s = document.createElement("script"); s.src = b.mavzular; s.onload = start; document.body.appendChild(s);
+
+  /* ---- Kirish: betlar shifrlangan (AES-GCM). Kalitni server (book_key) faqat Google hisobi bilan kirgan yoki
+     markaz paroli to‘g‘ri bo‘lgan o‘quvchiga beradi. Kalit shu qurilmada hisob egasiga bog‘lab saqlanadi. ---- */
+  const GATE = $("koGate"), SAVED = "sofi_kitob_kalit_" + n;
+  const ls = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bo‘sh */ } };
+  const load = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.body.appendChild(s); });
+  const sb = window.SofiWelcome && window.SofiWelcome.client();
+  let cryptoKey = null;
+
+  async function open(k, own) {
+    cryptoKey = await crypto.subtle.importKey("raw", Uint8Array.from(atob(k), (c) => c.charCodeAt(0)), "AES-GCM", false, ["decrypt"]);
+    put(SAVED, { own, k });
+    await load(b.mavzular);
+    GATE.hidden = true; $("koApp").hidden = false; start();
+  }
+  const failed = () => { GATE.innerHTML = `<div class="ko-gate-card"><h1>Kitob yuklanmadi</h1><p>Internet aloqasini tekshirib, qayta urinib ko‘ring.</p><button type="button" class="ko-btn main">Qayta urinish</button></div>`; GATE.querySelector("button").onclick = () => location.reload(); };
+
+  async function gate() {
+    if (!sb) return failed();
+    const { data: { session } } = await sb.auth.getSession(), me = ls("sofi_me_v1"), old = ls(SAVED);
+    const own = session ? "g:" + session.user.id : me && me.name ? "m:" + me.name : "";
+    if (old && old.k && own && old.own === own) return open(old.k, own);
+    if (session) {
+      const r = await sb.rpc("book_key", { p_book: b.betKey });
+      if (r.error) return failed();
+      if (r.data) return open(r.data, own);
+    }
+    await form(me);
+  }
+
+  async function form(me) {
+    if (!window.CENTER_DATA) await load("data.js?v=16").catch(() => {});
+    const L = ((window.CENTER_DATA || {}).students || []).filter((x) => !x.nopw), G = [...new Set(L.map((x) => x.group))];
+    GATE.innerHTML = `<div class="ko-gate-card"><h1>Kitobni o‘qish uchun kiring</h1>
+      <p>Kitob saytga o‘z hisobi bilan kirgan o‘quvchilarga ochiladi.</p>
+      <a class="ko-btn main" href="hisob.html">Google bilan kirish</a>
+      <form id="koLogin"><b>Yoki markaz bergan parol bilan</b>
+        <select id="koWho" required aria-label="Ismingiz"><option value="">Ismingizni tanlang</option>${G.map((g) => `<optgroup label="${esc(g)}">${L.filter((x) => x.group === g).map((x) => `<option${me && me.name === x.name ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</optgroup>`).join("")}</select>
+        <input id="koPw" type="password" required autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="Parol" aria-label="Parol">
+        <p class="ko-err" id="koErr" role="alert"></p>
+        <button class="ko-btn" type="submit">Kirish</button>
+        <small>Ismingiz ro‘yxatda bo‘lmasa, Google bilan kiring. Google hisobiga kirgach, shu sahifani qayta oching.</small>
+      </form></div>`;
+    $("koLogin").onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector("button"), who = L.find((x) => x.name === $("koWho").value), err = $("koErr");
+      if (!who) return;
+      btn.disabled = true; err.textContent = "";
+      const r = await sb.rpc("book_key", { p_book: b.betKey, p_name: who.name, p_pw: $("koPw").value }).catch((x) => ({ error: x }));
+      btn.disabled = false;
+      if (r.error) { err.textContent = "Internet aloqasini tekshirib, qayta urinib ko‘ring."; return; }
+      if (!r.data) { err.textContent = "Parol noto‘g‘ri. Qaytadan urinib ko‘ring."; $("koPw").value = ""; $("koPw").focus(); return; }
+      put("sofi_me_v1", { name: who.name, cls: who.group, role: "student", at: Date.now() });
+      open(r.data, "m:" + who.name).catch(failed);
+    };
+  }
+  gate().catch(failed);
 
   function start() {
     const M = window.MK_MAVZULAR, T = M.boblar.flatMap((x) => x[1]), N = M.betlar;
     const clamp = (v) => Math.min(N, Math.max(1, Math.round(v) || 1));
     let p = 1; try { p = clamp(Number(q.get("bet")) || Number(localStorage.getItem(KEY))); } catch (e) { p = clamp(Number(q.get("bet"))); }
-    const src = (i) => `${b.betlar}/${i}.webp`;
+    // Betni yuklab, shifrini ochish (oxirgi 8 ta bet xotirada turadi)
+    const mem = new Map();
+    const page = (i) => {
+      if (mem.has(i)) return mem.get(i);
+      const x = fetch(`${b.betlar}/${i}.bin?v=1`).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then((buf) => crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, cryptoKey, buf.slice(12)))
+        .then((d) => URL.createObjectURL(new Blob([d], { type: "image/webp" })));
+      mem.set(i, x); x.catch(() => mem.delete(i));
+      if (mem.size > 8) { const far = [...mem.keys()].sort((u, v) => Math.abs(v - p) - Math.abs(u - p))[0]; mem.get(far).then((u) => URL.revokeObjectURL(u), () => {}); mem.delete(far); }
+      return x;
+    };
     $("koAll").textContent = "/ " + N; $("koNum").max = N;
 
     const toc = () => {
@@ -31,14 +98,17 @@
 
     function go(i, top) {
       p = clamp(i); const t = cur();
-      $("koImg").src = src(p); $("koImg").alt = `${p}-bet: ${t[0]}`;
+      const want = p; $("koPage").classList.add("wait");
+      page(p).then((u) => { if (want === p) { $("koImg").src = u; $("koPage").classList.remove("wait"); } })
+        .catch((e) => { if (want !== p) return; if (e.name === "OperationError") { try { localStorage.removeItem(SAVED); } catch (x) { /* bo‘sh */ } } $("koTitle").textContent = "Bet yuklanmadi. Internetni tekshirib, sahifani yangilang."; });
+      $("koImg").alt = `${p}-bet: ${t[0]}`;
       $("koTitle").textContent = t[0]; $("koNum").value = p;
       $("koPrev").disabled = p === 1; $("koNext").disabled = p === N;
       try { localStorage.setItem(KEY, p); } catch (e) {}
       history.replaceState(null, "", `?k=${n}&bet=${p}`);
       mark(); $("koPage").scrollLeft = 0;
       if (top) window.scrollTo(0, 0);
-      [p + 1, p - 1].forEach((x) => { if (x >= 1 && x <= N) new Image().src = src(x); });
+      [p + 1, p - 1].forEach((x) => { if (x >= 1 && x <= N) page(x).catch(() => {}); });
     }
     $("koPrev").onclick = () => go(p - 1, true);
     $("koNext").onclick = () => go(p + 1, true);
