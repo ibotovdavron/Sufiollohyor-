@@ -720,3 +720,11 @@
   const go = () => { const s = document.createElement("script"); s.src = "tabrik.js?v=1"; document.body.appendChild(s); };
   if (document.readyState === "complete") setTimeout(go, 600); else addEventListener("load", () => setTimeout(go, 600));
 })();
+
+// Telefonga bildirishnoma (bildirishnoma.js): asosiy oynalarda ruxsat so'raydi, ruxsat berilgan bo'lsa obunani yangilab turadi
+(() => {
+  const page = location.pathname.split("/").pop() || "index.html";
+  if (!["index.html", "competitions.html", "jadidlar.html", "ranking.html", "games.html", "kurslar.html", "shop.html", "amaliy.html", "profile.html", "contact.html", "hisob.html"].includes(page)) return;
+  const go = () => { const s = document.createElement("script"); s.src = "bildirishnoma.js?v=1"; document.body.appendChild(s); };
+  if (document.readyState === "complete") setTimeout(go, 1500); else addEventListener("load", () => setTimeout(go, 1500));
+})();

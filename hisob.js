@@ -159,6 +159,7 @@
         <form class="sc-join" id="kdJoin"><input class="hs-in" maxlength="6" placeholder="KOD" aria-label="Farzand kodi" autocomplete="off" autocapitalize="characters"><button class="hs-btn" type="submit">Ulash</button></form>
         <p class="hs-err" id="kdErr"></p><div id="kdList"></div></section>` : ""}
       ${prof.is_admin ? `<button type="button" class="hs-card hs-admin" id="hsAdm"><em>🛡</em><span><b>Admin: o‘qituvchilarni tasdiqlash</b><small>Yangi so‘rovlarni ko‘rib chiqing</small></span><i id="hsAdmN" hidden></i><s>›</s></button>` : ""}
+      ${prof.is_admin ? `<button type="button" class="hs-card hs-admin" id="hsPush"><em>🔔</em><span><b>Admin: bildirishnoma yuborish</b><small>Hammaning telefoniga xabar</small></span><s>›</s></button>` : ""}
       ${prof.role === "student" && !prof.legacy_name ? `<section class="hs-card"><h3>🎓 Markazda o‘qiysizmi?</h3><p class="hs-sub">Eski akkauntingizni bog‘lang — yulduzlar, natijalar va o‘yinlaringiz shu hisobga o‘tadi.</p><div id="hsLink">${askLink ? "" : `<button type="button" class="hs-btn ghost" id="hsLinkOpen">🔗 Eski akkauntni bog‘lash</button>`}</div></section>` : ""}
       <section class="hs-card hs-acts">
         ${prof.is_admin || prof.role === "teacher" ? `<a class="hs-btn" href="games.html">🎮 O‘yinlar (nazoratchi)</a>` : prof.role === "parent" ? `<a class="hs-btn" href="ranking.html">🏆 Markaz reytingi</a>` : `<a class="hs-btn" href="profile.html">📊 Yulduzlarim va natijalarim</a>`}
@@ -176,6 +177,8 @@
       adm.onclick = () => { history.replaceState(null, "", "#ustozlar"); adminView(); };
       sb.from("profiles").select("id", { count: "exact", head: true }).eq("role", "teacher").eq("teacher_status", "pending").then(({ count }) => { const n = document.getElementById("hsAdmN"); if (n && count) { n.textContent = count; n.hidden = false; } });
     }
+    const pb = document.getElementById("hsPush");
+    if (pb) pb.onclick = () => { history.replaceState(null, "", "#bildirishnoma"); pushView(); };
     document.getElementById("hsOut").onclick = async () => { await sb.auth.signOut(); if (window.SofiAuth) window.SofiAuth.logout(); session = prof = null; loginView(); };
   }
 
@@ -350,6 +353,62 @@
     }));
   }
 
+  // ---------- Admin: hammaga bildirishnoma ----------
+  const PAGES = [["index.html", "Bosh sahifa"], ["competitions.html", "Musobaqalar"], ["games.html", "O‘yinlar"], ["amaliy.html", "Amaliy dars"], ["kurslar.html", "Kurslar"], ["ms-kitoblar.html", "Milliy sertifikat kitoblari"], ["ranking.html", "Reyting"]];
+  async function pushView() {
+    app.innerHTML = `
+      <button type="button" class="ta-back" id="taBack">← Hisobimga qaytish</button>
+      <form class="hs-card pn" id="pnF">
+        <h2>Bildirishnoma yuborish</h2>
+        <p class="hs-sub" id="pnN">Obunachilar soni yuklanmoqda…</p>
+        <label for="pnT">Sarlavha</label><input class="hs-in" id="pnT" maxlength="60" required placeholder="Masalan: Ertaga dars bor">
+        <label for="pnB">Xabar matni</label><textarea class="hs-in" id="pnB" maxlength="240" rows="6" required placeholder="Qisqa va aniq yozing"></textarea>
+        <label for="pnU">Bosganda ochiladigan sahifa</label><select class="hs-in" id="pnU">${PAGES.map(([u, n]) => `<option value="${u}">${n}</option>`).join("")}</select>
+        <button type="button" class="pn-tpl" id="pnY">Yangi yil tabrigi matnini qo‘yish</button>
+        <p class="hs-err" id="pnE" role="alert"></p><div id="pnO" role="status"></div>
+        <button type="submit" class="hs-btn" id="pnAll">Hammaga yuborish</button>
+        <button type="button" class="hs-btn ghost" id="pnMe">Avval faqat menga sinab ko‘rish</button>
+      </form>
+      <section class="hs-card"><h3>Yuborilganlar</h3><div id="pnL" class="pn-log"></div></section>`;
+    const $ = (id) => document.getElementById(id), err = $("pnE"), ok = $("pnO");
+    let st = { devices: 0, mine: 0 };
+    $("taBack").onclick = () => { history.replaceState(null, "", location.pathname); profileView(false); };
+    $("pnY").onclick = () => { $("pnT").value = "Yangi yilingiz muborak!"; $("pnB").value = "Aziz o‘quvchilar, ota-onalar va ustozlar! Yangi yil xonadoningizga sog‘lik, tinchlik va baraka olib kelsin. Hurmat bilan, Ibotov Davron"; };
+    async function refresh() {
+      const [a, b] = await Promise.all([sb.rpc("push_stats"), sb.from("push_log").select("*").order("id", { ascending: false }).limit(15)]);
+      if (!$("pnN")) return;
+      if (a.data) st = a.data;
+      $("pnN").textContent = a.error ? "Obunachilar sonini olib bo‘lmadi: " + a.error.message : `Bildirishnoma yoqilgan telefon va kompyuterlar: ${st.devices} ta. Xabar faqat shularga boradi.`;
+      $("pnL").innerHTML = (b.data || []).map((x) => `<article><b>${esc(x.title)}</b><p>${esc(x.body)}</p><small>${dd(x.created_at)}, ${new Date(x.created_at).toTimeString().slice(0, 5)} · ${x.test ? "sinov · " : ""}yetkazildi: ${x.sent} / ${x.total}${x.failed ? ` · xato: ${x.failed}` : ""}</small></article>`).join("") || `<p class="hs-sub">Hali xabar yuborilmagan</p>`;
+    }
+    async function send(test) {
+      const title = $("pnT").value.trim(), body = $("pnB").value.trim(), url = $("pnU").value;
+      err.textContent = ""; ok.innerHTML = "";
+      if (!title || !body) { err.textContent = "Sarlavha va matnni yozing"; return; }
+      const btns = [$("pnAll"), $("pnMe")]; btns.forEach((b) => (b.disabled = true));
+      try {
+        if (test) { // sinov: avval shu qurilmaning o'zi obuna bo'ladi
+          const r = window.SofiPush ? await window.SofiPush.enable() : "error";
+          if (r !== "ok") { err.textContent = { denied: "Bu qurilmada bildirishnoma taqiqlangan. Telefon sozlamalaridan ruxsat bering.", no: "Ruxsat berilmadi yoki bu brauzer bildirishnomani qo‘llamaydi." }[r] || "Obuna bo‘lib bo‘lmadi, internetni tekshiring."; return; }
+        } else {
+          if (!st.devices) { err.textContent = "Hali hech kim bildirishnomani yoqmagan, yuboradigan qurilma yo‘q."; return; }
+          if (!confirm(`«${title}» xabari ${st.devices} ta qurilmaga yuboriladi. Qaytarib bo‘lmaydi. Yuborilsinmi?`)) return;
+        }
+        const { data } = await sb.auth.getSession(), cfg = window.SUFIOLLOHYOR_CONFIG;
+        const r = await fetch(cfg.SUPABASE_URL + "/functions/v1/push", { method: "POST", headers: { apikey: cfg.SUPABASE_ANON_KEY, Authorization: "Bearer " + (data.session ? data.session.access_token : ""), "Content-Type": "application/json" }, body: JSON.stringify({ title, body, url, test }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) { err.textContent = r.status === 403 ? "Faqat admin yubora oladi. Hisobingizga qayta kiring." : "Yuborilmadi. Birozdan keyin qayta urining."; return; }
+        ok.innerHTML = `<div class="hs-ok">${j.sent} ta qurilmaga yuborildi${j.failed ? `, ${j.failed} tasiga yetmadi` : ""}.</div>`;
+        if (!test) { $("pnT").value = $("pnB").value = ""; }
+        refresh();
+      } catch (e) { err.textContent = "Internet bilan aloqa uzildi. Qayta bosishdan oldin pastdagi ro‘yxatni tekshiring: xabar ketgan bo‘lishi mumkin."; refresh().catch(() => {}); }
+      finally { btns.forEach((b) => (b.disabled = false)); }
+    }
+    $("pnF").onsubmit = (e) => { e.preventDefault(); send(false); };
+    $("pnMe").onclick = () => send(true);
+    refresh();
+  }
+
   async function loadProfile() {
     const { data, error } = await sb.from("profiles").select("*").eq("id", session.user.id).maybeSingle();
     if (error) throw error;
@@ -369,10 +428,10 @@
     if (ota) { try { localStorage.setItem(PJOIN, ota); } catch (e) { /* bo'sh */ } history.replaceState(null, "", location.pathname); }
     const { data } = await sb.auth.getSession();
     session = data.session;
-    if (q.has("code") || q.has("error") || location.hash.includes("access_token")) history.replaceState(null, "", location.pathname + (location.hash === "#ustozlar" ? location.hash : ""));
+    if (q.has("code") || q.has("error") || location.hash.includes("access_token")) history.replaceState(null, "", location.pathname + (/^#(ustozlar|bildirishnoma)$/.test(location.hash) ? location.hash : ""));
     if (!session) { loginView(urlErr ? decodeURIComponent(urlErr.replace(/\+/g, " ")) : ""); return; }
     try { await loadProfile(); } catch (e) { app.innerHTML = `<div class="hs-card"><h2>⚠ Xatolik</h2><p class="hs-sub">${esc(e.message || e)}</p><button type="button" class="hs-btn" onclick="location.reload()">🔄 Qayta urinish</button></div>`; return; }
-    if (!prof.onboarded) wizard(); else { syncSite(); if (prof.is_admin && location.hash === "#ustozlar") adminView(); else profileView(false); }
+    if (!prof.onboarded) wizard(); else { syncSite(); if (prof.is_admin && location.hash === "#ustozlar") adminView(); else if (prof.is_admin && location.hash === "#bildirishnoma") pushView(); else profileView(false); }
   }
   sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") { session = prof = null; } });
   start();

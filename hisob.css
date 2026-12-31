@@ -140,3 +140,11 @@ a.pf-out { display: inline-block; text-decoration: none; border-color: var(--lin
 .ta-btns button:disabled { opacity: .5; }
 .ta-empty { text-align: center; } .ta-empty em { font-style: normal; font-size: 44px; } .ta-empty p { color: var(--muted); margin: 6px 0 0; }
 .hs-adm-note { margin: 8px auto 0; max-width: 420px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 196, 0, .12); border: 1px solid rgba(255, 196, 0, .35); font-size: 13px; line-height: 1.4; }
+
+/* Admin: bildirishnoma yuborish */
+.pn label { display: block; margin: 16px 0 6px; color: var(--white); font-weight: 700; font-size: 15px; }
+.pn textarea.hs-in { resize: vertical; line-height: 1.5; }
+.pn-tpl { margin-top: 12px; padding: 8px 0; min-height: 44px; border: 0; background: none; color: var(--green); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.pn .hs-btn { margin-top: 12px; }
+.pn-log article { padding: 14px 0; border-top: 1px solid var(--line); } .pn-log article:first-child { border-top: 0; }
+.pn-log b { color: var(--white); } .pn-log p { margin: 4px 0; color: var(--white); line-height: 1.5; overflow-wrap: anywhere; } .pn-log small { color: var(--muted); font-size: 13px; }

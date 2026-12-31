@@ -7,7 +7,7 @@
      (sekin-asta, bittadan) — keyin ilova internetsiz ham to'liq ishlaydi.
    - Supabase ma'lumotlari (o'qish): internetdan olinadi, 2,5 soniyada javob bo'lmasa yoki internet yo'q bo'lsa —
      oxirgi saqlangan nusxa ko'rsatiladi. */
-const CACHE = "sofi-v188";          // sahifalar (HTML)
+const CACHE = "sofi-v189";          // sahifalar (HTML)
 const ASSETS = "sofi-assets-v1";    // JS, CSS, rasmlar — sayt yangilanganda o‘chirilmaydi
 const LIB = "sofi-lib-v1";          // o‘zgarmaydigan katta kutubxonalar (three.js, qo‘l tanish modeli)
 const DATA = "sofi-data-v1";        // Supabase'dan o'qilgan ma'lumotlarning oxirgi nusxasi (oflayn uchun)
@@ -70,6 +70,22 @@ async function warm(heavyOk) {
 self.addEventListener("message", (e) => {
   if (e.data && e.data.t === "warm" && !warming) warming = warm(!!e.data.heavy).catch(() => {}).finally(() => { warming = null; });
   if (warming) e.waitUntil(warming);
+});
+
+// ---------- Telefonga bildirishnoma ----------
+self.addEventListener("push", (e) => {
+  let d = {}; try { d = e.data.json(); } catch (x) { /* bo'sh */ }
+  e.waitUntil(self.registration.showNotification(d.t || "So‘fi Ollohyor", { body: d.b || "", icon: "assets/icons/icon-192.png", badge: "assets/icons/badge-96.png", lang: "uz", vibrate: [120, 60, 120], data: { u: d.u || "index.html" } }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const scope = self.registration.scope; let to = new URL((e.notification.data && e.notification.data.u) || "index.html", scope);
+  if (!to.href.startsWith(scope)) to = new URL("index.html", scope);
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async (ws) => {
+    const w = ws.find((x) => x.url.startsWith(scope));
+    if (w) { try { await w.focus(); await w.navigate(to.href); return; } catch (x) { /* yangi oynada ochamiz */ } }
+    return self.clients.openWindow(to.href);
+  }));
 });
 
 // ---------- Supabase ma'lumotlari: internet sekin/yo'q bo'lsa oxirgi nusxa ----------
