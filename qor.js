@@ -48,6 +48,7 @@
   @keyframes qrHit { 25% { transform: rotate(-14deg); } 60% { transform: rotate(7deg); } }
   @keyframes qrHop { 50% { transform: translateY(-7px); } }
   @keyframes qrBlink { 0%, 95%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+  .lite .qr-bot.out .qr-eyes { animation: none; }
   @media (max-width: 700px) { .qr-bot { --w: 58px; } }
   @media (prefers-reduced-motion: reduce) { .qr-bot, .qr-arm { transition: none; } .qr-bot *, .qr-f { animation: none !important; } .qr-f { transform: translate3d(var(--x2), var(--y), 0); } }
   @media print { .qr { display: none; } }`;
@@ -94,7 +95,7 @@
   function size() {
     W = innerWidth; H = innerHeight;
     box.querySelectorAll(".qr-f").forEach((f) => f.remove());
-    const n = LITE ? 24 : Math.round(Math.min(64, Math.max(30, W * H / 17000))), fr = document.createDocumentFragment();
+    const n = LITE ? 12 : Math.round(Math.min(64, Math.max(30, W * H / 17000))), fr = document.createDocumentFragment();
     for (let i = 0; i < n; i++) {
       const f = document.createElement("i"), z = Math.random(), big = z > .5, t = 19 - z * 9 + rnd(0, 3);
       // tepadan, ba'zilari chap va o'ng chekkadan kiradi
@@ -182,7 +183,7 @@
   addEventListener("hashchange", check);
   document.addEventListener("visibilitychange", check);
   document.addEventListener("click", () => setTimeout(check, 60));
-  setInterval(check, LITE ? 700 : 400);
+  setInterval(check, LITE ? 1500 : 400);
   size(); check();
   window.SofiQor = { get on() { return on; } };
 })();

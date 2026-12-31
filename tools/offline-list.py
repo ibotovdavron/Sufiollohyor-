@@ -6,7 +6,8 @@ telefonga yuklab qo'yadi va internet bo'lmasa ham ishlaydi. Deploy (GitHub Actio
 import hashlib, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {".git", ".github", "play-market", "tools", "lib/mediapipe", "lib/face-api", "ms-kitob"}  # ishlatilganda keshlanadi (kitob betlari — 25 MB)
+SKIP_DIRS = {".git", ".github", "play-market", "tools", "lib/mediapipe", "lib/face-api", "ms-kitob",
+             "oq-img", "ms-img"}  # ishlatilganda keshlanadi (kitob betlari — 25 MB)
 HEAVY_DIRS = ("games/models/",)
 SKIP_EXT = {".sql", ".md", ".txt", ".yml", ".yaml", ".py", ".sh", ".map"}
 SKIP_FILES = {"CNAME", "sitemap.xml", "offline-list.json", "config.example.js", "README.md", "README_UZ.md"}
@@ -45,7 +46,8 @@ for p in files:
                 break
 
 core, heavy = [], []
-for p in files + sorted(ver):
+verset = {x.split("?")[0] for x in ver}
+for p in [x for x in files if x not in verset] + sorted(ver):   # bitta fayl ikki marta yuklanmaydi
     (heavy if p.startswith(HEAVY_DIRS) else core).append(p)
 h = hashlib.sha1()
 for p in files:

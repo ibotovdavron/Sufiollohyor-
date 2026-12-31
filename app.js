@@ -27,7 +27,18 @@
     const seen = new WeakSet();
     const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("anim-off", !e.isIntersecting)), { rootMargin: "80px" });
     const scan = () => { if (!document.hidden) document.querySelectorAll("main > *, main > * > *, main > * > * > *").forEach((el) => { if (!seen.has(el)) { seen.add(el); io.observe(el); } }); };
-    addEventListener("load", () => { scan(); setInterval(scan, 2500); });
+    // To'xtovsiz bezak animatsiyalari (suzuvchi belgilar, aylanuvchi halqalar) bir necha soniyadan keyin tinchlanadi.
+    // Oynalar, o'yinlar va dars tajribalariga tegilmaydi.
+    const DECOR = /^(am(Bob|Float|Blink)|ks[A-Z]|ct(Wave|Ring|Glow|Drop|Shadow)|ar(Pulse|Clash|Vs|Bob|Stripes|Turn)|tnBob|jdFlick|g(Float|Bob|Road|Car)|zk|cs(Spin|Bob)|shSpin|fm(Spin|Walk)|kl(Spin|Bub)|lb(Ken|Q|Caret|Pulse)|bvWave)/;
+    const calm = () => {
+      if (document.hidden || !document.getAnimations) return;
+      for (const a of document.getAnimations()) {
+        const el = a.effect && a.effect.target;
+        if (a.playState !== "running" || !el || !DECOR.test(a.animationName || "") || a.effect.getTiming().iterations !== Infinity) continue;
+        if (!el.closest('[role="dialog"], [class*="modal"]')) a.pause();
+      }
+    };
+    addEventListener("load", () => { scan(); setInterval(() => { scan(); calm(); }, 2500); });
   }
 
   // Pastki menyu
@@ -403,7 +414,8 @@
   };
   revealAll();
   // Keyinroq chiziladigan kartalar uchun (masalan, reyting Supabase'dan kelganda)
-  new MutationObserver(() => {
+  new MutationObserver((ms) => {
+    if (ms.every((m) => m.target.closest && m.target.closest(".qr, .sb"))) return; // qor va yordamchi robot — sahifa mazmuni emas
     clearTimeout(revealAll.t);
     revealAll.t = setTimeout(revealAll, 60);
   }).observe(document.body, { childList: true, subtree: true });
@@ -436,18 +448,18 @@
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("sw.js").catch(() => {});
-        // Oflayn paket (~23 MB): faqat o'rnatilgan ilovada, kuchli telefonda va tez internetda yuklanadi.
+        // Oflayn paket (~20 MB): faqat o'rnatilgan ilovada, kuchli telefonda va tez internetda yuklanadi.
         // Oddiy sayt mehmoni uchun yuklanmaydi — aks holda arzon telefon birinchi daqiqalarda qotib qoladi.
         const cn = navigator.connection;
         const isApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
         if (!isApp || LITE) return;
         if (cn && (cn.saveData || /(^|-)2g|3g/.test(cn.effectiveType || ""))) return;
-        // Mobil internetda 23 MB yuklanmaydi (trafik va tezlik) — faqat Wi-Fi'da
+        // Mobil internetda yuklanmaydi (trafik va tezlik) — faqat Wi-Fi'da
         if (cn && cn.type && cn.type !== "wifi" && cn.type !== "ethernet") return;
         navigator.serviceWorker.ready.then((reg) => setTimeout(() => {
           // Katta 3D modellar faqat Wi-Fi'da
           if (reg.active) reg.active.postMessage({ t: "warm", heavy: !!cn && cn.type === "wifi" });
-        }, 20000)).catch(() => {});
+        }, 45000)).catch(() => {});
       });
     }
 
@@ -692,7 +704,7 @@
   if (/\/games\/|admin-|ar-uy|ar-xona|sertifikat|404/.test(p)) return;
   const go = () => {
     if (document.getElementById("sofiBot")) return;
-    const s = document.createElement("script"); s.src = "yordamchi.js?v=4"; s.defer = true;
+    const s = document.createElement("script"); s.src = "yordamchi.js?v=5"; s.defer = true;
     document.body.appendChild(s);
   };
   if (document.readyState === "complete") setTimeout(go, 700); else addEventListener("load", () => setTimeout(go, 700));
@@ -704,6 +716,6 @@
   if (!["index.html", "competitions.html", "jadidlar.html", "ranking.html", "games.html", "kurslar.html", "shop.html", "amaliy.html", "profile.html", "contact.html"].includes(page)) return;
   const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
   if (md > 114 && md < 1215) return;
-  const go = () => { const s = document.createElement("script"); s.src = "qor.js?v=2"; document.body.appendChild(s); };
+  const go = () => { const s = document.createElement("script"); s.src = "qor.js?v=3"; document.body.appendChild(s); };
   if (document.readyState === "complete") setTimeout(go, 400); else addEventListener("load", () => setTimeout(go, 400));
 })();

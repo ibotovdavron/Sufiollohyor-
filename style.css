@@ -2008,3 +2008,4 @@ img {
 .lite .ar-sparks, .lite .ar-sparks *, .lite .am-card::before, .lite .am-orb, .lite .am-type, .lite .am-glow-pill, .lite .am-btn.primary::after,
 .lite .ks-sky i, .lite .ks-aurora i, .lite .ks-card-glow { animation: none !important; }
 .lite .h-ring.r3 { filter: none !important; }
+.lite *, .lite *::before, .lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }

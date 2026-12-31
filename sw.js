@@ -4,14 +4,14 @@
    - Versiyali fayllar (?v=…): keshdan beriladi, qayta yuklanmaydi — sayt yangilanganda faqat o‘zgargan fayllar yuklanadi.
    - Versiyasiz rasm/CSS/JS: keshdan tez beriladi va orqada yangilanadi.
    - Oflayn paket: sahifa «warm» xabarini yuborganda offline-list.json dagi barcha fayllar orqa fonda yuklab qo'yiladi
-     (sekin-asta, 3 tadan) — keyin ilova internetsiz ham to'liq ishlaydi.
-   - Supabase ma'lumotlari (o'qish): internetdan olinadi, 5 soniyada javob bo'lmasa yoki internet yo'q bo'lsa —
+     (sekin-asta, bittadan) — keyin ilova internetsiz ham to'liq ishlaydi.
+   - Supabase ma'lumotlari (o'qish): internetdan olinadi, 2,5 soniyada javob bo'lmasa yoki internet yo'q bo'lsa —
      oxirgi saqlangan nusxa ko'rsatiladi. */
-const CACHE = "sofi-v185";          // sahifalar (HTML)
+const CACHE = "sofi-v186";          // sahifalar (HTML)
 const ASSETS = "sofi-assets-v1";    // JS, CSS, rasmlar — sayt yangilanganda o‘chirilmaydi
 const LIB = "sofi-lib-v1";          // o‘zgarmaydigan katta kutubxonalar (three.js, qo‘l tanish modeli)
 const DATA = "sofi-data-v1";        // Supabase'dan o'qilgan ma'lumotlarning oxirgi nusxasi (oflayn uchun)
-const DATA_TIMEOUT = 5000;
+const DATA_TIMEOUT = 2500;
 const CORE = [
   "./", "index.html", "kurslar.html", "competitions.html", "jadidlar.html", "ranking.html",
   "games.html", "shop.html", "amaliy.html", "contact.html", "sertifikat.html", "onatili-sertifikat.html", "xalqaro.html", "vlab.html", "ar-xona.html", "ar-uy.html", "hisob.html", "kabinet.html", "qmat.html",
@@ -61,9 +61,10 @@ async function warm(heavyOk) {
       const u = urls[i++], cn = cacheFor(u), c = await caches.open(cn);
       if (await c.match(u)) continue;
       try { const res = await fetch(u, { cache: "no-cache" }); if (res.ok) await c.put(u, res); else fails++; } catch (e) { fails++; }
+      await new Promise((r) => setTimeout(r, 120));   // telefon band bo‘lib qolmasin
     }
   }
-  await Promise.all([worker(), worker(), worker()]);
+  await worker();
   if (!fails) await meta.put(key, new Response("1"));
 }
 self.addEventListener("message", (e) => {
@@ -103,7 +104,7 @@ self.addEventListener("fetch", (e) => {
     const net = fetch(req).then((res) => putSafe(CACHE, req, res));
     e.waitUntil(net.catch(() => {}));
     e.respondWith(
-      caches.match(req, { ignoreSearch: true }).then((hit) => {
+      caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true })).then((hit) => {
         return hit || net.catch(() => caches.match("index.html"));
       })
     );
@@ -113,7 +114,7 @@ self.addEventListener("fetch", (e) => {
   // Versiyali fayllar o‘zgarmaydi — keshda bo‘lsa internetga chiqilmaydi
   const versioned = url.searchParams.has("v");
   e.respondWith(
-    caches.match(req).then((hit) => {
+    caches.open(ASSETS).then((c) => c.match(req)).then((hit) => hit || caches.match(req)).then((hit) => {
       if (hit && versioned) return hit;
       const net = fetch(req).then((res) => putSafe(ASSETS, req, res)).catch(() => hit || caches.match(req, { ignoreSearch: true }));
       if (hit) { e.waitUntil(net.catch(() => {})); return hit; }

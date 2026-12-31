@@ -111,6 +111,7 @@
 
   /* ---------- Almashib turuvchi so'z (yozuv mashinkasi) ---------- */
   function typeWords(el, words) {
+    if (document.documentElement.classList.contains("lite")) return; // telefonda so‘z qimirlamaydi: har harfda butun banner qayta chizilardi
     if (REDUCED) return;
     let wi = 0, ci = words[0].length, del = true, wait = 1600;
     const tick = () => {

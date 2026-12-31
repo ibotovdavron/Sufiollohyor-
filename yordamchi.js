@@ -373,7 +373,7 @@
     if (!R) { pending.splice(0, pending.length, name); return; }
     anim = name; animT = 0; lastAct = clock ? clock.elapsedTime : 0; startLoop();
   }
-  function talk(sec) { talkUntil = (clock ? clock.elapsedTime : 0) + sec; }
+  function talk(sec) { startLoop(); talkUntil = (clock ? clock.elapsedTime : 0) + sec; }
 
   function loadThree() {
     if (window.THREE) return Promise.resolve(window.THREE);
@@ -537,6 +537,8 @@
     const gl = 1 - Math.min(0.5, cur.y * 0.6);
     r.glow.scale.set(gl, 0.6 * gl, 1); r.glow.material.opacity = 0.5 + 0.5 * gl;
     renderer.render(scene, camera);
+    // Telefonda: robot gapirib yoki harakat qilib bo'lgach oxirgi kadr qoladi, 3D chizish to'xtaydi (play/talk/wake qayta yoqadi)
+    if (LITE && !sleeping && !anim && t >= talkUntil && t - lastAct > 5) { cancelAnimationFrame(raf); running = false; }
   }
   let DIM = null, BRIGHT = null;
   function startLoop() { if (running || !R || box.classList.contains("min")) return; running = true; lastFrame = 0; clock.getDelta(); raf = requestAnimationFrame(frame); }
