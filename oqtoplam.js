@@ -36,7 +36,7 @@
   const secs = [];
   DATA.forEach((b) => b.secs.forEach((s) => { s.bob = b.title; secs.push(s); }));
   const total = secs.reduce((n, s) => n + s.items.length, 0);
-  const keyed = secs.reduce((n, s) => n + s.items.filter((i) => i.k || i.ka).length, 0);
+  const keyed = secs.reduce((n, s) => n + s.items.filter((i) => i.k || i.ka || i.jv).length, 0);
   const WORDS = CFG.words || ["mavzu", "misol"];
   $("oqTotal").textContent = `${secs.length} ${WORDS[0]} · ${total} ${WORDS[1]} · ${keyed} tasida javob kaliti bor`;
 
@@ -124,7 +124,7 @@
     const it = secs[S].items[I];
     $("oqNum").textContent = it.x ? "Namuna" : (it.n || I + 1) + ".";
     $("oqCode").textContent = "(" + it.c + ")";
-    $("oqTags").innerHTML = (it.x ? "<span>📌 Yechimi bor</span>" : "") + (it.s ? "<span>★ Murakkab</span>" : "") + (it.k || it.ka ? "" : "<span>Kalit yo‘q</span>");
+    $("oqTags").innerHTML = (it.x ? "<span>📌 Yechimi bor</span>" : "") + (it.s ? "<span>★ Murakkab</span>" : "") + (it.jv ? "<span>Variantlarda xato</span>" : it.k || it.ka ? "" : "<span>Kalit yo‘q</span>");
     $("oqPre").hidden = !it.p; $("oqPre").innerHTML = it.p ? fmt(it.p) : "";
     $("oqText").innerHTML = imgHTML(it, I) || fmt(it.t) || "<i>(matn yo‘q)</i>";
     $("oqRaw").textContent = (it.t || "") + (it.o ? "\n\n" + it.o.map((o, i) => LET[i] + ") " + o.replace(/\n/g, " ⁄ ")).join("   ") : "");
@@ -133,7 +133,7 @@
     $("oqOpts").innerHTML = it.o ? it.o.map((o, i) => `<button type="button" class="oq-opt" data-i="${i}" title="${esc(o ? LET[i] + ") " + o.replace(/\n/g, " ") : LET[i] + " javob")}"><b>${LET[i]}</b>${it.im ? "" : `<span>${fmt(o)}</span>`}</button>`).join("")
       : `<div class="oq-verdict na" style="grid-column:1/-1">${it.ka ? "Ochiq topshiriq — a) va b) javoblarni doskada ishlang, so‘ng «Javobni ko‘rsatish»ni bosing." : "Bu misolda javob variantlari yo‘q — javobni doskada ishlang."}</div>`;
     $("oqCheck").disabled = true;
-    $("oqShow").hidden = !(it.k || it.ka);
+    $("oqShow").hidden = !(it.k || it.ka || it.jv);
     $("oqSolBtn").hidden = !(it.x && it.sol);
     $("oqSolBtn").textContent = "📝 Yechimni ko‘rsatish";
     $("oqSol").hidden = true; $("oqSol").innerHTML = it.sol ? "<b>Yechish:</b> " + fmt(it.sol) : "";
@@ -141,6 +141,8 @@
     verdict(r === "ok" ? ["ok", "✔ Oldin to‘g‘ri yechilgan"] : r === "no" ? ["no", "✖ Oldin xato belgilangan — qayta urinib ko‘ring"] : ["", ""]);
     renderStrip();
   }
+  // Kitob variantlarida to‘g‘ri javob yo‘q bo‘lsa — haqiqiy javob (it.jv) ko‘rsatiladi
+  const jvText = (it) => `Kitobdagi variantlarda to‘g‘ri javob yo‘q. To‘g‘ri javob: ${it.jv}`;
   function imgHTML(it, i) {
     if (!it.im) return "";
     return `<div class="oq-img"><img src="${CFG.img}/${secs[S].id}_${i}.webp" width="${it.im[0]}" height="${it.im[1]}" alt="(${esc(it.c)}) misol — kitobdan" draggable="false"></div>`;
@@ -167,6 +169,7 @@
   function check() {
     const it = secs[S].items[I];
     if (chosen < 0) return;
+    if (it.jv) { revealed = true; verdict(["na", jvText(it)]); renderStrip(); return; }
     if (!it.k) { verdict(["na", `Siz ${LET[chosen]} ni tanladingiz. ` + (it.kn || "Bu misol uchun to‘plamda javob kaliti berilmagan.")]); return; }
     const k = LET.indexOf(it.k), ok = chosen === k;
     revealed = true;
@@ -182,6 +185,7 @@
   $("oqShow").addEventListener("click", () => {
     const it = secs[S].items[I];
     if (it.ka && !it.k) { revealed = true; $("oqSol").innerHTML = kaHTML(it, I); $("oqSol").hidden = false; verdict(["ok", "To‘g‘ri javob quyida (manbadagi kalit)"]); renderStrip(); return; }
+    if (it.jv) { revealed = true; verdict(["na", jvText(it)]); renderStrip(); return; }
     if (!it.k) return;
     revealed = true;
     const k = LET.indexOf(it.k);
