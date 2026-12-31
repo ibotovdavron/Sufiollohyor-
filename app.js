@@ -415,7 +415,7 @@
   revealAll();
   // Keyinroq chiziladigan kartalar uchun (masalan, reyting Supabase'dan kelganda)
   new MutationObserver((ms) => {
-    if (ms.every((m) => m.target.closest && m.target.closest(".qr, .sb"))) return; // qor va yordamchi robot — sahifa mazmuni emas
+    if (ms.every((m) => m.target.closest && m.target.closest(".sb"))) return; // yordamchi robot — sahifa mazmuni emas
     clearTimeout(revealAll.t);
     revealAll.t = setTimeout(revealAll, 60);
   }).observe(document.body, { childList: true, subtree: true });
@@ -710,12 +710,3 @@
   if (document.readyState === "complete") setTimeout(go, 700); else addEventListener("load", () => setTimeout(go, 700));
 })();
 
-// Yangi yil kayfiyati — qor va robotlar (qor.js). Har yili 15-dekabrdan 14-yanvargacha, faqat asosiy oynalarda.
-(() => {
-  const page = location.pathname.split("/").pop() || "index.html";
-  if (!["index.html", "competitions.html", "jadidlar.html", "ranking.html", "games.html", "kurslar.html", "shop.html", "amaliy.html", "profile.html", "contact.html"].includes(page)) return;
-  const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
-  if (md > 114 && md < 1215) return;
-  const go = () => { const s = document.createElement("script"); s.src = "qor.js?v=3"; document.body.appendChild(s); };
-  if (document.readyState === "complete") setTimeout(go, 400); else addEventListener("load", () => setTimeout(go, 400));
-})();

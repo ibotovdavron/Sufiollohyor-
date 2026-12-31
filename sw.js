@@ -7,7 +7,7 @@
      (sekin-asta, bittadan) — keyin ilova internetsiz ham to'liq ishlaydi.
    - Supabase ma'lumotlari (o'qish): internetdan olinadi, 2,5 soniyada javob bo'lmasa yoki internet yo'q bo'lsa —
      oxirgi saqlangan nusxa ko'rsatiladi. */
-const CACHE = "sofi-v186";          // sahifalar (HTML)
+const CACHE = "sofi-v187";          // sahifalar (HTML)
 const ASSETS = "sofi-assets-v1";    // JS, CSS, rasmlar — sayt yangilanganda o‘chirilmaydi
 const LIB = "sofi-lib-v1";          // o‘zgarmaydigan katta kutubxonalar (three.js, qo‘l tanish modeli)
 const DATA = "sofi-data-v1";        // Supabase'dan o'qilgan ma'lumotlarning oxirgi nusxasi (oflayn uchun)
