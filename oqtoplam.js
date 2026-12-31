@@ -146,9 +146,28 @@
   // Bir nechta varianti to‘g‘ri bo‘lgan savol: it.kk = "BD"; it.kt — izoh
   const keys = (it) => [...(it.kk || it.k || "")].map((c) => LET.indexOf(c));
   const keyText = (it) => (it.kk ? it.kt || [...it.kk].join(", ") : it.k);
+  // Shifrlangan rasmlar (CFG.enc): yuklab, kalit bilan ochib, xotiradan ko‘rsatiladi
+  const pics = new Map(), EMPTY = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+  function getPic(path) {
+    if (pics.has(path)) return pics.get(path).job;
+    const x = { url: "" };
+    x.job = fetch(path + ".bin?v=1").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+      .then((b) => crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, window.OQ_KEY, b.slice(12)))
+      .then((d) => (x.url = URL.createObjectURL(new Blob([d], { type: "image/webp" }))));
+    pics.set(path, x); x.job.catch(() => pics.delete(path));
+    return x.job;
+  }
+  function pic(path) {
+    if (!CFG.enc) return `src="${path}.webp"`;
+    const hit = pics.get(path);
+    if (hit && hit.url) return `src="${hit.url}"`;
+    getPic(path).then((u) => document.querySelectorAll(`img[data-pic="${path}"]`).forEach((m) => { m.src = u; }))
+      .catch(() => document.querySelectorAll(`img[data-pic="${path}"]`).forEach((m) => { m.closest(".oq-img").innerHTML = '<span style="color:#111;line-height:1.5">Rasm yuklanmadi. Internetni tekshirib, misolni qayta oching.</span>'; }));
+    return `src="${EMPTY}" data-pic="${path}"`;
+  }
   function imgHTML(it, i) {
     if (!it.im) return "";
-    return `<div class="oq-img"><img src="${CFG.img}/${secs[S].id}_${i}.webp" width="${it.im[0]}" height="${it.im[1]}" alt="(${esc(it.c)}) misol — kitobdan" draggable="false"></div>`;
+    return `<div class="oq-img"><img ${pic(`${CFG.img}/${secs[S].id}_${i}`)} width="${it.im[0]}" height="${it.im[1]}" alt="(${esc(it.c)}) misol — kitobdan" draggable="false"></div>`;
   }
   function kaHTML(it, i) {
     return `<div class="oq-img oq-ka"><img src="${CFG.img}/${secs[S].id}_${i}k.webp" width="${it.ka[0]}" height="${it.ka[1]}" alt="Javob kaliti" draggable="false"></div>`;

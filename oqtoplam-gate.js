@@ -4,7 +4,7 @@
 (() => {
   "use strict";
   const ds = (document.currentScript && document.currentScript.dataset) || {};
-  const NAME = ds.key || "oqtoplam", BIN = ds.bin || "oqtoplam-data.bin?v=1", JS = ds.js || "oqtoplam.js?v=7";
+  const NAME = ds.key || "oqtoplam", BIN = ds.bin || "oqtoplam-data.bin?v=1", JS = ds.js || "oqtoplam.js?v=8";
   const WHAT = ds.what || "Oq to‘plam misollari va javoblari";
   const app = document.getElementById("oqApp"), gate = document.getElementById("oqGate");
   const show = (ic, title, text, btn) => {
@@ -30,6 +30,7 @@
     }
     gate.innerHTML = `<div class="oq-gate-card"><em>📗</em><h2>Yuklanmoqda…</h2></div>`;
     const key = await crypto.subtle.importKey("raw", Uint8Array.from(atob(r.data.k), (ch) => ch.charCodeAt(0)), "AES-GCM", false, ["decrypt"]);
+    window.OQ_KEY = key;               // shifrlangan savol rasmlari uchun (chiqarib olib bo‘lmaydigan CryptoKey)
     const res = await fetch(BIN);
     if (!res.ok) throw new Error("HTTP " + res.status);
     const buf = new Uint8Array(await res.arrayBuffer());

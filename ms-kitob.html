@@ -132,7 +132,7 @@
 <script src="config.js"></script>
 <script src="kirish.js?v=2"></script>
 <script src="board-shapes.js?v=3"></script>
-<script src="ms-kitoblar.js?v=2"></script>
+<script src="ms-kitoblar.js?v=3"></script>
 <script>
 (() => {
   const n = Number(new URLSearchParams(location.search).get("k")) || 1;
@@ -140,10 +140,10 @@
   if (!b) { location.replace("ms-kitoblar.html"); return; }
   document.getElementById("mkName").textContent = b.n + "-kitob (" + b.qism + ")";
   document.title = b.n + "-kitob, " + b.nom + " | So‘fi Ollohyor";
-  window.OQ_CFG = { img: b.img, ns: "mk" + b.n, words: ["mavzu", "misol"] };
+  window.OQ_CFG = { img: b.img, enc: !!b.shifr, ns: "mk" + b.n, words: ["mavzu", "misol"] };
   const s = document.createElement("script");
-  Object.assign(s.dataset, { key: b.key, bin: b.bin, js: "oqtoplam.js?v=7", what: b.nom + " kitobi misollari va javoblari" });
-  s.src = "oqtoplam-gate.js?v=6";
+  Object.assign(s.dataset, { key: b.key, bin: b.bin, js: "oqtoplam.js?v=8", what: b.nom + " kitobi misollari va javoblari" });
+  s.src = "oqtoplam-gate.js?v=7";
   document.body.appendChild(s);
 })();
 </script>
