@@ -1,0 +1,39 @@
+/* O‘quvchilar uchun kitob: mavzular ro‘yxati va varaqlanadigan betlar */
+.ko { display: grid; grid-template-columns: 330px minmax(0, 1fr); }
+.ko-side { position: sticky; top: 70px; height: calc(100vh - 70px); overflow: auto; overscroll-behavior: contain; padding: 18px 14px 40px; background: var(--panel); border-right: 1px solid var(--line); }
+.ko-side-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 19px; color: var(--white); }
+.ko-x { display: none; }
+#koFind { width: 100%; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--white); font: inherit; font-size: 16px; }
+#koToc h2 { margin: 20px 8px 6px; font-size: 15px; color: var(--green); }
+#koToc button { display: flex; gap: 12px; width: 100%; min-height: 44px; align-items: center; padding: 8px 10px; border: 0; border-radius: 10px; background: none; color: var(--white); font: inherit; font-size: 15px; line-height: 1.35; text-align: left; cursor: pointer; }
+#koToc button span { flex: 1; }
+#koToc button small { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+#koToc button:hover { background: rgba(255, 255, 255, .06); }
+#koToc button.on { background: var(--line); }
+#koToc p { padding: 12px 8px; color: var(--muted); }
+.ko-main { min-width: 0; padding: 16px clamp(10px, 2.5vw, 32px) 0; }
+.ko-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.ko-top h1 { flex: 1; margin: 0; font-size: clamp(18px, 2.2vw, 26px); line-height: 1.25; color: var(--white); text-wrap: balance; }
+.ko-btn { min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--white); font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.ko-btn.main { background: var(--green); border-color: transparent; color: #02140d; }
+.ko-btn:disabled { opacity: .4; cursor: default; }
+.ko-btn:focus-visible, #koToc button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.ko-menu { display: none; }
+.ko-page { overflow: auto; border-radius: 10px; touch-action: pan-x pan-y pinch-zoom; }
+.ko-page img { display: block; width: min(100%, 860px); height: auto; margin: 0 auto; background: #fff; border-radius: 10px; }
+.ko-page.big img { width: 170%; max-width: none; }
+.ko-bar { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 860px; margin: 12px auto 0; padding: 10px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--bg); }
+#koGo { margin: 0; color: var(--muted); white-space: nowrap; }
+#koNum { width: 70px; min-height: 46px; text-align: center; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--white); font: inherit; font-size: 17px; font-weight: 700; appearance: textfield; -moz-appearance: textfield; }
+#koNum::-webkit-inner-spin-button { display: none; }
+.ko-scrim { display: none; }
+@media (max-width: 900px) {
+  .ko { grid-template-columns: minmax(0, 1fr); }
+  .ko-menu, .ko-x { display: block; }
+  .ko-side { position: fixed; z-index: 60; inset: 0 auto 0 0; width: min(88vw, 360px); height: 100%; visibility: hidden; transform: translateX(-100%); transition: transform .2s ease-out, visibility 0s .2s; }
+  .ko-side.open { visibility: visible; transform: none; transition: transform .2s ease-out; }
+  .ko-side.open + .ko-scrim { display: block; position: fixed; z-index: 55; inset: 0; background: rgba(0, 0, 0, .6); }
+  .ko-top { flex-wrap: wrap; } .ko-top h1 { order: 3; flex: 1 0 100%; } .ko-top #koZoom { margin-left: auto; }
+}
+@media (max-width: 420px) { .ko-bar .ko-btn { padding: 0 12px; } #koNum { width: 58px; } }
+@media (prefers-reduced-motion: reduce) { .ko-side { transition: none !important; } }

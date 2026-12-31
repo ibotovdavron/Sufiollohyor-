@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020b09">
+  <meta name="description" content="Matematika milliy sertifikat kitobi: mavzuni tanlang, betlarni varaqlang va uyda misol ishlang.">
+  <title>Matematika milliy sertifikat kitobi | So‘fi Ollohyor</title>
+  <link rel="stylesheet" href="style.css?v=17">
+  <script>try{var t=localStorage.getItem("sofi_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="kitob-oqish.css?v=1">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topinner">
+    <a class="brand" href="index.html">
+      <img class="brand-image" src="assets/markaz-logo-sm.jpg" alt="Markaz logotipi">
+      <span class="brand-name">SO‘FI OLLOHYOR<small>O‘QUV MARKAZI</small></span>
+    </a>
+    <div class="social"><a href="ms-kitoblar.html">← Kitoblar</a></div>
+  </div>
+</header>
+
+<main class="ko">
+  <aside class="ko-side" id="koSide" aria-label="Mavzular">
+    <div class="ko-side-head"><b id="koName">Kitob</b><button type="button" class="ko-btn ko-x" id="koClose">Yopish</button></div>
+    <input type="search" id="koFind" placeholder="Mavzuni qidirish" autocomplete="off" aria-label="Mavzuni qidirish">
+    <nav id="koToc"></nav>
+  </aside>
+  <div class="ko-scrim" id="koScrim"></div>
+  <section class="ko-main">
+    <div class="ko-top">
+      <button type="button" class="ko-btn ko-menu" id="koMenu">Mavzular</button>
+      <h1 id="koTitle"></h1>
+      <button type="button" class="ko-btn" id="koZoom" aria-pressed="false">Kattalashtirish</button>
+    </div>
+    <div class="ko-page" id="koPage"><img id="koImg" alt="" draggable="false"></div>
+    <div class="ko-bar">
+      <button type="button" class="ko-btn main" id="koPrev">← Oldingi</button>
+      <form id="koGo"><label><input id="koNum" type="number" inputmode="numeric" min="1" aria-label="Bet raqami"> <span id="koAll"></span></label></form>
+      <button type="button" class="ko-btn main" id="koNext">Keyingi →</button>
+    </div>
+  </section>
+</main>
+
+<script src="ms-kitoblar.js?v=1"></script>
+<script src="kitob-oqish.js?v=1"></script>
+</body>
+</html>

@@ -5,11 +5,11 @@
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#020b09">
-  <meta name="description" content="Matematika milliy sertifikat kitoblari: kitobni tanlang, misollarni katta doskada o‘quvchilar bilan yeching. Faqat o‘qituvchilar uchun.">
+  <meta name="description" content="Matematika milliy sertifikat kitoblari: kitobni tanlang, mavzuni toping va uyda misol ishlang.">
   <title>Matematika milliy sertifikat kitoblari | So‘fi Ollohyor</title>
   <link rel="stylesheet" href="style.css?v=17">
   <script>try{var t=localStorage.getItem("sofi_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="ms-kitoblar.css?v=1">
+  <link rel="stylesheet" href="ms-kitoblar.css?v=2">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
 
 <main class="mk">
   <h1>Matematika milliy sertifikat kitoblari</h1>
-  <p class="mk-lead">Kitobni tanlang. Har bir misol kitobdagi rasmi bilan ochiladi, yonida variantlar, javob va dars uchun katta doska turadi. Kitoblar faqat o‘qituvchilarga ochiq.</p>
+  <p class="mk-lead">Kitobni tanlang, mavzuni toping va uyda misol ishlang. O‘qituvchilar uchun har bir misolning javobi va dars doskasi alohida ochiladi.</p>
   <div class="mk-shelf" id="mkShelf"></div>
 </main>
 
@@ -39,8 +39,7 @@
   document.getElementById("mkShelf").innerHTML = L.map((b) => {
     const cover = `<span class="mk-cover" aria-hidden="true"><i>${b.n}</i><b>${esc(b.nom)}</b><em>${esc(b.qism)}</em></span>`;
     const text = `<span class="mk-text"><strong>${b.n}-kitob</strong><span>${esc(b.nom)}, ${esc(b.qism)}</span><small>${esc(b.izoh)}</small></span>`;
-    return b.tayyor ? `<a class="mk-book ${b.rang}" href="ms-kitob.html?k=${b.n}">${cover}${text}<span class="mk-go">Kitobni ochish</span></a>`
-      : `<div class="mk-book ${b.rang} off">${cover}${text}</div>`;
+    return `<div class="mk-book ${b.rang}"><a class="mk-open" href="kitob-oqish.html?k=${b.n}">${cover}</a>${text}<span class="mk-acts"><a class="mk-go" href="kitob-oqish.html?k=${b.n}">Kitobni o‘qish</a>${b.tayyor ? `<a class="mk-go t" href="ms-kitob.html?k=${b.n}">O‘qituvchi uchun: javoblar va doska</a>` : ""}</span></div>`;
   }).join("") + `<div class="mk-book next"><span class="mk-cover" aria-hidden="true"><i>${L.length + 1}</i></span><span class="mk-text"><strong>${L.length + 1}-kitob</strong><small>Keyinroq qo‘shiladi</small></span></div>`;
 })();
 </script>
